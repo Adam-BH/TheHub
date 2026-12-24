@@ -240,6 +240,18 @@ footer .footer-ornament{color:var(--gold);font-size:10px;letter-spacing:.5em;mar
 .pk-fields td{border-top:1px solid var(--rule-soft);padding:4px 8px;word-break:break-all}.pk-fields td:first-child{color:var(--ink-faint);width:44%;word-break:normal}
 .pk-fields td.ch{background:var(--highlight);font-weight:600;color:var(--ink)}
 pre.code{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;background:#1F1A14;color:#ECE5D5;padding:14px 16px;border-radius:5px;overflow-x:auto;margin:12px 0}
+.add-docs{max-width:1200px;margin:34px auto 0;padding:0 32px}
+.add-docs h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px;color:var(--ink)}
+.add-docs h2 .k{display:block;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.add-docs p.lead{font-style:italic;color:var(--ink-soft);margin:0 0 14px}
+.add-docs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.add-doc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:10px;background:var(--bg-card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.add-doc:hover{transform:translateY(-2px);border-color:var(--burgundy)}
+.add-doc .t{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.add-doc strong{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.15}
+.add-doc span.d{font-size:15px;color:var(--ink-soft);line-height:1.45}
+.add-doc span.o{margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--burgundy)}
+@media(max-width:600px){.add-docs{padding:0 16px}}
 </style>
 </head>
 <body>
@@ -257,6 +269,14 @@ pre.code{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;b
     <span class="pill">10 méthodes</span>
   </div>
 </header>
+<section class="add-docs" id="additional-docs" aria-labelledby="add-docs-title">
+  <h2 id="add-docs-title"><span class="k">Additional docs</span>Docs additionnelles</h2>
+  <p class="lead">La suite du cours après le DS, rangée dans <code>pages/gl3/sem1/reseau/</code>.</p>
+  <div class="grid">
+    <a class="add-doc" href="reseau/ingenierie-protocoles.html"><span class="t">Résumé · Après le DS</span><strong>Ingénierie des protocoles</strong><span class="d">ARQ et efficacité U, ABP en FSM/CFSM, graphe d'accessibilité et exercices corrigés.</span><span class="o">Ouvrir →</span></a>
+    <a class="add-doc" href="reseau/examen-2024-corrige.html"><span class="t">Corrigé · Examen 2024</span><strong>Corrigé de l'examen 2024</strong><span class="d">20 questions à choix multiples : chaque option expliquée, chemins du graphe, méthode W, mode entraînement.</span><span class="o">Ouvrir →</span></a>
+  </div>
+</section>
 
 <main>
 <div class="tabs-wrapper">
