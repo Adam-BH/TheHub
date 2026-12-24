@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingénierie des protocoles · ARQ, FSM, graphe d'accessibilité</title>
+<link rel="icon" type="image/svg+xml" href="../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EFE4;--deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--soft:#4A3F32;--faint:#756958;--bur:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule2:#DDD3BF;--hl:#F7E8B8;
+--serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hub-back{display:inline-flex;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--bur)}
+header{text-align:center;padding:18px 0 18px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bur)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,54px);margin:6px 0 4px;line-height:1.05}
+h1 em{color:var(--bur)}
+.subtitle{font-style:italic;color:var(--soft);margin:0 auto;max-width:640px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule);display:flex;gap:8px;padding:9px 0;overflow-x:auto}
+.bar a{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar a:hover{border-color:var(--bur);color:var(--bur)}
+section{scroll-margin-top:56px}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:33px;line-height:1.15;margin:44px 0 10px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bur)}
+h3{font-family:var(--serif);font-weight:400;font-size:25px;color:var(--bur);margin:28px 0 6px}
+p{margin:8px 0;color:var(--soft)}
+li{margin:4px 0;color:var(--soft)}
+strong{color:var(--ink);font-weight:600}
+ul,ol{padding-left:22px;margin:8px 0}
+code{font-family:var(--mono);font-size:.84em;background:var(--deep);border-radius:3px;padding:1px 5px;color:var(--ink)}
+.flow{font-family:var(--mono);font-size:13px;background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:12px 14px;line-height:1.9}
+.flow b{color:var(--bur)}
+.path{font-family:var(--mono);font-size:12.5px;line-height:1.85;background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:10px 14px;overflow-x:auto;white-space:pre}
+.warn,.tip{border-radius:5px;padding:9px 13px;margin:12px 0;color:var(--ink)}
+.warn{background:#F6E6DF}.tip{background:var(--hl)}
+.warn::before{content:'⚠ Piège · ';font-family:var(--mono);font-size:12px;color:var(--bur)}
+.tip::before{content:'✦ À retenir · ';font-family:var(--mono);font-size:12px;color:#7A5A1E}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card);border:1px solid var(--rule)}
+th,td{border-bottom:1px solid var(--rule2);padding:7px 10px;text-align:left;vertical-align:top;color:var(--soft)}
+th{font-family:var(--mono);font-weight:500;font-size:11.5px;color:var(--faint)}
+td:first-child{color:var(--ink);font-weight:600}
+td.f{font-family:var(--mono);font-size:13px;white-space:nowrap}
+td.star{background:var(--hl);color:var(--ink)}
+.fig{background:var(--card);border:1px solid var(--rule);border-radius:6px;margin:12px 0;overflow-x:auto;padding:6px}
+.fig svg{display:block;width:100%;min-width:600px;max-width:760px;margin:0 auto;height:auto}
+.fig text{font-family:var(--mono);font-size:11.5px;fill:#4A3F32}
+.fig text.b{font-weight:600;font-size:12.5px;fill:#1F1A14}.fig text.s{font-size:10.5px}
+.cap{font-size:15px;font-style:italic;margin-top:-4px}
+.calc{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px;margin:12px 0}
+.flds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.flds label{font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;flex-direction:column;gap:3px}
+.flds input,.flds select{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);width:100%}
+#out{margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--ink)}
+#out .r{display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;margin:5px 0}
+#out .r i{display:block;height:10px;background:var(--teal);border-radius:2px;min-width:1px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:5px;margin:12px 0;padding:0 14px}
+summary{cursor:pointer;padding:10px 0;font-family:var(--mono);font-size:13px;color:var(--teal)}
+details[open]{padding-bottom:10px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:34px}
+@media(max-width:560px){#out .r{grid-template-columns:96px 1fr 58px}h2{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topnav"><a class="hub-back" href="../../../../index.html">← Hub</a><a class="hub-back" href="../reseau.html">← Résumé Réseaux</a></div>
+<header>
+  <div class="eyebrow">INSAT · GL3 · S1 · Réseaux · après le DS</div>
+  <h1>Ingénierie des <em>protocoles</em></h1>
+  <p class="subtitle">Gérer les erreurs (ARQ), décrire un protocole sans ambiguïté (FSM, CFSM), puis y chercher les bugs (graphe d'accessibilité).</p>
+</header>
+<nav class="bar" aria-label="Parties"><a href="#p1">1 · ARQ</a><a href="#p2">2 · Spécification</a><a href="#p3">3 · Vérification</a><a href="#exam">Fiche examen</a></nav>
+
+<div class="flow" style="margin-top:18px">besoins → <b>spécification formelle</b> → <b>vérification formelle</b> → implémentation → <b>tests de conformité</b></div>
+<ul>
+  <li><strong>Protocole :</strong> ensemble de règles (un logiciel particulier) qui organise la communication entre entités distribuées.</li>
+  <li><strong>Formalisme :</strong> non ambigu, car tout le monde doit implémenter la même chose. Critères de choix : clarté, puissance de modélisation, puissance d'analyse.</li>
+  <li><strong>Tests de conformité :</strong> en boîte noire, à travers les interfaces, sur l'<strong>IUT</strong> (implementation under test). Les cas de test viennent de la spécification formelle.</li>
+</ul>
+
+<section id="p1">
+<h2><span class="k">Partie 1</span>ARQ : contrôler les erreurs</h2>
+<div class="tw"><table>
+<tr><th>Protocole</th><th>Envoi</th><th>En cas d'erreur</th></tr>
+<tr><td>Idle RQ</td><td>1 trame, puis on attend l'Ack</td><td>on renvoie la trame</td></tr>
+<tr><td>Selective Repeat</td><td>fenêtre de K trames</td><td>on renvoie <strong>seulement</strong> la trame erronée ; R garde les suivantes</td></tr>
+<tr><td>Go-Back-N</td><td>fenêtre de K trames</td><td>on renvoie la trame erronée <strong>et toutes les suivantes</strong> ; R les avait jetées</td></tr>
+</table></div>
+<ul>
+  <li><strong>Explicite :</strong> Ack ou Nack. <strong>Implicite :</strong> pas de Nack, erreur et perte se traitent pareil.</li>
+  <li><strong>Trame perdue :</strong> aucune réponse, donc le timeout expire et E retransmet.</li>
+</ul>
+
+<h3>La fenêtre glissante</h3>
+<p>K = nombre maximal de trames envoyées mais pas encore acquittées. Chaque trame occupe une <strong>place</strong> jusqu'à son Ack. La fenêtre ne glisse que si sa limite <strong>gauche</strong> est libérée : si Ack1 arrive avant Ack0, rien ne bouge ; quand Ack0 arrive, elle glisse de 2.</p>
+<div class="fig"><svg viewBox="0 0 680 335" role="img" aria-label="Go-Back-N et Selective Repeat quand T1 est erronée, K = 3"><text x="190" y="26" text-anchor="middle" class="b">Go-Back-N</text><text x="120" y="48" text-anchor="middle" class="s">E</text><text x="260" y="48" text-anchor="middle" class="s">R</text><line x1="120" y1="54" x2="120" y2="324" stroke="#4A3F32" stroke-width="1.5"/><line x1="260" y1="54" x2="260" y2="324" stroke="#4A3F32" stroke-width="1.5"/><rect x="36" y="61" width="80" height="38" rx="3" fill="#ECE5D5" stroke="#4A3F32"/><text x="76" y="84" text-anchor="middle" class="">T0</text><line x1="122" y1="100" x2="257" y2="116" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><rect x="36" y="101" width="80" height="38" rx="3" fill="#F6E6DF" stroke="#A04438"/><text x="76" y="124" text-anchor="middle" class="">T1 ✗</text><line x1="122" y1="140" x2="257" y2="156" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><rect x="36" y="141" width="80" height="38" rx="3" fill="#ECE5D5" stroke="#4A3F32"/><text x="76" y="164" text-anchor="middle" class="">T2</text><line x1="122" y1="180" x2="257" y2="196" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><rect x="36" y="181" width="80" height="38" rx="3" fill="#F7E8B8" stroke="#B8924A"/><text x="76" y="204" text-anchor="middle" class="">T1</text><line x1="122" y1="220" x2="257" y2="236" stroke="#B8924A" stroke-width="1.5" marker-end="url(#mg)"/><rect x="36" y="221" width="80" height="38" rx="3" fill="#F7E8B8" stroke="#B8924A"/><text x="76" y="244" text-anchor="middle" class="">T2</text><line x1="122" y1="260" x2="257" y2="276" stroke="#B8924A" stroke-width="1.5" marker-end="url(#mg)"/><rect x="36" y="261" width="80" height="38" rx="3" fill="#E3EBEC" stroke="#2C5664"/><text x="76" y="284" text-anchor="middle" class="">T3 neuve</text><line x1="122" y1="300" x2="257" y2="316" stroke="#2C5664" stroke-width="1.5" marker-end="url(#mt)"/><line x1="258" y1="119" x2="123" y2="133" stroke="#4A3F32" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mn)"/><text x="268" y="123" text-anchor="start" class="" style="fill:#4A3F32">Ack0</text><line x1="258" y1="159" x2="123" y2="173" stroke="#A04438" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mr)"/><text x="268" y="163" text-anchor="start" class="" style="fill:#A04438">Nack1</text><path d="M16 180H32" stroke="#7B2D26" stroke-width="2" marker-end="url(#mr)"/><text x="520" y="26" text-anchor="middle" class="b">Selective Repeat</text><text x="450" y="48" text-anchor="middle" class="s">E</text><text x="590" y="48" text-anchor="middle" class="s">R</text><line x1="450" y1="54" x2="450" y2="284" stroke="#4A3F32" stroke-width="1.5"/><line x1="590" y1="54" x2="590" y2="284" stroke="#4A3F32" stroke-width="1.5"/><rect x="366" y="61" width="80" height="38" rx="3" fill="#ECE5D5" stroke="#4A3F32"/><text x="406" y="84" text-anchor="middle" class="">T0</text><line x1="452" y1="100" x2="587" y2="116" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><rect x="366" y="101" width="80" height="38" rx="3" fill="#F6E6DF" stroke="#A04438"/><text x="406" y="124" text-anchor="middle" class="">T1 ✗</text><line x1="452" y1="140" x2="587" y2="156" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><rect x="366" y="141" width="80" height="38" rx="3" fill="#ECE5D5" stroke="#4A3F32"/><text x="406" y="164" text-anchor="middle" class="">T2</text><line x1="452" y1="180" x2="587" y2="196" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><rect x="366" y="181" width="80" height="38" rx="3" fill="#F7E8B8" stroke="#B8924A"/><text x="406" y="204" text-anchor="middle" class="">T1</text><line x1="452" y1="220" x2="587" y2="236" stroke="#B8924A" stroke-width="1.5" marker-end="url(#mg)"/><rect x="366" y="221" width="80" height="38" rx="3" fill="#E3EBEC" stroke="#2C5664"/><text x="406" y="244" text-anchor="middle" class="">T3 neuve</text><line x1="452" y1="260" x2="587" y2="276" stroke="#2C5664" stroke-width="1.5" marker-end="url(#mt)"/><line x1="588" y1="119" x2="453" y2="133" stroke="#4A3F32" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mn)"/><text x="598" y="123" text-anchor="start" class="" style="fill:#4A3F32">Ack0</text><line x1="588" y1="159" x2="453" y2="173" stroke="#A04438" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mr)"/><text x="598" y="163" text-anchor="start" class="" style="fill:#A04438">Nack1</text><path d="M346 180H362" stroke="#7B2D26" stroke-width="2" marker-end="url(#mr)"/></svg></div>
+<p class="cap">K = 3, T1 erronée. Les blocs montrent quand E occupe le lien. La flèche rouge à gauche marque la décision, à la fin de T2 : Ack0 et Nack1 sont déjà là.</p>
+<p><strong>Que fait E dès que le lien est libre ?</strong></p>
+<ol>
+  <li>Un Nack ou un timeout est arrivé : <strong>corriger d'abord</strong> (priorité absolue).</li>
+  <li>Sinon, une place est libre : envoyer une nouvelle trame.</li>
+  <li>Sinon : attendre.</li>
+</ol>
+<div class="tip">une trame renvoyée ne consomme pas de place, elle a déjà la sienne. La place libérée par Ack0 reste donc disponible pour T3.</div>
+<div class="warn">si Ack0 arrive quand le lien est <strong>déjà libre</strong>, E envoie T3 tout de suite, avant de connaître Nack1. En Go-Back-N, ce T3 sera jeté puis renvoyé.</div>
+
+<h3>tx, tp et a</h3>
+<div class="fig"><svg viewBox="0 0 680 245" role="img" aria-label="Cycle d’une trame : tx puis tp aller et tp retour"><defs><marker id="mn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A3F32"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A04438"/></marker><marker id="mt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2C5664"/></marker><marker id="mg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B8924A"/></marker></defs><text x="240" y="30" text-anchor="middle" class="b">E</text><text x="470" y="30" text-anchor="middle" class="b">R</text><polygon points="240,50 470,100 470,160 240,110" fill="#2C566422" stroke="#2C5664"/><text x="355" y="110" text-anchor="middle" class="b">Trame</text><line x1="240" y1="40" x2="240" y2="235" stroke="#4A3F32" stroke-width="1.5"/><line x1="470" y1="40" x2="470" y2="235" stroke="#4A3F32" stroke-width="1.5"/><line x1="468" y1="161" x2="243" y2="210" stroke="#B8924A" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mg)"/><text x="375" y="205" text-anchor="middle" class="">Ack</text><path d="M232 50H224V109H232" fill="none" stroke="#8A7D6B"/><text x="216" y="84.5" text-anchor="end" class="b">tx</text><path d="M232 111H224V159H232" fill="none" stroke="#8A7D6B"/><text x="216" y="140.0" text-anchor="end" class="b">tp</text><path d="M232 161H224V210H232" fill="none" stroke="#8A7D6B"/><text x="216" y="190.5" text-anchor="end" class="b">tp</text><path d="M150 50H142V210H150" fill="none" stroke="#7B2D26"/><text x="134" y="127" text-anchor="end" class="b" style="fill:#A04438">1 cycle</text><text x="134" y="145" text-anchor="end" class="" style="fill:#A04438">tx + 2tp</text><text x="482" y="104" text-anchor="start" class="">1er bit arrivé</text><text x="482" y="164" text-anchor="start" class="">dernier bit arrivé, Ack part</text><text x="250" y="231" text-anchor="start" class="">Ack reçu</text></svg></div>
+<div class="tw"><table>
+<tr><th>Symbole</th><th>Sens</th><th>Formule</th></tr>
+<tr><td>tx</td><td>temps pour pousser toute la trame sur le lien</td><td class="f">bits / débit</td></tr>
+<tr><td>tp</td><td>temps de trajet d'un bit de E à R</td><td class="f">distance / vitesse</td></tr>
+<tr><td>a</td><td>longueur du lien, comptée en trames</td><td class="f">tp / tx</td></tr>
+<tr><td>Pf</td><td>probabilité qu'une trame soit erronée</td><td class="f" style="white-space:normal">≈ Ni · Pb si Ni·Pb ≪ 1</td></tr>
+</table></div>
+<p>Vitesses du cours : cuivre 2·10⁸ m/s, air et fibre 3·10⁸ m/s. Un cycle dure tx + 2tp : la trame part (tx), voyage (tp), l'Ack revient (tp). Divisé par tx, cela donne <strong>1 + 2a, le nombre de trames qu'on pourrait envoyer en attendant le premier Ack</strong>.</p>
+
+<h3>L'efficacité U</h3>
+<div class="tw"><table>
+<tr><th></th><th>sans erreur, K &lt; 1+2a</th><th>sans erreur, K ≥ 1+2a</th><th>avec erreurs, K &lt; 1+2a</th><th>avec erreurs, K ≥ 1+2a</th></tr>
+<tr><td>Idle RQ</td><td class="f">1/(1+2a)</td><td class="f">1/(1+2a)</td><td class="f">(1−Pf)/(1+2a)</td><td class="f">(1−Pf)/(1+2a)</td></tr>
+<tr><td>Selective Repeat</td><td class="f">K/(1+2a)</td><td class="f">1</td><td class="f star">K(1−Pf)/(1+2a)</td><td class="f">1−Pf</td></tr>
+<tr><td>Go-Back-N</td><td class="f">K/(1+2a)</td><td class="f">1</td><td class="f star">K(1−Pf)/[(1+2a)(1+Pf(K−1))]</td><td class="f">(1−Pf)/(1+Pf(K−1))</td></tr>
+</table></div>
+<div class="tip">apprendre les 2 cases jaunes. Sans erreur : Pf = 0. Idle RQ : K = 1. Si K ≥ 1+2a : remplacer K/(1+2a) par 1.</div>
+<ul>
+  <li><strong>K &lt; 1+2a :</strong> la fenêtre se vide avant le premier Ack, E reste bloqué.</li>
+  <li><strong>K ≥ 1+2a :</strong> l'Ack revient à temps, E ne s'arrête jamais.</li>
+  <li><strong>Sans erreur,</strong> Selective Repeat = Go-Back-N. Go-Back-N se dégrade quand K ou Pf augmente.</li>
+</ul>
+
+<h3>Exercice : quel est le meilleur protocole RQ ?</h3>
+<p>1000 octets, cuivre, 1000 km, Pb = 10⁻⁸, K = 10. <strong>L'énoncé des notes ne donne pas le débit</strong> ; 10 Mb/s est une hypothèse, à changer ci-dessous.</p>
+<div class="calc">
+  <div class="flds">
+    <label>Trame (octets)<input id="n" type="number" min="1" value="1000"></label>
+    <label>Distance (km)<input id="d" type="number" min="0" value="1000"></label>
+    <label>Support<select id="v"><option value="2e8">cuivre 2·10⁸</option><option value="3e8">air/fibre 3·10⁸</option></select></label>
+    <label>Débit (Mb/s)<input id="b" type="number" min="0" step="any" value="10"></label>
+    <label>K<input id="k" type="number" min="1" step="1" value="10"></label>
+    <label>Pb = 10^−x, x =<input id="p" type="number" min="1" step="any" value="8"></label>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</div>
+<p>Avec 10 Mb/s : Selective Repeat est le meilleur, Go-Back-N est presque égal car Pf est minuscule, Idle RQ est 10 fois moins bon. Le classement ne dépend pas du débit.</p>
+<div class="warn">convertir les octets en bits (× 8) et les km en mètres.</div>
+</section>
+
+<section id="p2">
+<h2><span class="k">Partie 2</span>Spécification : FSM et CFSM</h2>
+<h3>Le vocabulaire</h3>
+<div class="flow">FSM = (Q, q₀, Q⁺, A, T) &nbsp; · &nbsp; CFSM = (Q, q₀, Q⁺, A, T, <b>F</b>)</div>
+<div class="tw"><table>
+<tr><th>Élément</th><th>Sens</th></tr>
+<tr><td>Q, q₀, Q⁺</td><td>états, état initial (petite flèche), états de terminaison (barrés dans le cours, double cercle ici)</td></tr>
+<tr><td>A</td><td><code>!m</code> envoi · <code>?m</code> réception · <code>ε</code> action interne, par exemple un timeout</td></tr>
+<tr><td>T(q, a)</td><td>∅ : non spécifiée · un seul état : déterministe · plusieurs : indéterministe</td></tr>
+<tr><td>F</td><td>files FIFO : (vocabulaire S, taille max N, contenu C(t))</td></tr>
+</table></div>
+<p>Chaque entité a sa propre FSM ; le comportement global vient de leur interaction. Une FSM seule ne dit pas <strong>à qui</strong> on envoie : on ajoute donc les files.</p>
+
+<h3>Les files : F_XY = de X vers Y</h3>
+<div class="fig"><svg viewBox="0 0 680 195" role="img" aria-label="Les quatre files entre E, N et R"><rect x="40" y="50" width="90" height="120" rx="6" fill="#FBF8F0" stroke="#8A7D6B"/><text x="85" y="107" text-anchor="middle" class="b">E</text><text x="85" y="125" text-anchor="middle" class="s">émetteur</text><rect x="295" y="50" width="90" height="120" rx="6" fill="#FBF8F0" stroke="#8A7D6B"/><text x="340" y="107" text-anchor="middle" class="b">N</text><text x="340" y="125" text-anchor="middle" class="s">réseau</text><rect x="550" y="50" width="90" height="120" rx="6" fill="#FBF8F0" stroke="#8A7D6B"/><text x="595" y="107" text-anchor="middle" class="b">R</text><text x="595" y="125" text-anchor="middle" class="s">récepteur</text><rect x="178" y="62" width="70" height="30" rx="3" fill="#E3EBEC" stroke="#2C5664"/><text x="213" y="82" text-anchor="middle" class="b">F_EN</text><rect x="433" y="62" width="70" height="30" rx="3" fill="#E3EBEC" stroke="#2C5664"/><text x="468" y="82" text-anchor="middle" class="b">F_NR</text><rect x="178" y="128" width="70" height="30" rx="3" fill="#F7E8B8" stroke="#B8924A"/><text x="213" y="148" text-anchor="middle" class="b">F_NE</text><rect x="433" y="128" width="70" height="30" rx="3" fill="#F7E8B8" stroke="#B8924A"/><text x="468" y="148" text-anchor="middle" class="b">F_RN</text><line x1="132" y1="77" x2="176" y2="77" stroke="#2C5664" stroke-width="1.5" marker-end="url(#mt)"/><line x1="176" y1="143" x2="132" y2="143" stroke="#B8924A" stroke-width="1.5" marker-end="url(#mg)"/><line x1="250" y1="77" x2="293" y2="77" stroke="#2C5664" stroke-width="1.5" marker-end="url(#mt)"/><line x1="293" y1="143" x2="250" y2="143" stroke="#B8924A" stroke-width="1.5" marker-end="url(#mg)"/><line x1="387" y1="77" x2="431" y2="77" stroke="#2C5664" stroke-width="1.5" marker-end="url(#mt)"/><line x1="431" y1="143" x2="387" y2="143" stroke="#B8924A" stroke-width="1.5" marker-end="url(#mg)"/><line x1="505" y1="77" x2="548" y2="77" stroke="#2C5664" stroke-width="1.5" marker-end="url(#mt)"/><line x1="548" y1="143" x2="505" y2="143" stroke="#B8924A" stroke-width="1.5" marker-end="url(#mg)"/><text x="213" y="46" text-anchor="middle" class="">trames</text><text x="468" y="46" text-anchor="middle" class="">trames</text><text x="213" y="178" text-anchor="middle" class="">acks</text><text x="468" y="178" text-anchor="middle" class="">acks</text></svg></div>
+<div class="tip">j'envoie (<code>!</code>) : ma lettre est la première. Je reçois (<code>?</code>) : ma lettre est la dernière. Exemple : R envoie dans F_RN et lit dans F_NR.</div>
+
+<h3>L'exemple : ABP (Alternate Bit Protocol)</h3>
+<p>C'est un <strong>Idle RQ implicite</strong> : une trame à la fois, numérotée 0 ou 1, et jamais de Nack. <strong>Ack(i) signifie « j'attends la trame i »</strong> : T0 correcte donne Ack1 ; T1 erronée donne encore Ack1, donc E renvoie T1.</p>
+<div class="warn">en Idle RQ explicite, Ack0 veut dire « T0 bien reçue ». En ABP, le sens est différent.</div>
+<div class="fig"><svg viewBox="0 0 680 300" role="img" aria-label="Automates ABP de l’émetteur et du récepteur"><text x="170" y="26" text-anchor="middle" class="b">Émetteur E</text><text x="510" y="26" text-anchor="middle" class="b">Récepteur R</text><circle cx="90" cy="95" r="32" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="90" cy="95" r="28" fill="none" stroke="#2C5664" stroke-width="1"/><text x="90" y="92" text-anchor="middle" class="s">Envoi</text><text x="90" y="107" text-anchor="middle" class="b">T0</text><circle cx="250" cy="95" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="250" y="92" text-anchor="middle" class="s">Attente</text><text x="250" y="107" text-anchor="middle" class="b">Ack1</text><circle cx="250" cy="255" r="32" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="250" cy="255" r="28" fill="none" stroke="#2C5664" stroke-width="1"/><text x="250" y="252" text-anchor="middle" class="s">Envoi</text><text x="250" y="267" text-anchor="middle" class="b">T1</text><circle cx="90" cy="255" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="90" y="252" text-anchor="middle" class="s">Attente</text><text x="90" y="267" text-anchor="middle" class="b">Ack0</text><line x1="46" y1="45" x2="65" y2="69" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><line x1="124" y1="86" x2="216" y2="86" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="170" y="78" text-anchor="middle" class="">!T0 · F_EN</text><line x1="216" y1="106" x2="124" y2="106" stroke="#A04438" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mr)"/><text x="170" y="124" text-anchor="middle" class="" style="fill:#A04438">?Ack0 · F_NE</text><line x1="250" y1="130" x2="250" y2="221" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="258" y="180" text-anchor="start" class="">?Ack1 · F_NE</text><line x1="216" y1="265" x2="124" y2="265" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="170" y="284" text-anchor="middle" class="">!T1 · F_EN</text><line x1="124" y1="245" x2="216" y2="245" stroke="#A04438" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mr)"/><text x="170" y="236" text-anchor="middle" class="" style="fill:#A04438">?Ack1 · F_NE</text><line x1="90" y1="221" x2="90" y2="130" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="98" y="180" text-anchor="start" class="">?Ack0 · F_NE</text><circle cx="430" cy="95" r="32" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="430" cy="95" r="28" fill="none" stroke="#2C5664" stroke-width="1"/><text x="430" y="92" text-anchor="middle" class="s">Attente</text><text x="430" y="107" text-anchor="middle" class="b">T0</text><circle cx="590" cy="95" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="590" y="92" text-anchor="middle" class="s">Envoi</text><text x="590" y="107" text-anchor="middle" class="b">Ack1</text><circle cx="590" cy="255" r="32" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="590" cy="255" r="28" fill="none" stroke="#2C5664" stroke-width="1"/><text x="590" y="252" text-anchor="middle" class="s">Attente</text><text x="590" y="267" text-anchor="middle" class="b">T1</text><circle cx="430" cy="255" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="430" y="252" text-anchor="middle" class="s">Envoi</text><text x="430" y="267" text-anchor="middle" class="b">Ack0</text><line x1="386" y1="45" x2="405" y2="69" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><line x1="464" y1="95" x2="554" y2="95" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="510" y="86" text-anchor="middle" class="">?T0 · F_NR</text><line x1="554" y1="255" x2="466" y2="255" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="510" y="275" text-anchor="middle" class="">?T1 · F_NR</text><line x1="420" y1="221" x2="420" y2="129" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="412" y="180" text-anchor="end" class="">!Ack0</text><line x1="440" y1="129" x2="440" y2="221" stroke="#A04438" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mr)"/><text x="447" y="180" text-anchor="start" class="" style="fill:#A04438">?<tspan text-decoration="overline">T0</tspan></text><line x1="600" y1="129" x2="600" y2="221" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="608" y="180" text-anchor="start" class="">!Ack1</text><line x1="580" y1="221" x2="580" y2="129" stroke="#A04438" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mr)"/><text x="573" y="180" text-anchor="end" class="" style="fill:#A04438">?<tspan text-decoration="overline">T1</tspan></text></svg></div>
+<p class="cap">Rouge pointillé : cas d'erreur. T surligné = trame erronée. Le récepteur lit dans F_NR et envoie ses Acks dans F_RN.</p>
+<div class="fig"><svg viewBox="0 0 680 395" role="img" aria-label="Automate ABP du réseau"><circle cx="70" cy="200" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="70" y="197" text-anchor="middle" class="s">Porte</text><text x="70" y="212" text-anchor="middle" class="b">T0</text><circle cx="610" cy="200" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="610" y="197" text-anchor="middle" class="s">Porte</text><text x="610" y="212" text-anchor="middle" class="b">T1</text><circle cx="340" cy="46" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="340" y="43" text-anchor="middle" class="s">Porte</text><text x="340" y="58" text-anchor="middle" class="b">Ack0</text><circle cx="340" cy="354" r="32" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="340" y="351" text-anchor="middle" class="s">Porte</text><text x="340" y="366" text-anchor="middle" class="b">Ack1</text><circle cx="340" cy="200" r="32" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="340" cy="200" r="28" fill="none" stroke="#2C5664" stroke-width="1"/><text x="340" y="205" text-anchor="middle" class="b">Attente</text><line x1="286" y1="130" x2="316" y2="171" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><line x1="313" y1="180" x2="99" y2="180" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="206" y="173" text-anchor="middle" class="">?T0 · F_EN</text><line x1="104" y1="200" x2="303" y2="200" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="206" y="194" text-anchor="middle" class="">!T0 · F_NR</text><line x1="99" y1="220" x2="312" y2="220" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><text x="206" y="236" text-anchor="middle" class="" style="fill:#A04438">!<tspan text-decoration="overline">T0</tspan> · F_NR</text><line x1="367" y1="180" x2="581" y2="180" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="474" y="173" text-anchor="middle" class="">?T1 · F_EN</text><line x1="576" y1="200" x2="377" y2="200" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="474" y="194" text-anchor="middle" class="">!T1 · F_NR</text><line x1="581" y1="220" x2="368" y2="220" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><text x="474" y="236" text-anchor="middle" class="" style="fill:#A04438">!<tspan text-decoration="overline">T1</tspan> · F_NR</text><line x1="330" y1="165" x2="330" y2="82" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="322" y="112" text-anchor="end" class="">?Ack0 · F_RN</text><line x1="350" y1="79" x2="350" y2="163" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="358" y="112" text-anchor="start" class="">!Ack0 · F_NE</text><line x1="330" y1="235" x2="330" y2="319" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="322" y="292" text-anchor="end" class="">?Ack1 · F_RN</text><line x1="350" y1="322" x2="350" y2="237" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="358" y="292" text-anchor="start" class="">!Ack1 · F_NE</text></svg></div>
+<p class="cap">Le réseau prend un message, le livre et revient au centre. Une trame peut sortir intacte ou altérée ; on suppose que les Acks arrivent toujours.</p>
+<p><strong>Perte de trame :</strong> elle n'est pas dessinée ici. On ajouterait une transition <code>ε</code> (timeout) de chaque état « Attente » vers l'état « Envoi » correspondant.</p>
+</section>
+
+<section id="p3">
+<h2><span class="k">Partie 3</span>Vérification : le graphe d'accessibilité</h2>
+<p>Avant d'implémenter, on cherche dans la spécification les erreurs <strong>fonctionnelles</strong> (propres au protocole) et <strong>logiques</strong> (indépendantes du protocole). On combine toutes les CFSM en un seul graphe d'états globaux.</p>
+<h3>Méthode</h3>
+<ol>
+  <li>Partir de l'état global initial <code>(10, 20, F_ER = ∅, F_RE = ∅)</code>.</li>
+  <li>Tirer <strong>toutes</strong> les transitions possibles : <code>!m</code> si la file a de la place, <code>?m</code> si m est <strong>en tête</strong> de la file.</li>
+  <li>Relier aux états déjà vus au lieu de les recopier.</li>
+  <li>Chercher les états bloqués, puis les transitions et les états jamais utilisés.</li>
+</ol>
+<h3>Les 6 erreurs</h3>
+<div class="tw"><table>
+<tr><th>Erreur</th><th>Comment la reconnaître</th><th>Type</th></tr>
+<tr><td>Interblocage</td><td>bloqué, pas un état final global, <strong>toutes les files vides</strong></td><td>globale</td></tr>
+<tr><td>Réception non spécifiée</td><td>pas un état final global, <strong>au moins une file non vide</strong>, des entités ne peuvent plus avancer</td><td>globale</td></tr>
+<tr><td>Boucle infinie</td><td>boucle sans sortie et sans état final global</td><td>globale</td></tr>
+<tr><td>Dépassement de file</td><td>pour avancer, il faut envoyer dans une file déjà pleine</td><td>globale</td></tr>
+<tr><td>Transition non exécutable</td><td>jamais tirée dans le graphe</td><td>individuelle</td></tr>
+<tr><td>État non atteignable</td><td>n'apparaît dans aucun état global</td><td>individuelle</td></tr>
+</table></div>
+<div class="warn">à l'examen, chaque erreur se justifie par son <strong>chemin depuis l'état initial</strong>.</div>
+
+<h3>Exercice du cours (files de taille 1)</h3>
+<div class="fig"><svg viewBox="0 0 680 285" role="img" aria-label="Automates de l’exercice du cours"><text x="170" y="24" text-anchor="middle" class="b">E</text><text x="500" y="24" text-anchor="middle" class="b">R</text><circle cx="170" cy="65" r="24" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="170" cy="65" r="20" fill="none" stroke="#2C5664" stroke-width="1"/><text x="170" y="70" text-anchor="middle" class="b">10</text><circle cx="170" cy="155" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="170" y="160" text-anchor="middle" class="b">11</text><circle cx="170" cy="245" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="170" y="250" text-anchor="middle" class="b">12</text><line x1="132" y1="36" x2="150" y2="48" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><line x1="180" y1="88" x2="180" y2="130" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="188" y="114" text-anchor="start" class="">!1 · F_ER</text><line x1="160" y1="130" x2="160" y2="90" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="152" y="114" text-anchor="end" class="">?3 · F_RE</text><line x1="170" y1="180" x2="170" y2="219" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="178" y="204" text-anchor="start" class="">?2 · F_RE</text><circle cx="500" cy="65" r="24" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="500" cy="65" r="20" fill="none" stroke="#2C5664" stroke-width="1"/><text x="500" y="70" text-anchor="middle" class="b">20</text><circle cx="500" cy="155" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="500" y="160" text-anchor="middle" class="b">21</text><circle cx="500" cy="245" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="500" y="250" text-anchor="middle" class="b">22</text><line x1="462" y1="36" x2="480" y2="48" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><line x1="510" y1="88" x2="510" y2="130" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="518" y="114" text-anchor="start" class="">?1 · F_ER</text><line x1="490" y1="130" x2="490" y2="90" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="482" y="114" text-anchor="end" class="">!3 · F_RE</text><line x1="500" y1="180" x2="500" y2="219" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="492" y="204" text-anchor="end" class="">!2 · F_RE</text><path d="M524 245C625 240 625 70 527 65" fill="none" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><text x="607" y="160" text-anchor="start" class="" style="fill:#A04438">?4 · F_ER</text></svg></div>
+<details><summary>Voir le graphe et les erreurs</summary>
+<div class="fig"><svg viewBox="0 0 680 335" role="img" aria-label="Graphe d’accessibilité de l’exercice du cours"><rect x="235.0" y="14" width="170" height="32" rx="4" fill="#E3EBEC" stroke="#2C5664"/><text x="320" y="35" text-anchor="middle" class="b">(10, 20, ∅, ∅)</text><rect x="235.0" y="79" width="170" height="32" rx="4" fill="#FBF8F0" stroke="#4A3F32"/><text x="320" y="100" text-anchor="middle" class="b">(11, 20, [1], ∅)</text><rect x="235.0" y="144" width="170" height="32" rx="4" fill="#FBF8F0" stroke="#4A3F32"/><text x="320" y="165" text-anchor="middle" class="b">(11, 21, ∅, ∅)</text><rect x="105.0" y="219" width="170" height="32" rx="4" fill="#FBF8F0" stroke="#4A3F32"/><text x="190" y="240" text-anchor="middle" class="b">(11, 22, ∅, [2])</text><rect x="365.0" y="219" width="170" height="32" rx="4" fill="#FBF8F0" stroke="#4A3F32"/><text x="450" y="240" text-anchor="middle" class="b">(11, 20, ∅, [3])</text><rect x="105.0" y="289" width="170" height="32" rx="4" fill="#F6E6DF" stroke="#A04438"/><text x="190" y="310" text-anchor="middle" class="b">(12, 22, ∅, ∅)</text><line x1="320" y1="47" x2="320" y2="77" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="328" y="66" text-anchor="start" class="">!1 · F_ER</text><line x1="320" y1="112" x2="320" y2="142" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="328" y="131" text-anchor="start" class="">?1 · F_ER</text><line x1="280" y1="177" x2="215" y2="217" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="236" y="196" text-anchor="end" class="">!2 · F_RE</text><line x1="360" y1="177" x2="425" y2="217" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="404" y="196" text-anchor="start" class="">!3 · F_RE</text><line x1="190" y1="252" x2="190" y2="287" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="198" y="274" text-anchor="start" class="">?2 · F_RE</text><path d="M536 235C620 220 620 40 408 30" fill="none" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="603" y="135" text-anchor="start" class="">?3 · F_RE</text><text x="285" y="310" text-anchor="start" class="" style="fill:#A04438">← interblocage</text></svg></div>
+<ul>
+  <li><strong>Interblocage</strong> en (12, 22, ∅, ∅) : files vides, personne n'avance.</li>
+  <li><strong>Transition non exécutable :</strong> 22 –?4→ 20, car E n'envoie jamais 4.</li>
+  <li><strong>Pas de boucle infinie :</strong> la boucle passe par (10, 20, ∅, ∅), qui est un état final global.</li>
+</ul>
+<div class="path">(10,20,∅,∅) –!1→ (11,20,[1],∅) –?1→ (11,21,∅,∅)
+–!2→ (11,22,∅,[2]) –?2→ (12,22,∅,∅)  interblocage</div>
+</details>
+
+<h3>Application (inachevée dans les notes)</h3>
+<p>La taille des files n'est pas donnée ; correction proposée avec <strong>taille 1</strong>.</p>
+<div class="fig"><svg viewBox="0 0 680 372" role="img" aria-label="Automates de l’application"><text x="170" y="24" text-anchor="middle" class="b">E</text><text x="500" y="24" text-anchor="middle" class="b">R</text><circle cx="170" cy="65" r="24" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="170" cy="65" r="20" fill="none" stroke="#2C5664" stroke-width="1"/><text x="170" y="70" text-anchor="middle" class="b">10</text><circle cx="170" cy="155" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="170" y="160" text-anchor="middle" class="b">11</text><circle cx="170" cy="245" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="170" y="250" text-anchor="middle" class="b">12</text><line x1="132" y1="36" x2="150" y2="48" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><line x1="180" y1="88" x2="180" y2="130" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="188" y="114" text-anchor="start" class="">!a · F_ER</text><line x1="160" y1="130" x2="160" y2="90" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><text x="152" y="114" text-anchor="end" class="" style="fill:#A04438">?d · F_RE</text><line x1="180" y1="178" x2="180" y2="220" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="188" y="204" text-anchor="start" class="">!c · F_ER</text><line x1="160" y1="220" x2="160" y2="180" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="152" y="204" text-anchor="end" class="">?b · F_RE</text><circle cx="500" cy="65" r="24" fill="#E3EBEC" stroke="#2C5664" stroke-width="2"/><circle cx="500" cy="65" r="20" fill="none" stroke="#2C5664" stroke-width="1"/><text x="500" y="70" text-anchor="middle" class="b">20</text><circle cx="500" cy="155" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="500" y="160" text-anchor="middle" class="b">21</text><circle cx="500" cy="245" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="500" y="250" text-anchor="middle" class="b">22</text><circle cx="500" cy="335" r="24" fill="#FBF8F0" stroke="#8A7D6B" stroke-width="1.2"/><text x="500" y="340" text-anchor="middle" class="b">23</text><line x1="462" y1="36" x2="480" y2="48" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><line x1="500" y1="90" x2="500" y2="129" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="492" y="114" text-anchor="end" class="">!b · F_RE</text><line x1="500" y1="180" x2="500" y2="219" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="492" y="204" text-anchor="end" class="">?a · F_ER</text><path d="M524 245C605 240 605 70 527 65" fill="none" stroke="#4A3F32" stroke-width="1.5" marker-end="url(#mn)"/><text x="593" y="160" text-anchor="start" class="">?c · F_ER</text><line x1="510" y1="268" x2="510" y2="310" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><text x="518" y="294" text-anchor="start" class="" style="fill:#A04438">?a · F_ER</text><line x1="490" y1="310" x2="490" y2="270" stroke="#A04438" stroke-width="1.5" marker-end="url(#mr)"/><text x="482" y="294" text-anchor="end" class="" style="fill:#A04438">!d · F_RE</text></svg></div>
+<details><summary>Voir la correction</summary>
+<p>Le graphe complet a 13 états. En rouge ci-dessus : ce qui n'est jamais utilisé.</p>
+<ul>
+  <li><strong>Transitions non exécutables :</strong> 11 –?d→ 10, 22 –?a→ 23, 23 –!d→ 22.</li>
+  <li><strong>État non atteignable :</strong> 23.</li>
+  <li><strong>Dépassement de file :</strong> en (11, 21, [c], ∅), E ne peut faire que !c, mais F_ER est pleine.</li>
+  <li><strong>Réception non spécifiée :</strong> même état, R attend a alors que c est en tête.</li>
+  <li>Ni interblocage ni boucle infinie.</li>
+</ul>
+<div class="path">(10,20,∅,∅)   –!a→ (11,20,[a],∅)   –!b→ (11,21,[a],[b])
+–?a→ (11,22,∅,[b])   –!c→ (12,22,[c],[b]) –?b→ (11,22,[c],∅)
+–?c→ (11,20,∅,∅)     –!c→ (12,20,[c],∅)   –!b→ (12,21,[c],[b])
+–?b→ (11,21,[c],∅)   bloqué</div>
+</details>
+
+<h3>Les 3 stratégies</h3>
+<p>Le graphe complet explose vite en nombre d'états, d'où trois choix :</p>
+<ul>
+  <li><strong>Exhaustive :</strong> tout le graphe.</li>
+  <li><strong>Partielle contrôlée :</strong> on s'arrête à une profondeur donnée, qui peut être trop courte. Dans l'exercice du cours, l'interblocage n'apparaît qu'à la profondeur 4.</li>
+  <li><strong>Simulation :</strong> un seul chemin à la fois, choisi au hasard ou de façon contrôlée.</li>
+</ul>
+</section>
+
+<section id="exam">
+<h2><span class="k">Avant l'examen</span>Fiche express</h2>
+<ul>
+  <li>Calculer dans l'ordre : bits, tp, tx, a, 1+2a, puis comparer à K, puis Pf, puis U.</li>
+  <li>Go-Back-N ou Selective Repeat : R jette-t-il ou garde-t-il les trames suivantes ?</li>
+  <li>ABP : Ack(i) = « j'attends i ».</li>
+  <li>Dans chaque automate : état initial, états de terminaison, <code>!</code>/<code>?</code> et la bonne file.</li>
+  <li>Chaque <code>!m</code> d'une machine doit avoir un <code>?m</code> dans une autre.</li>
+  <li>Files vides : interblocage. File non vide : réception non spécifiée.</li>
+  <li>Une erreur sans son chemin n'est pas justifiée.</li>
+</ul>
+<p>Pour s'entraîner : <a href="examen-2024-corrige.html">corrigé de l'examen 2024</a>, avec chaque option expliquée.</p>
+<p>Pour s'entraîner sur les automates communicants : <a href="../modelisation.html">Modélisation des systèmes</a>, mêmes <code>!</code> et <code>?</code>, avec les files en plus ici.</p>
+</section>
+<footer>TheHub · Réseaux · sources : notes de cours (déc. 2026) et scan 2025 « Ingénierie des protocoles » · corrections proposées, non officielles</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},o=$('out');
+function f(x){return x>=100?x.toFixed(1):String(+x.toPrecision(4))}
+function run(){
+  var n=+$('n').value*8,d=+$('d').value*1000,v=+$('v').value,b=+$('b').value*1e6,k=+$('k').value,pb=Math.pow(10,-$('p').value);
+  if(!(n>0&&d>=0&&b>0&&k>=1&&$('d').value!==''&&$('p').value!==''&&pb<1)){o.textContent='Entre des valeurs positives (K ≥ 1).';return}
+  var tx=n/b,tp=d/v,a=tp/tx,c=1+2*a,pf=n*pb;
+  if(pf>0.1){o.textContent='Pf = Ni·Pb = '+f(pf)+' : trop grand, l’approximation Pf ≈ Ni·Pb ne tient plus.';return}
+  var w=Math.min(1,k/c),r=[['Idle RQ',(1-pf)/c],['Select. Repeat',w*(1-pf)],['Go-Back-N',w*(1-pf)/(1+pf*(k-1))]];
+  o.innerHTML='tx = '+f(tx*1e3)+' ms · tp = '+f(tp*1e3)+' ms · a = '+f(a)+' · 1+2a = '+f(c)+' · Pf = '+pf.toExponential(1)+'<br>K = '+k+(k<c?' &lt; ':' ≥ ')+f(c)+(k<c?' : fenêtre trop petite':' : fenêtre suffisante')+
+  r.map(function(x){return '<div class="r"><span>'+x[0]+'</span><i style="width:'+(x[1]*100)+'%"></i><span>'+x[1].toFixed(4)+'</span></div>'}).join('');
+}
+['n','d','v','b','k','p'].forEach(function(i){$(i).addEventListener('input',run)});run();
+})();
+</script>
+</body>
+</html>
