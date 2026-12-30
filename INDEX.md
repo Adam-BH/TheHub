@@ -26,10 +26,14 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
 | Résumé | DS | [Ch. 1–4 · Automates et réseaux de Petri](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation.html) | `pages/gl3/sem1/modelisation.html` |
-| Résumé | Examen | *Ch. 5, 7 et 8 · Petri colorés, méthode B, Markov* | à venir |
+| Résumé | Examen | [Ch. 4, 5, 7, 8 · Petri, Petri colorés, B, Markov](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/cours/petri-methode-b-markov.html) | `pages/gl3/sem1/modelisation/cours/petri-methode-b-markov.html` |
 | Corrigé | DS | [Ch. 2–4 · DS 2025, corrigé vidéo](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/ds/ds-2025-video.html) | `pages/gl3/sem1/modelisation/ds/ds-2025-video.html` |
 | Corrigé | DS | [Ch. 3 · DS 2025, ex. 2, simulateur drones](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/ds/drones-simulateur.html) | `pages/gl3/sem1/modelisation/ds/drones-simulateur.html` |
 | Corrigé | DS | [Ch. 3 · DS 2023-24, ex. 2, feux + contrôleur](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/ds/feux-controleur.html) | `pages/gl3/sem1/modelisation/ds/feux-controleur.html` |
+| Corrigé | Examen | [Ch. 5, 7, 8 · Examen janvier 2024, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/examen/examen-2024-corrige.html) | `pages/gl3/sem1/modelisation/examen/examen-2024-corrige.html` |
+| Corrigé | Examen | [Ch. 4, 5, 7, 8 · Examen janvier 2023, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/examen/examen-2023-corrige.html) | `pages/gl3/sem1/modelisation/examen/examen-2023-corrige.html` |
+| Corrigé | Examen | [Ch. 5, 8 · Examen janvier 2021, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/examen/examen-2021-corrige.html) | `pages/gl3/sem1/modelisation/examen/examen-2021-corrige.html` |
+| Corrigé | Examen | [Ch. 4, 5 · Examen janvier 2020, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/examen/examen-2020-corrige.html) | `pages/gl3/sem1/modelisation/examen/examen-2020-corrige.html` |
 
 ### Protocoles et réseaux
 

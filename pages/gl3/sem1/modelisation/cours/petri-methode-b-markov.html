@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Modélisation · Ch. 4, 5, 7, 8 · Petri, méthode B, Markov · Examen</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--burgundy)}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.5vw,60px);line-height:1;margin:10px 0 6px;text-wrap:balance}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:760px}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:11px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;padding-block:20px 60px}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0}
+.tab.active{display:block}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:26px 0 4px;text-wrap:balance}
+h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 10px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+code,.m{font-family:var(--mono);font-size:.84em;background:var(--bg-deep);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.kw{font-weight:600;color:var(--burgundy);border-bottom:1px dotted var(--burgundy);cursor:help}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .lab{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .lab{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .lab{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .lab{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:var(--hl)}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a1e;margin-bottom:4px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0;max-width:100%;overflow-x:auto;white-space:nowrap;vertical-align:middle}
+.lp{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre;line-height:1.65;color:var(--ink)}
+.lp .c{color:var(--ink-faint)}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--rule-soft);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.grid2>*{min-width:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{font-family:var(--mono);font-size:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:4px 8px}
+.chain i{color:var(--gold);font-style:normal}
+.divider{text-align:center;color:var(--gold);letter-spacing:.8em;margin:26px 0 6px;font-size:11px}
+/* steps (counter) */
+.steps{list-style:none;padding:0;margin:8px 0 10px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-left:38px;margin-bottom:7px}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11.5px;color:var(--burgundy);background:var(--bg-deep);border-radius:3px;padding:1px 5px}
+/* method cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:14px 0}
+.card .q{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.card .q::before{content:'Q.';font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold);margin-right:8px;vertical-align:middle}
+/* aside glossary */
+aside{min-width:0}
+.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+@media(max-width:1020px){.sheet{position:static;max-height:none}}
+.sheet h2{font-size:26px;margin:0 0 2px}
+.sheet input{width:100%;font-family:var(--mono);font-size:13px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.gcat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 2px}
+.gl{border-top:1px solid var(--rule-soft);padding:6px 0}
+.gl b{font-family:var(--body);color:var(--burgundy)}
+.gl .en{font-family:var(--mono);font-size:10.5px;color:var(--teal);margin-left:4px}
+.gl p{font-size:14.5px;margin:2px 0 0;line-height:1.45}
+.gcount{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+/* widgets */
+.tool{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:12px 0}
+.tool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.tool label{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
+.tool select,.tool input[type=range]{font-family:var(--mono);font-size:13px}
+.tool select{padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:150px;accent-color:var(--burgundy)}
+.btn{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default}
+.vizgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.vizgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{font-size:14.5px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 12px;min-width:0}
+.panel .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:6px}
+.st.ok{background:#DCE8E4;color:var(--teal)}.st.ko{background:#F6E6DF;color:var(--burgundy)}.st.mu{background:var(--hl);color:#7a5a1e}
+svg text{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:6px}
+.legend span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+/* simplex tableau */
+table.sx{font-family:var(--mono);font-size:13px;width:auto;min-width:100%}
+table.sx th,table.sx td{text-align:center;padding:5px 8px;border:1px solid var(--rule-soft)}
+table.sx td.bv{font-weight:600;color:var(--teal);background:var(--bg-deep)}
+table.sx tr.z td{border-top:2px solid var(--ink-soft);background:#F3ECDD}
+table.sx .pc{background:#E5EFEC}
+table.sx .pr{background:#F3E2DB}
+table.sx .pv{background:var(--burgundy)!important;color:#fff;font-weight:700;outline:2px solid var(--gold)}
+table.sx .ratio{color:var(--ink-faint)}
+table.sx .ratio.min{color:var(--burgundy);font-weight:700}
+.sxmsg{font-size:15px;margin:8px 0 0;color:var(--ink)}
+.sxstage{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+/* flow + quiz */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.node{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:5px;padding:10px 12px}
+.node h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin:0 0 6px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--bg-deep);border-radius:10px;padding:2px 8px;margin:2px 2px 0 0;color:var(--ink-soft)}
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tf .ans{display:none;font-size:14.5px;margin-top:6px;width:100%}
+.tf.done .ans{display:block}
+.kv{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:0;border-top:1px solid var(--rule-soft)}
+.kv>div{padding:8px 6px;border-bottom:1px solid var(--rule-soft)}
+.kv>div:nth-child(odd){font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--burgundy)}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:0}}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-block:20px 30px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:980px;margin:0 auto;padding-block:16px 60px}
+:root{--border:var(--rule-soft);--text-primary:var(--ink);--text-secondary:var(--ink-soft);--text-muted:var(--ink-faint)}
+h3{scroll-margin-top:64px}
+.tabs{justify-content:center}.tab-btn{font-size:18px;padding:13px 22px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.toc a{font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px 10px}
+.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.mono{font-family:var(--mono);font-size:13px}.small{font-size:14.5px;font-style:italic}
+.yes{color:#2f6b4f;font-weight:600;white-space:nowrap}.nope{color:var(--burgundy);font-weight:600;white-space:nowrap}
+.msg{font-size:16px;color:var(--ink);min-height:52px;margin:6px 0}
+.tool svg{display:block;width:100%;height:auto;max-width:100%}.scroll{overflow-x:auto}.scroll svg{min-width:520px;max-height:400px}
+#bb-reg{max-width:360px;margin:8px auto 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:34px}.slider label{display:inline}
+.tool .btn{min-height:36px}#ru-b .btn,#gx-algos .btn{font-size:12.5px}
+#gx-algos .btn[aria-pressed=true]{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.gx-t th,.gx-t td,#fl-t th,#fl-t td{text-align:center;font-family:var(--mono);font-size:12.5px;text-transform:none;letter-spacing:0}
+.gx-t .ch,#fl-t .n{background:#F7E8B8;color:#5f4512}.gx-t .fx,#fl-t .y{background:#DCEBDD;color:#1f5a3f;font-weight:600}.gx-t .no{color:var(--ink-faint);text-decoration:line-through}
+#fl-t .u{background:#DCE8F4;color:#1b4f82}#fl-t{table-layout:fixed}#fl-t td,#fl-t th{border:1px solid var(--rule-soft);padding:9px 3px}
+th{text-transform:none!important;letter-spacing:.03em}.gx-t th,.gx-t td{white-space:nowrap}#gx-s{min-width:560px}
+svg .th{font-size:14px;font-weight:600;fill:var(--ink)}svg .ts{font-size:12px;fill:var(--ink-soft)}
+.c-gray circle{fill:#ECE5D5;stroke:#8A7D6B}.c-teal circle{fill:#DCEBDD;stroke:#0F6E56}.c-coral circle{fill:#F8DFD3;stroke:#993C1D}.c-blue circle{fill:#DCE8F4;stroke:#185FA5}
+details{border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.6);padding:0 16px;margin:10px 0}
+details[open]{padding-bottom:12px}summary{cursor:pointer;font-weight:600;color:var(--ink);padding:11px 0}summary:hover{color:var(--burgundy)}
+details .lp{background:var(--bg)}.g-static{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+.tip details{border:0;background:none;padding:0;margin:6px 0 0}
+@media(max-width:560px){.tab-btn{font-size:16px;padding:12px 14px}.lp{font-size:12px}}
+@media print{.tabs,.toc,.tool,.hub-back{display:none}.tab{display:block!important}}
+
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.btn.go{border-color:#2f6b4f;color:#1f5a3f;font-weight:600}
+.mxs{display:flex;flex-wrap:wrap;gap:22px;margin:8px 0 14px}.mxs>div>b{display:block;font-family:var(--mono);font-size:12px;color:var(--teal);margin-bottom:4px}
+table.mx{width:auto;font-family:var(--mono);font-size:13px;border-left:2px solid var(--ink-soft);border-right:2px solid var(--ink-soft)}
+table.mx th,table.mx td{border:0;text-align:center;padding:4px 10px;white-space:nowrap}table.mx th{color:var(--teal);font-size:12px}
+table.mx .z{color:var(--burgundy);font-weight:700}table.mx tr.hot td{background:var(--hl)}
+.tw table.mxl{min-width:600px}td.mono{white-space:nowrap}
+.ck{flex-direction:row!important;align-items:center;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;color:var(--ink)!important;min-height:36px}
+.ck input{width:18px;height:18px;accent-color:var(--burgundy)}.tool .row label span{text-transform:none;letter-spacing:0;color:var(--ink);font-size:12.5px}
+.bar{display:grid;grid-template-columns:72px 1fr 52px;gap:8px;align-items:center;margin:7px 0;font-family:var(--mono);font-size:12.5px}
+.bar i{height:18px;background:var(--bg-deep);border-radius:3px;overflow:hidden}.bar b{display:block;height:100%;background:var(--teal);transition:width .25s}.bar em{font-style:normal;text-align:right}
+#pn-svg{min-width:560px;max-width:760px;margin:auto;max-height:none}#pn .panel{margin-top:8px}#un-svg{min-width:540px;max-height:none}#tr-svg{max-width:300px;margin:auto}
+#pn-t .btn:disabled{opacity:.45}.msg{min-height:0}.grid2 .lp{margin:0 0 10px}
+.toc{scroll-margin-top:60px}.tool svg text{paint-order:stroke;stroke:#FBF8F0;stroke-width:4px;stroke-linejoin:round}#tr-svg text{stroke:none!important}
+@media(max-width:720px){td.mono{white-space:normal}#examens .lp,#methode-b .lp{font-size:11.5px}}
+.tabs{justify-content:safe center}.tab-btn{font-size:16.5px;padding:13px 15px}</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs></svg>
+<div class="wrap">
+<div class="topnav"><a class="hub-back" href="../../../../../index.html">← Hub</a> <a class="hub-back" href="../../modelisation.html">← Ch. 1–4</a></div>
+<header>
+  <div class="eyebrow">INSAT · GL3 · S1 · Modélisation des systèmes · Ch. 4, 5, 7 et 8 · Examen</div>
+  <h1>Petri, méthode B <em>et Markov</em></h1>
+  <p class="subtitle">Réseaux de Petri, réseaux colorés, méthode B, Poisson et Markov, expliqués depuis zéro. Avec les TD 3 et 6 corrigés.</p>
+  <div class="orn">◆ ◆ ◆</div>
+</header>
+<main>
+<nav class="tabs" role="tablist"><button class="tab-btn active" role="tab" aria-selected="true" data-t="petri"><span class="n">I</span>Petri</button><button class="tab-btn" role="tab" aria-selected="false" data-t="colores"><span class="n">II</span>Petri colorés</button><button class="tab-btn" role="tab" aria-selected="false" data-t="methode-b"><span class="n">III</span>Méthode B</button><button class="tab-btn" role="tab" aria-selected="false" data-t="stochastique"><span class="n">IV</span>Poisson, Markov</button><button class="tab-btn" role="tab" aria-selected="false" data-t="synthese"><span class="n">S</span>Synthèse</button></nav>
+<section class="tab active" id="petri">
+<nav class="toc" aria-label="Sommaire"><a href="#r1">1 L'idée</a><a href="#r2">2 Franchir</a><a href="#r3">3 Pre, Post, W</a><a href="#r4">4 Propriétés</a><a href="#r5">5 Simulateur</a><a href="#r6">6 Modéliser</a><a href="#r7">7 Recette</a></nav>
+<h2><span class="k">Chapitre 4</span>Réseaux de Petri</h2>
+<p class="lead">La question : plusieurs choses avancent en même temps et se partagent des ressources. Est-ce que ça peut se bloquer ?</p>
+
+<h3 id="r1"><span class="s">§1</span>L'idée, et d'où viennent les noms</h3>
+<p>Imagine une cuisine. Il y a <strong>2 œufs</strong> dans un bol. La recette « omelette » prend 2 œufs et rend 1 omelette. Le bol est une <em>place</em>, les œufs sont des <em>jetons</em>, la recette est une <em>transition</em>.</p>
+<div class="tw"><table>
+<tr><th>Nom</th><th>Dessin</th><th>Ce que ça représente</th><th>Dans la cuisine</th></tr>
+<tr><td><strong>Place</strong> p</td><td>cercle</td><td>un état, une condition ou un stock</td><td>le bol</td></tr>
+<tr><td><strong>Transition</strong> t</td><td>trait ou rectangle</td><td>une action</td><td>cuisiner</td></tr>
+<tr><td><strong>Jeton</strong></td><td>point dans une place</td><td>une ressource présente, une condition vraie</td><td>un œuf</td></tr>
+<tr><td><strong>Arc</strong> et son <strong>poids</strong></td><td>flèche, avec un nombre (1 si rien n'est écrit)</td><td>combien de jetons sont pris ou donnés</td><td>2 œufs</td></tr>
+<tr><td><strong>Marquage</strong> M</td><td>tous les jetons à un instant</td><td>l'état du système</td><td>M(bol) = 2</td></tr>
+</table></div>
+<div class="box def"><span class="lab">Définition formelle · diapo 5</span><p>Un réseau de Petri est un quadruplet <span class="m">R = ⟨P, T, Pre, Post⟩</span>. P : les places. T : les transitions. <strong>Pre(p, t)</strong> : poids de l'arc p → t. <strong>Post(p, t)</strong> : poids de l'arc t → p. Un réseau <strong>marqué</strong> est un couple N = ⟨R, M⟩.</p></div>
+
+<h3 id="r2"><span class="s">§2</span>Franchir une transition</h3>
+<div class="grid2">
+<div class="box thm"><span class="lab">Franchissable ? · diapo 10</span><p>Chaque place d'entrée a assez de jetons :</p><p><span class="formula">∀p, M(p) ≥ Pre(p, t)</span></p></div>
+<div class="box thm"><span class="lab">Après le tir · diapo 11</span><p>On retire, puis on ajoute :</p><p><span class="formula">M′(p) = M(p) − Pre(p, t) + Post(p, t)</span></p></div>
+</div>
+<p><strong>Exemple qui marche (diapo 9).</strong> t prend 2 jetons dans P1 et 1 dans P2, puis donne 1 jeton à P3 et 3 à P4.</p>
+<div class="tw"><table>
+<tr><th></th><th>P1</th><th>P2</th><th>P3</th><th>P4</th></tr>
+<tr><td>Avant, M</td><td>3</td><td>4</td><td>1</td><td>0</td></tr>
+<tr><td>Calcul</td><td>3 − 2</td><td>4 − 1</td><td>1 + 1</td><td>0 + 3</td></tr>
+<tr><td><strong>Après, M′</strong></td><td><strong>1</strong></td><td><strong>3</strong></td><td><strong>2</strong></td><td><strong>3</strong></td></tr>
+</table></div>
+<p><strong>Exemple qui échoue.</strong> On retire t une deuxième fois : il faut 2 jetons dans P1, il en reste 1. t n'est plus franchissable, même si P1 n'est pas vide.</p>
+<div class="box trap"><p>La diapo 12 dit « au moins <strong>un</strong> jeton ». C'est vrai seulement si tous les poids valent 1. La règle générale est celle de la diapo 10 : au moins <strong>le poids de l'arc</strong>.</p></div>
+<div class="box rem"><span class="lab">Vocabulaire · diapo 13</span><p>On compare la somme des poids d'entrée et de sortie. Sorties &gt; entrées : t est <strong>génératrice</strong>. Sorties &lt; entrées : <strong>consommatrice</strong>. Égalité : <strong>conservatrice</strong>. Ci-dessus : 3 entrent, 4 sortent, donc génératrice.</p></div>
+
+<h3 id="r3"><span class="s">§3</span>Les matrices Pre, Post et W</h3>
+<p>C'est le réseau écrit en tableaux. Exemple de la diapo 18 : T1 prend P1 et P2 et donne P3. T2 prend P3 et donne P1 et P4.</p>
+<div class="mxs">
+<div><b>Pre (E)</b><table class="mx"><tr><th></th><th>t1</th><th>t2</th></tr><tr><th>p1</th><td>1</td><td>0</td></tr><tr><th>p2</th><td>1</td><td>0</td></tr><tr><th>p3</th><td>0</td><td>1</td></tr><tr><th>p4</th><td>0</td><td>0</td></tr></table></div>
+<div><b>Post (S)</b><table class="mx"><tr><th></th><th>t1</th><th>t2</th></tr><tr><th>p1</th><td>0</td><td>1</td></tr><tr><th>p2</th><td>0</td><td>0</td></tr><tr><th>p3</th><td>1</td><td>0</td></tr><tr><th>p4</th><td>0</td><td>1</td></tr></table></div>
+<div><b>W = Post − Pre</b><table class="mx"><tr><th></th><th>t1</th><th>t2</th></tr><tr><th>p1</th><td>−1</td><td>1</td></tr><tr><th>p2</th><td>−1</td><td>0</td></tr><tr><th>p3</th><td>1</td><td>−1</td></tr><tr><th>p4</th><td>0</td><td>1</td></tr></table></div>
+</div>
+<p>Une colonne de W se lit : « voilà ce que ce tir change ». On en tire l'<strong>équation d'état</strong> (classique, pas écrite dans les diapos) :</p>
+<p><span class="formula">M′ = M + W · s</span> &nbsp;où s compte combien de fois chaque transition est tirée.</p>
+<p>Avec M = (1, 2, 0, 0) et la séquence ⟨t1, t2, t1⟩, s = (2, 1). M′ = (1−2+1, 2−2+0, 0+2−1, 0+0+1) = <strong>(0, 0, 1, 1)</strong>.</p>
+<div class="box trap"><p>Deux pièges. (1) La diapo 17 met les transitions en <strong>lignes</strong>, la diapo 18 les met en <strong>colonnes</strong> : étiquette toujours tes lignes et tes colonnes. (2) L'équation ne dit pas si la séquence est <strong>possible</strong>. Il faut vérifier chaque tir, dans l'ordre.</p></div>
+
+<h3 id="r4"><span class="s">§4</span>Les propriétés à connaître</h3>
+<div class="tw"><table>
+<tr><th>Propriété</th><th>En mots simples</th><th>Comment la reconnaître</th></tr>
+<tr><td><strong>Concurrence structurelle</strong></td><td>deux actions qui ne se gênent pas</td><td>In(t1) ∩ In(t2) = ∅ : aucune place d'entrée commune</td></tr>
+<tr><td><strong>Concurrence effective</strong></td><td>et les deux sont possibles maintenant</td><td>en plus, t1 et t2 sont franchissables pour M</td></tr>
+<tr><td><strong>Conflit structurel</strong></td><td>deux actions veulent la même place</td><td>In(t1) ∩ In(t2) ≠ ∅</td></tr>
+<tr><td><strong>Conflit effectif</strong></td><td>chacune est possible, mais pas les deux</td><td>en plus, il existe p avec M(p) &lt; Pre(p, t1) + Pre(p, t2)</td></tr>
+<tr><td><strong>Famine</strong></td><td>un processus attend indéfiniment, pendant que les autres avancent</td><td>une séquence infinie où il ne passe jamais</td></tr>
+<tr><td><strong>Interblocage</strong></td><td>plus rien ne bouge</td><td>un marquage accessible où aucune transition n'est franchissable</td></tr>
+<tr><td><strong>k-borné</strong></td><td>aucun stock n'explose</td><td>chaque place garde toujours au plus k jetons</td></tr>
+<tr><td><strong>Vivant</strong></td><td>aucune action n'est perdue pour toujours</td><td>depuis tout marquage accessible, on peut encore atteindre le tir de chaque transition</td></tr>
+</table></div>
+<div class="box prop"><span class="lab">Ne pas confondre</span><p><strong>Famine</strong> : les autres avancent, moi non. <strong>Interblocage</strong> : personne n'avance. Et <strong>vivant ⇒ pas d'interblocage</strong> (diapo 31), mais l'inverse est faux : un réseau peut tourner sans fin alors qu'une de ses transitions n'est plus jamais tirée.</p></div>
+<p><strong>D'où vient l'interblocage ?</strong> Cas typique (diapos 27 à 30) : A et B ont chacun besoin de 2 exemplaires d'une ressource R qui en a 2. S'ils les prennent <strong>un par un</strong>, chacun peut en tenir un et attendre l'autre. Solution du cours : prendre les 2 <strong>en un seul tir</strong> (arc de poids 2).</p>
+
+<h3 id="r5"><span class="s">§5</span>Simulateur : provoque le blocage, puis répare-le</h3>
+<p>Clique une transition verte pour la tirer. L'analyse, sous le dessin, explore tous les marquages accessibles.</p>
+<div class="tool" id="pn"><div class="btns" id="pn-pre"></div><p class="msg" id="pn-desc"></p>
+<div class="pnv"><div class="scroll"><svg id="pn-svg" viewBox="0 0 640 420" role="img" aria-label="Réseau de Petri"></svg></div>
+<div class="panel"><div id="pn-st"></div><p id="pn-calc"></p><p class="mono" id="pn-seq"></p><div class="btns"><button class="btn" id="pn-undo">Annuler</button><button class="btn" id="pn-rst">Revenir à M₀</button><button class="btn" id="pn-dead">Montrer un blocage</button></div><div id="pn-an"></div></div></div>
+<div class="btns" id="pn-t" aria-label="Transitions"></div></div>
+
+<h3 id="r6"><span class="s">§6</span>Modéliser un texte</h3>
+<div class="tw"><table>
+<tr><th>Le texte dit</th><th>Tu dessines</th></tr>
+<tr><td>« puis », « une fois terminé »</td><td>place → transition → place</td></tr>
+<tr><td>« attend que … et que … »</td><td>une transition avec <strong>plusieurs places d'entrée</strong> (rendez-vous)</td></tr>
+<tr><td>« en même temps », « lance »</td><td>une transition avec <strong>plusieurs places de sortie</strong></td></tr>
+<tr><td>« soit … soit … »</td><td>une place suivie de <strong>plusieurs transitions</strong> (choix)</td></tr>
+<tr><td>« un seul à la fois »</td><td>une place ressource avec 1 jeton : prise au début, rendue à la fin</td></tr>
+<tr><td>« tampon à n places »</td><td>une place « cases libres » avec n jetons, et une place « cases pleines »</td></tr>
+</table></div>
+<details><summary>TD3 ex. 3 corrigé : la piscine (3 cabines, 5 paniers)</summary>
+<p><strong>a) Le réseau.</strong> Deux stocks : Cabines (3) et Paniers (5). Un baigneur passe par trois états.</p>
+<div class="tw"><table><tr><th>Transition</th><th>Prend</th><th>Donne</th></tr>
+<tr><td>entrer</td><td>1 cabine</td><td>En cabine</td></tr>
+<tr><td>remplir le panier</td><td>En cabine, 1 panier</td><td>Baignade, 1 cabine</td></tr>
+<tr><td>revenir</td><td>Baignade, 1 cabine</td><td>Rhabillage</td></tr>
+<tr><td>sortir</td><td>Rhabillage</td><td>1 cabine, 1 panier</td></tr></table></div>
+<p><strong>b) Maximum de baigneurs : 5</strong>, car chacun garde un panier. <strong>Blocage :</strong> 5 personnes se baignent (0 panier libre) et 3 personnes occupent les cabines en attendant un panier (0 cabine libre). Les baigneurs attendent une cabine, les cabines attendent un panier.</p>
+<p><strong>c) Solution :</strong> prendre le panier <strong>en même temps</strong> que la cabine, à l'entrée. Celui qui est en cabine a déjà son panier, donc il libère toujours la cabine. Les deux versions sont dans le simulateur, et l'analyse le confirme.</p>
+<p class="small">Correction non officielle, basée sur l'énoncé du TD3.</p></details>
+
+<h3 id="r7"><span class="s">§7</span>Recette d'examen</h3>
+<div class="card"><p class="q">Comment modéliser un système par un RdP ?</p><ol class="steps"><li>Liste les acteurs (chariot, camion). Pour chacun, écris ses états dans l'ordre : ce sont les places.</li><li>Entre deux états, mets une transition et donne-lui le nom de l'événement du texte.</li><li>Cherche les moments où deux acteurs s'attendent : une seule transition commune.</li><li>Ajoute les places ressources (libre, cases, processeur), prises puis rendues.</li><li>Place les jetons de départ et écris M₀.</li><li>Joue une séquence complète : tu dois revenir à M₀. Cherche ensuite un blocage.</li></ol></div>
+<div class="card"><p class="q">Comment répondre à « ce réseau est-il vivant, borné, bloquant ? »</p><ol class="steps"><li>Pars de M₀ et note toutes les transitions franchissables.</li><li>Tire-les une par une et note chaque nouveau marquage : c'est le <strong>graphe des marquages</strong>.</li><li>Un marquage sans flèche sortante : interblocage.</li><li>Le plus grand nombre de jetons vu dans une place : c'est k.</li><li>Vivant : depuis chaque marquage, chaque transition reste atteignable.</li></ol></div>
+</section>
+
+<section class="tab" id="colores">
+<nav class="toc" aria-label="Sommaire"><a href="#c1">1 Pourquoi</a><a href="#c2">2 Les noms</a><a href="#c3">3 Franchir</a><a href="#c4">4 Fonctions</a><a href="#c5">5 Dépliage</a><a href="#c6">6 Trains</a><a href="#c7">7 Recette</a></nav>
+<h2><span class="k">Chapitre 5</span>Réseaux de Petri colorés</h2>
+<p class="lead">La question : j'ai 50 processus identiques. Est-ce que je dois dessiner 50 fois le même réseau ? Non.</p>
+
+<h3 id="c1"><span class="s">§1</span>Pourquoi des couleurs</h3>
+<p>Dans un réseau ordinaire, tous les jetons se ressemblent : on sait <em>combien</em>, pas <em>qui</em>. Dans un réseau coloré, chaque jeton porte une <strong>valeur</strong> (le processus 2, le train 1). « Couleur » veut dire « valeur », comme un numéro sur un badge.</p>
+<div class="tw"><table>
+<tr><th></th><th>RdP ordinaire</th><th>RdP coloré</th></tr>
+<tr><td><strong>Jeton</strong></td><td>anonyme</td><td>porte une couleur (une donnée)</td></tr>
+<tr><td><strong>Place</strong></td><td>un compteur</td><td>a un domaine C(p), et contient par exemple a + c</td></tr>
+<tr><td><strong>Arc</strong></td><td>un entier (poids)</td><td>une fonction : X, X++, All.C…</td></tr>
+<tr><td><strong>Transition</strong></td><td>une seule façon de tirer</td><td>une façon par couleur de C(t), avec une garde possible</td></tr>
+<tr><td><strong>n processus</strong></td><td>on recopie le dessin n fois</td><td>un seul dessin, n est un paramètre</td></tr>
+</table></div>
+<p class="small">« Donner la différence » est la question 1 de l'examen 2021 : ce tableau est la réponse.</p>
+
+<h3 id="c2"><span class="s">§2</span>D'où viennent les noms</h3>
+<div class="box def"><span class="lab">Définition formelle · diapo 8</span><p>Un réseau coloré est un 6-uplet <span class="m">⟨P, T, C, W⁻, W⁺, M₀⟩</span>.</p></div>
+<div class="tw"><table>
+<tr><th>Symbole</th><th>Lis-le</th><th>Où il est écrit sur le dessin</th></tr>
+<tr><td><strong>C(p)</strong></td><td>le « type » de la place</td><td>à côté du cercle</td></tr>
+<tr><td><strong>C(t)</strong></td><td>le « type » du paramètre de la transition</td><td>à côté du rectangle</td></tr>
+<tr><td><strong>X</strong></td><td>la couleur choisie pour ce tir</td><td>sur les arcs</td></tr>
+<tr><td><strong>W⁻(p, t)</strong></td><td>ce qu'on prend (Pre)</td><td>arcs place → transition</td></tr>
+<tr><td><strong>W⁺(p, t)</strong></td><td>ce qu'on donne (Post)</td><td>arcs transition → place</td></tr>
+<tr><td><strong>[X = a]</strong></td><td>une <strong>garde</strong> : ne tire que si c'est vrai</td><td>à côté de la transition</td></tr>
+</table></div>
+<p><strong>Analogie (diapo 13) :</strong> une place est une variable, son domaine est son type. Une transition est une fonction, et X est son paramètre.</p>
+<div class="box trap"><p>La diapo 8 appelle W⁻ « incidence arrière », mais le chapitre 4 appelle Pre « incidence <strong>avant</strong> ». Les deux chapitres se contredisent sur ce mot. Écris <strong>Pre</strong> et <strong>Post</strong> : personne ne peut se tromper.</p></div>
+
+<h3 id="c3"><span class="s">§3</span>Franchir avec une couleur</h3>
+<p>On choisit une couleur c, on calcule les fonctions des arcs, puis c'est la règle habituelle :</p>
+<p><span class="formula">M′(p) = M(p) − W⁻(p, t)(c) + W⁺(p, t)(c)</span></p>
+<p><strong>Exemple qui marche (diapo 12).</strong> C1 = {a, b, c}, C2 = {α, β}. P1 contient a + c, P2 contient α, P3 contient ⟨b, β⟩. On tire t pour (a, α) : P1 garde c, P2 est vide, P3 contient ⟨b, β⟩ + ⟨a, α⟩.</p>
+<p><strong>Exemple qui échoue.</strong> Tirer t pour (b, α) : P1 contient bien 2 jetons, mais aucun n'est b. Pas franchissable. <strong>Le bon nombre ne suffit pas, il faut la bonne couleur.</strong></p>
+
+<h3 id="c4"><span class="s">§4</span>Les fonctions de couleur</h3>
+<p>Avec C = {1, 2, 3}, ordonné en cercle (après 3, on revient à 1) :</p>
+<div class="tw"><table class="mxl">
+<tr><th>Fonction</th><th>Lis-la</th><th>X = 1</th><th>X = 2</th><th>X = 3</th></tr>
+<tr><td><strong>X</strong></td><td>le jeton choisi</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td><strong>X++</strong> (ou X ⊕ 1, X!)</td><td>le suivant</td><td>2</td><td>3</td><td><strong>1</strong></td></tr>
+<tr><td><strong>All.C</strong> ou <strong>S</strong></td><td>un jeton de chaque couleur</td><td>1 + 2 + 3</td><td>1 + 2 + 3</td><td>1 + 2 + 3</td></tr>
+<tr><td><strong>S − X</strong></td><td>tous sauf moi</td><td>2 + 3</td><td>1 + 3</td><td>1 + 2</td></tr>
+<tr><td><strong>S − X++</strong></td><td>tous sauf mon suivant</td><td>1 + 3</td><td>1 + 2</td><td>2 + 3</td></tr>
+</table></div>
+<div class="box prop"><span class="lab">Arc inhibiteur · diapo 22</span><p>Un petit rond au bout de l'arc : la transition est permise seulement si les jetons indiqués sont <strong>absents</strong>. Avec S : la place doit être vide. Avec X et la garde [X = a] : aucun jeton a dans la place, les autres couleurs ne comptent pas. Cet arc ne consomme rien.</p></div>
+
+<h3 id="c5"><span class="s">§5</span>Le dépliage (demandé en 2021, 2023 et 2024)</h3>
+<p><strong>Déplier</strong>, c'est revenir au réseau ordinaire équivalent : une copie de chaque place et de chaque transition <strong>par couleur</strong>, reliées en calculant les fonctions.</p>
+<div class="tool" id="un"><div class="btns" id="un-n"></div><p class="msg" id="un-d"></p><div class="btns" id="un-x"></div><div class="scroll"><svg id="un-svg" viewBox="0 0 620 270" role="img" aria-label="Réseau déplié"></svg></div><div class="tw"><table id="un-t"></table></div></div>
+<div class="box trap"><p><strong>All.C des deux côtés :</strong> une <strong>seule</strong> transition, pas trois. La valeur ne dépend pas de X, donc il n'y a pas de couleur à choisir.</p><p><strong>Le S de l'exercice à 4 places</strong> est écrit deux fois : une fois comme nom de place (en bas à droite), une fois comme fonction « toutes les couleurs » (dans S − X). Ne les mélange pas.</p></div>
+
+<h3 id="c6"><span class="s">§6</span>L'exercice des trains (cours et examen 2024)</h3>
+<p>n1 trains roulent sur une voie circulaire de n2 sections. Un train n'entre dans une section que si elle <strong>et la suivante</strong> sont libres (cours), ou elle <strong>et les deux suivantes</strong> (examen 2024).</p>
+<div class="tw"><table>
+<tr><th>Élément</th><th>Domaine</th><th>Contient</th></tr>
+<tr><td>place <strong>Tr_Sc</strong></td><td>C1 × C2</td><td>⟨t, s⟩ : le train t est dans la section s</td></tr>
+<tr><td>place <strong>Sc_Dispo</strong></td><td>C2</td><td>les sections libres</td></tr>
+<tr><td>transition <strong>avancer</strong></td><td>C1 × C2</td><td>le train t passe de s à s++</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Arc</th><th>Cours (elle et la suivante)</th><th>Examen 2024 (elle et les deux suivantes)</th></tr>
+<tr><td>Tr_Sc → avancer</td><td>⟨t, s⟩</td><td>⟨t, s⟩</td></tr>
+<tr><td>avancer → Tr_Sc</td><td>⟨t, s++⟩</td><td>⟨t, s++⟩</td></tr>
+<tr><td>Sc_Dispo → avancer</td><td>s++ &nbsp;+&nbsp; (s++)++</td><td>s++ &nbsp;+&nbsp; (s++)++ &nbsp;+&nbsp; ((s++)++)++</td></tr>
+<tr><td>avancer → Sc_Dispo</td><td>s &nbsp;+&nbsp; (s++)++</td><td>s &nbsp;+&nbsp; (s++)++ &nbsp;+&nbsp; ((s++)++)++</td></tr>
+</table></div>
+<p><strong>Pourquoi rendre (s++)++ ?</strong> On l'a prise seulement pour <strong>vérifier</strong> qu'elle est libre. Le train n'y va pas, donc on la rend aussitôt. On rend aussi s, que le train quitte. Seule s++ n'est pas rendue : elle est occupée. <strong>M₀ :</strong> un jeton ⟨t, s⟩ par train dans Tr_Sc, et toutes les sections vides dans Sc_Dispo.</p>
+<div class="tool" id="tr"><div class="btns" id="tr-b"></div><div class="vizgrid"><svg id="tr-svg" viewBox="0 0 300 300" role="img" aria-label="Voie circulaire"></svg><div class="panel" id="tr-p" aria-live="polite"></div></div></div>
+
+<h3 id="c7"><span class="s">§7</span>Recette d'examen</h3>
+<div class="card"><p class="q">Comment faire un dépliage ?</p><ol class="steps"><li>Écris les couleurs : C = {1, 2, 3}.</li><li>Dessine une place par couleur : (P,1), (P,2), (P,3), et pareil pour les autres.</li><li>Dessine une transition par couleur de C(t). Avec une garde, garde seulement les couleurs permises.</li><li>Pour chaque transition (t, x), calcule chaque fonction avec X = x et trace les arcs.</li><li>Vérifie le nombre d'arcs : S − X donne 2 arcs quand il y a 3 couleurs.</li></ol></div>
+<div class="card"><p class="q">Comment modéliser avec un réseau coloré ?</p><ol class="steps"><li>Classes de couleurs : qui se ressemble ? (trains, sections, philosophes)</li><li>Places : les états, et les ressources libres. Écris le domaine de chacune.</li><li>Transitions : ce qu'on <strong>prend</strong> (avant) et ce qu'on <strong>rend</strong> (après).</li><li>Une ressource seulement vérifiée est prise puis rendue dans le même tir.</li><li>Écris M₀, puis teste un tir possible et un tir interdit.</li></ol></div>
+</section>
+<section class="tab" id="methode-b">
+<nav class="toc" aria-label="Sommaire"><a href="#b1">1 L'idée</a><a href="#b2">2 Notation</a><a href="#b3">3 La machine</a><a href="#b4">4 Substitutions</a><a href="#b5">5 La preuve</a><a href="#b6">6 Testeur</a><a href="#b7">7 Raffinement</a><a href="#b8">8 B événementiel</a><a href="#b9">9 TD6</a><a href="#b10">10 Recette</a></nav>
+<h2><span class="k">Chapitre 7</span>Méthode B</h2>
+<p class="lead">La question : une opération peut-elle casser mon système ? Un test essaie quelques cas. Une preuve les couvre tous.</p>
+
+<h3 id="b1"><span class="s">§1</span>L'idée : une salle de cinéma</h3>
+<p>On garde deux nombres : les places libres et la capacité. La règle du monde : <em>jamais moins de 0 place libre, jamais plus de places libres que de places</em>. La méthode B écrit cette règle, puis <strong>prouve</strong> qu'aucune opération ne la casse.</p>
+<div class="tw"><table>
+<tr><th>Lettre</th><th>Nom</th><th>Où c'est écrit</th><th>Sens</th></tr>
+<tr><td><strong>I</strong></td><td>Invariant</td><td>clause INVARIANT</td><td>vrai <strong>tout le temps</strong></td></tr>
+<tr><td><strong>P</strong></td><td>Précondition</td><td>après PRE</td><td>vrai pour avoir le droit d'<strong>appeler</strong> l'opération</td></tr>
+<tr><td><strong>S</strong></td><td>Substitution</td><td>après THEN</td><td>ce que l'opération <strong>fait</strong></td></tr>
+<tr><td><strong>[S]I</strong></td><td>plus faible précondition</td><td>nulle part : <strong>tu la calcules</strong></td><td>« I sera vrai après S »</td></tr>
+</table></div>
+
+<h3 id="b2"><span class="s">§2</span>La notation ensembliste</h3>
+<div class="tw"><table>
+<tr><th>Écriture</th><th>Clavier</th><th>Sens</th><th>Exemple du cours</th></tr>
+<tr><td>S ↔ T</td><td class="mono">&lt;-&gt;</td><td>relation : un ensemble de paires</td><td>r = {1↦4, 1↦8, 2↦8}</td></tr>
+<tr><td>S ⇸ T</td><td class="mono">+-&gt;</td><td>fonction <strong>partielle</strong> : au plus une image</td><td>étudiant → bourse</td></tr>
+<tr><td>S → T</td><td class="mono">--&gt;</td><td>fonction <strong>totale</strong> : exactement une image</td><td>véhicule → propriétaire</td></tr>
+<tr><td>S ↣ T</td><td class="mono">&gt;-&gt;</td><td><strong>injective</strong> : jamais deux fois la même image</td><td>commission → président</td></tr>
+<tr><td>S ↠ T</td><td class="mono">--&gt;&gt;</td><td><strong>surjective</strong> : tout T est atteint</td><td>étudiant → tuteur</td></tr>
+<tr><td>S ⤖ T</td><td class="mono">&gt;-&gt;&gt;</td><td><strong>bijective</strong> : injective et surjective</td><td>étudiant → numéro</td></tr>
+<tr><td>dom(f), ran(f)</td><td class="mono">dom, ran</td><td>les départs, les arrivées</td><td>dom(r) = {1, 2}</td></tr>
+<tr><td>f ▷ {a}</td><td class="mono">|&gt;</td><td>garde les paires qui <strong>arrivent</strong> en a</td><td>emprunts de l'abonné a</td></tr>
+<tr><td>{x} ◁ f</td><td class="mono">&lt;|</td><td>garde les paires qui <strong>partent</strong> de x</td><td>qui a emprunté x ?</td></tr>
+<tr><td>{x} ⩤ f</td><td class="mono">&lt;&lt;|</td><td><strong>enlève</strong> les paires qui partent de x</td><td>rendre x</td></tr>
+<tr><td>f⁻¹[{v}]</td><td class="mono">f~[{v}]</td><td>tous ceux dont l'image est v</td><td>les sièges occupés</td></tr>
+<tr><td>card(E)</td><td class="mono">card</td><td>nombre d'éléments</td><td>card({3, 7}) = 2</td></tr>
+</table></div>
+<p class="small">NAT = 0, 1, 2… et NAT1 = 1, 2, 3… (sans 0).</p>
+<div class="box tip"><p>Pour choisir la flèche, pose deux questions. « Chacun en a-t-il <strong>forcément</strong> un ? » Oui : totale. Non : partielle. « Deux peuvent-ils avoir le <strong>même</strong> ? » Non : injective.</p></div>
+
+<h3 id="b3"><span class="s">§3</span>La machine abstraite</h3>
+<div class="grid2">
+<div class="tw"><table>
+<tr><th>Clause</th><th>Ce qu'on y met</th></tr>
+<tr><td class="mono">MACHINE</td><td>nom et paramètres</td></tr>
+<tr><td class="mono">CONSTRAINTS</td><td>conditions sur les paramètres</td></tr>
+<tr><td class="mono">SETS</td><td>les types (ensembles)</td></tr>
+<tr><td class="mono">CONSTANTS</td><td>ce qui ne change jamais</td></tr>
+<tr><td class="mono">PROPERTIES</td><td>conditions sur les constantes</td></tr>
+<tr><td class="mono">VARIABLES</td><td>l'état</td></tr>
+<tr><td class="mono">INVARIANT</td><td>types des variables + règles</td></tr>
+<tr><td class="mono">INITIALISATION</td><td>l'état de départ</td></tr>
+<tr><td class="mono">OPERATIONS</td><td>ce qu'on peut faire</td></tr>
+</table></div>
+<div class="lp">MACHINE reservation
+VARIABLES
+  nbPlacesLibres, capacite
+INVARIANT
+  nbPlacesLibres ∈ NAT ∧
+  capacite ∈ NAT ∧
+  nbPlacesLibres ≤ capacite
+INITIALISATION
+  nbPlacesLibres, capacite := 50, 50
+OPERATIONS
+  reserver(nbPlaces) =
+    PRE nbPlaces ∈ NAT1 ∧
+        nbPlaces ≤ nbPlacesLibres
+    THEN nbPlacesLibres :=
+         nbPlacesLibres - nbPlaces
+    END
+END</div>
+</div>
+<div class="box rem"><span class="lab">Oubli de la diapo 23</span><p>Sa machine n'a pas d'INITIALISATION. Une machine complète en a besoin : on l'a ajoutée ici (50, 50 est notre choix).</p></div>
+
+<h3 id="b4"><span class="s">§4</span>Les substitutions et leur [S]I</h3>
+<p>« Substitution » veut dire <strong>remplacer</strong>. Pour calculer [x := E] I, on recopie I et on remplace x par E. Exemple de la diapo 24 : [x := x+1](x = 5) donne x+1 = 5, donc <strong>x = 4</strong>.</p>
+<div class="tw"><table>
+<tr><th>Substitution S</th><th>En mots</th><th>[S]I</th></tr>
+<tr><td class="mono">x := E</td><td>affectation</td><td>I avec E à la place de x</td></tr>
+<tr><td class="mono">x := E || y := F</td><td>en même temps</td><td>remplacer x et y <strong>d'un seul coup</strong></td></tr>
+<tr><td class="mono">skip</td><td>ne rien faire</td><td>I</td></tr>
+<tr><td class="mono">PRE P THEN S END</td><td>à condition que</td><td>P ∧ [S]I</td></tr>
+<tr><td class="mono">IF Q THEN S ELSE T END</td><td>selon le cas</td><td>(Q ⇒ [S]I) ∧ (¬Q ⇒ [T]I)</td></tr>
+<tr><td class="mono">SELECT Q1 THEN S1 WHEN Q2 THEN S2 END</td><td>une branche permise</td><td>(Q1 ⇒ [S1]I) ∧ (Q2 ⇒ [S2]I)</td></tr>
+<tr><td class="mono">CHOICE S OR T END</td><td>l'un ou l'autre, au hasard</td><td>[S]I ∧ [T]I</td></tr>
+<tr><td class="mono">ANY x WHERE Q THEN S END</td><td>n'importe quel x qui vérifie Q</td><td>∀x.(Q ⇒ [S]I)</td></tr>
+</table></div>
+<p class="small">Les diapos 16 à 18 donnent la syntaxe. La colonne [S]I complète le cours avec les règles standard.</p>
+<div class="box trap"><p>Dans une machine abstraite, il n'y a <strong>ni boucle ni « fais ceci, puis cela »</strong> (diapo 28). Entre deux affectations, on écrit <span class="m">||</span> : elles se font en même temps.</p></div>
+
+<h3 id="b5"><span class="s">§5</span>La preuve de cohérence</h3>
+<div class="grid2">
+<div class="box thm"><span class="lab">Départ</span><p><span class="formula">[Init] I</span></p><p>L'état initial respecte la règle.</p></div>
+<div class="box thm"><span class="lab">Chaque opération · diapo 22</span><p><span class="formula">I ∧ P ⇒ [S] I</span></p><p>Si tout allait bien et que l'appel était permis, tout va encore bien après.</p></div>
+</div>
+<p>Ces formules s'appellent les <strong>obligations de preuve</strong>. L'examen les demande mot pour mot (2023 et 2024).</p>
+<p><strong>Exemple complet : <span class="m">reserver</span>.</strong> On remplace nbPlacesLibres par nbPlacesLibres − nbPlaces partout dans I.</p>
+<div class="tw"><table>
+<tr><th>Ligne de [S]I</th><th>Pourquoi c'est vrai</th><th>Vient de</th></tr>
+<tr><td>nbPlacesLibres − nbPlaces ∈ NAT</td><td>nbPlaces ≤ nbPlacesLibres, donc le résultat est ≥ 0</td><td>P</td></tr>
+<tr><td>capacite ∈ NAT</td><td>S n'y touche pas</td><td>I</td></tr>
+<tr><td>nbPlacesLibres − nbPlaces ≤ capacite</td><td>on enlève un nombre positif, et nbPlacesLibres ≤ capacite</td><td>P et I</td></tr>
+</table></div>
+<p><strong>Exemple qui échoue : <span class="m">annuler</span></strong>, avec seulement PRE nbPlaces ∈ NAT1, et S : nbPlacesLibres := nbPlacesLibres + nbPlaces. La ligne nbPlacesLibres + nbPlaces ≤ capacite est impossible à prouver. <strong>La ligne qui bloque te donne la précondition manquante :</strong> nbPlaces ≤ capacite − nbPlacesLibres.</p>
+<details><summary>Avec ANY : <span class="m">reserver</span> de la diapo 20</summary>
+<div class="lp">I : occupes ⊆ SIEGES ∧ nb_libre ∈ 0..nb_max
+    ∧ nb_libre = nb_max - card(occupes)
+P : nb_libre ≠ 0
+S : ANY pp WHERE pp ∈ SIEGES - occupes THEN
+      place := pp || occupes := occupes ∪ {pp}
+      || nb_libre := nb_libre - 1
+    END</div>
+<p>ANY te donne une hypothèse gratuite de plus : pp ∈ SIEGES − occupes.</p>
+<div class="tw"><table><tr><th>À prouver</th><th>Pourquoi</th></tr>
+<tr><td>occupes ∪ {pp} ⊆ SIEGES</td><td>occupes ⊆ SIEGES (I) et pp ∈ SIEGES</td></tr>
+<tr><td>nb_libre − 1 ∈ 0..nb_max</td><td>nb_libre ∈ 0..nb_max (I) et nb_libre ≠ 0 (P)</td></tr>
+<tr><td>nb_libre − 1 = nb_max − card(occupes ∪ {pp})</td><td>pp ∉ occupes, donc card augmente de 1 exactement</td></tr></table></div>
+<p><span class="m">place</span> est une sortie. Elle n'apparaît pas dans I, donc elle ne change rien à la preuve.</p></details>
+
+<h3 id="b6"><span class="s">§6</span>Testeur : essaie de casser l'invariant</h3>
+<div class="tool" id="bt"><div class="row"><label>Opération<select id="bt-op"><option value="r">reserver</option><option value="a">annuler</option></select></label><label class="ck"><input type="checkbox" id="bt-pre" checked> garder la 2ᵉ ligne de la précondition</label></div>
+<div class="row"><label><span>nbPlacesLibres = <b id="bt-lv"></b></span><input type="range" id="bt-l" min="0" max="10" value="3"></label><label><span>capacite = <b id="bt-cv"></b></span><input type="range" id="bt-c" min="0" max="10" value="8"></label><label><span>nbPlaces = <b id="bt-nv"></b></span><input type="range" id="bt-n" min="0" max="10" value="5"></label><button class="btn pri" id="bt-find">Chercher un contre-exemple</button></div>
+<div class="tw"><table id="bt-t"></table></div><p class="msg" id="bt-m" aria-live="polite"></p></div>
+<p class="small">Le testeur essaie les valeurs de 0 à 10. Ce n'est pas une preuve : la preuve, c'est le tableau du §5.</p>
+
+<h3 id="b7"><span class="s">§7</span>Le raffinement</h3>
+<p>Raffiner, c'est passer de « <strong>ce que</strong> ça fait » à « <strong>comment</strong> ça le fait », en prouvant qu'on tient toujours la promesse. Comme une classe qui implémente une interface : l'appelant ne voit pas la différence.</p>
+<div class="chain"><span>Machine abstraite</span><i>→</i><span>Raffinement 1 … n</span><i>→</i><span>Implémentation (code)</span></div>
+<div class="tw"><table>
+<tr><th></th><th>RESERVATION (abstraite)</th><th>RESERVATION1 (raffinement)</th></tr>
+<tr><td>Donnée</td><td>occupes = {2}</td><td>etat = {1↦FALSE, 2↦TRUE, 3↦FALSE, 4↦FALSE}</td></tr>
+<tr><td>Un siège libre</td><td>pp ∈ SIEGES − occupes</td><td>pp1 ∈ etat⁻¹[{FALSE}]</td></tr>
+<tr><td>Le prendre</td><td>occupes := occupes ∪ {pp}</td><td>etat(pp1) := TRUE</td></tr>
+</table></div>
+<div class="box def"><span class="lab">Invariant de liaison J</span><p>Il relie l'ancienne variable à la nouvelle : <span class="formula">occupes = etat⁻¹[{TRUE}]</span></p><p>I dit « cet état est permis ». J dit « ces deux états représentent la même chose ».</p></div>
+<div class="grid2">
+<div class="box prop"><span class="lab">Permis</span><p>Changer les données. Réduire le choix : « n'importe quel siège libre » devient « le plus petit siège libre ».</p></div>
+<div class="box trap"><p>Interdit : changer le nom, les paramètres ou les sorties. Ajouter un comportement, comme « toujours donner le siège 1 » (il peut être occupé).</p></div>
+</div>
+<p><strong>Preuve pour <span class="m">reserver</span> :</strong> (1) etat(pp1) = FALSE, donc par J pp1 ∉ occupes : le choix était permis. (2) Les TRUE deviennent « les anciens + pp1 », c'est-à-dire occupes ∪ {pp1} : J tient toujours. (3) Mêmes sorties : place = pp1, et nb_libre − 1 des deux côtés.</p>
+<div class="box rem"><span class="lab">Erreur diapo 25</span><p>Elle écrit SIEGES * FALSE. Un produit cartésien se fait entre deux ensembles : c'est <strong>SIEGES × {FALSE}</strong>. La règle formelle n'est pas dans les diapos. La règle standard est I ∧ J ∧ P ⇒ [S1] ¬[S] ¬J, où S1 est l'opération concrète.</p></div>
+
+<h3 id="b8"><span class="s">§8</span>B événementiel (diapos 26-27)</h3>
+<p>En B classique, quelqu'un <strong>appelle</strong> une opération. En B événementiel, un <strong>événement</strong> se déclenche tout seul quand sa <strong>garde</strong> est vraie.</p>
+<div class="grid2"><div class="lp">MODEL Clock
+VARIABLES hour
+INVARIANT hour ∈ 0..23
+INITIALISATION hour :∈ 10..16
+EVENTS
+  update_h = WHEN hour &lt; 23
+             THEN hour := hour+1 END ;
+  reset_h  = WHEN hour = 23
+             THEN hour := 0 END
+END</div>
+<div class="tw"><table><tr><th></th><th>Précondition PRE</th><th>Garde WHEN</th></tr>
+<tr><td>Si c'est faux</td><td>l'appel est interdit, rien n'est garanti</td><td>l'événement attend</td></tr>
+<tr><td>Responsable</td><td>celui qui appelle</td><td>le système</td></tr>
+<tr><td>À prouver</td><td>I ∧ P ⇒ [S]I</td><td>I ∧ garde ⇒ [S]I</td></tr></table></div></div>
+<p>Plusieurs gardes vraies : un seul événement est choisi, <strong>au hasard</strong>, et il s'exécute en <strong>temps zéro</strong>. Preuve de update_h : hour ∈ 0..23 et hour &lt; 23, donc hour + 1 ∈ 0..23 ✓.</p>
+<p><strong>Raffinement :</strong> Clockhm ajoute <span class="m">minute</span> et un nouvel événement <span class="m">update_m</span>, invisible pour l'horloge abstraite (il raffine <span class="m">skip</span>). L'heure ne change plus que si les minutes valent 59. La diapo 27 mélange les noms (h et hour, minute et m) : choisis-en un seul.</p>
+
+<h3 id="b9"><span class="s">§9</span>TD6 : la bibliothèque, machine complète</h3>
+<details><summary>Données et invariant</summary>
+<div class="lp">MACHINE bibliotheque
+SETS Ens_abonnes ; Ens_exemplaires ; Ens_livres
+VARIABLES Abonnes, Exemplaires, Livres,
+          est_exemplaire_de, est_emprunte_par
+INVARIANT
+  Abonnes ⊆ Ens_abonnes ∧ Exemplaires ⊆ Ens_exemplaires
+  ∧ Livres ⊆ Ens_livres
+  ∧ est_exemplaire_de ∈ Exemplaires → Livres      <span class="c">/* un livre et un seul : totale */</span>
+  ∧ est_emprunte_par ∈ Exemplaires ⇸ Abonnes      <span class="c">/* peut-être emprunté : partielle */</span>
+  ∧ ∀ab.(ab ∈ Abonnes ⇒
+        card(dom(est_emprunte_par ▷ {ab})) ≤ 3)   <span class="c">/* 3 exemplaires au plus */</span>
+  ∧ ∀(ab, e1, e2).(ab ∈ Abonnes ∧ e1 ≠ e2
+        ∧ e1 ∈ dom(est_emprunte_par ▷ {ab})
+        ∧ e2 ∈ dom(est_emprunte_par ▷ {ab})
+        ⇒ est_exemplaire_de(e1) ≠ est_exemplaire_de(e2))
+INITIALISATION
+  Abonnes, Exemplaires, Livres := ∅, ∅, ∅
+  || est_exemplaire_de := ∅ || est_emprunte_par := ∅</div></details>
+<details><summary>Opérations</summary>
+<div class="lp">ajouter_abonne(ab) =
+  PRE ab ∈ Ens_abonnes ∧ ab ∉ Abonnes
+  THEN Abonnes := Abonnes ∪ {ab} END ;
+
+supprimer_abonne(ab) =
+  PRE ab ∈ Abonnes ∧ card(dom(est_emprunte_par ▷ {ab})) = 0
+  THEN Abonnes := Abonnes - {ab} END ;
+
+ex ← ajouter_exemplaire(livre) =
+  PRE livre ∈ Livres ∧ Ens_exemplaires - Exemplaires ≠ ∅
+  THEN ANY e WHERE e ∈ Ens_exemplaires - Exemplaires
+       THEN est_exemplaire_de := est_exemplaire_de ∪ {e ↦ livre}
+            || Exemplaires := Exemplaires ∪ {e} || ex := e END
+  END ;
+
+supprimer_exemplaire(e) =
+  PRE e ∈ Exemplaires ∧ e ∉ dom(est_emprunte_par)
+  THEN Exemplaires := Exemplaires - {e}
+       || est_exemplaire_de := {e} ⩤ est_exemplaire_de END ;
+
+emprunter(e, ab) =
+  PRE e ∈ Exemplaires ∧ ab ∈ Abonnes
+      ∧ e ∉ dom(est_emprunte_par)                 <span class="c">/* pas déjà emprunté */</span>
+      ∧ card(dom(est_emprunte_par ▷ {ab})) &lt; 3
+      ∧ ∀x.(x ∈ dom(est_emprunte_par ▷ {ab}) ⇒
+            est_exemplaire_de(x) ≠ est_exemplaire_de(e))
+  THEN est_emprunte_par := est_emprunte_par ∪ {e ↦ ab} END ;
+
+rendre(e) =
+  PRE e ∈ Exemplaires
+  THEN est_emprunte_par := {e} ⩤ est_emprunte_par END</div>
+<p>D'après la correction du TD, écrite plus court. Il faut aussi <strong>ajouter un livre</strong>, sinon Livres reste vide et on ne peut jamais ajouter d'exemplaire : la correction le signale.</p></details>
+<div class="box prop"><span class="lab">Ce que la preuve a trouvé (à retenir)</span><p>(1) Sans « aucun emprunt », <span class="m">supprimer_abonne</span> laisse des exemplaires prêtés à un abonné qui n'existe plus. (2) Sans « pas déjà emprunté », <span class="m">emprunter</span> donne deux abonnés au même exemplaire, et est_emprunte_par <strong>n'est plus une fonction</strong>.</p></div>
+
+<h3 id="b10"><span class="s">§10</span>Recette d'examen</h3>
+<div class="card"><p class="q">Comment écrire une machine B depuis un texte ?</p><ol class="steps"><li><strong>SETS et constantes :</strong> les noms du texte (couleurs, étages, abonnés) et les nombres fixes.</li><li><strong>VARIABLES :</strong> ce qui change.</li><li><strong>INVARIANT :</strong> d'abord le type de chaque variable, puis une ligne par phrase « ne peut pas », « toujours », « au plus ».</li><li><strong>INITIALISATION :</strong> l'état le plus simple qui respecte I.</li><li><strong>OPERATIONS :</strong> PRE = quand c'est permis, THEN = ce qui change.</li></ol></div>
+<div class="card"><p class="q">Comment écrire et prouver une obligation de preuve ?</p><ol class="steps"><li>Recopie I, P et S.</li><li>Écris I ∧ P ⇒ [S]I. Pour l'initialisation : [Init]I.</li><li>Remplace les variables dans I pour obtenir [S]I.</li><li>Coupe à chaque ∧ : une ligne, une justification prise dans I ou dans P.</li><li>Une ligne bloque ? Il manque une précondition, et cette ligne te dit laquelle.</li></ol></div>
+</section>
+
+<section class="tab" id="stochastique">
+<nav class="toc" aria-label="Sommaire"><a href="#s1">1 Hasard</a><a href="#s2">2 Poisson</a><a href="#s3">3 Exercice</a><a href="#s4">4 Markov</a><a href="#s5">5 Matrice P</a><a href="#s6">6 Prédire</a><a href="#s7">7 Long terme</a><a href="#s8">8 Simulateur</a><a href="#s9">9 Météo</a><a href="#s10">10 Recette</a></nav>
+<h2><span class="k">Chapitre 8</span>Poisson et Markov</h2>
+<p class="lead">La question : comment modéliser un système qui évolue au hasard ? Poisson <strong>compte</strong>, Markov <strong>se déplace</strong>.</p>
+<h3 id="s1"><span class="s">§1</span>Processus stochastique</h3>
+<p>« Stochastique » veut dire aléatoire. C'est une valeur au hasard qui change avec le temps : des lancers de dé, la météo, un signal radar. On note X(t) si le temps est continu, Xₙ s'il avance par étapes.</p>
+
+<h3 id="s2"><span class="s">§2</span>Poisson : compter des événements</h3>
+<p>Une autoroute a <strong>2 accidents par semaine en moyenne</strong>. Quelle est la probabilité d'en avoir exactement 5 cette semaine ?</p>
+<div class="tw"><table>
+<tr><th>Symbole</th><th>Sens</th><th>Ici</th></tr>
+<tr><td><strong>X</strong></td><td>le nombre qu'on compte, inconnu d'avance</td><td>accidents cette semaine</td></tr>
+<tr><td><strong>λ</strong> (lambda, l'intensité)</td><td>la <strong>moyenne</strong> par période, donnée par l'énoncé</td><td>2</td></tr>
+<tr><td><strong>k</strong></td><td>le nombre qu'on <strong>demande</strong></td><td>5</td></tr>
+</table></div>
+<div class="box thm"><span class="lab">Loi de Poisson, X ~ P(λ) · diapo 4</span><p><span class="formula">P(X = k) = (λᵏ / k!) · e^(−λ)</span></p><p>E(X) = V(X) = λ &nbsp;et&nbsp; σ(X) = √λ. Rappel : 0! = 1.</p></div>
+<p><strong>Conditions (diapo 3) :</strong> les événements sont indépendants, la probabilité est proportionnelle à la durée, jamais deux exactement en même temps. ✓ Des appels à un standard. ✗ Des gens qui entrent au cinéma en groupe. « Sans mémoire » : trois semaines calmes ne rendent pas un accident plus probable.</p>
+
+<h3 id="s3"><span class="s">§3</span>L'exercice du cours, λ = 2</h3>
+<div class="tw"><table>
+<tr><th>L'énoncé dit</th><th>Ça veut dire</th><th>Calcul</th><th>Résultat</th></tr>
+<tr><td>exactement 5</td><td>X = 5</td><td>(32/120) e⁻²</td><td><strong>0,0361</strong></td></tr>
+<tr><td>au plus 2</td><td>X ≤ 2</td><td>(1 + 2 + 2) e⁻²</td><td><strong>0,6767</strong></td></tr>
+<tr><td>au moins 2</td><td>X ≥ 2</td><td>1 − P(0) − P(1) = 1 − 3e⁻²</td><td><strong>0,5940</strong></td></tr>
+<tr><td>entre 3 et 5</td><td>3 ≤ X ≤ 5</td><td>(34/15) e⁻²</td><td><strong>0,3068</strong></td></tr>
+<tr><td>moyenne, écart type</td><td>E(X), σ(X)</td><td>λ, √λ</td><td><strong>2</strong> et <strong>1,4142</strong></td></tr>
+</table></div>
+<div class="box trap"><p>« Au moins 2 » : on enlève 0 et 1, <strong>pas</strong> 2. Et λ doit correspondre à la période : 2 par semaine, donc 6 pour 3 semaines.</p></div>
+
+<h3 id="s4"><span class="s">§4</span>Chaîne de Markov : l'idée</h3>
+<p>C'est une machine à états où chaque flèche porte une <strong>probabilité</strong>. Exemple du cours : s'il pleut aujourd'hui, il pleut demain avec 0,7. S'il ne pleut pas, il pleut demain avec 0,2.</p>
+<svg class="g-static" viewBox="0 0 460 170" role="img" aria-label="Graphe : 1 vers 1 à 0,7 ; 1 vers 2 à 0,3 ; 2 vers 1 à 0,2 ; 2 vers 2 à 0,8"><g fill="none" stroke="#4A3F32" stroke-width="1.5"><path d="M170 72 Q230 36 288 71" marker-end="url(#arrow)"/><path d="M290 98 Q230 134 172 99" marker-end="url(#arrow)"/><path d="M128 72 C70 40 70 130 127 99" marker-end="url(#arrow)"/><path d="M332 72 C390 40 390 130 333 99" marker-end="url(#arrow)"/></g><g fill="#FBF8F0" stroke="#7B2D26" stroke-width="2"><circle cx="150" cy="85" r="25"/><circle cx="310" cy="85" r="25"/></g><g text-anchor="middle" font-size="15" fill="#1F1A14"><text x="150" y="90" font-weight="600">1</text><text x="310" y="90" font-weight="600">2</text><text x="230" y="44">0,3</text><text x="230" y="136">0,2</text><text x="60" y="90">0,7</text><text x="402" y="90">0,8</text><text x="150" y="150" font-size="12">il pleut</text><text x="310" y="150" font-size="12">il ne pleut pas</text></g></svg>
+<div class="box def"><span class="lab">Propriété de Markov · diapo 10</span><p>Le futur ne dépend que du <strong>présent</strong>, pas du passé. Et les probabilités de passage ne changent pas avec le temps.</p></div>
+<p><strong>Exemple qui échoue :</strong> « il pleut demain s'il a plu les 3 derniers jours ». L'état d'aujourd'hui ne suffit pas. <strong>Réparation :</strong> mettre l'information manquante dans l'état (examen 2024, ex. 4 B3).</p>
+
+<h3 id="s5"><span class="s">§5</span>La matrice de transition P</h3>
+<div class="mxs"><div><b>P (pluie)</b><table class="mx"><tr><th></th><th>vers 1</th><th>vers 2</th></tr><tr><th>de 1</th><td>0,7</td><td>0,3</td></tr><tr><th>de 2</th><td>0,2</td><td>0,8</td></tr></table></div></div>
+<p><strong>Ligne = d'où je pars. Colonne = où j'arrive.</strong> Chaque <strong>ligne</strong> fait 1 (pas forcément les colonnes). C'est comme ça qu'on trouve les nombres que l'énoncé ne donne pas : 1 − 0,7 = 0,3.</p>
+
+<h3 id="s6"><span class="s">§6</span>Prédire : π × P et P × P</h3>
+<div class="tw"><table>
+<tr><th></th><th>π × P</th><th>P × P = P²</th></tr>
+<tr><td>Question</td><td>où serai-je <strong>probablement</strong> demain ?</td><td>chances d'aller de n'importe où à n'importe où en 2 pas</td></tr>
+<tr><td>Résultat</td><td>une <strong>ligne</strong> : une probabilité par état</td><td>une <strong>matrice</strong></td></tr>
+<tr><td>Besoin d'un départ ?</td><td>oui, π₀</td><td>non</td></tr>
+</table></div>
+<p><span class="formula">πₙ₊₁ = πₙ × P</span> &nbsp;donc&nbsp; <span class="formula">πₙ = π₀ × Pⁿ</span></p>
+<p>Il pleut aujourd'hui : π₀ = (1 ; 0). Puis π₁ = (0,7 ; 0,3), et π₂ = (0,7·0,7 + 0,3·0,2 ; 0,7·0,3 + 0,3·0,8) = <strong>(0,55 ; 0,45)</strong>. On <strong>multiplie le long d'un chemin</strong> et on <strong>additionne les chemins</strong> : c'est la règle de Chapman-Kolmogorov.</p>
+<div class="box trap"><p>Toujours <strong>π à gauche</strong>. Et Pⁿ est un produit de matrices : on ne met pas chaque nombre à la puissance n.</p></div>
+
+<h3 id="s7"><span class="s">§7</span>Le long terme : la distribution invariante</h3>
+<p>C'est le π qui ne bouge plus quand on fait un pas de plus.</p>
+<div class="box thm"><span class="lab">À résoudre · diapos 17 et 21</span><p><span class="formula">π × P = π &nbsp;et&nbsp; somme des πᵢ = 1</span></p></div>
+<p>Avec π = (x ; y) : x = 0,7x + 0,2y donne 0,3x = 0,2y. Avec x + y = 1, on trouve <strong>π = (0,4 ; 0,6)</strong>. Vérification : 0,4·0,7 + 0,6·0,2 = 0,4 ✓</p>
+<div class="box thm"><span class="lab">Théorème de convergence · diapo 19</span><p>S'il existe k ≥ 1 tel que <strong>Pᵏ ne contient aucun 0</strong>, alors πₙ converge vers une distribution invariante <strong>unique</strong>, quel que soit π₀.</p></div>
+<div class="tw"><table>
+<tr><th>Exemple du cours</th><th>Pᵏ sans 0 ?</th><th>Converge ?</th></tr>
+<tr><td>Pluie</td><td>oui, dès k = 1</td><td><strong>oui</strong>, vers (0,4 ; 0,6)</td></tr>
+<tr><td>Puce sur un carré</td><td>jamais</td><td><strong>non</strong> : elle alterne A, C puis B, D. Pourtant (¼ ; ¼ ; ¼ ; ¼) est invariante</td></tr>
+<tr><td>Collectionneur, 5 images</td><td>jamais</td><td><strong>oui</strong>, vers (0 ; 0 ; 0 ; 0 ; 0 ; 1) : il finit par tout avoir</td></tr>
+</table></div>
+<div class="box trap"><p>Le théorème est une condition <strong>suffisante, pas nécessaire</strong>. S'il reste toujours des 0, il ne dit rien : il faut regarder la chaîne. Et trouver π ne prouve pas la convergence (la puce).</p></div>
+
+<h3 id="s8"><span class="s">§8</span>Simulateur : regarde π converger, ou pas</h3>
+<div class="tool" id="mk"><div class="row"><label>Chaîne<select id="mk-c"></select></label><label>Départ<select id="mk-s"></select></label><div class="btns" style="margin:0"><button class="btn pri" id="mk-1">+1 pas</button><button class="btn" id="mk-10">+10 pas</button><button class="btn" id="mk-0">Recommencer</button></div></div>
+<div class="vizgrid"><div id="mk-bars"></div><div class="panel"><p class="mono" id="mk-n"></p><div class="tw" id="mk-p"></div><p id="mk-v" aria-live="polite"></p></div></div></div>
+
+<h3 id="s9"><span class="s">§9</span>L'exercice météo (diapos 23 à 25)</h3>
+<div class="mxs"><div><b>P</b><table class="mx"><tr><th></th><th>N</th><th>Pl</th><th>S</th></tr><tr><th>Neige</th><td>0,4</td><td>0,3</td><td>0,3</td></tr><tr><th>Pluie</th><td>0,2</td><td>0,6</td><td>0,2</td></tr><tr><th>Soleil</th><td>0,1</td><td>0,1</td><td>0,8</td></tr></table></div><div><b>π (jour 1)</b><table class="mx"><tr><th>N</th><th>Pl</th><th>S</th></tr><tr><td>0,02</td><td>0,4</td><td>0,58</td></tr></table></div></div>
+<div class="tw"><table>
+<tr><th>Question</th><th>Méthode</th><th>Résultat</th></tr>
+<tr><td>Soleil 5 jours de suite</td><td>un seul chemin : 0,58 × 0,8⁴</td><td><strong>0,2376</strong></td></tr>
+<tr><td>Neige, neige, pluie, pluie, soleil</td><td>0,02 × 0,4 × 0,3 × 0,6 × 0,2</td><td><strong>0,000288</strong></td></tr>
+<tr><td>Soleil dans 2 jours sachant qu'il neige</td><td>P², ligne N, colonne S</td><td><strong>0,42</strong></td></tr>
+<tr><td>Soleil le jour 3</td><td>π × P², colonne S</td><td><strong>0,5446</strong></td></tr>
+</table></div>
+<div class="box trap"><p><strong>Compte les flèches, pas les jours.</strong> « Dans 2 jours, sachant aujourd'hui » : 2 flèches, P². La diapo 25 dit « dans 3 jours », mais son départ est le <strong>jour 1</strong> : du jour 1 au jour 3, il y a 2 flèches, donc P² aussi. Dans ta copie, écris ta convention : « on note X₁ le jour initial ».</p></div>
+
+<h3 id="s10"><span class="s">§10</span>Recette d'examen</h3>
+<div class="card"><p class="q">Comment traiter un exercice de Markov ?</p><ol class="steps"><li>Liste les états, avec leur ordre.</li><li>Dessine le graphe. Complète pour que les flèches sortantes fassent 1.</li><li>Écris P et vérifie chaque ligne.</li><li>« Dans n pas, sachant l'état » : une case de Pⁿ. « Avec π₀ » : π₀ × Pⁿ. « Suite exacte » : un seul produit.</li><li>« Distribution invariante » : π × P = π avec la somme = 1.</li><li>« Converge ? » : cherche un Pᵏ sans 0 et cite le théorème.</li></ol></div>
+<div class="card"><p class="q">Comment traiter un exercice de Poisson ?</p><ol class="steps"><li>Écris « X = nombre de … par … » et « X ~ P(λ) ».</li><li>Adapte λ à la période demandée.</li><li>Traduis les mots : au plus k (somme de 0 à k), au moins k (1 − somme de 0 à k − 1).</li><li>Mets e^(−λ) en facteur, et calcule à la fin.</li></ol></div>
+</section>
+<section class="tab" id="synthese">
+<h2><span class="k">Synthèse</span>Tout relier, tout vérifier</h2>
+<p class="lead">Quatre outils, une seule idée : décrire des <strong>états</strong> et ce qui fait passer de l'un à l'autre.</p>
+<div class="tw"><table>
+<tr><th></th><th>État</th><th>Changement</th><th>Permis si…</th><th>On vérifie</th></tr>
+<tr><td><strong>Petri</strong></td><td>marquage M</td><td>franchir t</td><td>M ≥ Pre(·, t)</td><td>borné, vivant, sans blocage</td></tr>
+<tr><td><strong>Petri coloré</strong></td><td>marquage avec couleurs</td><td>franchir (t, c)</td><td>bonnes couleurs + garde</td><td>pareil, après dépliage</td></tr>
+<tr><td><strong>Méthode B</strong></td><td>variables</td><td>opération S</td><td>précondition P</td><td>I ∧ P ⇒ [S]I</td></tr>
+<tr><td><strong>Markov</strong></td><td>Xₙ, ou sa distribution πₙ</td><td>un pas</td><td>probabilité &gt; 0</td><td>πP = π, convergence</td></tr>
+</table></div>
+<h3 id="tombe"><span class="s">S0</span>Ce qui est tombé en examen</h3>
+<p>Clique une année pour ouvrir son corrigé.</p>
+<div class="tw"><table class="mxl">
+<tr><th>Examen</th><th>Petri</th><th>Petri colorés</th><th>Méthode B</th><th>Poisson / Markov</th><th>Autres</th></tr>
+<tr><td><a href="../examen/examen-2024-corrige.html"><strong>2024</strong></a></td><td>–</td><td>dépliage, trains</td><td>ascenseur + preuves (5 pts)</td><td>Markov (5 pts)</td><td>Z (5 pts)</td></tr>
+<tr><td><a href="../examen/examen-2023-corrige.html"><strong>2023</strong></a></td><td>station de transbordement</td><td>dépliage</td><td>carrefour + preuves (7 pts)</td><td>Markov (6 pts)</td><td>–</td></tr>
+<tr><td><a href="../examen/examen-2021-corrige.html"><strong>2021</strong></a></td><td>PC, automate, robot</td><td>différence, dépliage (3 pts)</td><td>–</td><td>Poisson + Markov (6 pts)</td><td>Z</td></tr>
+<tr><td><a href="../examen/examen-2020-corrige.html"><strong>2020</strong></a></td><td>machines en pipeline (8 pts)</td><td>philosophes (6 pts)</td><td>–</td><td>–</td><td>Z (6 pts)</td></tr>
+<tr><td><strong>2017</strong></td><td>distributeur (6 pts)</td><td>–</td><td>–</td><td>–</td><td>Z, automates</td></tr>
+</table></div>
+<div class="box tip"><p>Le <strong>dépliage</strong> est tombé 3 fois sur les 3 examens les plus récents, presque avec les mêmes dessins. Markov aussi, 3 fois sur 3. Ce sont tes points les plus sûrs.</p></div>
+<div class="box rem"><span class="lab">Au programme cette année</span><p>La <strong>méthode Z n'est pas au programme</strong> : saute ses exercices dans les anciens sujets.</p></div>
+<h3><span class="s">S1</span>Les ponts</h3>
+<div class="grid2">
+<div class="box prop"><span class="lab">Petri ↔ Petri coloré</span><p>Même comportement, dessin plus court. Le dépliage fait le retour.</p></div>
+<div class="box prop"><span class="lab">Petri ↔ Méthode B</span><p>Pre(p, t) joue le rôle de la précondition. Mais B prouve pour toutes les valeurs, sans lister les états.</p></div>
+<div class="box prop"><span class="lab">Petri ↔ Markov</span><p>Petri dit ce qui est <strong>possible</strong>. Markov dit avec quelle <strong>probabilité</strong>.</p></div>
+<div class="box prop"><span class="lab">Deux « invariants »</span><p>En B : une <strong>règle</strong> toujours vraie. Pour Markov : une <strong>distribution</strong> qui ne bouge plus. Rien à voir, sauf le mot.</p></div>
+</div>
+<h3><span class="s">S2</span>Formules à savoir écrire de tête</h3>
+<div class="tw"><table>
+<tr><td>Franchissable</td><td class="mono">∀p, M(p) ≥ Pre(p, t)</td></tr>
+<tr><td>Après le tir</td><td class="mono">M′ = M − Pre + Post</td></tr>
+<tr><td>Tir coloré</td><td class="mono">M′(p) = M(p) − W⁻(p,t)(c) + W⁺(p,t)(c)</td></tr>
+<tr><td>Obligations de preuve</td><td class="mono">[Init]I &nbsp;et&nbsp; I ∧ P ⇒ [S]I</td></tr>
+<tr><td>Poisson</td><td class="mono">P(X = k) = λᵏ e^(−λ) / k! , E = V = λ, σ = √λ</td></tr>
+<tr><td>Markov</td><td class="mono">πₙ = π₀ Pⁿ</td></tr>
+<tr><td>Invariante</td><td class="mono">πP = π , Σπᵢ = 1</td></tr>
+</table></div>
+<h3><span class="s">S3</span>Auto-test</h3>
+<div id="qz"></div>
+<h3><span class="s">S4</span>Check-list avant l'examen</h3>
+<div class="kv">
+<div>Énoncer</div><div>définition d'un RdP et d'un RdP coloré, vivant / borné / interblocage, propriété de Markov, théorème de convergence, conditions de Poisson</div>
+<div>Faire</div><div>déplier un réseau, modéliser un texte en Petri, écrire une machine B complète, prouver chaque opération, calculer P² et π</div>
+<div>Pièges</div><div>poids &gt; 1 oubliés, X++ qui boucle, All.C = une seule transition, [Init]I oubliée, « au moins k », compter les flèches et pas les jours, somme = 1</div>
+<div>Si tu bloques</div><div>écris tes hypothèses. Un énoncé peut oublier une donnée : λ en 2021, le jour de départ en 2023</div>
+</div>
+</section>
+
+</main>
+<footer>The Hub · Modélisation des systèmes, Ch. 4, 5, 7 et 8</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function el(t,a,p,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}
+function btn(txt,p,f){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=txt;b.onclick=f;p.appendChild(b);return b}
+function press(p,i){[].forEach.call(p.children,function(b,j){b.classList.toggle('pri',i===j);b.setAttribute('aria-pressed',i===j)})}
+function fr(v,n){return v.toFixed(n==null?4:n).replace('.',',')}
+/* onglets */
+var tb=document.querySelectorAll('.tab-btn'),ts=document.querySelectorAll('.tab');
+function show(id){tb.forEach(function(x){var o=x.dataset.t===id;x.classList.toggle('active',o);x.setAttribute('aria-selected',o);if(o){var n=x.parentNode;n.scrollLeft=x.offsetLeft-n.clientWidth/2+x.offsetWidth/2}});ts.forEach(function(x){x.classList.toggle('active',x.id===id)});try{localStorage.setItem('mod-exam-tab',id)}catch(e){}}
+function fromHash(){var h=location.hash.slice(1),e=h&&$(h),s=e&&e.closest('.tab');if(!s)return false;show(s.id);if(e!==s)e.scrollIntoView();return true}
+tb.forEach(function(x){x.addEventListener('click',function(){show(x.dataset.t);history.replaceState(null,'','#'+x.dataset.t);window.scrollTo(0,document.querySelector('.tabs').offsetTop-4)})});
+window.addEventListener('hashchange',fromHash);
+if(!fromHash()){try{var sv=localStorage.getItem('mod-exam-tab');if(sv&&$(sv))show(sv)}catch(e){}}
+
+/* ---- réseaux de Petri ---- */
+function duo(two){var P={},T={},A=[];
+[[90,'A',1,30],[550,'B',-1,610]].forEach(function(s,k){var x=s[0],o=k*4,f=s[3];
+[['attend',40],['demande R',140],[two?'prêt':'tient 1 R',240],['tient 2 R',340]].forEach(function(q,i){P['P'+(o+i+1)]=[x,q[1],s[1]+' '+q[0],i?0:1,k?'l':'r']});
+[90,190,290,390].forEach(function(y,i){T['t'+(o+i+1)]=[x,y,k?'r':'l']});
+for(var i=1;i<=4;i++){A.push(['P'+(o+i),'t'+(o+i),1]);if(i<4)A.push(['t'+(o+i),'P'+(o+i+1),1])}
+A.push(['t'+(o+4),'P'+(o+1),1,[[f,390],[f,40]]]);
+if(!two)A.push(['R','t'+(o+2),1]);A.push(['R','t'+(o+3),two?2:1]);A.push(['t'+(o+4),'R',2])});
+P.R=[320,190,'R',2,'t'];return{P:P,T:T,A:A}}
+function pool(fix){return{P:{Cab:[330,60,'Cabines',3,'t'],Pan:[330,370,'Paniers',5,'b'],E:[165,215,'En cabine',0,'b'],B:[330,215,'Baignade',0,'b'],R:[495,215,'Rhabillage',0,'b']},
+T:{entrer:[70,215,'b'],remplir:[248,215,'b'],revenir:[412,215,'b'],sortir:[590,215,'b']},
+A:[['Cab','entrer',1],['entrer','E',1],['E','remplir',1],['remplir','B',1],['remplir','Cab',1],['B','revenir',1],['Cab','revenir',1],['revenir','R',1],['R','sortir',1],['sortir','Cab',1],['sortir','Pan',1],['Pan',fix?'entrer':'remplir',1]]}}
+var NETS=[
+{n:'A. Un par un',d:'Deux processus ont besoin de 2 jetons de R, pris un par un. Essaie de les bloquer.',g:duo(false)},
+{n:'B. Les deux d\'un coup',d:'Même système, mais R est pris en un seul tir (poids 2). Le blocage a disparu.',g:duo(true)},
+{n:'C. Piscine',d:'TD3 ex. 3 : la cabine d\'abord, le panier ensuite. Fais entrer et baigner tout le monde.',g:pool(false)},
+{n:'D. Piscine réparée',d:'Le panier est pris à l\'entrée, en même temps que la cabine.',g:pool(true)},
+{n:'E. Transbordement',d:'Examen 2023, ex. 1.2 : le chariot (à gauche) et le camion (à droite) se rencontrent au centre.',g:{
+P:{C1:[60,215,'Chargement',1,'r'],C2:[60,95,'Roule à droite',0,'t'],C3:[215,60,'Attend',0,'t'],X:[320,215,'Transbordement',0,'r'],C4:[215,360,'Roule à gauche',0,'b'],
+L:[590,215,'Libre',1,'t2'],K1:[590,95,'Poids vide',0,'t2'],K2:[500,40,'Avance',0,'t'],K3:[400,85,'En position',0,'b'],K4:[400,335,'Poids chargé',0,'t'],K5:[500,380,'Repart',0,'t'],K6:[590,325,'Contrôle',0,'t2']},
+T:{Droite:[60,155,'r'],Trb1:[140,60,'b'],debut:[320,130,'l'],Fin_Trb:[320,300,'l'],Chgmt:[120,300,'r'],Entree:[590,155,'l'],pese1:[560,55,'n'],Trb2:[448,55,'b'],pese2:[448,372,'n'],Sortie:[556,365,'n'],fini:[590,272,'l']},
+N:{debut:'début',Entree:'Entrée',pese1:'pesé à vide',pese2:'pesé chargé',fini:'fin contrôle'},
+A:[['C1','Droite',1],['Droite','C2',1],['C2','Trb1',1],['Trb1','C3',1],['C3','debut',1],['K3','debut',1],['debut','X',1],['X','Fin_Trb',1],['Fin_Trb','C4',1],['Fin_Trb','K4',1],['C4','Chgmt',1],['Chgmt','C1',1],['L','Entree',1],['Entree','K1',1],['K1','pese1',1],['pese1','K2',1],['K2','Trb2',1],['Trb2','K3',1],['K4','pese2',1],['pese2','K5',1],['K5','Sortie',1],['Sortie','K6',1],['K6','fini',1],['fini','L',1]]}}];
+NETS.forEach(function(N){var g=N.g,pk=Object.keys(g.P),tk=Object.keys(g.T);g.pk=pk;g.tk=tk;g.M0=pk.map(function(p){return g.P[p][3]});g.pre={};g.post={};
+tk.forEach(function(t){g.pre[t]=pk.map(function(){return 0});g.post[t]=pk.map(function(){return 0})});
+g.A.forEach(function(a){if(g.P[a[0]])g.pre[a[1]][pk.indexOf(a[0])]+=a[2];else g.post[a[0]][pk.indexOf(a[1])]+=a[2]})});
+function can(g,M,t){return g.pre[t].every(function(w,i){return M[i]>=w})}
+function fire(g,M,t){return M.map(function(m,i){return m-g.pre[t][i]+g.post[t][i]})}
+function explore(g){if(g.R)return g.R;var S=new Map(),L=[g.M0],E=[],prev=[null],dead=[],k=0;S.set(g.M0.join(),0);
+for(var i=0;i<L.length&&L.length<20000;i++){var any=false;k=Math.max(k,Math.max.apply(null,L[i]));g.tk.forEach(function(t){if(!can(g,L[i],t))return;any=true;var N=fire(g,L[i],t),key=N.join(),j=S.get(key);if(j==null){j=L.length;S.set(key,j);L.push(N);prev.push([i,t])}E.push([i,t,j])});if(!any)dead.push(i)}
+var back=L.map(function(){return[]});E.forEach(function(e){back[e[2]].push(e[0])});
+var notLive=g.tk.filter(function(t){var seen=new Uint8Array(L.length),q=[];E.forEach(function(e){if(e[1]===t&&!seen[e[0]]){seen[e[0]]=1;q.push(e[0])}});while(q.length)back[q.pop()].forEach(function(b){if(!seen[b]){seen[b]=1;q.push(b)}});return seen.some(function(v){return!v})});
+return g.R={n:L.length,k:k,dead:dead,notLive:notLive,path:function(i){var r=[];while(prev[i]){r.unshift(prev[i][1]);i=prev[i][0]}return r}}}
+window.__nets={NETS:NETS,explore:explore};
+var cur=0,M,hist,calc;
+function nm(t){var N=NETS[cur].g.N;return N&&N[t]||t}
+function load(i){cur=i;var g=NETS[i].g;M=g.M0.slice();hist=[];calc='';press($('pn-pre'),i);$('pn-desc').textContent=NETS[i].d;
+var r=explore(g);$('pn-an').innerHTML='<p><strong>Analyse complète :</strong> '+r.n+' marquages accessibles, '+r.k+'-borné. '+(r.dead.length?'<span class="nope">'+r.dead.length+' marquage'+(r.dead.length>1?'s':'')+' bloquant'+(r.dead.length>1?'s':'')+'</span>, donc pas vivant.':(r.notLive.length?'Pas de blocage, mais pas vivant.':'<span class="yes">Aucun blocage, réseau vivant.</span>'))+'</p>';
+$('pn-dead').disabled=!r.dead.length;draw()}
+function doFire(t){var g=NETS[cur].g;if(!can(g,M,t))return;var N=fire(g,M,t);calc=nm(t)+' : '+g.pk.filter(function(p,i){return N[i]!==M[i]}).map(function(p){var i=g.pk.indexOf(p);return p+' '+M[i]+' → '+N[i]}).join(', ');hist.push([M,t]);M=N;draw()}
+function hw(a,b,x){var dx=Math.abs(a[0]-b[0]),dy=Math.abs(a[1]-b[1]),d=Math.hypot(dx,dy)||1;return Math.min(dx?17*d/dx:1e9,dy?5*d/dy:1e9)+x}
+function trim(a,b,r){var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;return[b[0]-dx/d*r,b[1]-dy/d*r]}
+function draw(){var g=NETS[cur].g,s=$('pn-svg');s.textContent='';
+g.A.forEach(function(a){var f=g.P[a[0]]||g.T[a[0]],t=g.P[a[1]]||g.T[a[1]],w=a[3]||[],pts=[[f[0],f[1]]].concat(w,[[t[0],t[1]]]),n=pts.length;
+var both=g.A.some(function(b){return b[0]===a[1]&&b[1]===a[0]});if(both&&n===2){var dx=pts[1][0]-pts[0][0],dy=pts[1][1]-pts[0][1],d=Math.hypot(dx,dy),o=8;pts=pts.map(function(p){return[p[0]-dy/d*o,p[1]+dx/d*o]})}
+var r0=g.P[a[0]]?17:hw(pts[1],pts[0],0),r1=g.P[a[1]]?18:hw(pts[n-2],pts[n-1],2),s0=trim(pts[1],pts[0],r0),s1=trim(pts[n-2],pts[n-1],r1);pts[0]=s0;pts[n-1]=s1;
+el('polyline',{points:pts.map(function(p){return p.join()}).join(' '),fill:'none',stroke:'#8A7D6B','stroke-width':1.3,'marker-end':'url(#arrow)'},s);
+if(a[2]>1){var m=[pts[0][0]*.45+pts[1][0]*.55,pts[0][1]*.45+pts[1][1]*.55];el('circle',{cx:m[0],cy:m[1],r:9,fill:'#F7E8B8'},s);el('text',{x:m[0],y:m[1]+4.5,'text-anchor':'middle','font-size':13,'font-weight':600,fill:'#7B2D26'},s,a[2])}});
+g.pk.forEach(function(p,i){var q=g.P[p],m=M[i];el('circle',{cx:q[0],cy:q[1],r:16,fill:m?'#FBF8F0':'#F4EFE4',stroke:'#1F1A14','stroke-width':1.6},s);
+if(m&&m<=5){var D=[[[0,0]],[[-5,0],[5,0]],[[-5,4],[5,4],[0,-5]],[[-5,-5],[5,-5],[-5,5],[5,5]],[[-6,-6],[6,-6],[-6,6],[6,6],[0,0]]][m-1];D.forEach(function(d){el('circle',{cx:q[0]+d[0],cy:q[1]+d[1],r:3.6,fill:'#7B2D26'},s)})}else if(m)el('text',{x:q[0],y:q[1]+5,'text-anchor':'middle','font-size':14,fill:'#7B2D26'},s,m);
+var L={r:[22,4,'start'],l:[-22,4,'end'],t:[0,-22,'middle'],t2:[-22,4,'end'],b:[0,31,'middle']}[q[4]];el('text',{x:q[0]+L[0],y:q[1]+L[1],'text-anchor':L[2],'font-size':12,fill:'#1F1A14'},s,q[2]+(/^P\d/.test(p)?' ('+p+')':''))});
+var bar=$('pn-t');bar.textContent='';var any=false;
+g.tk.forEach(function(t){var q=g.T[t],ok=can(g,M,t);any=any||ok;var G=el('g',{style:'cursor:'+(ok?'pointer':'default')},s);
+el('rect',{x:q[0]-24,y:q[1]-16,width:48,height:32,fill:'transparent'},G);el('rect',{x:q[0]-17,y:q[1]-5,width:34,height:10,rx:2,fill:ok?'#2f6b4f':'#C9BFAC',stroke:ok?'#1f5a3f':'#8A7D6B'},G);
+var L={r:[22,4,'start'],l:[-22,4,'end'],b:[0,20,'middle']}[q[2]];if(L)el('text',{x:q[0]+L[0],y:q[1]+L[1],'text-anchor':L[2],'font-size':11.5,fill:ok?'#1f5a3f':'#756956','font-weight':ok?600:400},G,nm(t));
+if(ok)G.addEventListener('click',function(){doFire(t)});var b=btn(nm(t),bar,function(){doFire(t)});b.disabled=!ok;if(ok)b.classList.add('go')});
+$('pn-st').innerHTML=any?'<span class="st ok">Le système avance</span>':'<span class="st ko">Interblocage</span>';
+$('pn-calc').textContent=any?(calc||'Clique une transition verte.'):'Aucune transition n\'est franchissable. '+calc;
+$('pn-seq').textContent='Séquence : ⟨'+hist.slice(-14).map(function(h){return nm(h[1])}).join(', ')+'⟩'+(hist.length>14?' (14 derniers tirs)':'');$('pn-undo').disabled=!hist.length}
+NETS.forEach(function(N,i){btn(N.n,$('pn-pre'),function(){load(i)})});
+$('pn-undo').onclick=function(){var h=hist.pop();if(h){M=h[0];calc='';draw()}};$('pn-rst').onclick=function(){load(cur)};
+$('pn-dead').onclick=function(){var g=NETS[cur].g,r=explore(g),p=r.path(r.dead[0]);load(cur);p.forEach(doFire)};
+load(0);
+
+/* ---- dépliage ---- */
+var F={X:function(x){return[x]},'X++':function(x){return[x%3+1]},S:function(){return[1,2,3]},'S−X':function(x){return[1,2,3].filter(function(c){return c!==x})},'S−X++':function(x){return[1,2,3].filter(function(c){return c!==x%3+1})}};F['All.C']=F.S;
+var U=[{n:'1. X, X',i:[['P','X']],o:[['Q','X']],d:'P –X→ t –X→ Q. Chaque couleur suit sa propre ligne.'},
+{n:'2. X, X++',i:[['P','X']],o:[['Q','X++']],d:'P –X→ t –X++→ Q. Le jeton passe à la couleur suivante, et 3 revient à 1.'},
+{n:'3. All.C, All.C',i:[['P','All.C']],o:[['Q','All.C']],one:1,d:'P –All.C→ t –All.C→ Q. Une seule transition, qui attend les trois couleurs.'},
+{n:'4. X, S−X, X++, S−X++',i:[['P','X'],['Q','S−X']],o:[['R','X++'],['S','S−X++']],d:'P –X→ t, Q –(S−X)→ t, puis t –X++→ R, t –(S−X++)→ S.'},
+{n:'5. Inhibiteur S',i:[['P','S']],o:[],one:1,inh:1,abc:1,d:'Inhibiteur avec S : t est permise seulement si Pa, Pb et Pc sont toutes vides.'},
+{n:'6. Inhibiteur X, [X = a]',i:[['P','X']],o:[],inh:1,abc:1,only:1,d:'Inhibiteur avec X et garde [X = a] : une seule transition ta, qui regarde seulement Pa.'}];
+var u=0,ux=1;
+function drawU(){var N=U[u],s=$('un-svg');s.textContent='';press($('un-n'),u);$('un-d').textContent=N.d;var lab=function(c){return N.abc?'abc'[c-1]:c};
+s.setAttribute('viewBox','0 0 620 '+(N.o.length?270:160));var tx=N.one?[0]:N.only?[1]:[1,2,3],four=N.i.length>1,xb=$('un-x');if(tx.indexOf(ux)<0)ux=tx[0];xb.textContent='';if(tx.length>1){tx.forEach(function(x){btn('Montrer X = '+lab(x),xb,function(){ux=x;drawU()})});press(xb,tx.indexOf(ux))}
+var pos={},tp={};function row(sp,ord,y){ord.forEach(function(k,i){pos[k]=[620/ord.length*(i+.5),y]})}
+if(four){row(0,['P1','Q2','Q3','P3','Q1','P2'],40);row(0,['R2','S3','S1','R1','S2','R3'],225);tp={1:[155,132],3:[362,132],2:[517,132]}}
+else{row(0,['P1','P2','P3'],40);if(N.o.length)row(0,['Q1','Q2','Q3'],225);tx.forEach(function(x){tp[x]=[N.one?310:620/3*(x-.5),132]})}
+function arc(a,b,hot,r0,r1){var p=trim(b,a,r0),q=trim(a,b,r1);el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:hot?'#7B2D26':'#C9BFAC','stroke-width':hot?2.2:1.3,'marker-end':N.inh?'none':'url(#arrow)'},s);if(N.inh){var c=trim(a,b,r1-5);el('circle',{cx:c[0],cy:c[1],r:5,fill:'#FBF8F0',stroke:'#7B2D26','stroke-width':2},s)}}
+tx.slice().sort(function(a,b){return(a===ux)-(b===ux)}).forEach(function(x){var hot=x===ux;N.i.forEach(function(a){F[a[1]](x).forEach(function(c){arc(pos[a[0]+c],tp[x],hot,17,N.inh?18:10)})});N.o.forEach(function(a){F[a[1]](x).forEach(function(c){arc(tp[x],pos[a[0]+c],hot,8,19)})})});
+for(var k in pos){var p=pos[k],top=p[1]<100;el('circle',{cx:p[0],cy:p[1],r:16,fill:'#FBF8F0',stroke:'#1F1A14','stroke-width':1.6},s);el('text',{x:p[0],y:p[1]+(top?-22:34),'text-anchor':'middle','font-size':14,fill:'#1F1A14'},s,N.abc?'P'+lab(+k[1]):'('+k[0]+','+k[1]+')')}
+tx.forEach(function(x){var p=tp[x],h=x===ux;el('rect',{x:p[0]-24,y:p[1]-6,width:48,height:12,rx:2,fill:h?'#7B2D26':'#8A7D6B'},s);el('text',{x:p[0]+30,y:p[1]+5,'font-size':14,fill:'#1F1A14','font-weight':h?600:400},s,x===0?'t':N.abc?'t'+lab(x):'(t,'+x+')')});
+var T=$('un-t');T.textContent='';function tr(c,h){var r=T.insertRow();c.forEach(function(v){var d=document.createElement(h?'th':'td');d.textContent=v;r.appendChild(d)});return r}
+tr(['Transition'].concat(N.i.map(function(a){return(N.inh?'doit être absent de ':'prend dans ')+a[0]+' ('+a[1]+')'}),N.o.map(function(a){return'donne à '+a[0]+' ('+a[1]+')'})),1);
+tx.forEach(function(x){var r=tr([x===0?'t':N.abc?'t'+lab(x):'(t,'+x+')'].concat(N.i.concat(N.o).map(function(a){return F[a[1]](x).map(lab).join(' + ')})));if(x===ux&&tx.length>1)r.style.background='#F7E8B8'})}
+U.forEach(function(N,i){btn(N.n,$('un-n'),function(){u=i;drawU()})});drawU();
+
+/* ---- trains ---- */
+var nS=8,k2=2,tr=[1,5],tm='';
+function sx(s,k){return(s-1+k)%nS+1}
+function free(){var r=[];for(var i=1;i<=nS;i++)if(tr.indexOf(i)<0)r.push(i);return r}
+function need(i){var r=[];for(var k=1;k<=k2+1;k++)r.push(sx(tr[i],k));return r}
+function drawT(){var s=$('tr-svg');s.textContent='';var f=free();
+for(var i=1;i<=nS;i++){var a0=(i-1)*2*Math.PI/nS-Math.PI/2+.03,a1=i*2*Math.PI/nS-Math.PI/2-.03,p=function(r,a){return(150+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1)},t=tr.indexOf(i),am=(a0+a1)/2;
+el('path',{d:'M'+p(132,a0)+'A132 132 0 0 1 '+p(132,a1)+'L'+p(88,a1)+'A88 88 0 0 0 '+p(88,a0)+'Z',fill:t<0?'#DCEBDD':t?'#2C5664':'#7B2D26',stroke:'#4A3F32'},s);
+el('text',{x:150+110*Math.cos(am),y:155+110*Math.sin(am),'text-anchor':'middle','font-size':13,'font-weight':600,fill:t<0?'#1f5a3f':'#fff'},s,t<0?'s'+i:'tr'+(t+1));el('text',{x:150+72*Math.cos(am),y:154+72*Math.sin(am),'text-anchor':'middle','font-size':11,fill:'#756956'},s,t<0?'':'s'+i)}
+$('tr-p').innerHTML='<p><strong>Tr_Sc</strong> = '+tr.map(function(x,i){return'⟨tr'+(i+1)+', s'+x+'⟩'}).join(' + ')+'</p><p><strong>Sc_Dispo</strong> = '+f.map(function(x){return's'+x}).join(' + ')+'</p><p>'+(tm||'Fais avancer un train.')+'</p>';
+var b=$('tr-b');b.textContent='';tr.forEach(function(_,i){btn('Avancer tr'+(i+1),b,function(){move(i)})});btn('Règle : elle + '+k2+' suivante'+(k2>1?'s (examen 2024)':' (cours)'),b,function(){k2=3-k2;tm='Nouvelle règle : la section et '+(k2>1?'les deux suivantes doivent':'la suivante doivent')+' être libres.';drawT()})}
+function move(i){var f=free(),n=need(i),bad=n.filter(function(x){return f.indexOf(x)<0}),s=function(a){return a.map(function(x){return's'+x}).join(' + ')},o=tr[i];
+if(bad.length)tm='<span class="nope">Pas franchissable</span> pour ⟨tr'+(i+1)+', s'+o+'⟩ : il faut '+s(n)+', et '+s(bad)+' n\'est pas libre.';
+else{tr[i]=n[0];tm='<span class="yes">Franchi</span> pour ⟨tr'+(i+1)+', s'+o+'⟩. Pris dans Sc_Dispo : '+s(n)+'. Rendu : '+s([o].concat(n.slice(1)))+'.'}drawT()}
+drawT();
+
+/* ---- testeur B ---- */
+function chk(op,l,c,n,pre){var a=op==='r'?l-n:l+n,I=l<=c,P=n>=1&&(!pre||(op==='r'?n<=l:n<=c-l)),W=a>=0&&a<=c;return{a:a,I:I,P:P,W:W}}
+function drawB(){var op=$('bt-op').value,l=+$('bt-l').value,c=+$('bt-c').value,n=+$('bt-n').value,pre=$('bt-pre').checked,r=chk(op,l,c,n,pre);$('bt-lv').textContent=l;$('bt-cv').textContent=c;$('bt-nv').textContent=n;
+var y=function(b){return b?'<span class="yes">vrai</span>':'<span class="nope">faux</span>'},l2=op==='r'?'nbPlaces ≤ nbPlacesLibres':'nbPlaces ≤ capacite − nbPlacesLibres';
+$('bt-t').innerHTML='<tr><th>Partie</th><th>Formule</th><th>Avec ces valeurs</th></tr><tr><td><strong>I</strong></td><td>nbPlacesLibres ≤ capacite</td><td>'+l+' ≤ '+c+' : '+y(r.I)+'</td></tr><tr><td><strong>P</strong></td><td>nbPlaces ∈ NAT1'+(pre?' ∧ '+l2:'')+'</td><td>'+y(r.P)+'</td></tr><tr><td><strong>[S]I</strong></td><td>0 ≤ nbPlacesLibres '+(op==='r'?'−':'+')+' nbPlaces ≤ capacite</td><td>0 ≤ '+r.a+' ≤ '+c+' : '+y(r.W)+'</td></tr>';
+$('bt-m').innerHTML=!r.I?'I est faux : la machine n\'est jamais dans cet état. L\'implication est vraie, ce cas ne compte pas.':!r.P?'P est faux : cet appel est interdit. L\'implication est vraie, ce cas ne compte pas.':r.W?'<span class="yes">I et P sont vrais, et [S]I aussi.</span> L\'invariant tient.':'<span class="nope">Contre-exemple !</span> I et P sont vrais, mais après l\'opération nbPlacesLibres = '+r.a+'. L\'invariant est cassé : il manque une précondition.'}
+['bt-op','bt-pre','bt-l','bt-c','bt-n'].forEach(function(i){$(i).addEventListener('input',drawB)});
+$('bt-find').onclick=function(){var op=$('bt-op').value,pre=$('bt-pre').checked;for(var c=10;c>=0;c--)for(var l=3;l<=c;l++)for(var n=1;n<=10;n++){var r=chk(op,l,c,n,pre);if(r.I&&r.P&&!r.W){$('bt-l').value=l;$('bt-c').value=c;$('bt-n').value=n;drawB();return}}drawB();$('bt-m').innerHTML='<span class="yes">Aucun contre-exemple</span> entre 0 et 10. La preuve du §5 dit pourquoi il n\'y en aura jamais.'};drawB();
+
+/* ---- Markov ---- */
+var h=.5,q=.25,CH=[{n:'Pluie (cours)',s:['Pluie','Sec'],P:[[.7,.3],[.2,.8]]},{n:'Puce sur un carré (cours)',s:['A','B','C','D'],P:[[0,h,0,h],[h,0,h,0],[0,h,0,h],[h,0,h,0]]},{n:'Collectionneur (cours)',s:['0','1','2','3','4','5'],P:[[0,1,0,0,0,0],[0,.2,.8,0,0,0],[0,0,.4,.6,0,0],[0,0,0,.6,.4,0],[0,0,0,0,.8,.2],[0,0,0,0,0,1]]},{n:'Météo (cours)',s:['Neige','Pluie','Soleil'],P:[[.4,.3,.3],[.2,.6,.2],[.1,.1,.8]]},{n:'Météo (examen 2023)',s:['Beau','Pluie','Neige'],P:[[0,h,h],[q,h,q],[q,q,h]]},{n:'5 points en cercle (2024)',s:['1','2','3','4','5'],P:[0,1,2,3,4].map(function(i){return[0,1,2,3,4].map(function(j){return(j-i+5)%5===1||(j-i+5)%5===4?h:0})})},{n:'Machines, cas 2 (2024)',s:['0','1','2'],P:[[9/16,6/16,1/16],[.75,.25,0],[0,1,0]]}];
+var mc=0,ms=0,mn=0,Pn;
+function mul(A,B){return A.map(function(r){return B[0].map(function(_,j){return r.reduce(function(s,v,k){return s+v*B[k][j]},0)})})}
+function idm(n){return Array.from({length:n},function(_,i){return Array.from({length:n},function(_,j){return i===j?1:0})})}
+function step(k){while(k--){Pn=mul(Pn,CH[mc].P);mn++}drawM()}
+function drawM(){var c=CH[mc],v=Pn[ms],nx=mul([v],c.P)[0],still=v.every(function(x,i){return Math.abs(x-nx[i])<5e-5}),z=Pn.some(function(r){return r.some(function(x){return x===0})});
+$('mk-n').textContent='n = '+mn+'   π'+'ₙ = ('+v.map(function(x){return fr(x)}).join(' ; ')+')';
+$('mk-bars').innerHTML=c.s.map(function(s,i){return'<div class="bar"><span>'+s+'</span><i><b style="width:'+(v[i]*100).toFixed(2)+'%"></b></i><em>'+fr(v[i],3)+'</em></div>'}).join('');
+$('mk-p').innerHTML='<table class="mx"><tr><th>P<sup>'+mn+'</sup></th>'+c.s.map(function(s){return'<th>'+s+'</th>'}).join('')+'</tr>'+Pn.map(function(r,i){return'<tr'+(i===ms?' class="hot"':'')+'><th>'+c.s[i]+'</th>'+r.map(function(x){return'<td'+(x===0?' class="z"':'')+'>'+(x===0?'0':fr(x,3))+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+$('mk-v').innerHTML=!mn?'Départ dans l\'état « '+c.s[ms]+' ». Avance d\'un pas.':(z?'P'+'<sup>'+mn+'</sup> contient encore un 0 : le théorème ne dit rien pour l\'instant. ':'<span class="yes">P<sup>'+mn+'</sup> n\'a aucun 0 :</span> la chaîne converge, quel que soit le départ. ')+(still?'π ne bouge plus.':mc===1&&mn>3?'π alterne sans fin : pas de convergence.':'')}
+function resetM(){mn=0;Pn=idm(CH[mc].P.length);drawM()}
+CH.forEach(function(c,i){$('mk-c').add(new Option(c.n,i))});
+function fillS(){$('mk-s').textContent='';CH[mc].s.forEach(function(s,i){$('mk-s').add(new Option(s,i))});ms=0}
+$('mk-c').onchange=function(){mc=+this.value;fillS();resetM()};$('mk-s').onchange=function(){ms=+this.value;drawM()};$('mk-1').onclick=function(){step(1)};$('mk-10').onclick=function(){step(10)};$('mk-0').onclick=resetM;fillS();resetM();
+
+/* ---- auto-test ---- */
+[['Une transition avec un arc de poids 3 est franchissable si sa place contient 1 jeton.',0,'Il en faut au moins 3 : M(p) ≥ Pre(p, t).'],
+['Un réseau sans interblocage est toujours vivant.',0,'C\'est l\'inverse : vivant ⇒ sans interblocage. Une transition peut être morte alors que le reste tourne.'],
+['Avec C = {1, 2, 3} et X = 3, X++ vaut 1.',1,'L\'ordre est circulaire.'],
+['Déplier All.C → t → All.C avec 3 couleurs donne 3 transitions.',0,'Une seule : la fonction ne dépend pas de X.'],
+['Dans I ∧ P ⇒ [S]I, c\'est toi qui choisis [S]I.',0,'[S]I se calcule, en remplaçant les variables dans I. Tu choisis P.'],
+['« Donner toujours le siège 1 » raffine « donner n\'importe quel siège libre ».',0,'Le siège 1 peut être occupé.'],
+['Si X ~ P(4), alors σ(X) = 2.',1,'σ = √λ = √4.'],
+['Si P contient un 0, la chaîne ne converge pas.',0,'Regarde P², P³… Et même s\'il reste toujours des 0, elle peut converger (collectionneur).'],
+['Si πP = π a une solution, alors πₙ converge vers elle.',0,'La puce sur le carré a une distribution invariante, mais elle alterne.']].forEach(function(Q,i){var d=document.createElement('div');d.className='box rem';d.innerHTML='<p><strong>'+(i+1)+'.</strong> '+Q[0]+'</p><div class="tf"></div>';var t=d.lastChild;['Vrai','Faux'].forEach(function(w,j){btn(w,t,function(){var ok=(j===0)===!!Q[1];t.classList.add('done');t.lastChild.innerHTML=(ok?'<span class="yes">Juste.</span> ':'<span class="nope">Non.</span> ')+Q[2]})});var a=document.createElement('div');a.className='ans';a.setAttribute('aria-live','polite');t.appendChild(a);$('qz').appendChild(d)});
+})();
+</script>
+</body>
+</html>

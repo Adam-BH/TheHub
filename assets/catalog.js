@@ -27,10 +27,14 @@ window.HUB_CATALOG = [
     id: "modelisation", niveau: "gl3", sem: "sem1", nom: "Modélisation des systèmes",
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/modelisation.html", titre: "Ch. 1–4 · Automates et réseaux de Petri", desc: "Machines à états communicantes, automates temporisés, bases des réseaux de Petri.", mots: "FSM CFSM" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 5, 7 et 8 · Petri colorés, méthode B, Markov", desc: "Réseaux de Petri colorés, méthode B, processus stochastiques. La méthode Z (Ch. 6) n'est pas au programme.", mots: "RdP colores specification formelle chaines" },
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/modelisation/cours/petri-methode-b-markov.html", titre: "Ch. 4, 5, 7, 8 · Petri, Petri colorés, B, Markov", desc: "Interblocage, dépliage, preuves en B, raffinement, Poisson et Markov, avec simulateurs et les TD 3 et 6 corrigés.", mots: "RdP coloré vivant borné machine abstraite invariant obligation de preuve B événementiel processus stochastiques chaines distribution invariante trains piscine bibliothèque" },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/ds-2025-video.html", titre: "Ch. 2–4 · DS 2025, corrigé vidéo", desc: "6 min sous-titrées : digicode, drones + station, réseaux de Petri." },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/drones-simulateur.html", titre: "Ch. 3 · DS 2025, ex. 2, simulateur drones", desc: "Clique les synchronisations, fais avancer le temps, vérifie C1–C6.", mots: "automates temporisés" },
-      { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/feux-controleur.html", titre: "Ch. 3 · DS 2023-24, ex. 2, feux + contrôleur", desc: "Deux feux, les signaux, le contrôleur, puis la composition.", mots: "simulateur animation" }
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/feux-controleur.html", titre: "Ch. 3 · DS 2023-24, ex. 2, feux + contrôleur", desc: "Deux feux, les signaux, le contrôleur, puis la composition.", mots: "simulateur animation" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2024-corrige.html", titre: "Ch. 5, 7, 8 · Examen janvier 2024, corrigé", desc: "Dépliage et trains, ascenseur en B, promeneur et machines en panne. Sans l'exercice Z.", mots: "inhibiteur ascenseur panne" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2023-corrige.html", titre: "Ch. 4, 5, 7, 8 · Examen janvier 2023, corrigé", desc: "Dépliage, station de transbordement, carrefour en B, météo en Markov.", mots: "feux chariot camion" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2021-corrige.html", titre: "Ch. 5, 8 · Examen janvier 2021, corrigé", desc: "Dépliage, fautes d'impression (Poisson), météo. Sans Z ni les réseaux communicants." },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2020-corrige.html", titre: "Ch. 4, 5 · Examen janvier 2020, corrigé", desc: "Machines en pipeline et cinq philosophes. Sans l'exercice Z.", mots: "fourchettes asynchrone" }
     ]
   },
   {
