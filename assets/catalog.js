@@ -27,7 +27,7 @@ window.HUB_CATALOG = [
     id: "modelisation", niveau: "gl3", sem: "sem1", nom: "Modélisation des systèmes",
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/modelisation.html", titre: "Ch. 1–4 · Automates et réseaux de Petri", desc: "Machines à états communicantes, automates temporisés, bases des réseaux de Petri.", mots: "FSM CFSM" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 5–8 · Petri colorés, Z, B, Markov", desc: "Réseaux de Petri colorés, méthodes Z et B, processus stochastiques. La méthode Z (Ch. 6) est à confirmer.", mots: "RdP colores specification formelle chaines" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 5, 7 et 8 · Petri colorés, méthode B, Markov", desc: "Réseaux de Petri colorés, méthode B, processus stochastiques. La méthode Z (Ch. 6) n'est pas au programme.", mots: "RdP colores specification formelle chaines" },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/ds-2025-video.html", titre: "Ch. 2–4 · DS 2025, corrigé vidéo", desc: "6 min sous-titrées : digicode, drones + station, réseaux de Petri." },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/drones-simulateur.html", titre: "Ch. 3 · DS 2025, ex. 2, simulateur drones", desc: "Clique les synchronisations, fais avancer le temps, vérifie C1–C6.", mots: "automates temporisés" },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/feux-controleur.html", titre: "Ch. 3 · DS 2023-24, ex. 2, feux + contrôleur", desc: "Deux feux, les signaux, le contrôleur, puis la composition.", mots: "simulateur animation" }
@@ -45,7 +45,7 @@ window.HUB_CATALOG = [
     id: "conception", niveau: "gl3", sem: "sem1", nom: "Conception des logiciels",
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/conception.html", titre: "Ch. 1–4 · SOLID et design patterns", desc: "Cinq patrons de création, sept de structure, diagrammes et exercices corrigés.", mots: "UML analyse" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Patrons de comportement", desc: "Observer, Strategy, State… Annoncés dans le plan du cours, support pas encore reçu : à confirmer.", mots: "design patterns comportementaux" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Patrons de comportement", desc: "Observer, Strategy, State… Au programme de l'examen, support pas encore reçu.", mots: "design patterns comportementaux" },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/conception/ds/ds-2025-corrige.html", titre: "Ch. 1–4 · DS 04/11/2025, corrigé", desc: "20 QCU + 10 QCM, chaque réponse justifiée." },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/conception/examen/qcm-examen.html", titre: "Ch. 1–4 · QCM blanc, 80 questions", desc: "Type examen : code, scénarios, vrai/faux. Entraînement ou chronométré." }
     ]

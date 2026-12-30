@@ -26,7 +26,7 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
 | Résumé | DS | [Ch. 1–4 · Automates et réseaux de Petri](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation.html) | `pages/gl3/sem1/modelisation.html` |
-| Résumé | Examen | *Ch. 5–8 · Petri colorés, Z, B, Markov* | à venir |
+| Résumé | Examen | *Ch. 5, 7 et 8 · Petri colorés, méthode B, Markov* | à venir |
 | Corrigé | DS | [Ch. 2–4 · DS 2025, corrigé vidéo](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/ds/ds-2025-video.html) | `pages/gl3/sem1/modelisation/ds/ds-2025-video.html` |
 | Corrigé | DS | [Ch. 3 · DS 2025, ex. 2, simulateur drones](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/ds/drones-simulateur.html) | `pages/gl3/sem1/modelisation/ds/drones-simulateur.html` |
 | Corrigé | DS | [Ch. 3 · DS 2023-24, ex. 2, feux + contrôleur](https://adam-bh.github.io/TheHub/pages/gl3/sem1/modelisation/ds/feux-controleur.html) | `pages/gl3/sem1/modelisation/ds/feux-controleur.html` |
