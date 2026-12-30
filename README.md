@@ -18,12 +18,12 @@ pages/<niveau>/<semestre>/
     └── extra/              ← cartes mentales, simulateurs, le reste
 ```
 
-`secondary-subjects.html` regroupe Sociologie, Commerce et Arabe : liens directs avec `#socio`, `#commerce`, `#arabe`.
+Chaque doc porte un badge : **DS** (chapitres vus avant le DS) ou **Examen** (chapitres vus après). Les docs pas encore publiés apparaissent grisés, « À venir ».
 
 ## Ajouter une page
 
 1. Place le fichier dans le bon dossier.
-2. Ajoute une ligne dans [`assets/catalog.js`](assets/catalog.js) : type (`resume`, `ds`, `examen`, `extra`), chemin, titre, description, mots-clés de recherche.
+2. Ajoute une ligne dans [`assets/catalog.js`](assets/catalog.js) : type (`resume`, `ds`, `examen`, `extra`), `pour` (`ds` ou `examen`), chemin, titre avec les chapitres (« Ch. 1–3 · … »), description, mots-clés de recherche.
 3. Avant `</head>`, charge la barre de navigation commune (adapte le nombre de `../`) :
 
 ```html
@@ -31,7 +31,8 @@ pages/<niveau>/<semestre>/
 <script src="../../../../../assets/page-nav.js"></script>
 ```
 
-4. Lance `node tools/check.js --write` : il régénère `INDEX.md` et vérifie le rangement.
+4. S'il y avait une carte « À venir » (`avenir: true`) pour ce contenu, retire-la.
+5. Lance `node tools/check.js --write` : il régénère `INDEX.md` et vérifie le rangement.
 
 Une page poussée sans passer par le catalogue apparaît quand même sur l'accueil, avec un titre tiré du nom de fichier.
 

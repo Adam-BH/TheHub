@@ -1,65 +1,108 @@
 /* Catalogue du Hub : la seule liste à modifier quand on ajoute une page.
    Chaque matière a ses docs, rangés par type : resume | ds | examen | extra.
+   pour   : "ds" | "examen" = le contrôle pour lequel ce doc sert. S'affiche en badge.
+   titre  : commence par les chapitres couverts, ex. "Ch. 1–3 · Propositions et prédicats".
+   avenir : true = pas encore publié. Pas de path : la carte est grisée et ne s'ouvre pas.
    Dossiers : pages/<niveau>/<semestre>/<matiere>.html (résumé principal)
               pages/<niveau>/<semestre>/<matiere>/{cours,ds,examen,extra}/*.html */
 window.HUB_CATALOG = [
   {
     id: "recherche-operationnelle", niveau: "gl3", sem: "sem1", nom: "Recherche opérationnelle",
     docs: [
-      { type: "resume", path: "pages/gl3/sem1/recherche-operationnelle.html", titre: "Ch. 1–2 · Programmation linéaire", desc: "Terminologie, formulation, graphique, simplexe pas à pas, glossaire.", mots: "PL simplexe variables d'écart DS" },
-      { type: "resume", path: "pages/gl3/sem1/recherche-operationnelle/cours/plne-graphes.html", titre: "Ch. 3–4 · PLNE et graphes", desc: "Après le DS : variables 0/1, Branch & Bound, Dijkstra, Ford, Floyd, Kruskal, avec les TD et les examens 2025 corrigés.", mots: "B&B bellman euler arbre couvrant PVC glouton charge fixe big M sac à dos coloration transport examen RT GL", nouveau: true },
-      { type: "ds", path: "pages/gl3/sem1/recherche-operationnelle/ds/ds-2025-corrige.html", titre: "DS 03/11/2025, corrigé", desc: "Les 35 QCU expliquées, mode entraînement avec score." }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/recherche-operationnelle.html", titre: "Ch. 1–2 · Programmation linéaire", desc: "Terminologie, formulation, graphique, simplexe pas à pas, glossaire.", mots: "PL simplexe variables d'écart DS" },
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/recherche-operationnelle/cours/plne-graphes.html", titre: "Ch. 3–4 · PLNE et graphes", desc: "Variables 0/1, Branch & Bound, Dijkstra, Bellman, Ford, Floyd, Kruskal, avec les trois TD corrigés.", mots: "B&B bellman euler arbre couvrant PVC glouton charge fixe big M sac à dos coloration transport examen RT GL" },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/recherche-operationnelle/ds/ds-2025-corrige.html", titre: "Ch. 1–2 · DS 03/11/2025, corrigé", desc: "Les 35 QCU expliquées, mode entraînement avec score." },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-gl-corrige.html", titre: "Ch. 2–3 · Examen GL3 mai 2025, corrigé", desc: "Mélange (médicament générique) et coloration de graphe (planning d'examens).", mots: "PL PLNE formulation blending" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-rt-corrige.html", titre: "Ch. 2 et 4 · Examen RT3 janvier 2025, corrigé", desc: "Dijkstra, cycle négatif avec Bellman-Ford, transport d'électricité.", mots: "PL graphes" }
     ]
   },
   {
     id: "logique", niveau: "gl3", sem: "sem1", nom: "Logique formelle",
     docs: [
-      { type: "resume", path: "pages/gl3/sem1/logique.html", titre: "Propositions et prédicats", desc: "Tables de vérité, FNC/FND, conséquence logique, quantificateurs, forme prénexe.", mots: "LP0 LP1 FNP" }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/logique.html", titre: "Ch. 1–3 · Propositions et prédicats", desc: "Tables de vérité, FNC/FND, conséquence logique, quantificateurs, forme prénexe.", mots: "LP0 LP1 FNP" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 4–7 · Systèmes formels et résolution", desc: "Systèmes formels, LP0, système formel des prédicats, processus d'inférence.", mots: "axiomes deduction unification resolution" }
     ]
   },
   {
     id: "modelisation", niveau: "gl3", sem: "sem1", nom: "Modélisation des systèmes",
     docs: [
-      { type: "resume", path: "pages/gl3/sem1/modelisation.html", titre: "Automates et réseaux de Petri", desc: "Machines à états communicantes, automates temporisés, bases des réseaux de Petri.", mots: "FSM CFSM" },
-      { type: "ds", path: "pages/gl3/sem1/modelisation/ds/ds-2025-video.html", titre: "DS 2025, corrigé vidéo", desc: "6 min sous-titrées : digicode, drones + station, réseaux de Petri." },
-      { type: "ds", path: "pages/gl3/sem1/modelisation/ds/drones-simulateur.html", titre: "DS 2025, ex. 2 · Simulateur drones", desc: "Clique les synchronisations, fais avancer le temps, vérifie C1–C6.", mots: "automates temporisés" },
-      { type: "ds", path: "pages/gl3/sem1/modelisation/ds/feux-controleur.html", titre: "DS 2023-24, ex. 2 · Feux + contrôleur", desc: "Deux feux, les signaux, le contrôleur, puis la composition.", mots: "simulateur animation" }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/modelisation.html", titre: "Ch. 1–4 · Automates et réseaux de Petri", desc: "Machines à états communicantes, automates temporisés, bases des réseaux de Petri.", mots: "FSM CFSM" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 5–8 · Petri colorés, Z, B, Markov", desc: "Réseaux de Petri colorés, méthodes Z et B, processus stochastiques. La méthode Z (Ch. 6) est à confirmer.", mots: "RdP colores specification formelle chaines" },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/ds-2025-video.html", titre: "Ch. 2–4 · DS 2025, corrigé vidéo", desc: "6 min sous-titrées : digicode, drones + station, réseaux de Petri." },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/drones-simulateur.html", titre: "Ch. 3 · DS 2025, ex. 2, simulateur drones", desc: "Clique les synchronisations, fais avancer le temps, vérifie C1–C6.", mots: "automates temporisés" },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/feux-controleur.html", titre: "Ch. 3 · DS 2023-24, ex. 2, feux + contrôleur", desc: "Deux feux, les signaux, le contrôleur, puis la composition.", mots: "simulateur animation" }
     ]
   },
   {
     id: "reseau", niveau: "gl3", sem: "sem1", nom: "Protocoles et réseaux",
     docs: [
-      { type: "resume", path: "pages/gl3/sem1/reseau.html", titre: "IPv4, IPv6, adressage, routage", desc: "En-têtes, fragmentation, sous-réseaux, NAT, CIDR, VLSM, RIP et OSPF.", mots: "ingénierie TCP/IP" },
-      { type: "resume", path: "pages/gl3/sem1/reseau/cours/ingenierie-protocoles.html", titre: "Ingénierie des protocoles", desc: "Après le DS : ARQ et calcul de U, ABP en FSM/CFSM, graphe d'accessibilité.", mots: "go-back-n selective repeat idle RQ" },
-      { type: "examen", path: "pages/gl3/sem1/reseau/examen/examen-2024-corrige.html", titre: "Examen 2024, corrigé", desc: "20 QCM, chaque option expliquée. Méthode W, mode entraînement." }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/reseau.html", titre: "Ch. 1–5 · IPv4, IPv6, adressage, routage", desc: "En-têtes, fragmentation, sous-réseaux, NAT, CIDR, VLSM, RIP et OSPF.", mots: "ingénierie TCP/IP" },
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/reseau/cours/ingenierie-protocoles.html", titre: "Ch. 6 · Ingénierie des protocoles", desc: "ARQ et calcul de U, ABP en FSM/CFSM, graphe d'accessibilité.", mots: "go-back-n selective repeat idle RQ" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/reseau/examen/examen-2024-corrige.html", titre: "Ch. 6 · Examen 2024, corrigé", desc: "20 QCM, chaque option expliquée. Méthode W, mode entraînement." }
     ]
   },
   {
     id: "conception", niveau: "gl3", sem: "sem1", nom: "Conception des logiciels",
     docs: [
-      { type: "resume", path: "pages/gl3/sem1/conception.html", titre: "SOLID et design patterns", desc: "Cinq patrons de création, sept de structure, diagrammes et exercices corrigés.", mots: "UML analyse" },
-      { type: "ds", path: "pages/gl3/sem1/conception/ds/ds-2025-corrige.html", titre: "DS 04/11/2025, corrigé", desc: "20 QCU + 10 QCM, chaque réponse justifiée." },
-      { type: "examen", path: "pages/gl3/sem1/conception/examen/qcm-examen.html", titre: "QCM blanc, 80 questions", desc: "Type examen : code, scénarios, vrai/faux. Entraînement ou chronométré." }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/conception.html", titre: "Ch. 1–4 · SOLID et design patterns", desc: "Cinq patrons de création, sept de structure, diagrammes et exercices corrigés.", mots: "UML analyse" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Patrons de comportement", desc: "Observer, Strategy, State… Annoncés dans le plan du cours, support pas encore reçu : à confirmer.", mots: "design patterns comportementaux" },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/conception/ds/ds-2025-corrige.html", titre: "Ch. 1–4 · DS 04/11/2025, corrigé", desc: "20 QCU + 10 QCM, chaque réponse justifiée." },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/conception/examen/qcm-examen.html", titre: "Ch. 1–4 · QCM blanc, 80 questions", desc: "Type examen : code, scénarios, vrai/faux. Entraînement ou chronométré." }
     ]
   },
   {
     id: "bas-niveau", niveau: "gl3", sem: "sem1", nom: "Programmation bas niveau",
     docs: [
-      { type: "resume", path: "pages/gl3/sem1/bas-niveau.html", titre: "Ch. 1–5 · L'essentiel", desc: "Interfaçage mémoire, GPIO, masquage, HAL, UART/I2C, interruptions et NVIC.", mots: "STM32 architecture matérielle" },
-      { type: "extra", path: "pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html", titre: "Carte HAL GPIO + simulateur", desc: "De GPIO_TypeDef au main, registres RCC/CRH/ODR ligne par ligne." }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/bas-niveau.html", titre: "Ch. 1–5 · L'essentiel (jusqu'à la diapo 52)", desc: "Interfaçage mémoire, GPIO, masquage, HAL, UART/I2C, interruptions et NVIC.", mots: "STM32 architecture matérielle" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 5 (suite) et 6 · Interruptions HAL, DMA", desc: "Exceptions, SysTick, EXTI et UART en interruption, DMA, conception d'applications embarquées.", mots: "NVIC callback FSM polling" },
+      { type: "extra", pour: "ds", path: "pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html", titre: "Ch. 3 · Carte HAL GPIO + simulateur", desc: "De GPIO_TypeDef au main, registres RCC/CRH/ODR ligne par ligne." }
+    ]
+  },
+  {
+    id: "dotnet", niveau: "gl3", sem: "sem1", nom: "Frameworks de développement (.NET)",
+    docs: [
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 1–9 · ASP.NET Core", desc: "MVC, EF Core, LINQ, vues Razor, Identity, Web API, patrons architecturaux. Pas de DS : tout est pour l'examen.", mots: "dotnet C# Entity Framework frameworks" }
+    ]
+  },
+  {
+    id: "unix", niveau: "gl3", sem: "sem1", nom: "Administration UNIX",
+    docs: [
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 1–7 · Administration système", desc: "Comptes, modules, niveaux d'exécution, processus, sécurité, réseau, sauvegardes. Pas de DS : tout est pour l'examen.", mots: "linux runlevel shell" }
     ]
   },
   {
     id: "sociologie", niveau: "gl3", sem: "sem1", nom: "Sociologie des organisations",
-    docs: [{ type: "resume", path: "pages/gl3/sem1/secondary-subjects.html#socio", titre: "Résumé + DS 2024-25 corrigé", desc: "Dans la page des matières secondaires." }]
+    docs: [
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/sociologie.html", titre: "Écoles de pensée · de Taylor à la théorie Z", desc: "Classique, relations humaines, néoclassique, X/Y/Z, flashcards et plans rédigés.", mots: "Ford Fayol Weber Mayo Herzberg Sloan Drucker socio" },
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/sociologie/cours/psychosocial-structures.html", titre: "Aperçu · Psychosocial et structures", desc: "Leadership, pouvoir, conflits, structures. Court, non vérifié avec le cours.", mots: "communication culture stress matricielle socio" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Résumé complet · Psychosocial et structures", desc: "Les deux chapitres après les écoles, programme à confirmer.", mots: "socio" },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/sociologie/ds/ds-2025-corrige.html", titre: "Écoles de pensée · DS 07/11/2025, corrigé", desc: "20 questions courtes et la question de réflexion.", mots: "socio" }
+    ]
   },
   {
     id: "commerce", niveau: "gl3", sem: "sem1", nom: "Commerce international",
-    docs: [{ type: "resume", path: "pages/gl3/sem1/secondary-subjects.html#commerce", titre: "Résumé + DS 2024-25 corrigé", desc: "Smith, Ricardo, HOS, Vernon, Incoterms, avec simulateurs." }]
+    docs: [
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/commerce.html", titre: "Ch. 0–1 · Définitions et théories", desc: "Smith, Ricardo, HOS, Vernon, Krugman, avec simulateurs.", mots: "avantage comparatif Leontief protectionnisme" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 2 · Accords et organismes", desc: "GATT, OMC, accords régionaux. Support pas encore reçu." },
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/commerce/cours/ch3-techniques.html", titre: "Ch. 3 · Techniques, Incoterms", desc: "Les 11 Incoterms animés : frais, risques, transport.", mots: "EXW FOB CIF DDP" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 3 (suite) · Paiement et change", desc: "Crédit documentaire, balance des paiements, change." },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/commerce/ds/ds-2025-corrige.html", titre: "Ch. 0–1 · DS 05/11/2025, corrigé", desc: "QCM, tableaux Smith / Ricardo, analyse documentaire." },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/commerce/ds/ds-2024-corrige.html", titre: "Ch. 0–1 · DS 29/10/2024, corrigé", desc: "Même format, autres chiffres." }
+    ]
   },
   {
-    id: "arabe", niveau: "gl3", sem: "sem1", nom: "Arabe",
-    docs: [{ type: "resume", path: "pages/gl3/sem1/secondary-subjects.html#arabe", titre: "Résumé + DS 2024-25 corrigé", desc: "Arabe scientifique (الحاسوب), avec flashcards." }]
+    id: "arabe", niveau: "gl3", sem: "sem1", nom: "Arabe scientifique",
+    docs: [
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/arabe.html", titre: "الحاسوب · Cours, glossaire, traduction", desc: "Le cours en deux langues, flashcards, méthodes de traduction et d'expression.", mots: "ordinateur" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Suite du cours", desc: "Programme de l'examen à confirmer." },
+      { type: "ds", pour: "ds", path: "pages/gl3/sem1/arabe/ds/ds-2025-corrige.html", titre: "الحاسوب · DS 06/11/2025, corrigé", desc: "Expression, définitions, termes et traduction." }
+    ]
+  },
+  {
+    id: "anglais", niveau: "gl3", sem: "sem1", nom: "Anglais",
+    docs: [
+      { type: "resume", pour: "examen", avenir: true, titre: "Programme à confirmer", desc: "Le cours est surtout oral, rien n'est encore publié.", mots: "english communication" }
+    ]
   },
   {
     id: "analyse", niveau: "gl2", sem: "sem2", nom: "Analyse",
@@ -70,5 +113,6 @@ window.HUB_CATALOG = [
     docs: [{ type: "resume", path: "pages/gl2/sem2/algebre.html", titre: "Algèbre linéaire et espaces euclidiens", desc: "Diagonalisation, formes bilinéaires, Gram-Schmidt, théorème spectral." }]
   }
 ];
-window.HUB_TYPES = { resume: "Résumé", ds: "DS", examen: "Examen", extra: "Extra" };
-if (typeof module !== "undefined") module.exports = { catalog: window.HUB_CATALOG, types: window.HUB_TYPES };
+window.HUB_POUR = { ds: "DS", examen: "Examen" };
+window.HUB_TYPES = { resume: "Résumé", ds: "Corrigé", examen: "Corrigé", extra: "Extra" };
+if (typeof module !== "undefined") module.exports = { catalog: window.HUB_CATALOG, types: window.HUB_TYPES, pour: window.HUB_POUR };

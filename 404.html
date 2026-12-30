@@ -19,6 +19,12 @@
     "reseau/examen-2024-corrige.html": "reseau/examen/examen-2024-corrige.html"
   }, i = location.pathname.indexOf(R);
   if (i < 0) return;
+  if (location.pathname.slice(i + R.length) === "secondary-subjects.html") {
+    var h = location.hash.slice(1), s = { socio: "sociologie", commerce: "commerce", arabe: "arabe", s: "sociologie", c: "commerce", a: "arabe" }[h.split("-")[0]];
+    var p = { "s-ds": "sociologie/ds/ds-2025-corrige", "s-exam": "sociologie/cours/psychosocial-structures", "c-tech": "commerce/cours/ch3-techniques", "c-ds25": "commerce/ds/ds-2025-corrige", "c-ds24": "commerce/ds/ds-2024-corrige", "a-ds": "arabe/ds/ds-2025-corrige" }[h];
+    location.replace(p ? location.pathname.slice(0, i + R.length) + p + ".html" : s ? location.pathname.slice(0, i + R.length) + s + ".html" + (h.indexOf("-") > 0 ? "#" + h : "") : location.pathname.slice(0, i) + "index.html#sociologie");
+    return;
+  }
   var base = location.pathname.slice(0, i + R.length), to = M[location.pathname.slice(i + R.length)];
   if (to) location.replace(base + to + location.hash);
 }());

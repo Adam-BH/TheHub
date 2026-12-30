@@ -1,9 +1,8 @@
 (function () {
   "use strict";
-  const TYPES = window.HUB_TYPES;
-  const ORDER = Object.keys(TYPES);
+  const TYPES = window.HUB_TYPES, POUR = window.HUB_POUR;
   const subjects = window.HUB_CATALOG.map((s) => Object.assign({}, s, { docs: s.docs.slice() }));
-  const state = { q: "", type: "all", niveau: "all" };
+  const state = { q: "", pour: "all", type: "all", niveau: "all" };
   const $ = (id) => document.getElementById(id);
   const plain = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const semLabel = (s) => s.niveau.toUpperCase() + " · " + s.sem.replace(/^sem/, "Semestre ");
@@ -16,17 +15,19 @@
   }
 
   function matches(s, d) {
-    if (state.type !== "all" && d.type !== state.type) return false;
+    if (state.pour !== "all" && d.pour !== state.pour) return false;
+    if (state.type !== "all" && (state.type === "corrige" ? d.type !== "ds" && d.type !== "examen" : d.type !== state.type)) return false;
     if (state.niveau !== "all" && s.niveau !== state.niveau) return false;
-    const hay = plain([s.nom, TYPES[d.type], d.titre, d.desc, d.mots, s.niveau, s.sem].join(" "));
+    const hay = plain([s.nom, TYPES[d.type], POUR[d.pour], d.avenir ? "à venir" : "", d.titre, d.desc, d.mots, s.niveau, s.sem].join(" "));
     return plain(state.q).split(/\s+/).every((w) => hay.includes(w));
   }
 
   function docLink(d) {
-    const a = el("a", "doc");
-    a.href = d.path;
-    const t = el("span", "doc-title", d.titre);
-    if (d.nouveau) t.appendChild(el("span", "doc-new", "Nouveau"));
+    const a = el(d.avenir ? "div" : "a", d.avenir ? "doc doc-avenir" : "doc");
+    if (!d.avenir) a.href = d.path;
+    const t = el("span", "doc-title", d.titre + (d.pour ? " " : ""));
+    if (d.pour) t.appendChild(el("span", "badge badge-" + d.pour, POUR[d.pour]));
+    if (d.avenir) t.appendChild(el("span", "badge badge-avenir", "À venir"));
     a.appendChild(t);
     if (d.desc) a.appendChild(el("span", "doc-desc", d.desc));
     return a;
@@ -36,15 +37,17 @@
     const groups = $("groups"), rail = $("rail");
     groups.textContent = "";
     rail.textContent = "";
-    let total = 0;
+    let total = 0, soon = 0;
     const sems = new Map();
     subjects.forEach((s) => {
       const docs = s.docs.filter((d) => matches(s, d));
       if (!docs.length) return;
-      total += docs.length;
+      const ready = docs.filter((d) => !d.avenir).length;
+      total += ready;
+      soon += docs.length - ready;
       const k = s.niveau + "/" + s.sem;
       if (!sems.has(k)) sems.set(k, []);
-      sems.get(k).push({ s, docs });
+      sems.get(k).push({ s, docs, ready });
     });
     Array.from(sems.keys()).sort().reverse().forEach((k) => {
       const list = sems.get(k), label = semLabel(list[0].s);
@@ -52,12 +55,12 @@
       sec.appendChild(el("h2", "section-title", label));
       const grid = el("div", "matiere-grid");
       rail.appendChild(el("span", "rail-sem", label));
-      list.forEach(({ s, docs }) => {
+      list.forEach(({ s, docs, ready }) => {
         const card = el("article", "matiere");
         card.id = s.id;
         card.appendChild(el("h3", "matiere-name", s.nom));
-        ORDER.forEach((type) => {
-          const items = docs.filter((d) => d.type === type);
+        [["resume"], ["ds", "examen"], ["extra"]].forEach((group) => {
+          const type = group[0], items = docs.filter((d) => group.includes(d.type));
           if (!items.length) return;
           const row = el("div", "doc-row type-" + type);
           row.appendChild(el("span", "doc-type", TYPES[type]));
@@ -69,14 +72,14 @@
         grid.appendChild(card);
         const link = el("a", "rail-link", s.nom);
         link.href = "#" + s.id;
-        link.appendChild(el("span", "", String(docs.length)));
+        link.appendChild(el("span", "", String(ready)));
         rail.appendChild(link);
       });
       sec.appendChild(grid);
       groups.appendChild(sec);
     });
-    $("empty").hidden = total > 0;
-    $("status").textContent = total + " document" + (total > 1 ? "s" : "") + " · " + rail.querySelectorAll("a").length + " matière" + (rail.querySelectorAll("a").length > 1 ? "s" : "");
+    $("empty").hidden = total + soon > 0;
+    $("status").textContent = total + " document" + (total > 1 ? "s" : "") + (soon ? " · " + soon + " à venir" : "") + " · " + rail.querySelectorAll("a").length + " matière" + (rail.querySelectorAll("a").length > 1 ? "s" : "");
   }
 
   function chips(box, items, key) {
@@ -96,7 +99,7 @@
   function resume() {
     try {
       const last = JSON.parse(localStorage.getItem("hub-last"));
-      if (!last || !subjects.some((s) => s.docs.some((d) => d.path.split("#")[0] === last.path))) return;
+      if (!last || !subjects.some((s) => s.docs.some((d) => d.path && d.path.split("#")[0] === last.path))) return;
       const a = $("resume");
       a.href = last.path + (last.hash || "");
       a.textContent = "Reprendre : " + last.titre + " →";
@@ -111,7 +114,7 @@
     try {
       const res = await fetch("https://api.github.com/repos/" + r.owner + "/" + r.repo + "/git/trees/main?recursive=1");
       if (!res.ok) return;
-      const known = new Set(subjects.flatMap((s) => s.docs.map((d) => d.path.split("#")[0])));
+      const known = new Set(subjects.flatMap((s) => s.docs.filter((d) => d.path).map((d) => d.path.split("#")[0])));
       const folders = { cours: "resume", ds: "ds", examen: "examen", extra: "extra" };
       const name = (slug) => slug.replace(/[-_]+/g, " ").replace(/^./, (c) => c.toUpperCase());
       let added = 0;
@@ -120,7 +123,7 @@
         if (!m || known.has(f.path)) return;
         let s = subjects.find((x) => x.id === m[3] && x.niveau === m[1] && x.sem === m[2]);
         if (!s) { s = { id: m[3], niveau: m[1], sem: m[2], nom: name(m[3]), docs: [] }; subjects.push(s); }
-        s.docs.push({ type: m[5] ? folders[m[4]] || "extra" : "resume", path: f.path, titre: name(m[5] || m[3]) });
+        s.docs.push({ type: m[5] ? folders[m[4]] || "extra" : "resume", pour: POUR[m[4]] ? m[4] : undefined, path: f.path, titre: name(m[5] || m[3]) });
         added++;
       });
       if (added) render();
@@ -131,7 +134,8 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !/input|select|textarea/i.test(e.target.tagName)) { e.preventDefault(); $("search").focus(); }
   });
-  chips($("types"), [["all", "Tout"]].concat(ORDER.map((t) => [t, TYPES[t]])), "type");
+  chips($("pour"), [["all", "Tout"], ["ds", "Pour le DS"], ["examen", "Pour l'examen"]], "pour");
+  chips($("types"), [["all", "Tous types"], ["resume", "Résumés"], ["corrige", "Corrigés"], ["extra", "Extras"]], "type");
   chips($("niveaux"), [["all", "GL2 + GL3"], ["gl3", "GL3"], ["gl2", "GL2"]], "niveau");
   render();
   resume();

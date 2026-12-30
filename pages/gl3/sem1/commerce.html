@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Commerce international · Ch. 0–1 · DS</title>
+<link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;--ok:#3E6B3A;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--ar:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--burgundy)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1;margin:10px 0 6px;letter-spacing:.01em}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:720px}
+.orn{text-align:center;color:var(--gold);letter-spacing:.6em;margin:16px 0 4px;font-size:12px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5;margin-top:10px}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 14px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0;padding-bottom:60px}
+.tab.active{display:block}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.subnav a{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--teal);border:1px solid var(--rule);padding:4px 9px;border-radius:999px;background:var(--card)}
+.subnav a:hover{border-color:var(--teal)}
+h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;margin:30px 0 4px}
+h2 .k{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 12px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;margin:14px 0 4px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .t{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .t{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .t{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .t{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .t{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:#FAF1D9}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a6a2c;margin-bottom:4px}
+.hl{background:var(--hl);padding:0 3px;border-radius:2px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0}
+.tw{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:14.5px;width:100%;background:var(--card)}
+th,td{border-bottom:1px solid var(--rule-soft);padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--bg-deep);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--rule-soft);border-radius:6px;padding:14px 16px}
+.card h4{margin-top:0}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg-deep);color:var(--ink-soft);margin:2px 3px 2px 0}
+.pill.b{background:#EEDAD5;color:var(--burgundy)}.pill.t{background:#D7E3E6;color:var(--teal)}.pill.g{background:#F1E4C6;color:#7a5a20}
+.ar{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.18em;line-height:1.9}
+span.ar{display:inline;font-size:1.12em}
+.bi td.ar{white-space:normal}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em}
+/* DS question blocks */
+.q{background:var(--card);border:1px solid var(--rule-soft);border-radius:6px;padding:12px 14px;margin:10px 0}
+.q .qn{font-family:var(--mono);font-size:11px;color:var(--burgundy);letter-spacing:.1em;text-transform:uppercase}
+.q .qt{font-weight:500;color:var(--ink);margin:2px 0 6px}
+.opt{display:flex;gap:8px;align-items:flex-start;margin:3px 0;color:var(--ink-soft);font-size:15px}
+.opt .c{flex:0 0 auto;font-family:var(--mono);font-size:12px;width:18px;height:18px;border:1px solid var(--rule);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;margin-top:3px;background:#fff}
+.reveal .opt.ok .c{background:var(--ok);border-color:var(--ok);color:#fff}
+.reveal .opt.ok .c::after{content:'✓'}
+.reveal .opt.ok{color:var(--ink)}
+.reveal .opt.no{text-decoration:line-through;text-decoration-color:rgba(123,45,38,.45)}
+.ans{display:none;margin-top:8px;padding:8px 10px;border-radius:4px;background:#E7EEE5;color:#2c4a29;font-size:15px}
+.reveal .ans{display:block}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:5px;cursor:pointer}
+.btn:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn.pri:hover{color:#fff;opacity:.9}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+/* Viz shells */
+.viz{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px;margin:14px 0}
+.viz .vh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.viz .vt{font-family:var(--serif);font-style:italic;font-size:22px}
+.viz svg{width:100%;height:auto;display:block}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+#ricTable input:not([type=number]){width:90px!important}
+@media(max-width:560px){#ricTable input:not([type=number]){width:72px!important}input[type=number]{width:58px}}
+.panel{background:var(--bg);border:1px solid var(--rule-soft);border-radius:6px;padding:10px 12px;font-size:14.5px}
+.panel .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--rule-soft);padding:4px 0}
+.panel .row:last-child{border-bottom:0}
+.panel .row b{font-family:var(--mono);font-size:13px;color:var(--ink)}
+input[type=number]{width:72px;font-family:var(--mono);font-size:14px;padding:4px 6px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--burgundy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--card);cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc{width:min(100%,520px);min-height:180px;perspective:900px;cursor:pointer}
+.fc-in{position:relative;width:100%;min-height:180px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule);border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--card)}
+.fc-b{transform:rotateY(180deg);background:#FAF1D9}
+.fc-f .big{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.2}
+.fc-b .big{font-size:17px;color:var(--ink)}
+.fc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+/* timeline */
+.tl{position:relative;margin:10px 0 10px 8px;padding-left:18px;border-left:2px solid var(--rule)}
+.tl .ev{position:relative;margin-bottom:10px}
+.tl .ev::before{content:'';position:absolute;left:-25px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.tl .ev b{font-family:var(--mono);font-size:12.5px;color:var(--burgundy)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.kv .card ul{margin-bottom:0}
+footer{border-top:1px solid var(--rule);padding:20px 0 40px;text-align:center}
+@media(max-width:560px){h2{font-size:28px}.tab-btn{padding:10px 10px;font-size:14.5px}body{font-size:16px}}
+@media print{.tabs,.hub-back,.toolbar,.btn{display:none}.tab{display:block!important}.ans{display:block}}
+/* renvois vers les autres pages de la matière */
+.add-docs{margin:26px 0 0}
+.add-docs h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px;color:var(--ink)}
+.add-docs h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.add-docs p.lead{font-style:italic;color:var(--ink-soft);margin:0 0 14px}
+.add-docs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.add-doc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.add-doc:hover{transform:translateY(-2px);border-color:var(--burgundy)}
+.add-doc .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.add-doc strong{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;line-height:1.15}
+.add-doc span.d{font-size:15px;color:var(--ink-soft);line-height:1.45}
+.add-doc span.o{margin-top:auto;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--burgundy)}
+h2,h3,h4{scroll-margin-top:16px}
+main{display:block;max-width:980px;margin:0 auto;padding-block:8px 48px}
+h2{font-style:italic}h2 .k{font-style:normal}
+</style>
+<script src="../../../assets/catalog.js"></script>
+<script src="../../../assets/page-nav.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-back" href="../../../index.html" aria-label="Retourner au Hub">← Hub</a>
+<header>
+  <div class="eyebrow">INSAT · GL3 · Semestre 1 · Ch. 0–1 · programme du DS</div>
+  <h1>Commerce <em>international</em></h1>
+  <p class="subtitle">Ch. 0 Définitions + Ch. 1 Théories : Smith, Ricardo, HOS, Vernon, Krugman, avec les simulateurs de calcul.</p>
+  <div class="orn">◆ ◆ ◆</div>
+  <p class="meta">Mme H. Belaid · sources : cours ch. 0 et 1, DS 2024 et 2025</p>
+</header>
+<main>
+<section class="add-docs" id="additional-docs" aria-labelledby="add-docs-title">
+  <h2 id="add-docs-title"><span class="k">Dans la même matière</span>Docs additionnelles</h2>
+  <div class="grid">
+    <a class="add-doc" href="commerce/ds/ds-2025-corrige.html"><span class="t">DS · 05/11/2025</span><strong>DS 2025, corrigé</strong><span class="d">QCM, tableaux Smith / Ricardo et analyse documentaire.</span><span class="o">Ouvrir →</span></a>
+    <a class="add-doc" href="commerce/ds/ds-2024-corrige.html"><span class="t">DS · 29/10/2024</span><strong>DS 2024, corrigé</strong><span class="d">Même format, autres chiffres : bon deuxième entraînement.</span><span class="o">Ouvrir →</span></a>
+    <a class="add-doc" href="commerce/cours/ch3-techniques.html"><span class="t">Examen · Ch. 3</span><strong>Techniques et Incoterms</strong><span class="d">Les 11 Incoterms animés : qui paie, qui prend le risque, et jusqu'où.</span><span class="o">Ouvrir →</span></a>
+  </div>
+</section>
+  <nav class="subnav" aria-label="Sommaire">
+    <a href="#format">Format du DS</a><a href="#c-intro">Ch.0 Définitions</a><a href="#c-le">Libre-échange / protection</a><a href="#c-smith">Smith</a><a href="#c-ricardo">Ricardo + simulateur</a><a href="#c-hos">HOS + Leontief</a><a href="#c-trans">Néo-factoriel · Posner · Vernon</a><a href="#c-new">Nouvelles théories</a><a href="#c-doc">Analyse documentaire</a><a href="#check">Check-list</a>
+  </nav>
+  <h2 id="format"><span class="k">Avant de commencer</span>À quoi ressemble le DS</h2>
+  <div class="card">
+      <p class="meta">Mme H. Belaid · 1h30 · documents non autorisés</p>
+      <ul>
+        <li><strong>12–14 pts</strong> : QCM « cochez la ou les bonnes réponses » dont <strong>2 tableaux d'heures</strong> (Smith puis Ricardo).</li>
+        <li><strong>6–8 pts</strong> : analyse documentaire (article de presse / OMC / OMPI).</li>
+      </ul>
+      <span class="pill b">Smith · Ricardo</span><span class="pill t">HOS · Leontief</span><span class="pill g">Vernon · Krugman</span>
+  </div>
+  <h3>Ordre de révision conseillé</h3>
+  <div class="tw"><table>
+    <tr><th>Bloc</th><th>Durée</th><th>Quoi faire</th></tr>
+    <tr><td>Calcul</td><td>1 h 15</td><td>Maîtriser la <a href="#c-ricardo">méthode Smith/Ricardo</a> avec le simulateur, refaire les tableaux des DS 2024 et 2025. C'est la moitié des points et c'est mécanique.</td></tr>
+    <tr><td>Cours</td><td>1 h</td><td>HOS, Leontief, Vernon, économies d'échelle, intra-branche, protectionnisme. Faire les QCM corrigés.</td></tr>
+  </table></div>
+  <h2 id="c-intro"><span class="k">§0 · Chapitre introductif</span>Définitions et commerce international en <em>chiffres</em></h2>
+  <p class="lead">Plan officiel (Mme Belaid) : Ch.0 Définitions · Ch.1 Théories du CI · Ch.2 Accords et organismes (GATT, OMC, accords régionaux, politique de Trump — <em>pas dans le Drive</em>) · Ch.3 Techniques du CI (Incoterms, crédit documentaire, balance des paiements, change).</p>
+  <div class="box def"><span class="t">Définition</span><p>Le <strong>commerce international</strong> = l'ensemble des échanges de <strong>biens, services (et capitaux)</strong> entre agents <strong>résidents de territoires économiques différents</strong> (au moins deux pays). Il désigne aussi l'organisation de ces échanges : modes de règlement, mesures douanières, gestion du risque de change…</p></div>
+  <div class="tl">
+    <div class="ev"><b>1840-1914</b> — essor : chemin de fer, « Free Trade » anglais, mers libres ; le commerce croît plus vite que la production.</div>
+    <div class="ev"><b>1929</b> — crise : retour du protectionnisme, la crise s'amplifie.</div>
+    <div class="ev"><b>1947 → 1949-1973</b> — GATT + essor des FMN : âge d'or du commerce.</div>
+    <div class="ev"><b>1973-1979</b> — chocs pétroliers (guerre du Kippour), saturation des marchés : rupture.</div>
+    <div class="ev"><b>1995</b> — OMC + TIC + transports → nouvelle expansion (1994-1998), délocalisations des FMN.</div>
+    <div class="ev"><b>1998 / 2001</b> — crise asiatique ; entrée de la Chine à l'OMC. Fragmentation des chaînes de valeur → commerce intra-branche ; +70 % entre 2000 et 2007.</div>
+    <div class="ev"><b>2008-2009</b> — crise financière, ralentissement. Puis maritime, e-commerce ; le commerce résiste au Covid.</div>
+    <div class="ev"><b>2024</b> — record de <strong>33 000 Md$</strong> (+3,7 %), porté par les <strong>services</strong> (+9 %) ; biens +2 % ; déficit US–Chine −355 Md$.</div>
+  </div>
+  <div class="grid2">
+    <div class="box prop"><span class="t">Indicateurs clés</span><p>Les deux indicateurs de performance d'un pays : la <strong>balance commerciale</strong> (X − M) et le <strong>degré d'ouverture</strong>.</p><p class="formula">Taux de couverture = X / M × 100</p><p>Ex. textile-habillement Tunisie : 132,1 % → 129 % (DS 2024).</p></div>
+    <div class="box rem"><span class="t">Tunisie en chiffres (cours)</span><p>Balance commerciale structurellement <strong>déficitaire</strong> : −227 MD (1975) → −25 231 MD (2022). Avantages comparatifs 2021 : fournitures électriques, vêtements de confection et de bonneterie, voyages, corps gras ; désavantages : produits pétroliers raffinés, fils et tissus, céréales, gaz.</p></div>
+  </div>
+  <p>Échanges ×7 entre 1980 et 2018 (OMC) ; croissance économique mondiale et commerce ont augmenté de 26 % chacun entre 2008 et 2019. Débat : opportunité de croissance vs perte de savoir-faire et d'emplois ; la mondialisation a réduit les inégalités <em>entre</em> nations mais les a accrues <em>à l'intérieur</em>.</p>
+
+  <h2 id="c-le"><span class="k">§1 · Le débat de fond</span>Libre-échange <em>vs</em> protectionnisme</h2>
+  <div class="grid2">
+    <div class="box def"><span class="t">Libre-échange</span><p>Supprimer les restrictions douanières pour laisser circuler librement biens et services, sans intervention des gouvernements.</p><p><strong>Effets positifs (DS 2025 Q1)</strong> : hausse du pouvoir d'achat (prix plus bas), plus grande variété des biens, meilleure allocation des ressources (spécialisation).</p></div>
+    <div class="box def"><span class="t">Protectionnisme</span><p>Mesures visant à limiter (voire empêcher) l'entrée de produits ou capitaux étrangers pour protéger les producteurs nationaux et l'emploi.</p>
+      <ul><li><strong>Tarifaire</strong> : droits de douane.</li><li><strong>Non tarifaire</strong> : quotas, normes, subventions à l'exportation, interdiction d'entrée/sortie, <strong>manipulation du taux de change</strong> (= protectionnisme <em>monétaire</em>).</li></ul>
+      <p><strong>Limites</strong> : hausse des prix / inflation, manque de concurrence et d'innovation (et représailles). Argument classique pour : protéger les <strong>industries naissantes</strong>.</p></div>
+  </div>
+  <div class="box trap"><p>« Protection des industries naissantes » est un <em>argument pour</em> le protectionnisme, pas un effet du libre-échange ni une limite. « Spécialisation inégale » est un effet négatif. Les droits de douane sont <em>tarifaires</em>.</p></div>
+
+  <h2 id="c-smith"><span class="k">§2 · Théories traditionnelles (coûts)</span>Adam Smith — avantages <em>absolus</em></h2>
+  <div class="box thm"><span class="t">Idée</span><p>Un pays a un <strong>avantage absolu</strong> dans un bien quand sa <strong>productivité</strong> (production par heure) y est plus élevée, i.e. il lui faut <strong>moins d'heures</strong> par unité. Chaque pays se spécialise dans son avantage absolu et échange le surplus (exemple : Portugal–vin / Angleterre–drap).</p>
+    <p>Hypothèses : un seul facteur (travail), coût = heures / unité, facteurs immobiles entre pays, rendements constants, dotations fixées.</p></div>
+  <div class="box trap"><p><strong>Limite de Smith</strong> : si un pays a l'avantage absolu dans <em>les deux</em> biens → selon Smith, <strong>pas de spécialisation ni d'échange</strong>. C'est exactement la case piège du QCM (« Selon A. Smith il y a intérêt à la spécialisation » = faux dans ce cas).</p></div>
+
+  <h2 id="c-ricardo"><span class="k">§3 · Ricardo (1817)</span>Avantages <em>comparatifs</em> — la méthode qui rapporte la moitié des points</h2>
+  <div class="box thm"><span class="t">Énoncé</span><p>Même si un pays est plus efficace partout, chaque pays a intérêt à se spécialiser dans la production où il est <strong>relativement le plus avantagé ou le moins désavantagé</strong>, i.e. celle dont le <strong>coût d'opportunité</strong> (coût relatif) est le plus bas. Tous gagnent au libre-échange.</p>
+  <p><strong>Coût d'opportunité</strong> d'un bien = quantité de l'autre bien à laquelle on renonce pour produire une unité supplémentaire du bien.</p></div>
+  <div class="box prop"><span class="t">Méthode en 5 temps (tableau en heures/unité)</span>
+    <ol><li><strong>Smith</strong> : comparer les heures ligne par ligne → le plus petit nombre d'heures = avantage absolu.</li>
+    <li><strong>Ratios Ricardo</strong> : pour chaque bien, heures pays A / heures pays B. Le bien au <strong>ratio le plus petit</strong> = avantage comparatif de A ; l'autre = celui de B.</li>
+    <li><strong>Coût d'opportunité</strong> du bien X dans un pays = h(X) / h(Y). Le pays au CO le plus bas se spécialise en X.</li>
+    <li><strong>Prix d'échange</strong> : le gain existe si le prix international est <em>entre</em> les deux coûts d'opportunité.</li>
+    <li><strong>Gain</strong> : en autarcie (heures partagées) vs après spécialisation — la production mondiale augmente.</li></ol></div>
+
+  <div class="viz" id="ricViz">
+    <div class="vh"><span class="vt">Simulateur Smith / Ricardo</span>
+      <select id="ricPreset" class="btn" style="text-transform:none">
+        <option value="app1">Cours · Application 1 (Angl./Portugal)</option>
+        <option value="ric">Cours · Ricardo (vin/drap)</option>
+        <option value="app2">Cours · Application 2 (Italie/France)</option>
+        <option value="ds24">DS 2024 · Q4 (France/Italie)</option>
+        <option value="ds25">DS 2025 · Q4 (France/Inde)</option>
+      </select></div>
+    <div class="vgrid">
+      <div>
+        <div class="tw"><table id="ricTable">
+          <tr><th>heures / unité</th><th><input id="cA" value="France" style="width:100px;font-family:var(--mono);border:1px solid var(--rule);border-radius:4px;padding:3px"></th><th><input id="cB" value="Inde" style="width:100px;font-family:var(--mono);border:1px solid var(--rule);border-radius:4px;padding:3px"></th></tr>
+          <tr><td><input id="g1" value="Machine" style="width:120px;font-family:var(--mono);border:1px solid var(--rule);border-radius:4px;padding:3px"></td><td><input type="number" id="a1" value="32"></td><td><input type="number" id="b1" value="57"></td></tr>
+          <tr><td><input id="g2" value="Ordinateur" style="width:120px;font-family:var(--mono);border:1px solid var(--rule);border-radius:4px;padding:3px"></td><td><input type="number" id="a2" value="40"></td><td><input type="number" id="b2" value="45"></td></tr>
+        </table></div>
+        <svg id="ricSvg" viewBox="0 0 520 190" role="img" aria-label="Comparaison des heures"></svg>
+        <p class="meta">Barres = heures nécessaires (plus court = plus productif). Couronne ♛ = avantage absolu · ★ = avantage comparatif.</p>
+      </div>
+      <div class="panel" id="ricOut"></div>
+    </div>
+  </div>
+  <div class="box tip"><p>Le QCM écrit les ratios <em>tels quels</em> (ex. DS 2024 : « 0,57 &lt; 0,72 ») : calcule toujours <strong>heures du pays fort / heures du pays faible</strong> pour chaque bien — le simulateur affiche exactement ces nombres.</p></div>
+  <div class="box rem"><span class="t">Tableau à 3 pays (DS 2024 Q3, DS 2025 Q3)</span><p>On reste chez <strong>Smith</strong> : pour chaque ligne, le pays au plus petit nombre d'heures a l'avantage absolu. Le pays étudié se spécialise dans sa ligne gagnante et échange avec le pays qui a l'avantage absolu dans <em>l'autre</em> bien (DS 2025 : Allemagne 30h machine ↔ Vietnam 20h drap).</p></div>
+
+  <h2 id="c-hos"><span class="k">§4 · Modèle HOS</span>Heckscher-Ohlin-Samuelson : les <em>dotations factorielles</em></h2>
+  <div class="box thm"><span class="t">Idée</span><p>Deux facteurs substituables, <strong>capital K</strong> et <strong>travail L</strong>, mobiles dans le pays mais immobiles entre pays ; concurrence parfaite ; rendements d'échelle constants. Un pays a un avantage comparatif dans les biens qui utilisent <strong>intensivement le facteur qu'il possède en abondance</strong> (car ce facteur y est relativement bon marché) → il les exporte.</p>
+  <ul><li>Abondance en capital ⇔ <span class="formula">K/L élevé</span> ⇔ capital bon marché : <span class="formula">r/w faible</span> (w/r élevé).</li>
+  <li>Le bien intensif en travail est relativement <strong>cher</strong> dans le pays riche en capital.</li>
+  <li><strong>Stolper-Samuelson (1941)</strong> : la hausse du prix d'un bien augmente la rémunération réelle du facteur utilisé intensivement.</li>
+  <li><strong>Égalisation</strong> internationale des rémunérations relatives des facteurs à terme (salaires ↑ au Sud, ↓ au Nord).</li></ul></div>
+  <div class="viz" id="hosViz">
+    <div class="vh"><span class="vt">Calculateur HOS — teste les 4 cases du QCM</span>
+      <select id="hosPreset" class="btn" style="text-transform:none"><option value="ds25">DS 2025 · Allemagne / Chine</option><option value="ds24">DS 2024 · Allemagne / Inde</option><option value="app3">Cours · France / Japon</option></select></div>
+    <div class="vgrid">
+      <div>
+        <div class="tw"><table>
+          <tr><th>Pays</th><th>K</th><th>L</th></tr>
+          <tr><td id="hA">A</td><td><input type="number" id="kA"></td><td><input type="number" id="lA"></td></tr>
+          <tr><td id="hB">B</td><td><input type="number" id="kB"></td><td><input type="number" id="lB"></td></tr>
+        </table></div>
+        <p class="meta" id="hosGoods"></p>
+        <svg id="hosSvg" viewBox="0 0 520 150"></svg>
+      </div>
+      <div class="panel" id="hosOut"></div>
+    </div>
+  </div>
+  <div class="box def"><span class="t">Paradoxe de Leontief (1954)</span><p>Les États-Unis, abondants en capital, devraient exporter des biens intensifs en capital… or leurs <strong>exportations sont moins intensives en capital que leurs importations</strong>. Explication : les X américaines sont intensives en <strong>travail qualifié / capital humain</strong> et en savoir technologique.</p></div>
+
+  <h2 id="c-trans"><span class="k">§5 · Approches transitoires</span>Néo-factorielle, écart technologique, cycle de vie</h2>
+  <div class="grid3">
+    <div class="box prop"><span class="t">Approche néo-factorielle</span><p>On distingue travail qualifié / non qualifié et capital physique / humain : un pays abondant en capital exporte des biens intensifs en <strong>travail qualifié</strong>, l'autre des biens intensifs en travail non qualifié.</p></div>
+    <div class="box prop"><span class="t">Écart technologique — Posner (1961)</span><p>L'avance technologique confère un avantage comparatif : le pays en avance exporte les biens à nouvelles technologies (rente de monopole technologique, R&amp;D), les autres des produits banalisés, jusqu'à l'imitation.</p></div>
+    <div class="box prop"><span class="t">Cycle de vie — Vernon</span><p>Au <strong>cycle de vie du produit correspond un cycle du commerce international</strong> : début de cycle → exporté par les pays en avance technologique ; fin de cycle → par les pays abondants en travail peu qualifié.</p></div>
+  </div>
+  <div class="viz">
+    <div class="vh"><span class="vt">Cycle de vie de Vernon — fais glisser le temps</span><span class="meta" id="vernPhase">—</span></div>
+    <input type="range" id="vernT" min="0" max="100" value="10" aria-label="Temps">
+    <svg id="vernSvg" viewBox="0 0 560 220"></svg>
+    <div class="panel" id="vernOut"></div>
+  </div>
+
+  <h2 id="c-new"><span class="k">§6 · Nouvelles théories (fin 1970s)</span>Concurrence imparfaite, rendements croissants, <em>différenciation</em></h2>
+  <div class="box thm"><span class="t">Critique des théories traditionnelles</span><ul><li>Elles supposent concurrence parfaite et <strong>rendements constants</strong> ; les nouvelles utilisent concurrence <strong>imparfaite</strong>, <strong>rendements croissants</strong> et <strong>différenciation</strong>.</li><li>Le commerce se développe surtout entre pays de <strong>niveau de développement comparable</strong> (Allemagne = 1er partenaire de la France) → commerce <strong>intra-branche</strong>.</li><li><strong>Krugman</strong> (Nobel 2008) : économies d'échelle.</li><li>Elles ignorent les FMN alors que le commerce intra-firme = plus d'1/3 du commerce mondial.</li></ul></div>
+  <div class="grid2">
+    <div class="box def"><span class="t">Économies d'échelle internes</span><p>Dues à l'<strong>augmentation de la taille de l'entreprise</strong> seule : organisation interne, <strong>coûts fixes</strong> répartis. Mènent à l'oligopole / monopole mondial ; le consommateur gagne (prix ↓, quantités ↑).</p></div>
+    <div class="box def"><span class="t">Économies d'échelle externes</span><p>Dues à la <strong>taille du secteur ou du pays</strong> : infrastructures, services, <strong>main-d'œuvre spécialisée</strong>, retombées de connaissances (ex. textile au Sahel tunisien). Spécialisations stables → argument pour protéger les industries naissantes.</p></div>
+  </div>
+  <div class="box prop"><span class="t">Commerce intra-branche : 3 formes</span>
+    <ol><li><strong>Horizontal</strong> : produits similaires, variétés différentes, même gamme (Peugeot 308 ↔ VW Golf ≈ 30 000 €) → goûts des consommateurs.</li>
+    <li><strong>Différenciation verticale</strong> : qualité et prix différents (iPhone vs Xiaomi, luxe vs bas de gamme).</li>
+    <li>Produits similaires à <strong>différents stades de la production</strong> (spécialisation verticale).</li></ol>
+    <p>Effets de l'ouverture : plus de variétés, rationalisation (certaines firmes disparaissent), économies d'échelle mieux exploitées, utilité ↑. Structure de marché : <strong>concurrence monopolistique</strong>.</p></div>
+  <div class="box def"><span class="t">Fragmentation de la chaîne de valeur mondiale</span>
+    <ul><li><strong>IDE</strong> (créer ou acquérir une <strong>filiale</strong>) : <em>vertical</em> = un segment de la chaîne à l'étranger ; <em>horizontal</em> = on duplique la production de la maison-mère → l'entreprise devient FMN.</li>
+    <li><strong>Externalisation internationale</strong> : licences ou sous-traitance (<em>outsourcing</em>) — ex. MASCOT (Danemark) sous-traite au Vietnam et au Laos.</li></ul>
+    <p>La valeur est inégalement répartie : amont (R&amp;D, design) et aval (marketing, vente) &gt; fabrication/assemblage (« courbe du sourire ») → enjeu de <strong>montée en gamme fonctionnelle</strong> pour les émergents. DIPP = division internationale du processus productif.</p></div>
+
+  <h2 id="c-doc"><span class="k">§7 · 6 à 8 points</span>Réussir l'analyse documentaire</h2>
+  <div class="box prop"><span class="t">Méthode (≈ 25 min)</span><ol>
+    <li><strong>Souligner les chiffres</strong> : niveau, variation en %, période, pays/secteur.</li>
+    <li><strong>Constater</strong> (1 paragraphe) : tendance générale + 3-4 chiffres précis repris du texte (jamais inventés).</li>
+    <li><strong>Expliquer</strong> avec le vocabulaire du cours : demande extérieure, concurrence asiatique (coûts / dotations factorielles → HOS), chaînes de valeur mondiales et relocalisations, tensions géopolitiques et protectionnisme, inflation des coûts, taux de change, différenciation / montée en gamme.</li>
+    <li><strong>Évaluer / conclure</strong> : conséquences (emploi, balance commerciale, taux de couverture) + pistes (diversification des marchés, compétitivité hors-prix, partenariats, montée en gamme fonctionnelle).</li></ol></div>
+  <div class="box tip"><p>Formule gagnante : <em>constat chiffré → mécanisme théorique nommé (Ricardo, HOS, Vernon, Krugman, chaîne de valeur) → conséquence</em>. Citer « le taux de couverture » quand le texte donne X/M en %.</p></div>
+  <h2 id="check"><span class="k">Avant d'entrer en salle</span>La check-list finale</h2>
+  <p class="lead">Si tu peux cocher chaque ligne sans regarder, tu es prêt. Tes cases restent cochées dans ce navigateur.</p>
+  <div class="kv" id="checklist"></div>
+  <h3>Ponts entre les matières</h3>
+  <div class="grid2">
+    <div class="card"><h4>Sloan ↔ FMN</h4><p>La structure <strong>divisionnelle décentralisée</strong> (socio) est celle des firmes multinationales qui fragmentent leur chaîne de valeur par <strong>IDE</strong> (commerce). Bon exemple pour la rédaction sur la décentralisation.</p></div>
+    <div class="card"><h4>Toyotisme ↔ chaînes de valeur</h4><p><strong>Kanban / juste-à-temps</strong> + chaînes mondiales = vulnérabilité aux chocs (Covid, tensions géopolitiques) : remarque du prof de socio <em>et</em> analyse documentaire OMPI 2023.</p></div>
+    <div class="card"><h4>Taylor ↔ Ricardo</h4><p>Les deux reposent sur la <strong>division du travail et la spécialisation</strong> : dans l'atelier (OST) ou entre nations (avantages comparatifs).</p></div>
+  </div>
+
+</main>
+<footer>
+  <div class="orn">◆ ◆ ◆</div>
+  <p class="meta">Corrigés non officiels, établis à partir du cours. Les points signalés ⚠ sont à vérifier.</p>
+</footer>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('ss_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ss_'+k,JSON.stringify(v))}catch(e){}}};
+/* ---------- RICARDO SIMULATOR ---------- */
+const presets={
+ app1:{A:'Angleterre',B:'Portugal',g1:'Vin (hl)',g2:'Drap (coupon)',a1:120,b1:80,a2:90,b2:100},
+ ric:{A:'Angleterre',B:'Portugal',g1:'Vin (hl)',g2:'Drap',a1:120,b1:80,a2:100,b2:90},
+ app2:{A:'France',B:'Italie',g1:'Tomates (t)',g2:'Blé (t)',a1:14,b1:15,a2:12,b2:20},
+ ds24:{A:'France',B:'Italie',g1:'Ordinateur',g2:'Tomates (t)',a1:40,b1:70,a2:18,b2:25},
+ ds25:{A:'France',B:'Inde',g1:'Machine à laver',g2:'Ordinateur',a1:32,b1:57,a2:40,b2:45}};
+const rf=(x,d=2)=>(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('fr-FR');
+function loadPreset(k){const p=presets[k];$('#cA').value=p.A;$('#cB').value=p.B;$('#g1').value=p.g1;$('#g2').value=p.g2;['a1','b1','a2','b2'].forEach(i=>$('#'+i).value=p[i]);ric()}
+function ric(){
+  const A=$('#cA').value||'A',B=$('#cB').value||'B',G1=$('#g1').value||'Bien 1',G2=$('#g2').value||'Bien 2';
+  const a1=+$('#a1').value,b1=+$('#b1').value,a2=+$('#a2').value,b2=+$('#b2').value;
+  if(!(a1>0&&b1>0&&a2>0&&b2>0)){$('#ricOut').innerHTML='<p>Entre des heures &gt; 0.</p>';return}
+  const aa1=a1<b1?A:(b1<a1?B:'égalité'),aa2=a2<b2?A:(b2<a2?B:'égalité');
+  const r1=a1/b1,r2=a2/b2;
+  let compA=r1<r2?G1:(r2<r1?G2:null),compB=compA===G1?G2:(compA===G2?G1:null);
+  const coA1=a1/a2,coB1=b1/b2,coA2=a2/a1,coB2=b2/b1;
+  const smithBoth=(aa1===aa2&&aa1!=='égalité');
+  const Q1aut=500/a1+500/b1,Q2aut=500/a2+500/b2;
+  let Q1s,Q2s; if(compA===G1){Q1s=1000/a1;Q2s=1000/b2}else if(compA===G2){Q1s=1000/b1;Q2s=1000/a2}else{Q1s=Q1aut;Q2s=Q2aut}
+  const lo=Math.min(coA1,coB1),hi=Math.max(coA1,coB1);
+  $('#ricOut').innerHTML=`
+   <div class="row"><span>Avantage absolu — ${esc(G1)}</span><b>${esc(aa1)}</b></div>
+   <div class="row"><span>Avantage absolu — ${esc(G2)}</span><b>${esc(aa2)}</b></div>
+   <div class="row"><span>Verdict de <strong>Smith</strong></span><b>${smithBoth?'pas d\'échange (2 AA à '+esc(aa1)+')':(aa1!==aa2&&aa1!=='égalité'&&aa2!=='égalité'?'spécialisation + échange':'—')}</b></div>
+   <div class="row"><span>Ratio ${esc(A)}/${esc(B)} — ${esc(G1)}</span><b>${rf(r1)}</b></div>
+   <div class="row"><span>Ratio ${esc(A)}/${esc(B)} — ${esc(G2)}</span><b>${rf(r2)}</b></div>
+   <div class="row"><span>Coût d'opportunité de 1 ${esc(G1)} (en ${esc(G2)})</span><b>${esc(A)} ${rf(coA1)} · ${esc(B)} ${rf(coB1)}</b></div>
+   <div class="row"><span>Coût d'opportunité de 1 ${esc(G2)} (en ${esc(G1)})</span><b>${esc(A)} ${rf(coA2)} · ${esc(B)} ${rf(coB2)}</b></div>
+   <div class="row"><span>Verdict de <strong>Ricardo</strong></span><b>${compA?esc(A)+' → '+esc(compA)+' · '+esc(B)+' → '+esc(compB):'aucun gain (ratios égaux)'}</b></div>
+   <div class="row"><span>Échange gagnant si 1 ${esc(G1)} vaut entre</span><b>${rf(lo)} et ${rf(hi)} ${esc(G2)}</b></div>
+   <div class="row"><span>Autarcie (500h + 500h par pays)</span><b>${rf(Q1aut)} ${esc(G1)} · ${rf(Q2aut)} ${esc(G2)}</b></div>
+   <div class="row"><span>Spécialisation totale (1000h)</span><b>${rf(Q1s)} ${esc(G1)} · ${rf(Q2s)} ${esc(G2)}</b></div>
+   <p class="meta" style="margin-top:6px">${compA?(Q1s>=Q1aut&&Q2s>=Q2aut?'Les deux productions augmentent : gain mondial net.':'La spécialisation totale augmente un bien et réduit l\'autre : le gain se lit en termes de coûts d\'opportunité (spécialisation partielle possible).'):''} Phrase type : « ${compA?esc(A)+' est relativement le plus avantagé (ratio le plus faible) dans '+esc(compA)+', '+esc(B)+' est le moins désavantagé dans '+esc(compB):'—'} ».</p>`;
+  // svg bars
+  const mx=Math.max(a1,b1,a2,b2),W=330,x0=150;
+  const bar=(y,v,col,lab,crown,star)=>`<rect x="${x0}" y="${y}" width="${Math.max(2,v/mx*W)}" height="18" rx="2" fill="${col}"/><text x="${x0+v/mx*W+6}" y="${y+13}" font-family="JetBrains Mono" font-size="11" fill="#1F1A14">${v}h ${crown?'♛':''}${star?' ★':''}</text><text x="${x0-6}" y="${y+13}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#4A3F32">${esc(lab)}</text>`;
+  $('#ricSvg').innerHTML=`<text x="10" y="18" font-family="Instrument Serif" font-style="italic" font-size="17" fill="#7B2D26">${esc(G1)}</text>${bar(26,a1,'#7B2D26',A,aa1===A,compA===G1)}${bar(50,b1,'#2C5664',B,aa1===B,compB===G1)}<text x="10" y="104" font-family="Instrument Serif" font-style="italic" font-size="17" fill="#7B2D26">${esc(G2)}</text>${bar(112,a2,'#7B2D26',A,aa2===A,compA===G2)}${bar(136,b2,'#2C5664',B,aa2===B,compB===G2)}<line x1="${x0}" y1="20" x2="${x0}" y2="160" stroke="#C9BFAC"/>`;
+}
+$('#ricPreset').addEventListener('change',e=>loadPreset(e.target.value));
+['a1','b1','a2','b2','cA','cB','g1','g2'].forEach(i=>$('#'+i).addEventListener('input',ric));
+$('#ricPreset').value='ds25';loadPreset('ds25');
+
+/* ---------- HOS ---------- */
+const hosP={ds25:{A:'Allemagne',B:'Chine',kA:600,lA:150,kB:150,lB:800,gL:'tissu',gK:'voitures'},ds24:{A:'Allemagne',B:'Inde',kA:600,lA:200,kB:100,lB:400,gL:'riz',gK:'voitures'},app3:{A:'France',B:'Japon',kA:150,lA:200,kB:300,lB:100,gL:'chaussures',gK:'ordinateurs'}};
+let hosCur=hosP.ds25;
+function hosLoad(k){hosCur=hosP[k];$('#hA').textContent=hosCur.A;$('#hB').textContent=hosCur.B;['kA','lA','kB','lB'].forEach(i=>$('#'+i).value=hosCur[i]);$('#hosGoods').textContent=`Bien intensif en travail : ${hosCur.gL} · bien intensif en capital : ${hosCur.gK}`;hos()}
+function hos(){
+  const kA=+$('#kA').value,lA=+$('#lA').value,kB=+$('#kB').value,lB=+$('#lB').value;if(!(kA>0&&lA>0&&kB>0&&lB>0))return;
+  const A=hosCur.A,B=hosCur.B,rA=kA/lA,rB=kB/lB,Acap=rA>rB;const capC=Acap?A:B,labC=Acap?B:A;
+  const v=(t,ok)=>`<div class="row"><span>${t}</span><b style="color:${ok?'#3E6B3A':'#7B2D26'}">${ok?'VRAI':'FAUX'}</b></div>`;
+  $('#hosOut').innerHTML=`<div class="row"><span>K/L ${esc(A)}</span><b>${rf(rA)}</b></div><div class="row"><span>K/L ${esc(B)}</span><b>${rf(rB)}</b></div>
+  <div class="row"><span>Abondant en capital</span><b>${esc(capC)}</b></div><div class="row"><span>${esc(capC)} exporte</span><b>${esc(hosCur.gK)}</b></div><div class="row"><span>${esc(labC)} exporte</span><b>${esc(hosCur.gL)}</b></div>
+  <p class="meta" style="margin:8px 0 2px">Cases typiques du QCM :</p>
+  ${v(`r<sub>${A[0]}</sub>/w<sub>${A[0]}</sub> &lt; r<sub>${B[0]}</sub>/w<sub>${B[0]}</sub>`,Acap)}
+  ${v(`w<sub>${A[0]}</sub>/r<sub>${A[0]}</sub> &gt; w<sub>${B[0]}</sub>/r<sub>${B[0]}</sub>`,Acap)}
+  ${v(`K<sub>${A[0]}</sub>/L<sub>${A[0]}</sub> &lt; K<sub>${B[0]}</sub>/L<sub>${B[0]}</sub>`,!Acap)}
+  ${v(`L<sub>${A[0]}</sub>/K<sub>${A[0]}</sub> &lt; L<sub>${B[0]}</sub>/K<sub>${B[0]}</sub>`,Acap)}
+  ${v(`P(${hosCur.gL})/P(${hosCur.gK}) plus élevé en ${A}`,Acap)}`;
+  const tot=(k,l)=>k+l,W=360;
+  const bar=(y,k,l,lab)=>{const s=k+l,wk=k/s*W;return `<text x="8" y="${y+15}" font-family="JetBrains Mono" font-size="11">${esc(lab)}</text><rect x="110" y="${y}" width="${wk}" height="22" fill="#7B2D26"/><rect x="${110+wk}" y="${y}" width="${W-wk}" height="22" fill="#B8924A"/><text x="${114}" y="${y+15}" font-family="JetBrains Mono" font-size="10.5" fill="#fff">K ${Math.round(k/s*100)}%</text><text x="${110+W-4}" y="${y+15}" text-anchor="end" font-family="JetBrains Mono" font-size="10.5" fill="#1F1A14">L ${Math.round(l/s*100)}%</text>`};
+  $('#hosSvg').innerHTML=bar(20,kA,lA,A)+bar(60,kB,lB,B)+`<text x="110" y="110" font-family="Newsreader" font-style="italic" font-size="13" fill="#4A3F32">Part du capital (bordeaux) dans la dotation : plus elle est grande, plus le capital est bon marché.</text>`;
+}
+$('#hosPreset').addEventListener('change',e=>hosLoad(e.target.value));['kA','lA','kB','lB'].forEach(i=>$('#'+i).addEventListener('input',hos));hosLoad('ds25');
+
+/* ---------- VERNON ---------- */
+function vernon(){
+  const t=+$('#vernT').value,W=520,H=140,x0=30,y0=185;
+  const px=u=>x0+u/100*W, py=v=>y0-v*H;
+  const cons=u=>Math.min(1,Math.max(0,u<15?u/60:(u<70?0.25+(u-15)/55*0.6:0.85-(u-70)/30*0.15)));
+  const prod=u=>u<12?u/50:(u<55?0.24+(u-12)/43*0.76:Math.max(0.05,1-(u-55)/45*1.05));
+  const filiale=u=>u<50?0:Math.min(1,(u-50)/50*1.1);
+  const path=f=>{let d='';for(let u=0;u<=100;u+=2)d+=(u?'L':'M')+px(u).toFixed(1)+','+py(Math.max(0,Math.min(1,f(u)))).toFixed(1);return d};
+  const phases=[['Introduction',0,25],['Croissance',25,50],['Maturité',50,75],['Déclin',75,100]];
+  let bg=phases.map((p,i)=>`<rect x="${px(p[1])}" y="${y0-H-8}" width="${px(p[2])-px(p[1])}" height="${H+8}" fill="${i%2?'#ECE5D5':'#F4EFE4'}"/><text x="${(px(p[1])+px(p[2]))/2}" y="${y0+16}" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#8A7D6B">${p[0]}</text>`).join('');
+  $('#vernSvg').innerHTML=bg+`<path d="${path(prod)}" fill="none" stroke="#7B2D26" stroke-width="2.5"/><path d="${path(cons)}" fill="none" stroke="#2C5664" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${path(filiale)}" fill="none" stroke="#B8924A" stroke-width="2.5"/>
+  <line x1="${px(t)}" x2="${px(t)}" y1="${y0-H-8}" y2="${y0}" stroke="#1F1A14" stroke-width="1"/><circle cx="${px(t)}" cy="${py(Math.max(0,prod(t)))}" r="5" fill="#7B2D26"/>
+  <g font-family="JetBrains Mono" font-size="10.5"><rect x="${x0+6}" y="14" width="10" height="3" fill="#7B2D26"/><text x="${x0+20}" y="18">production pays innovateur (USA)</text><rect x="${x0+250}" y="14" width="10" height="3" fill="#2C5664"/><text x="${x0+264}" y="18">consommation USA</text><rect x="${x0+390}" y="14" width="10" height="3" fill="#B8924A"/><text x="${x0+404}" y="18">filiales à l'étranger</text></g>`;
+  const ph=t<25?0:t<50?1:t<75?2:3;
+  const txt=['Le produit est fabriqué et vendu <strong>uniquement aux États-Unis</strong> (pays en avance technologique).','Fin de la nouveauté : <strong>premières exportations</strong>, peu importantes, vers les consommateurs étrangers les plus aisés.','Des <strong>concurrents</strong> européens vendent des produits très proches → les firmes US installent des <strong>filiales de production en Europe</strong> ; les flux d\'exportation depuis les USA diminuent.','La production US baisse ; les <strong>importations</strong> depuis les filiales européennes (puis pays à travail peu qualifié) ne cessent de croître : le produit en fin de cycle est exporté par les pays abondants en travail peu qualifié.'];
+  const pr=prod(t)-cons(t);
+  $('#vernPhase').textContent=phases[ph][0];
+  $('#vernOut').innerHTML=`<p style="margin:0">${txt[ph]}</p><div class="row"><span>Solde commercial USA sur ce produit</span><b>${pr>0.02?'exportateur':(pr<-0.02?'importateur':'≈ équilibre')}</b></div>`;
+}
+$('#vernT').addEventListener('input',vernon);vernon();
+/* ---------- CHECK-LIST ---------- */
+const checks={'Commerce international':['Définition du CI + 2 indicateurs (balance commerciale, ouverture) + taux de couverture','Libre-échange : effets + ; protectionnisme : tarifaire / non tarifaire / monétaire, limites','Smith : avantage absolu + limite (2 AA → pas d\'échange)','Ricardo : ratios, coût d\'opportunité, spécialisation, gain — sans calculatrice','HOS : K/L, r/w, w/r, prix relatifs ; Stolper-Samuelson ; égalisation','Leontief : paradoxe + capital humain ; néo-factoriel ; Posner ; Vernon (4 phases)','Économies d\'échelle internes vs externes ; Krugman','Intra-branche : 3 formes ; horizontal vs vertical (308/Golf vs iPhone/Xiaomi)','Chaîne de valeur : IDE vertical / horizontal, externalisation (MASCOT)','Méthode analyse documentaire : constat chiffré → théorie → conséquence']};
+const done=store.get('checks',{});
+$('#checklist').innerHTML=Object.entries(checks).map(([k,arr])=>`<div class="card"><h4>${k}</h4>${arr.map((t,i)=>{const id=k+'|'+i;return `<label class="opt" style="cursor:pointer"><input type="checkbox" data-id="${esc(id)}" ${done[id]?'checked':''} style="margin-top:5px;accent-color:#7B2D26"> <span>${t}</span></label>`}).join('')}</div>`).join('');
+$('#checklist').addEventListener('change',e=>{const c=e.target;if(c.dataset.id){done[c.dataset.id]=c.checked;store.set('checks',done)}});
+})();
+</script>
+</body>
+</html>

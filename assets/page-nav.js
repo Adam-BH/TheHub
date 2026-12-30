@@ -3,8 +3,8 @@
   "use strict";
   var me = document.currentScript, root = new URL("../", me.src);
   function build() {
-    var path = decodeURIComponent(location.pathname), all = window.HUB_CATALOG || [], T = window.HUB_TYPES || {};
-    var file = function (d) { return d.path.split("#")[0]; };
+    var path = decodeURIComponent(location.pathname), all = window.HUB_CATALOG || [], T = window.HUB_TYPES || {}, P = window.HUB_POUR || {};
+    var file = function (d) { return (d.path || "\n").split("#")[0]; };
     var here = all.filter(function (s) { return s.docs.some(function (d) { return path.endsWith("/" + file(d)); }); });
     if (!here.length) return;
     var css = document.createElement("style");
@@ -16,6 +16,8 @@
       ".hubbar .home{position:sticky;left:0;z-index:1;border-color:#c8bfa8;background:#fbf8f0}.hubbar b{padding:0 6px;color:#7b2d26}" +
       ".hubbar a[aria-current]{background:#7b2d26;color:#fff}" +
       ".hubbar i{font-style:normal;color:#756956;margin-right:6px}.hubbar a[aria-current] i{color:#f7e8b8}" +
+      ".hubbar u{flex:none;text-decoration:none;margin-left:8px;padding:1px 7px;border-radius:9px;border:1px solid currentColor;font-size:10.5px;color:#2c5664;background:#fbf8f0}.hubbar u.examen{color:#7b2d26}" +
+      ".hubbar span{flex:none;white-space:nowrap;padding:4px 10px;border:1px dashed #c8bfa8;border-radius:6px;color:#756956}" +
       "@media print{.hubbar{display:none}}";
     document.head.appendChild(css);
     var bar = document.createElement("nav");
@@ -38,7 +40,10 @@
     var links = [];
     here.forEach(function (s) {
       s.docs.forEach(function (d) {
-        var a = add(multi ? s.nom : d.titre, d.path, "", multi ? "" : T[d.type]);
+        var a = d.avenir ? document.createElement("span") : add(multi ? s.nom : d.titre, d.path, "", multi ? "" : T[d.type]);
+        if (d.avenir) { a.textContent = "À venir : " + d.titre; bar.appendChild(a); }
+        if (d.pour) { var u = document.createElement("u"); u.className = d.pour; u.textContent = P[d.pour]; a.appendChild(u); }
+        if (d.avenir) return;
         links.push([a, d]);
       });
     });

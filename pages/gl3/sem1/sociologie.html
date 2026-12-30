@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sociologie des organisations · écoles de pensée · DS</title>
+<link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;--ok:#3E6B3A;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--ar:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--burgundy)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1;margin:10px 0 6px;letter-spacing:.01em}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:720px}
+.orn{text-align:center;color:var(--gold);letter-spacing:.6em;margin:16px 0 4px;font-size:12px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5;margin-top:10px}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 14px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0;padding-bottom:60px}
+.tab.active{display:block}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.subnav a{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--teal);border:1px solid var(--rule);padding:4px 9px;border-radius:999px;background:var(--card)}
+.subnav a:hover{border-color:var(--teal)}
+h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;margin:30px 0 4px}
+h2 .k{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 12px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;margin:14px 0 4px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .t{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .t{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .t{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .t{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .t{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:#FAF1D9}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a6a2c;margin-bottom:4px}
+.hl{background:var(--hl);padding:0 3px;border-radius:2px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0}
+.tw{overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:14.5px;width:100%;background:var(--card)}
+th,td{border-bottom:1px solid var(--rule-soft);padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--bg-deep);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--rule-soft);border-radius:6px;padding:14px 16px}
+.card h4{margin-top:0}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg-deep);color:var(--ink-soft);margin:2px 3px 2px 0}
+.pill.b{background:#EEDAD5;color:var(--burgundy)}.pill.t{background:#D7E3E6;color:var(--teal)}.pill.g{background:#F1E4C6;color:#7a5a20}
+.ar{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.18em;line-height:1.9}
+span.ar{display:inline;font-size:1.12em}
+.bi td.ar{white-space:normal}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em}
+/* DS question blocks */
+.q{background:var(--card);border:1px solid var(--rule-soft);border-radius:6px;padding:12px 14px;margin:10px 0}
+.q .qn{font-family:var(--mono);font-size:11px;color:var(--burgundy);letter-spacing:.1em;text-transform:uppercase}
+.q .qt{font-weight:500;color:var(--ink);margin:2px 0 6px}
+.opt{display:flex;gap:8px;align-items:flex-start;margin:3px 0;color:var(--ink-soft);font-size:15px}
+.opt .c{flex:0 0 auto;font-family:var(--mono);font-size:12px;width:18px;height:18px;border:1px solid var(--rule);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;margin-top:3px;background:#fff}
+.reveal .opt.ok .c{background:var(--ok);border-color:var(--ok);color:#fff}
+.reveal .opt.ok .c::after{content:'✓'}
+.reveal .opt.ok{color:var(--ink)}
+.reveal .opt.no{text-decoration:line-through;text-decoration-color:rgba(123,45,38,.45)}
+.ans{display:none;margin-top:8px;padding:8px 10px;border-radius:4px;background:#E7EEE5;color:#2c4a29;font-size:15px}
+.reveal .ans{display:block}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:5px;cursor:pointer}
+.btn:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn.pri:hover{color:#fff;opacity:.9}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+/* Viz shells */
+.viz{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px;margin:14px 0}
+.viz .vh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.viz .vt{font-family:var(--serif);font-style:italic;font-size:22px}
+.viz svg{width:100%;height:auto;display:block}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+#ricTable input:not([type=number]){width:90px!important}
+@media(max-width:560px){#ricTable input:not([type=number]){width:72px!important}input[type=number]{width:58px}}
+.panel{background:var(--bg);border:1px solid var(--rule-soft);border-radius:6px;padding:10px 12px;font-size:14.5px}
+.panel .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--rule-soft);padding:4px 0}
+.panel .row:last-child{border-bottom:0}
+.panel .row b{font-family:var(--mono);font-size:13px;color:var(--ink)}
+input[type=number]{width:72px;font-family:var(--mono);font-size:14px;padding:4px 6px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--burgundy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--card);cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc{width:min(100%,520px);min-height:180px;perspective:900px;cursor:pointer}
+.fc-in{position:relative;width:100%;min-height:180px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule);border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--card)}
+.fc-b{transform:rotateY(180deg);background:#FAF1D9}
+.fc-f .big{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.2}
+.fc-b .big{font-size:17px;color:var(--ink)}
+.fc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+/* timeline */
+.tl{position:relative;margin:10px 0 10px 8px;padding-left:18px;border-left:2px solid var(--rule)}
+.tl .ev{position:relative;margin-bottom:10px}
+.tl .ev::before{content:'';position:absolute;left:-25px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.tl .ev b{font-family:var(--mono);font-size:12.5px;color:var(--burgundy)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.kv .card ul{margin-bottom:0}
+footer{border-top:1px solid var(--rule);padding:20px 0 40px;text-align:center}
+@media(max-width:560px){h2{font-size:28px}.tab-btn{padding:10px 10px;font-size:14.5px}body{font-size:16px}}
+@media print{.tabs,.hub-back,.toolbar,.btn{display:none}.tab{display:block!important}.ans{display:block}}
+/* renvois vers les autres pages de la matière */
+.add-docs{margin:26px 0 0}
+.add-docs h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px;color:var(--ink)}
+.add-docs h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.add-docs p.lead{font-style:italic;color:var(--ink-soft);margin:0 0 14px}
+.add-docs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.add-doc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.add-doc:hover{transform:translateY(-2px);border-color:var(--burgundy)}
+.add-doc .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.add-doc strong{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;line-height:1.15}
+.add-doc span.d{font-size:15px;color:var(--ink-soft);line-height:1.45}
+.add-doc span.o{margin-top:auto;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--burgundy)}
+h2,h3,h4{scroll-margin-top:16px}
+main{display:block;max-width:980px;margin:0 auto;padding-block:8px 48px}
+h2{font-style:italic}h2 .k{font-style:normal}
+</style>
+<script src="../../../assets/catalog.js"></script>
+<script src="../../../assets/page-nav.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-back" href="../../../index.html" aria-label="Retourner au Hub">← Hub</a>
+<header>
+  <div class="eyebrow">INSAT · GL3 · Semestre 1 · programme du DS</div>
+  <h1>Sociologie des <em>organisations</em></h1>
+  <p class="subtitle">Les écoles de pensée, de Taylor à la théorie Z : auteurs, idées, critiques, flashcards et plans rédigés.</p>
+  <div class="orn">◆ ◆ ◆</div>
+  <p class="meta">M. Jouini · sources : cours de révision Socio (14 p.), livret DS 2025-26</p>
+</header>
+<main>
+<section class="add-docs" id="additional-docs" aria-labelledby="add-docs-title">
+  <h2 id="add-docs-title"><span class="k">Dans la même matière</span>Docs additionnelles</h2>
+  <div class="grid">
+    <a class="add-doc" href="sociologie/ds/ds-2025-corrige.html"><span class="t">DS · 07/11/2025</span><strong>DS 2025, corrigé</strong><span class="d">20 questions courtes + question de réflexion, réponses cachées puis révélées.</span><span class="o">Ouvrir →</span></a>
+    <a class="add-doc" href="sociologie/cours/psychosocial-structures.html"><span class="t">Examen · aperçu</span><strong>Phénomènes psychosociaux et structures</strong><span class="d">Leadership, pouvoir, conflits, structures : première vue de la partie examen.</span><span class="o">Ouvrir →</span></a>
+  </div>
+</section>
+  <nav class="subnav" aria-label="Sommaire">
+    <a href="#format">Format du DS</a><a href="#s-intro">Intro</a><a href="#s-classique">École classique</a><a href="#s-rh">Relations humaines</a><a href="#s-neo">Néoclassique</a><a href="#s-xyz">X · Y · Z</a><a href="#s-tableau">Tableau</a><a href="#s-flash">Flashcards</a><a href="#s-redac">Rédactions</a><a href="#check">Check-list</a>
+  </nav>
+  <h2 id="format"><span class="k">Avant de commencer</span>À quoi ressemble le DS</h2>
+  <div class="card">
+      <p class="meta">M. Jouini · 1h30 · documents non autorisés</p>
+      <ul>
+        <li><strong>10 pts</strong> : 20 questions courtes (définition, « qui a proposé… ? », vrai/faux déguisé).</li>
+        <li><strong>10 pts</strong> : question de réflexion rédigée (intro / thèse / antithèse / conclusion).</li>
+      </ul>
+      <span class="pill b">Taylor · Ford · Fayol · Weber</span><span class="pill t">Mayo · Herzberg</span><span class="pill g">Sloan · Drucker · Gélinier · Toyota</span>
+  </div>
+  <h3>Ordre de révision conseillé</h3>
+  <div class="tw"><table>
+    <tr><th>Bloc</th><th>Durée</th><th>Quoi faire</th></tr>
+    <tr><td>Écoles</td><td>1 h 30</td><td>Tableau des écoles + flashcards jusqu'à 100 %. Puis relire les 2 dissertations types.</td></tr>
+  </table></div>
+  <h2 id="s-intro"><span class="k">§1 · Introduction</span>L'homme, la société, l'organisation</h2>
+  <p class="lead">Le prof part de l'humain pour arriver à l'entreprise : on ne dirige pas des hommes seulement avec la raison.</p>
+  <div class="grid2">
+    <div class="box def"><span class="t">Les 3 parties du cerveau</span>
+      <ul><li><strong>Croyance</strong> → foi, convictions → <em>religion</em></li>
+      <li><strong>Émotions</strong> → réaction psychique à l'environnement → <em>art</em> (danse, musique, théâtre, cinéma) et <em>littérature</em></li>
+      <li><strong>Raison</strong> → démarche scientifique → <em>science</em>, philosophie, mathématiques</li></ul>
+    </div>
+    <div class="box def"><span class="t">Les sciences selon l'objet</span>
+      <ul><li>Être humain et ses réactions → <strong>sociologie</strong> (liée à l'histoire et au droit)</li>
+      <li>Matériel inerte stable → physique · inerte instable → chimie · vivant → biologie</li>
+      <li>Groupes sociaux : <strong>famille, amis, institutions</strong> (école, entreprise)</li></ul>
+    </div>
+  </div>
+  <div class="box thm"><span class="t">Origine du mot « organisation »</span>
+    <p><strong>Organisation</strong> vient de <strong>organe</strong> = partie du corps qui possède une <strong>fonction</strong>. Selon Darwin, <span class="hl">la fonction apparaît avant l'organe</span> ; la fonction = l'<em>accomplissement</em>. En entreprise : on part du besoin (vendre, produire, compter…) puis on crée l'organe (service, poste).</p>
+    <p><em>Question de départ :</em> organiser selon nos ressources humaines, ou adapter les hommes à l'organisation ? → l'école classique adapte l'homme (homme-machine) ; les écoles suivantes partent de l'homme (motivation, participation).</p>
+  </div>
+  <div class="box trap"><p>DS 2025 Q1 « Quel est le concept lié à celui de l'organisation ? » → réponse attendue : <strong>l'organe</strong> (et sa fonction), pas « l'entreprise ».</p></div>
+
+  <h2 id="s-classique"><span class="k">§2 · École classique (début XXe)</span>L'organisation est une <em>machine</em></h2>
+  <p class="lead">Idée commune : on conçoit l'organisation rationnellement ; l'individu est un rouage qu'on place, commande et contrôle.</p>
+
+  <div class="viz" id="authorsViz">
+    <div class="vh"><span class="vt">Qui a dit quoi ? — carte des auteurs</span><span class="meta">clique un auteur</span></div>
+    <div class="chips" id="authorChips"></div>
+    <div class="panel" id="authorPanel" style="margin-top:10px"></div>
+  </div>
+
+  <h4>Frederick Taylor (1856-1915) — l'OST</h4>
+  <p>Ingénieur américain, ancien ouvrier puis contremaître. <strong>OST = Organisation Scientifique du Travail</strong>.</p>
+  <div class="grid2">
+    <div class="box thm"><span class="t">3 principes</span><ol><li><strong>Division verticale</strong> : ceux qui conçoivent (<em>cols blancs</em> : ingénieurs, comptables) / ceux qui exécutent sans discuter (<em>cols bleus</em> : ouvriers).</li><li><strong>Division horizontale</strong> : tâche complexe → tâches simples.</li><li><strong>Salaire au rendement</strong>.</li></ol></div>
+    <div class="box prop"><span class="t">Mise en place en 3 étapes</span><ol><li>Division horizontale</li><li>Chronométrage de chaque tâche</li><li>Normes et standards (« <em>one best way</em> »)</li></ol><p>Secteur actuel hors industrie qui fonctionne pareil : <strong>les centres d'appels</strong>.</p></div>
+  </div>
+
+  <h4>Henry Ford (1863-1947) — le fordisme</h4>
+  <div class="grid2">
+    <div class="box thm"><span class="t">3 principes</span><ol><li><strong>Travail à la chaîne</strong> : l'ouvrier reste fixe, la pièce vient à lui.</li><li><strong>Standardisation</strong> des tâches et produits (Ford T, noire).</li><li><strong>Rémunération supérieure à la moyenne</strong> : « 5 dollars a day ».</li></ol></div>
+    <div class="box prop"><span class="t">Chiffres à citer</span><ul><li>Assemblage d'une voiture : <strong>12 h 30 → 1 h 30</strong> (93 min)</li><li>Prix Ford T : <strong>850 $ (1908) → 260 $ (1925)</strong></li><li>Production et consommation de masse</li></ul><p>Limite : monotonie, ouvrier-machine (<em>Les Temps modernes</em>, Chaplin 1936).</p></div>
+  </div>
+
+  <h4>Henri Fayol (1841-1925) — la gestion administrative</h4>
+  <p>Ingénieur des mines français, <strong>directeur général</strong> d'une société minière pendant 30 ans (sauvée de la faillite) ; il voit l'entreprise « d'en haut ». Livre : <em>Administration industrielle et générale</em> (1916). <span class="hl">Prénom : Henri</span> (question DS !).</p>
+  <div class="grid2">
+    <div class="box def"><span class="t">6 fonctions de l'entreprise</span><ol><li>Technique (produire)</li><li>Commerciale (acheter, vendre)</li><li>Comptable (inventaire, bilan, prix de revient)</li><li>Financière (capitaux)</li><li>Sécurité (biens et personnes)</li><li><strong>Administrative</strong> (diriger) — la plus importante ; contient la gestion du personnel</li></ol></div>
+    <div class="box thm"><span class="t">Fonction administrative = POCCC</span><p class="formula">Prévoir · Organiser · Commander · Coordonner · Contrôler</p><p>Cycle : le contrôle nourrit la prévision suivante. Présente à tous les niveaux, plus importante en haut de la hiérarchie.</p></div>
+  </div>
+  <div class="box prop"><span class="t">Les 14 principes de Fayol</span>
+    <div class="grid2" style="gap:4px 18px"><ol style="margin:0"><li>Division du travail</li><li>Autorité (et responsabilité)</li><li>Discipline</li><li><strong>Unité de commandement</strong> (un seul chef)</li><li>Unité de direction</li><li>Intérêt général &gt; particulier</li><li>Rémunération équitable</li></ol><ol start="8" style="margin:0"><li>Hiérarchie (+ « passerelle »)</li><li>Équité</li><li>Stabilité du personnel</li><li>Esprit d'initiative</li><li><strong>Centralisation</strong> (décisions par la direction)</li><li>Union du personnel</li><li>Ordre matériel et social</li></ol></div>
+    <p>« Principes » et non « lois » : on les applique avec mesure.</p>
+  </div>
+  <div class="box rem"><span class="t">Pourquoi pas de fonction RH chez Fayol ?</span><p>En 1916 la fonction RH n'existait pas : gérer le personnel faisait partie du rôle du chef (fonction administrative : commander, organiser). Main-d'œuvre abondante, peu qualifiée, droit du travail limité. La RH naît plus tard : services du personnel (1920-30), Mayo, puis « ressources humaines » (1970-80).</p></div>
+
+  <h4>Max Weber (1864-1920) — la bureaucratie</h4>
+  <p>Sociologue et juriste allemand, <strong>protestant</strong>, universitaire, jamais chef d'entreprise. A inventé l'<strong>organisation bureaucratique</strong> (rigueur et discipline), fondée sur 2 éléments : <strong>l'autorité</strong> (pouvoir d'imposer ses volontés) et <strong>la discipline</strong>. Pour lui, <span class="hl">l'ordre permet le progrès et l'innovation</span>. Livre : <em>L'Éthique protestante et l'esprit du capitalisme</em> (1905).</p>
+  <div class="tw"><table>
+    <tr><th>Autorité</th><th>Fondement</th><th>Organisation</th><th>+ / −</th></tr>
+    <tr><td><strong>Héritée</strong> (traditionnelle)</td><td>coutume, héritage</td><td>traditionnelle : entreprise familiale, monarchie</td><td>+ stabilité (on sait qui sera le prochain) · − successeur pas forcément compétent (Roosevelt → Truman)</td></tr>
+    <tr><td><strong>Du leader</strong> (charismatique)</td><td>qualités personnelles exceptionnelles</td><td>charismatique — ex. <strong>Bourguiba</strong></td><td>+ mobilise, change les choses · − instable, pas de succession</td></tr>
+    <tr><td><strong>Fondée sur les compétences</strong> (rationnelle-légale)</td><td>règles, fonction, nomination par procédure</td><td>rationnelle = bureaucratie</td><td><strong>la meilleure selon Weber</strong> : tout le monde peut la diriger, l'administration (الإدارة) est présente</td></tr>
+  </table></div>
+  <div class="box def"><span class="t">6 principes de la bureaucratie</span><ol><li>Division du travail (tâches et responsabilités claires)</li><li>Structure hiérarchique</li><li>Règlement normalisé (écrit, impersonnel)</li><li>Sélection sur compétences (diplômes, concours)</li><li>Relations impersonnelles</li><li>Avancement : salaire fixe + ancienneté</li></ol></div>
+  <div class="box tip"><p>Pourquoi 3 types d'autorité ? Weber cherche <em>pourquoi les gens obéissent</em> : il distingue le <strong>pouvoir</strong> (imposer, même par la force) de l'<strong>autorité</strong> = pouvoir <strong>légitime</strong>. Trois sources de légitimité : la tradition, la personne, la règle.</p></div>
+
+  <div class="box thm"><span class="t">Synthèse de l'école classique (version du prof)</span>
+    <p class="formula">Spécialisation des tâches · Unicité du commandement · Hiérarchisation</p>
+    <p>(Le polycopié en liste 4 en ajoutant la division du travail.) Limites : monotonie, rigidité, lenteur des décisions, peu d'initiative. Exception : Taylor proposait plusieurs chefs spécialisés par ouvrier — critiqué par Fayol.</p>
+  </div>
+
+  <h2 id="s-rh"><span class="k">§3 · École des relations humaines (1930-50)</span>L'homme est un être <em>social</em></h2>
+  <div class="grid2">
+    <div class="box thm"><span class="t">Elton Mayo (1880-1949)</span>
+      <p>Psychologue <strong>australien</strong> (pas américain !), Harvard 1926-1947. Expérience à la <strong>Western Electric</strong> (usine de Hawthorne) : la productivité augmente quand on s'intéresse aux ouvriers (« effet Hawthorne »).</p>
+      <ol><li>Conscience d'appartenir à un <strong>groupe</strong></li><li><strong>Organisation informelle</strong> et leaders naturels (+ efficacité, − perte de contrôle)</li><li>Le <strong>salaire n'est pas l'unique</strong> moyen de motivation</li></ol>
+      <p><strong>Counseling</strong> : entretiens individuels du psychologue d'entreprise sur les frustrations. Mayo accusé de <strong>manipulation</strong> pour le compte des patrons.</p>
+    </div>
+    <div class="box thm"><span class="t">Frederick Herzberg (1923-2000)</span>
+      <p>Psychologue américain — <strong>théorie des 2 facteurs</strong> (mythes d'Adam : éviter la souffrance / d'Abraham : se réaliser).</p>
+      <ul><li><strong>Facteurs d'hygiène</strong> (conditions, salaire, sécurité, relations) → agissent sur l'<strong>insatisfaction</strong></li><li><strong>Facteurs psychologiques / de motivation</strong> (reconnaissance, respect, responsabilités, intérêt du travail) → agissent sur la <strong>satisfaction</strong></li></ul>
+      <p class="formula">Motivation = absence d'insatisfaction + satisfaction</p>
+    </div>
+  </div>
+
+  <h2 id="s-neo"><span class="k">§4 · École néoclassique (1950-80)</span>Efficacité + décentralisation + <em>objectifs</em></h2>
+  <p class="lead">Contexte : concurrence, maximisation du profit, l'entreprise moteur de l'économie. On garde l'efficacité classique, on ajoute décentralisation, objectifs et participation.</p>
+  <div class="grid2">
+    <div class="box thm"><span class="t">Alfred Sloan (General Motors)</span>
+      <p>Organisation <strong>décentralisée et coordonnée</strong> : divisions autonomes par marché ; la direction générale ne fait que la stratégie. Apports : réactivité, compétence = efficacité, responsabilité, initiative. Condition : <strong>coordination par la communication horizontale</strong>.</p>
+      <p><strong>6 facteurs de contingence</strong> : environnement (stable → structure <em>mécaniste</em> ; instable → <em>organique</em>), technologie, taille, âge, stratégie, pouvoir/culture.</p>
+    </div>
+    <div class="box thm"><span class="t">Peter Drucker — DPO</span>
+      <p><strong>Direction Par Objectifs</strong> : l'objectif est une source de motivation. 6 missions : définir la mission · fixer des objectifs par équipe · organiser le travail (satisfaction) · informer et écouter · évaluer · formation continue. Le plus important : <strong>marketing et innovation</strong>.</p>
+    </div>
+    <div class="box thm"><span class="t">Octave Gélinier — DPPO</span>
+      <p><strong>Direction Participative Par Objectifs</strong> : les salariés participent à la fixation des objectifs → objectifs réalistes, réalisables, d'adhésion. 5 principes : délégation des pouvoirs · définition des responsabilités · intégration des services · supervision hiérarchique · motivation.</p>
+    </div>
+    <div class="box thm"><span class="t">Toyotisme (Taiichi Ohno)</span>
+      <p>Objectifs : diminuer le gaspillage · augmenter la qualité · optimiser les stocks (<strong>Kanban</strong> = étiquette, juste-à-temps, production tirée par la demande, <em>kaizen</em>).</p>
+      <p><strong>5 zéros</strong> : stock · défaut · délai · panne · papier (+ parfois zéro accident / zéro mépris).</p>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Zéro</th><th>Idée</th><th>Exemple / remarque du prof</th></tr>
+    <tr><td>Stock</td><td>produire ce qui est commandé</td><td>Kanban : l'étiquette remonte, l'amont ne produit que ce qui a été consommé</td></tr>
+    <tr><td>Défaut</td><td>qualité dès la production</td><td>Vidéos TikTok de lait Délice avarié → image de marque ; les notes (Uber, Google) : le client contrôle la qualité</td></tr>
+    <tr><td>Délai</td><td>le client n'attend pas</td><td>la commande déclenche production et livraison</td></tr>
+    <tr><td>Panne</td><td>maintenance préventive</td><td>la panne coûte plus cher que la prévention et arrête tout</td></tr>
+    <tr><td>Papier</td><td>digitalisation</td><td>ERP, factures électroniques ; frein : manque de confiance en l'informatique</td></tr>
+  </table></div>
+  <div class="box rem"><span class="t">Remarque du prof</span><p>Les sociétés sont interconnectées de façon <strong>logistique, économique, écologique et numérique</strong> (ex. Covid et ruptures d'approvisionnement) → il faut des organisations réactives.</p></div>
+
+  <h2 id="s-xyz"><span class="k">§5 · Théories X, Y, Z</span>Deux natures humaines… et le <em>groupe</em></h2>
+  <div class="grid3">
+    <div class="box def"><span class="t">Théorie X — McGregor (1960)</span><p>Individus mauvais par nature : n'aiment pas le travail, veulent le maximum d'argent, fuient les responsabilités → <strong>récompense-sanction</strong> (« la carotte et le bâton »). Logique classique. Prof : faible niveau d'éducation, travaux manuels ; « pays du Sud ».</p></div>
+    <div class="box def"><span class="t">Théorie Y — McGregor</span><p>Bons et travailleurs par nature : aiment le travail et les encouragements, n'aiment pas les ordres, fiers, cherchent les responsabilités → <strong>motiver, autonomie, objectifs</strong>. Logique RH + néoclassique. Prof : ingénieurs, médecins, cadres ; « pays du Nord ».</p></div>
+    <div class="box def"><span class="t">Théorie Z — William Ouchi (1981)</span><p>L'individu compte moins que le <strong>pays / le groupe</strong> (Japon, Chine) ; basée sur le <strong>sacrifice</strong> (ex. kamikazes). Emploi à vie, loyauté, décisions collectives. Inconvénients : <em>hikikomori</em>, dépression, suicides ; loi japonaise : ≥ 15 jours de congés.</p></div>
+  </div>
+  <div class="box trap"><p>Pour le prof, la théorie Z <strong>n'est pas</strong> une synthèse de X et Y (contrairement aux manuels) : c'est une autre théorie. La lecture « X = Sud, Y = Nord » est une illustration du prof, à citer comme telle (McGregor parle de la vision du manager).</p></div>
+  <p>Cas de l'Inde : les <strong>castes</strong> (brahmanes en haut, intouchables en bas), on ne peut pas en changer → bloque la mobilité, contredit le recrutement sur compétence (Weber) et la motivation par la réussite (Y).</p>
+
+  <h2 id="s-tableau"><span class="k">§6 · Vue d'ensemble</span>Le tableau à savoir refaire de mémoire</h2>
+  <div class="tw"><table>
+    <tr><th>École</th><th>Auteurs</th><th>Vision de l'homme</th><th>Mots-clés</th></tr>
+    <tr><td><strong>Classique</strong> (début XXe)</td><td>Taylor, Ford, Fayol, Weber</td><td>homme-machine, motivé par l'argent (X)</td><td>OST, chaîne, 6 fonctions, POCCC, 14 principes, bureaucratie, 3 autorités</td></tr>
+    <tr><td><strong>Relations humaines</strong> (1930-50)</td><td>Mayo, Herzberg</td><td>être social, groupe, reconnaissance (Y)</td><td>Western Electric, informel, counseling, hygiène / motivation</td></tr>
+    <tr><td><strong>Néoclassique</strong> (1950-80)</td><td>Sloan, Drucker, Gélinier, Ohno</td><td>homme responsable, objectifs, participation</td><td>décentralisation, contingence, DPO, DPPO, Kanban, 5 zéros</td></tr>
+    <tr><td><strong>X / Y / Z</strong></td><td>McGregor, Ouchi</td><td>X mauvais / Y bon / Z le groupe avant l'individu</td><td>carotte et bâton, sacrifice, hikikomori, castes</td></tr>
+  </table></div>
+
+  <h2 id="s-flash"><span class="k">§7 · Entraînement</span>Flashcards « réponses sur pointillés »</h2>
+  <p class="lead">Le DS = 20 questions de ce type. Clique la carte pour voir la réponse, puis note-toi honnêtement.</p>
+  <div class="viz">
+    <div class="vh"><span class="vt">Flashcards Socio</span><span class="meta" id="sfcScore">0 / 0</span></div>
+    <div class="fc-wrap">
+      <div class="fc" id="sfc"><div class="fc-in"><div class="fc-f"><div class="lab" id="sfcCat">—</div><div class="big" id="sfcQ">—</div></div><div class="fc-b"><div class="lab">Réponse</div><div class="big" id="sfcA">—</div></div></div></div>
+      <div class="toolbar"><button class="btn" id="sfcNo">✗ Raté</button><button class="btn pri" id="sfcYes">✓ Su</button><button class="btn" id="sfcShuffle">Mélanger</button></div>
+    </div>
+  </div>
+
+  <h2 id="s-redac"><span class="k">§8 · Question de réflexion (10 pts)</span>Plans rédigés prêts à l'emploi</h2>
+  <div class="box thm"><span class="t">DS 2025 · « La décentralisation permet la réussite des entreprises : analysez et commentez. »</span>
+    <p><strong>Intro</strong> — Définir : décentraliser = transférer le pouvoir de décision du sommet vers des unités autonomes (divisions, filiales, services). Opposé à la <em>centralisation</em> de Fayol (12e principe). Problématique : la décentralisation est-elle toujours la clé du succès ?</p>
+    <p><strong>Thèse (oui)</strong> — Sloan chez General Motors : divisions autonomes par marché → <em>réactivité</em>, décisions prises par ceux qui ont la <em>compétence</em>, <em>responsabilité</em>, <em>initiative</em> ; la direction se concentre sur la stratégie. Drucker (DPO) et Gélinier (DPPO) : déléguer + fixer des objectifs motive (théorie Y, Herzberg : responsabilité = facteur de motivation). Environnement instable → structure organique (contingence). Exemple : grands groupes multinationaux, start-ups à hiérarchie plate.</p>
+    <p><strong>Antithèse (pas toujours)</strong> — Sans <em>coordination horizontale</em>, les divisions se concurrencent et perdent l'objectif commun ; perte de contrôle ; doublons et coûts. Petite entreprise ou environnement stable → structure simple / mécaniste plus efficace. Personnels peu formés (théorie X) → besoin d'encadrement. Les décisions urgentes peuvent exiger un chef unique (unité de commandement).</p>
+    <p><strong>Conclusion</strong> — La décentralisation est un facteur de réussite <em>sous conditions</em> : coordination, compétences, objectifs clairs, adaptée aux facteurs de contingence (taille, environnement, technologie, stratégie). Aujourd'hui, l'interconnexion logistique et numérique renforce le besoin d'organisations réactives, donc décentralisées mais coordonnées.</p>
+  </div>
+  <details class="box prop"><summary><strong>Sujet probable · Le profil d'un auteur influence-t-il ses recherches ?</strong></summary>
+    <p><strong>Thèse</strong> : Taylor, ancien ouvrier → étudie le poste et le geste ; Ford, industriel → chaîne et salaire élevé pour vendre en masse ; Fayol, directeur 30 ans → étudie la direction (6 fonctions, 14 principes), pas de RH en 1916 ; Weber, sociologue protestant jamais patron → légitimité de l'autorité, lien religion-capitalisme. Le profil fixe le niveau d'analyse (atelier, usine, direction, société) et les angles morts (ni motivation ni émotions).</p>
+    <p><strong>Antithèse</strong> : ils ont observé, mesuré, expérimenté (chronométrage, temps divisé par 8, entreprise sauvée) ; résultats vérifiables ; théories complémentaires. Toute science humaine est située : il faut contextualiser.</p>
+    <p><strong>Conclusion</strong> : le profil influence ce que l'auteur voit et néglige sans enlever la valeur scientifique — Mayo (psychologue) apportera le regard manquant.</p>
+  </details>
+  <details class="box prop"><summary><strong>Sujet probable · L'école classique est-elle encore appliquée ?</strong></summary>
+    <p><strong>Non, pas telle quelle</strong> : Mayo dès 1930, puis Herzberg, Maslow, McGregor ; absentéisme, turnover, grèves ; aujourd'hui autonomie, équipes, structures plates.</p>
+    <p><strong>Oui, en partie</strong> : chaînes (automobile, agroalimentaire, textile), toyotisme qui garde la chaîne, centres d'appels, entrepôts, fast-food, administrations, hôpitaux, armées (bureaucraties).</p>
+    <p><strong>Conclusion</strong> : socle des organisations modernes, corrigé et enrichi, pas remplacé.</p>
+  </details>
+  <details class="box prop"><summary><strong>Sujet probable · « L'ordre permet le progrès et l'innovation » (Weber) — toujours vrai ?</strong></summary>
+    <p><strong>Oui</strong> : règles = stabilité, pas d'arbitraire, mérite, reproductibilité. <strong>Non</strong> : trop de règles freinent l'initiative, rigidité face au numérique, « cercle vicieux bureaucratique » (Crozier), start-ups plus innovantes avec moins de hiérarchie. <strong>Conclusion</strong> : l'ordre est nécessaire mais pas suffisant.</p>
+  </details>
+  <div class="box tip"><p>Format attendu : 25-30 lignes, <strong>intro / thèse / antithèse / conclusion</strong>, et au moins un <strong>nom d'auteur + un exemple</strong> par paragraphe (Bourguiba, centres d'appels, TikTok/Délice, Covid…). Les exemples du prof rapportent.</p></div>
+
+  <h2 id="check"><span class="k">Avant d'entrer en salle</span>La check-list finale</h2>
+  <p class="lead">Si tu peux cocher chaque ligne sans regarder, tu es prêt. Tes cases restent cochées dans ce navigateur.</p>
+  <div class="kv" id="checklist"></div>
+  <h3>Ponts entre les matières</h3>
+  <div class="grid2">
+    <div class="card"><h4>Sloan ↔ FMN</h4><p>La structure <strong>divisionnelle décentralisée</strong> (socio) est celle des firmes multinationales qui fragmentent leur chaîne de valeur par <strong>IDE</strong> (commerce). Bon exemple pour la rédaction sur la décentralisation.</p></div>
+    <div class="card"><h4>Toyotisme ↔ chaînes de valeur</h4><p><strong>Kanban / juste-à-temps</strong> + chaînes mondiales = vulnérabilité aux chocs (Covid, tensions géopolitiques) : remarque du prof de socio <em>et</em> analyse documentaire OMPI 2023.</p></div>
+    <div class="card"><h4>Taylor ↔ Ricardo</h4><p>Les deux reposent sur la <strong>division du travail et la spécialisation</strong> : dans l'atelier (OST) ou entre nations (avantages comparatifs).</p></div>
+  </div>
+
+</main>
+<footer>
+  <div class="orn">◆ ◆ ◆</div>
+  <p class="meta">Corrigés non officiels, établis à partir du cours. Les points signalés ⚠ sont à vérifier.</p>
+</footer>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('ss_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ss_'+k,JSON.stringify(v))}catch(e){}}};
+/* ---------- SOCIO ---------- */
+const authors=[
+ {k:'Taylor',d:'1856-1915 · ingénieur américain, ex-ouvrier',e:'Classique',c:'OST : division verticale (cols blancs / cols bleus), division horizontale, salaire au rendement ; chronométrage, « one best way ». Aujourd\'hui : centres d\'appels.'},
+ {k:'Ford',d:'1863-1947 · industriel américain',e:'Classique',c:'Travail à la chaîne, standardisation (Ford T noire), 5 $ a day. 12h30 → 1h30 ; 850 $ → 260 $.'},
+ {k:'Fayol',d:'Henri · 1841-1925 · ingénieur des mines français, DG 30 ans',e:'Classique',c:'6 fonctions (administrative = la plus importante), POCCC, 14 principes (unité de commandement, centralisation…). Pas de fonction RH en 1916.'},
+ {k:'Weber',d:'1864-1920 · sociologue et juriste allemand, protestant',e:'Classique',c:'Organisation bureaucratique (autorité + discipline), 3 types d\'autorité (héritée, charismatique, rationnelle = la meilleure), 6 principes. L\'ordre → progrès et innovation. Éthique protestante (1905).'},
+ {k:'Mayo',d:'1880-1949 · psychologue AUSTRALIEN, Harvard',e:'Relations humaines',c:'Western Electric / Hawthorne : groupe, organisation informelle, salaire ≠ unique motivation, counseling. Accusé de manipulation.'},
+ {k:'Herzberg',d:'1923-2000 · psychologue américain',e:'Relations humaines',c:'2 facteurs : hygiène → insatisfaction ; psychologiques → satisfaction. Motivation = absence d\'insatisfaction + satisfaction.'},
+ {k:'Sloan',d:'General Motors',e:'Néoclassique',c:'Organisation décentralisée (divisions autonomes par marché) et coordonnée (communication horizontale). 6 facteurs de contingence. ≠ DPPO !'},
+ {k:'Drucker',d:'Peter Drucker',e:'Néoclassique',c:'DPO — direction par objectifs ; l\'objectif motive ; 6 missions ; le plus important : marketing et innovation.'},
+ {k:'Gélinier',d:'Octave Gélinier',e:'Néoclassique',c:'DPPO — direction participative par objectifs : objectifs réalistes, réalisables, d\'adhésion ; 5 principes.'},
+ {k:'Ohno',d:'Taiichi Ohno · Toyota',e:'Néoclassique',c:'Toyotisme : moins de gaspillage, qualité, Kanban (juste-à-temps), kaizen, 5 zéros.'},
+ {k:'McGregor',d:'Douglas McGregor · 1960',e:'X / Y',c:'Théorie X (carotte et bâton) vs théorie Y (encourager, autonomie).'},
+ {k:'Ouchi',d:'William Ouchi · 1981',e:'Z',c:'Théorie Z : le groupe / le pays avant l\'individu, sacrifice, emploi à vie ; hikikomori. Pour le prof : pas une synthèse X+Y.'}
+];
+const chips=$('#authorChips'),panel=$('#authorPanel');
+function showAuthor(i){const a=authors[i];$$('#authorChips .chip').forEach((c,j)=>c.classList.toggle('on',i===j));panel.innerHTML=`<div class="row"><span><strong style="font-family:var(--serif);font-style:italic;font-size:20px">${a.k}</strong> <span class="meta">${a.d}</span></span><b>${a.e}</b></div><p style="margin:6px 0 0">${a.c}</p>`}
+chips.innerHTML=authors.map((a,i)=>`<button class="chip" data-i="${i}">${a.k}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)showAuthor(+b.dataset.i)});showAuthor(0);
+
+const socioCards=[
+['Intro','Les 3 parties du cerveau et leurs domaines','Croyance → religion · Émotions → art et littérature · Raison → science / philosophie'],
+['Intro','Le mot « organisation » vient de…','Organe : partie du corps qui possède une fonction'],
+['Intro','Selon Darwin, qui apparaît en premier ?','La fonction, avant l\'organe (fonction = accomplissement)'],
+['Intro','Les 3 groupes sociaux','Famille, amis, institutions'],
+['Classique','Signification de OST','Organisation Scientifique du Travail (Taylor)'],
+['Classique','Les 3 principes de Taylor','Division verticale, division horizontale, salaire au rendement'],
+['Classique','Les 3 étapes de mise en place de l\'OST','Division horizontale → chronométrage → normes et standards'],
+['Classique','Cols blancs / cols bleus','Ceux qui conçoivent / ceux qui exécutent (ouvriers)'],
+['Classique','Secteur actuel qui fonctionne comme l\'OST','Les centres d\'appels'],
+['Classique','Les 3 principes du fordisme','Travail à la chaîne, standardisation, rémunération supérieure (5 $ a day)'],
+['Classique','Temps d\'assemblage / prix de la Ford T','12h30 → 1h30 (93 min) ; 850 $ → 260 $'],
+['Classique','Prénom et profil de Fayol','Henri — ingénieur des mines français, directeur général'],
+['Classique','Les 6 fonctions de Fayol','Technique, commerciale, comptable, financière, sécurité, administrative'],
+['Classique','POCCC','Prévoir, organiser, commander, coordonner, contrôler'],
+['Classique','Unité de commandement','Un employé ne reçoit d\'ordres que d\'un seul chef'],
+['Classique','Pourquoi pas de fonction RH chez Fayol ?','Elle n\'existait pas en 1916 ; incluse dans la fonction administrative'],
+['Classique','Principale contribution de Weber','L\'organisation bureaucratique (rigueur et discipline)'],
+['Classique','Les 2 éléments de la bureaucratie','L\'autorité et la discipline'],
+['Classique','Les 3 types d\'autorité (Weber)','Héritée (traditionnelle), du leader (charismatique), fondée sur les compétences (rationnelle)'],
+['Classique','Exemple d\'autorité du leader','Bourguiba'],
+['Classique','La meilleure organisation selon Weber','La rationnelle : tout le monde peut la diriger, l\'administration est présente'],
+['Classique','Les 6 principes de Weber','Division du travail, hiérarchie, règlement normalisé, sélection sur compétences, relations impersonnelles, avancement (salaire fixe + ancienneté)'],
+['Classique','3 principes de synthèse de l\'école classique','Spécialisation des tâches, unicité du commandement, hiérarchisation'],
+['Classique','Auteurs de l\'école classique','Taylor, Ford, Fayol, Weber'],
+['RH','Nationalité et profession de Mayo','Psychologue australien (Harvard 1926-1947)'],
+['RH','Expérience de Mayo','Western Electric Company (Hawthorne)'],
+['RH','Les 3 principes de Mayo','Appartenance au groupe ; organisation informelle et leaders naturels ; salaire ≠ unique motivation'],
+['RH','Le counseling','Entretiens individuels du psychologue d\'entreprise sur les frustrations'],
+['RH','Mayo a été accusé de…','Manipulation pour le compte des patrons'],
+['RH','Équation de Herzberg','Motivation = absence d\'insatisfaction + satisfaction'],
+['RH','Facteurs d\'hygiène / psychologiques agissent sur…','L\'insatisfaction / la satisfaction'],
+['RH','Auteurs de l\'école des relations humaines','Mayo, Herzberg'],
+['Néo','Sloan propose…','Une organisation décentralisée (divisions autonomes) et coordonnée (communication horizontale)'],
+['Néo','Environnement stable / instable →','Structure mécaniste / organique'],
+['Néo','Les 6 facteurs de contingence','Environnement, technologie, taille, âge, stratégie, pouvoir/culture'],
+['Néo','DPO — qui ?','Peter Drucker (direction par objectifs)'],
+['Néo','DPPO — qui ?','Octave Gélinier (direction participative par objectifs)'],
+['Néo','Avantages de la DPPO','Objectifs réalistes et réalisables, objectifs d\'adhésion'],
+['Néo','Le plus important pour Drucker','Le marketing et l\'innovation'],
+['Néo','Les 5 zéros de Toyota','Stock, défaut, délai, panne, papier'],
+['Néo','Kanban signifie…','Étiquette — technique du juste-à-temps'],
+['Néo','Vidéo TikTok d\'un lait avarié : quel zéro ?','Zéro défaut'],
+['Néo','Zéro panne s\'obtient par…','La maintenance préventive'],
+['XYZ','Théorie X','Individus mauvais par nature → récompense-sanction (carotte et bâton) — McGregor'],
+['XYZ','Théorie Y','Individus bons et travailleurs → encouragement, autonomie — McGregor'],
+['XYZ','Théorie Z','William Ouchi : le groupe / le pays avant l\'individu, sacrifice (kamikazes)'],
+['XYZ','Inconvénients de la théorie Z','Hikikomori, dépression, suicides ; loi : ≥ 15 jours de congés'],
+['XYZ','Problème de la société indienne','Les castes : on ne peut pas en changer']
+];
+function flash(prefix,cards,render){
+  let order=cards.map((_,i)=>i),pos=0,ok=0,seen=0;const fc=$('#'+prefix);
+  const show=()=>{fc.classList.remove('flip');render(cards[order[pos]]);$('#'+prefix+'Score').textContent=`${ok} / ${seen} su · carte ${pos+1}/${cards.length}`};
+  fc.addEventListener('click',()=>fc.classList.toggle('flip'));
+  const next=g=>{seen++;if(g)ok++;pos=(pos+1)%order.length;show()};
+  $('#'+prefix+'Yes').addEventListener('click',()=>next(true));$('#'+prefix+'No').addEventListener('click',()=>next(false));
+  $('#'+prefix+'Shuffle').addEventListener('click',()=>{order.sort(()=>Math.random()-.5);pos=0;ok=0;seen=0;show()});
+  show();return {refresh:show};
+}
+flash('sfc',socioCards,c=>{$('#sfcCat').textContent=c[0];$('#sfcQ').textContent=c[1];$('#sfcA').textContent=c[2]});
+/* ---------- CHECK-LIST ---------- */
+const checks={'Sociologie':['Refaire le tableau des 4 écoles (auteurs, vision de l\'homme, mots-clés)','Taylor 3 principes + 3 étapes ; cols blancs / bleus ; centres d\'appels','Ford 3 principes + chiffres 12h30→1h30, 850$→260$','Fayol : Henri, 6 fonctions, POCCC, 14 principes, pourquoi pas de RH','Weber : bureaucratie (autorité + discipline), 3 autorités + exemples, 6 principes, protestant','Mayo australien, Western Electric, 3 principes, counseling, manipulation','Herzberg : hygiène → insatisfaction, motivation → satisfaction, équation','Sloan ≠ DPPO ; Drucker = DPO ; Gélinier = DPPO ; 6 facteurs de contingence','Toyotisme : 3 objectifs, Kanban, 5 zéros + exemple TikTok = zéro défaut','X / Y / Z (McGregor, Ouchi) + castes','Plan rédigé « décentralisation » + « profil de l\'auteur »']};
+const done=store.get('checks',{});
+$('#checklist').innerHTML=Object.entries(checks).map(([k,arr])=>`<div class="card"><h4>${k}</h4>${arr.map((t,i)=>{const id=k+'|'+i;return `<label class="opt" style="cursor:pointer"><input type="checkbox" data-id="${esc(id)}" ${done[id]?'checked':''} style="margin-top:5px;accent-color:#7B2D26"> <span>${t}</span></label>`}).join('')}</div>`).join('');
+$('#checklist').addEventListener('change',e=>{const c=e.target;if(c.dataset.id){done[c.dataset.id]=c.checked;store.set('checks',done)}});
+})();
+</script>
+</body>
+</html>

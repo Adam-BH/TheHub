@@ -22,11 +22,11 @@ Ask in this order, and stop at the first yes:
 3. Does it **teach chapters**? → first résumé of the matière: `<matiere>.html`. Next ones: `cours/`
 4. Anything else → `extra/`
 
-- A page that covers chapters **and** includes corrected exams is still a résumé.
+- **One page, one use.** Do not mix DS material, exam material, and corrected papers in one file. Chapters of the DS, chapters of the exam, and each corrected DS or exam get their own page, linked to each other. Corrected TDs stay with their chapters.
 - **Never** put a page directly in `<matiere>/` or in `pages/`.
 - Images, videos and other files used by one page sit next to that page. Keep each under 25 MB.
 - Reuse an existing matière id from `assets/catalog.js`. Do not create a near-duplicate (`reseaux` next to `reseau`).
-- `secondary-subjects.html` holds Sociologie, Commerce and Arabe, opened with `#socio`, `#commerce`, `#arabe`.
+- One page covers one matière. Never group several matières in one file.
 
 ## 2. Names
 
@@ -38,10 +38,14 @@ Ask in this order, and stop at the first yes:
 
 1. Put the file in the right folder (section 1).
 2. Add one entry to **`assets/catalog.js`**. It drives the home page, the search and the top bar:
-   `{ type, path, titre, desc, mots, nouveau }`
+   `{ type, pour, path, titre, desc, mots }`
    - `type`: `resume` | `ds` | `examen` | `extra`, and it must match the folder (`cours/` → `resume`)
-   - `titre`: short, without the matière name. `desc`: one sentence. `mots`: extra search words
-   - `nouveau: true` only on the latest additions. Remove it from older ones
+   - `pour`: `ds` | `examen`, the test this page prepares for. It is shown as a badge. Chapters taught before the DS are `ds`, later ones are `examen`
+   - `titre`: starts with the chapters, `Ch. 1–3 · Propositions et prédicats`, without the matière name. If the chapter numbers are unknown, name the theme; never invent a number
+   - `desc`: one sentence. `mots`: extra search words
+   - No "Nouveau" mark on anything
+   - The page's `<title>` and header line carry the same chapters and DS or Examen
+   - **Placeholder:** material that exists in the course but is not published yet gets `avenir: true` and **no `path`**. It shows greyed out as "À venir". When you publish it, replace the placeholder with the real entry. If the scope is not certain, say "à confirmer" in `desc`
 3. Load the shared top bar just before `</head>`, with the right number of `../`:
    ```html
    <script src="../../../../../assets/catalog.js"></script>
@@ -59,7 +63,7 @@ Ask in this order, and stop at the first yes:
 ## 5. Content
 
 - Self-contained HTML: CSS and JS inside the page. External: Google Fonts and KaTeX only.
-- Follow the look described in `assets/prompt.md` (parchment, burgundy, teal, gold). For file location and delivery, this file wins over `prompt.md`.
+- Follow the look described in `assets/prompt.md` (parchment, burgundy, teal, gold). When you split or add a page, start from a sibling page of the same kind so headers, boxes, tables and buttons match. For file location and delivery, this file wins over `prompt.md`.
 - Write in the language of the course, usually French. Keep the prof's terms and notation.
 - Explain from zero: say where each term comes from, give an example that works and one that fails, then an exam recipe.
 - Check every number by computing it. If the course or an official correction is wrong, say so and show why.
