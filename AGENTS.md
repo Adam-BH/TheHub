@@ -1,0 +1,82 @@
+# Rules for AI agents
+
+Read this before you touch the repo. These rules apply to every agent and every session.
+The Hub is Adam's public revision site: https://adam-bh.github.io/TheHub/ (GitHub Pages, `main` branch, no build step).
+
+## 1. Where a file goes
+
+```text
+pages/<niveau>/<semestre>/          gl2, gl3 … / sem1, sem2
+├── <matiere>.html                  the main résumé, one per matière
+└── <matiere>/
+    ├── cours/                      other résumés (e.g. the chapters after the DS)
+    ├── ds/                         corrected DS, and simulators of one DS exercise
+    ├── examen/                     corrected exams, mock exams, exam-style QCM
+    └── extra/                      mind maps, general simulators, anything else
+```
+
+Ask in this order, and stop at the first yes:
+
+1. Is it about a **DS**? → `ds/`
+2. Is it about an **exam**, or practice for one? → `examen/`
+3. Does it **teach chapters**? → first résumé of the matière: `<matiere>.html`. Next ones: `cours/`
+4. Anything else → `extra/`
+
+- A page that covers chapters **and** includes corrected exams is still a résumé.
+- **Never** put a page directly in `<matiere>/` or in `pages/`.
+- Images, videos and other files used by one page sit next to that page. Keep each under 25 MB.
+- Reuse an existing matière id from `assets/catalog.js`. Do not create a near-duplicate (`reseaux` next to `reseau`).
+- `secondary-subjects.html` holds Sociologie, Commerce and Arabe, opened with `#socio`, `#commerce`, `#arabe`.
+
+## 2. Names
+
+- Lowercase, hyphens, no accents, no spaces: `plne-graphes.html`.
+- DS and exams start with type and year: `ds-2025-corrige.html`, `examen-2024-corrige.html`.
+- No `v2`, `final` or `new` in names. Update the existing page; git keeps the history.
+
+## 3. Adding a page: checklist
+
+1. Put the file in the right folder (section 1).
+2. Add one entry to **`assets/catalog.js`**. It drives the home page, the search and the top bar:
+   `{ type, path, titre, desc, mots, nouveau }`
+   - `type`: `resume` | `ds` | `examen` | `extra`, and it must match the folder (`cours/` → `resume`)
+   - `titre`: short, without the matière name. `desc`: one sentence. `mots`: extra search words
+   - `nouveau: true` only on the latest additions. Remove it from older ones
+3. Load the shared top bar just before `</head>`, with the right number of `../`:
+   ```html
+   <script src="../../../../../assets/catalog.js"></script>
+   <script src="../../../../../assets/page-nav.js"></script>
+   ```
+4. If the matière's main résumé has a "Docs additionnelles" section, add a card there.
+5. Run `node tools/check.js --write`. It rebuilds `INDEX.md` (never edit that file by hand) and checks everything.
+
+## 4. Moving, renaming, deleting
+
+- **Moving or renaming:** use `git mv`, fix the links in both directions, update the catalogue, and add the old address to the map in `404.html`. People have bookmarks.
+- **Deleting:** only when Adam asks for that exact file.
+- Do not reorganise the repo or restyle existing pages unless Adam asks.
+
+## 5. Content
+
+- Self-contained HTML: CSS and JS inside the page. External: Google Fonts and KaTeX only.
+- Follow the look described in `assets/prompt.md` (parchment, burgundy, teal, gold). For file location and delivery, this file wins over `prompt.md`.
+- Write in the language of the course, usually French. Keep the prof's terms and notation.
+- Explain from zero: say where each term comes from, give an example that works and one that fails, then an exam recipe.
+- Check every number by computing it. If the course or an official correction is wrong, say so and show why.
+- Say what a correction is based on. Label it as unofficial when it is, and mark slides from another year.
+- **The repo is public.** Never commit course PDFs, exam scans, other students' files, personal data, keys or tokens.
+- Publish only what Adam asked to publish. His side projects and drafts stay offline.
+
+## 6. Before pushing
+
+1. `node tools/check.js` prints `OK`.
+2. Open the page at desktop width and at 390 px: no console error, no sideways scroll of the page, every button works.
+3. Open `index.html`: the new document shows up under the right matière and in the search.
+
+## 7. Publishing
+
+- Start from the latest `origin/main`. Never force-push and never rewrite published history.
+- One topic per commit, message like `matiere: what changed` (e.g. `reseau: corrigé examen 2025`).
+- Push to `main` over **SSH**. Agents without SSH access use the bridge on Adam's PC: drop a `git format-patch` file in `~/Documents/9rayaCTX/_hub-bridge/outbox/`, and it is applied and pushed within about 30 seconds. Never edit or run git inside `_hub-bridge/thehub/`.
+- Say "published" only after `status.log` shows `pushed`, or the live page has the change. Pages can take a minute or two to update.
+- Do not publish these pages anywhere else.

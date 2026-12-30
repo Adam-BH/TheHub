@@ -4,6 +4,8 @@ Portail de révision statique fait par **Adam Bhouri** pour ses cours à l'INSAT
 
 **Site :** https://adam-bh.github.io/TheHub/ · **Liste complète :** [INDEX.md](INDEX.md)
 
+**Agents IA :** lisez [AGENTS.md](AGENTS.md) avant toute modification.
+
 ## Rangement
 
 ```text
@@ -29,7 +31,7 @@ pages/<niveau>/<semestre>/
 <script src="../../../../../assets/page-nav.js"></script>
 ```
 
-4. Ajoute la page à `INDEX.md`.
+4. Lance `node tools/check.js --write` : il régénère `INDEX.md` et vérifie le rangement.
 
 Une page poussée sans passer par le catalogue apparaît quand même sur l'accueil, avec un titre tiré du nom de fichier.
 
@@ -42,6 +44,8 @@ Une page poussée sans passer par le catalogue apparaît quand même sur l'accue
 | `assets/page-nav.js` | la barre en haut de chaque page, avec les autres docs de la matière |
 | `assets/design-system.css` | le style de l'accueil (`design-system.html` pour l'aperçu) |
 | `assets/prompt.md` | les règles de style pour créer un résumé |
+| `AGENTS.md` | les règles de rangement et de publication pour les agents IA |
+| `tools/check.js` | vérifie le rangement, les liens et `INDEX.md` |
 | `404.html` | redirige les anciennes adresses vers les nouvelles |
 
 Si tu déplaces une page, ajoute son ancienne adresse dans `404.html`.
