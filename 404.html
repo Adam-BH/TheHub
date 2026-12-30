@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page déplacée · The Hub</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4efe4;color:#1f1a14;font:18px/1.6 Newsreader,Georgia,serif;text-align:center;padding:24px}a{color:#7b2d26}h1{font-weight:400;font-style:italic}</style>
+<script>
+/* Anciennes adresses, avant le rangement par matière (30/12/2026). */
+(function () {
+  var R = "pages/gl3/sem1/", M = {
+    "bas-niveau/hal-mindmap.html": "bas-niveau/extra/hal-mindmap.html",
+    "conception/ds-2025-corrige.html": "conception/ds/ds-2025-corrige.html",
+    "conception/qcm-examen.html": "conception/examen/qcm-examen.html",
+    "modelisation/drones-simulateur.html": "modelisation/ds/drones-simulateur.html",
+    "modelisation/feux-controleur.html": "modelisation/ds/feux-controleur.html",
+    "modelisation/ds-2025-video.html": "modelisation/ds/ds-2025-video.html",
+    "recherche-operationnelle/ds-2025-corrige.html": "recherche-operationnelle/ds/ds-2025-corrige.html",
+    "reseau/ingenierie-protocoles.html": "reseau/cours/ingenierie-protocoles.html",
+    "reseau/examen-2024-corrige.html": "reseau/examen/examen-2024-corrige.html"
+  }, i = location.pathname.indexOf(R);
+  if (i < 0) return;
+  var base = location.pathname.slice(0, i + R.length), to = M[location.pathname.slice(i + R.length)];
+  if (to) location.replace(base + to + location.hash);
+}());
+</script>
+</head>
+<body><main><h1>Cette page n'existe pas.</h1><p>Elle a peut-être été déplacée. <a id="home" href="/TheHub/">Retour au Hub</a></p></main></body>
+</html>

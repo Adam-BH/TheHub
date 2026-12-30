@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="version" content="v1">
+<title>RO après le DS · PLNE et graphes</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--burgundy)}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.5vw,60px);line-height:1;margin:10px 0 6px;text-wrap:balance}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:760px}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:11px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;padding-block:20px 60px}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0}
+.tab.active{display:block}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:26px 0 4px;text-wrap:balance}
+h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 10px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+code,.m{font-family:var(--mono);font-size:.84em;background:var(--bg-deep);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.kw{font-weight:600;color:var(--burgundy);border-bottom:1px dotted var(--burgundy);cursor:help}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .lab{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .lab{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .lab{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .lab{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:var(--hl)}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a1e;margin-bottom:4px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0;max-width:100%;overflow-x:auto;white-space:nowrap;vertical-align:middle}
+.lp{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre;line-height:1.65;color:var(--ink)}
+.lp .c{color:var(--ink-faint)}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--rule-soft);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.grid2>*{min-width:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{font-family:var(--mono);font-size:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:4px 8px}
+.chain i{color:var(--gold);font-style:normal}
+.divider{text-align:center;color:var(--gold);letter-spacing:.8em;margin:26px 0 6px;font-size:11px}
+/* steps (counter) */
+.steps{list-style:none;padding:0;margin:8px 0 10px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-left:38px;margin-bottom:7px}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11.5px;color:var(--burgundy);background:var(--bg-deep);border-radius:3px;padding:1px 5px}
+/* method cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:14px 0}
+.card .q{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.card .q::before{content:'Q.';font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold);margin-right:8px;vertical-align:middle}
+/* aside glossary */
+aside{min-width:0}
+.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+@media(max-width:1020px){.sheet{position:static;max-height:none}}
+.sheet h2{font-size:26px;margin:0 0 2px}
+.sheet input{width:100%;font-family:var(--mono);font-size:13px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.gcat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 2px}
+.gl{border-top:1px solid var(--rule-soft);padding:6px 0}
+.gl b{font-family:var(--body);color:var(--burgundy)}
+.gl .en{font-family:var(--mono);font-size:10.5px;color:var(--teal);margin-left:4px}
+.gl p{font-size:14.5px;margin:2px 0 0;line-height:1.45}
+.gcount{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+/* widgets */
+.tool{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:12px 0}
+.tool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.tool label{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
+.tool select,.tool input[type=range]{font-family:var(--mono);font-size:13px}
+.tool select{padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:150px;accent-color:var(--burgundy)}
+.btn{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default}
+.vizgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.vizgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{font-size:14.5px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 12px;min-width:0}
+.panel .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:6px}
+.st.ok{background:#DCE8E4;color:var(--teal)}.st.ko{background:#F6E6DF;color:var(--burgundy)}.st.mu{background:var(--hl);color:#7a5a1e}
+svg text{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:6px}
+.legend span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+/* simplex tableau */
+table.sx{font-family:var(--mono);font-size:13px;width:auto;min-width:100%}
+table.sx th,table.sx td{text-align:center;padding:5px 8px;border:1px solid var(--rule-soft)}
+table.sx td.bv{font-weight:600;color:var(--teal);background:var(--bg-deep)}
+table.sx tr.z td{border-top:2px solid var(--ink-soft);background:#F3ECDD}
+table.sx .pc{background:#E5EFEC}
+table.sx .pr{background:#F3E2DB}
+table.sx .pv{background:var(--burgundy)!important;color:#fff;font-weight:700;outline:2px solid var(--gold)}
+table.sx .ratio{color:var(--ink-faint)}
+table.sx .ratio.min{color:var(--burgundy);font-weight:700}
+.sxmsg{font-size:15px;margin:8px 0 0;color:var(--ink)}
+.sxstage{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+/* flow + quiz */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.node{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:5px;padding:10px 12px}
+.node h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin:0 0 6px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--bg-deep);border-radius:10px;padding:2px 8px;margin:2px 2px 0 0;color:var(--ink-soft)}
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tf .ans{display:none;font-size:14.5px;margin-top:6px;width:100%}
+.tf.done .ans{display:block}
+.kv{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:0;border-top:1px solid var(--rule-soft)}
+.kv>div{padding:8px 6px;border-bottom:1px solid var(--rule-soft)}
+.kv>div:nth-child(odd){font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--burgundy)}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:0}}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-block:20px 30px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:980px;margin:0 auto;padding-block:16px 60px}
+:root{--border:var(--rule-soft);--text-primary:var(--ink);--text-secondary:var(--ink-soft);--text-muted:var(--ink-faint)}
+h3{scroll-margin-top:64px}
+.tabs{justify-content:center}.tab-btn{font-size:18px;padding:13px 22px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.toc a{font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px 10px}
+.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.mono{font-family:var(--mono);font-size:13px}.small{font-size:14.5px;font-style:italic}
+.yes{color:#2f6b4f;font-weight:600;white-space:nowrap}.nope{color:var(--burgundy);font-weight:600;white-space:nowrap}
+.msg{font-size:16px;color:var(--ink);min-height:52px;margin:6px 0}
+.tool svg{display:block;width:100%;height:auto;max-width:100%}.scroll{overflow-x:auto}.scroll svg{min-width:520px;max-height:400px}
+#bb-reg{max-width:360px;margin:8px auto 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:34px}.slider label{display:inline}
+.tool .btn{min-height:36px}#ru-b .btn,#gx-algos .btn{font-size:12.5px}
+#gx-algos .btn[aria-pressed=true]{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.gx-t th,.gx-t td,#fl-t th,#fl-t td{text-align:center;font-family:var(--mono);font-size:12.5px;text-transform:none;letter-spacing:0}
+.gx-t .ch,#fl-t .n{background:#F7E8B8;color:#5f4512}.gx-t .fx,#fl-t .y{background:#DCEBDD;color:#1f5a3f;font-weight:600}.gx-t .no{color:var(--ink-faint);text-decoration:line-through}
+#fl-t .u{background:#DCE8F4;color:#1b4f82}#fl-t{table-layout:fixed}#fl-t td,#fl-t th{border:1px solid var(--rule-soft);padding:9px 3px}
+th{text-transform:none!important;letter-spacing:.03em}.gx-t th,.gx-t td{white-space:nowrap}#gx-s{min-width:560px}
+svg .th{font-size:14px;font-weight:600;fill:var(--ink)}svg .ts{font-size:12px;fill:var(--ink-soft)}
+.c-gray circle{fill:#ECE5D5;stroke:#8A7D6B}.c-teal circle{fill:#DCEBDD;stroke:#0F6E56}.c-coral circle{fill:#F8DFD3;stroke:#993C1D}.c-blue circle{fill:#DCE8F4;stroke:#185FA5}
+details{border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.6);padding:0 16px;margin:10px 0}
+details[open]{padding-bottom:12px}summary{cursor:pointer;font-weight:600;color:var(--ink);padding:11px 0}summary:hover{color:var(--burgundy)}
+details .lp{background:var(--bg)}.g-static{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+.tip details{border:0;background:none;padding:0;margin:6px 0 0}
+@media(max-width:560px){.tab-btn{font-size:16px;padding:12px 14px}.lp{font-size:12px}}
+@media print{.tabs,.toc,.tool,.hub-back{display:none}.tab{display:block!important}}
+</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs></svg>
+<div class="wrap">
+<div class="topnav"><a class="hub-back" href="../../../../../index.html">← Hub</a> <a class="hub-back" href="../../recherche-operationnelle.html">← RO Ch. 1–2</a></div>
+<header>
+  <div class="eyebrow">INSAT · GL3 · S1 · Recherche Opérationnelle · I. Ajili</div>
+  <h1>PLNE et <em>graphes</em></h1>
+  <p class="subtitle">Tout le programme après le DS, expliqué depuis zéro : variables 0/1, Branch &amp; Bound, plus courts chemins, arbres. Avec les TD et les examens 2025 corrigés.</p>
+  <div class="orn">◆ ◆ ◆</div>
+</header>
+<main>
+<nav class="tabs" role="tablist"><button class="tab-btn active" role="tab" aria-selected="true" data-t="plne"><span class="n">I</span>PLNE</button><button class="tab-btn" role="tab" aria-selected="false" data-t="graphes"><span class="n">II</span>Graphes</button></nav>
+<section class="tab active" id="plne">
+<nav class="toc" aria-label="Sommaire PLNE"><a href="#p1">1 Un problème</a><a href="#p2">2 Variables 0/1</a><a href="#p3">3 Règles</a><a href="#p4">4 Au moins k</a><a href="#p5">5 Charge fixe</a><a href="#p6">6 Arrondir ?</a><a href="#p7">7 Branch &amp; Bound</a><a href="#p8">8 Graphique</a><a href="#p9">9 Problèmes types</a><a href="#p10">10 TD corrigés</a><a href="#p11">11 Examens</a><a href="#p12">12 Check-list</a></nav>
+
+<h2><span class="k">Chapitre 3</span>Programmation linéaire en nombres entiers</h2>
+<p class="lead">Un PLNE se formule comme un PL. Mais il ne se résout pas pareil : le simplexe seul ne suffit plus.</p>
+
+<h3 id="p1"><span class="s">§1</span>C'est quoi, un problème ?</h3>
+<div class="tw"><table>
+<tr><th>Partie</th><th>La question</th><th>Exemple : soldats et trains (Ch. 2)</th></tr>
+<tr><td><strong>Variables de décision</strong></td><td>Qu'est-ce que je choisis ?</td><td>x₁ = soldats par jour, x₂ = trains par jour</td></tr>
+<tr><td><strong>Paramètres</strong></td><td>Quels nombres me donne-t-on ?</td><td>profits 3 et 2, 100 h de finition, 80 h de menuiserie</td></tr>
+<tr><td><strong>Fonction objectif</strong></td><td>Qu'est-ce que je maximise ou minimise ?</td><td>max z = 3x₁ + 2x₂</td></tr>
+<tr><td><strong>Contraintes</strong></td><td>Qu'est-ce qui me limite ?</td><td>2x₁ + x₂ ≤ 100, x₁ + x₂ ≤ 80, x₁ ≤ 40, x₁, x₂ ≥ 0</td></tr>
+</table></div>
+<p>L'examen GL 2025 demande exactement ces quatre parties. Ce sont les <strong>valeurs possibles</strong> des variables qui donnent son nom au problème :</p>
+<div class="tw"><table>
+<tr><th>Nom</th><th>Valeurs des variables</th><th>On le résout avec</th></tr>
+<tr><td><strong>PL</strong></td><td>réelles (2,5 est permis)</td><td>simplexe, ou graphique si 2 variables</td></tr>
+<tr><td><strong>PLNE</strong></td><td>toutes entières (ou toutes 0/1)</td><td>Branch &amp; Bound</td></tr>
+<tr><td><strong>PLM</strong> (mixte)</td><td>certaines entières, les autres réelles</td><td>Branch &amp; Bound, en branchant seulement sur les entières</td></tr>
+</table></div>
+<p>« Linéaire » : chaque variable est seulement multipliée par un nombre, puis on additionne. 3x₁ + 2x₂ oui ; x₁·x₂ ou x₁² non.</p>
+
+<h3 id="p2"><span class="s">§2</span>Les variables binaires : « je prends ou je laisse » (diapo 7)</h3>
+<p><strong>Image :</strong> un sac qui porte 10 kg. On ne prend pas la moitié d'un ordinateur : il est dedans ou dehors.</p>
+<div class="box def"><span class="lab">Variable binaire</span><span class="m">x<sub>i</sub> = 1</span> si je prends l'article i, <span class="m">x<sub>i</sub> = 0</span> sinon. Un article laissé compte alors pour 0 partout.</div>
+<div class="lp">max  16x₁ + 22x₂ + 12x₃ + 8x₄        <span class="c">← valeur totale</span>
+s.c.  5x₁ +  7x₂ +  4x₃ + 3x₄ ≤ 10   <span class="c">← capacité du sac</span>
+      x<sub>i</sub> ∈ {0,1}   ∀ i = 1..4</div>
+<p>✅ Articles 2 et 4 : 10 kg, valeur 30, c'est l'optimum. ❌ Articles 1 et 2 : 12 kg, trop lourd.</p>
+
+<h3 id="p3"><span class="s">§3</span>Fabriquer une règle sans l'apprendre par cœur (diapos 8–9)</h3>
+<p>Additionner des x<sub>i</sub>, c'est <strong>compter</strong> les articles pris. Pour une règle « si… alors », le « si » est un <strong>interrupteur</strong>. Pose deux questions :</p>
+<ol class="steps">
+<li>Interrupteur à <strong>1</strong> : qu'est-ce qui doit être vrai ?</li>
+<li>Interrupteur à <strong>0</strong> : quelle limite est assez large pour ne rien bloquer ?</li>
+<li>Écris une seule expression qui donne ces deux limites. <span class="m">(1 − x)</span> est l'interrupteur inversé.</li>
+<li>Teste avec 0 et 1 : elle doit bloquer le cas interdit et laisser passer tous les autres.</li>
+</ol>
+<div class="box prop"><span class="lab">Exemple · « si 1, alors ni 3 ni 4 »</span>x₁ = 1 : je veux x₃ + x₄ ≤ <strong>0</strong>. x₁ = 0 : x₃ + x₄ ≤ <strong>2</strong> ne bloque rien, le total ne dépasse jamais 2. L'expression qui vaut 0 puis 2, c'est 2(1 − x₁). Donc <span class="formula">x₃ + x₄ ≤ 2(1 − x₁)</span></div>
+<div class="box prop"><span class="lab">Exemple · « 2, ou 3 et 4 ensemble »</span>Pas d'interrupteur ici : compte des <strong>points</strong>, il en faut 2. L'article 2 suffit seul, il vaut 2 points. 3 et 4 ont besoin l'un de l'autre, 1 point chacun. <span class="formula">2x₂ + x₃ + x₄ ≥ 2</span></div>
+<div class="tool"><p><strong>Essaie.</strong> Clique sur les articles et regarde quelles règles tiennent.</p>
+<div class="row" id="ru-b" role="group" aria-label="Articles"></div><p id="ru-m" class="mono" aria-live="polite"></p>
+<div class="tw"><table id="ru-w"><thead><tr><th>En mots</th><th>En maths</th><th>Calcul</th><th></th></tr></thead><tbody id="ru-t"></tbody></table></div></div>
+<div class="box trap">« Si 2, alors 3 » s'écrit x₂ ≤ x₃, pas x₂ = x₃ : on a le droit de prendre 3 sans 2.</div>
+
+<h3 id="p4"><span class="s">§4</span>« Au moins 2 contraintes sur 3 » : le grand M (diapo 10)</h3>
+<p><strong>La question :</strong> un PL impose toutes ses contraintes. Comment dire « au moins 2 sur 3 suffisent » ? On donne un interrupteur à chaque contrainte.</p>
+<p><strong>Image :</strong> un budget avec trois limites : repas ≤ 100, transport ≤ 50, sorties ≤ 40. La règle : en respecter au moins deux.</p>
+<div class="tw"><table>
+<tr><th>Symbole</th><th>Sens</th><th>Repas</th></tr>
+<tr><td class="mono">g<sub>i</sub>(x)</td><td>membre de gauche de la contrainte i</td><td>ce que je dépense en repas</td></tr>
+<tr><td class="mono">b<sub>i</sub></td><td>sa limite</td><td>100</td></tr>
+<tr><td class="mono">z<sub>i</sub></td><td>l'interrupteur : 1 = imposée, 0 = désactivée</td><td>z₁</td></tr>
+<tr><td class="mono">M<sub>i</sub></td><td>le pire dépassement possible</td><td>200, si je ne dépense jamais plus de 300</td></tr>
+</table></div>
+<div class="box thm"><span class="lab">À savoir écrire</span><span class="formula">g<sub>i</sub>(x) − b<sub>i</sub> ≤ M<sub>i</sub>(1 − z<sub>i</sub>)   ∀ i</span> &nbsp; et &nbsp; <span class="formula">z₁ + z₂ + z₃ ≥ 2</span><br>À gauche : de combien je dépasse. Si z<sub>i</sub> = 1, dépassement ≤ 0, donc la contrainte est respectée. Si z<sub>i</sub> = 0, dépassement ≤ M<sub>i</sub>, toujours vrai.</div>
+<p>✅ Dépenses 90, 45, 200 : z = (1, 1, 0) marche. ❌ Dépenses 150, 80, 30 : z₁ et z₂ doivent valoir 0, la somme est au plus 1.</p>
+<div class="box trap">La diapo dit « z<sub>i</sub> = 0 : non satisfaite ». Plus exactement : <strong>non imposée</strong>, elle peut être respectée par hasard. Et M doit être assez grand : avec M₃ = 100, le cas ✅ serait refusé (160 ≤ 100 est faux).</div>
+
+<h3 id="p5"><span class="s">§5</span>La charge fixe : payer juste pour démarrer (diapos 11–14)</h3>
+<p><strong>Image :</strong> le taxi. Une prise en charge dès que tu montes, puis un prix par km. Si tu ne le prends pas, tu ne paies rien. Un PL normal ne sait faire que « prix × quantité » : il faut un binaire.</p>
+<div class="tw"><table>
+<tr><th>Symbole</th><th>Sens</th><th>Usine 1</th><th>Usine 2</th></tr>
+<tr><td class="mono">K<sub>i</sub></td><td>capacité</td><td>100</td><td>80</td></tr>
+<tr><td class="mono">C<sub>i</sub></td><td>coût par unité</td><td>2</td><td>5</td></tr>
+<tr><td class="mono">S<sub>i</sub></td><td>coût d'installation (la charge fixe)</td><td>500</td><td>100</td></tr>
+<tr><td class="mono">x<sub>i</sub></td><td>quantité produite</td><td colspan="2">à décider</td></tr>
+<tr><td class="mono">y<sub>i</sub></td><td>1 = ouverte, 0 = fermée</td><td colspan="2">à décider</td></tr>
+</table></div>
+<p>Demande D = 60. Usine 1 : 2×60 + 500 = 620. Usine 2 : 5×60 + 100 = <strong>400</strong>. La moins chère à l'unité perd à cause de son installation. <em>(Nombres inventés : les diapos n'ont que des lettres.)</em></p>
+<div class="lp">min  Σ C<sub>i</sub>x<sub>i</sub> + Σ S<sub>i</sub>y<sub>i</sub>     <span class="c">← production + installations</span>
+s.c. Σ x<sub>i</sub> ≥ D              <span class="c">← demande</span>
+     x<sub>i</sub> ≤ K<sub>i</sub>y<sub>i</sub>   ∀ i       <span class="c">← CHARGE FIXE : fermée ⇒ rien</span>
+     x<sub>i</sub> ≥ 0, y<sub>i</sub> ∈ {0,1}</div>
+<p><strong>Sans la ligne x<sub>i</sub> ≤ K<sub>i</sub>y<sub>i</sub></strong>, le solveur triche : y = 0 et x = 60, il produit sans payer l'installation. Si x = 0, y = 1 reste permis, mais on minimise, donc y tombe à 0 tout seul.</p>
+<div class="box tip">Forme générale : <span class="m">x ≤ M·y</span>. S'il y a une capacité, M = K. Sinon M = D : produire plus que la demande ne sert à rien. Mots qui la signalent : « frais fixe », « coût d'installation », « d'ouverture », « mise en place ».</div>
+
+<h3 id="p6"><span class="s">§6</span>Pourquoi ne pas juste arrondir ? (diapos 17–19)</h3>
+<div class="box def"><span class="lab">Relaxation linéaire (RL)</span>Le même problème, en oubliant que les variables sont entières. On sait la résoudre. Elle donne un <strong>plafond</strong> : pour un max, aucune solution entière ne fait mieux (borne supérieure). Pour un min, c'est un plancher (borne inférieure).</div>
+<p>max 8x₁ + 5x₂, avec x₁ + x₂ ≤ 6 et 9x₁ + 5x₂ ≤ 45. La RL donne <strong>(15/4, 9/4)</strong>, z = 41,25. Les 4 points entiers autour :</p>
+<div class="tw"><table>
+<tr><th>Point</th><th>x₁ + x₂ ≤ 6</th><th>9x₁ + 5x₂ ≤ 45</th><th>z</th></tr>
+<tr><td>(4, 3)</td><td>7 ❌</td><td>51 ❌</td><td>impossible</td></tr>
+<tr><td>(4, 2)</td><td>6 ✅</td><td>46 ❌</td><td>impossible</td></tr>
+<tr><td>(3, 3)</td><td>6 ✅</td><td>42 ✅</td><td>39</td></tr>
+<tr><td>(3, 2)</td><td>5 ✅</td><td>37 ✅</td><td>34</td></tr>
+</table></div>
+<p>Le vrai optimum entier est <strong>(5, 0)</strong>, z = <strong>40</strong> : il n'est même pas parmi les voisins. Arrondir peut donner un point impossible, ou un point possible mais pas le meilleur.</p>
+<div class="box rem"><span class="lab">Notation</span>Sur la diapo 19, « x1 = (15/4, 9/4) » veut dire x¹, la <strong>solution numéro 1</strong>. Ce n'est pas la variable x₁. L'étoile de x* veut dire « optimale ».</div>
+
+<h3 id="p7"><span class="s">§7</span>Branch &amp; Bound (diapos 20–31)</h3>
+<p><strong>Image :</strong> tu cherches tes clés. Tu fouilles la maison pièce par pièce (<em>branch</em>) et tu sautes les pièces où elles ne peuvent pas être (<em>bound</em>).</p>
+<div class="box thm"><span class="lab">L'algorithme en 4 phrases</span>On résout sans la règle « entier ». Si une variable vaut 3,7, on coupe en deux : <strong>x ≤ 3</strong> et <strong>x ≥ 4</strong>, et on recommence. Une branche s'arrête si elle est <strong>INF</strong>, <strong>toute entière</strong>, ou <strong>pas meilleure que la candidate</strong> (coupée). Quand plus rien n'est ouvert, la candidate est l'optimum.</div>
+<div class="tool">
+<div class="row"><label>Exemple<select id="bb-sel"></select></label><button class="btn" id="bb-p">← Retour</button><button class="btn pri" id="bb-n">Étape suivante →</button><button class="btn" id="bb-z">Recommencer</button><span class="mono" id="bb-c"></span></div>
+<p id="bb-m" class="msg" aria-live="polite"></p>
+<div class="scroll"><svg id="bb-tree" role="img" aria-label="Arbre de branchement"></svg></div>
+<div class="vizgrid"><svg id="bb-reg" viewBox="0 0 330 290" role="img" aria-label="Domaine réalisable du nœud courant"></svg><div class="panel"><span class="st mu">Nœud courant</span><p id="bb-t" class="mono"></p><p>Zone bleue : domaine de la RL. Points gris : solutions entières du problème de départ. Point doré : l'optimum de ce nœud. Traits rouges pointillés : les règles ajoutées par le branchement.</p></div></div>
+</div>
+<h3><span class="s">§7.1</span>Les trois façons d'arrêter une branche</h3>
+<div class="tw"><table>
+<tr><th>Raison</th><th>Ce que ça veut dire</th><th>Exemple du cours</th></tr>
+<tr><td><strong>INF</strong> (irréalisable)</td><td>les conditions se contredisent : aucun point</td><td>P₃ : x₁ ≥ 3 coûte déjà 12 > 11. Aussi P₇</td></tr>
+<tr><td><strong>Tout est entier</strong></td><td>meilleure solution de cette branche trouvée</td><td>P₄ = (2, 1), z = 7 : candidate</td></tr>
+<tr><td><strong>Coupée</strong> (bounding)</td><td>elle ne peut plus battre la candidate</td><td>P₆ : z = 6,5 &lt; 7</td></tr>
+</table></div>
+<h3><span class="s">§7.2</span>Pourquoi a-t-on le droit de couper ?</h3>
+<p><strong>Image :</strong> tu cherches la meilleure note de l'école et tu as déjà un <strong>14</strong>. Sur une porte : « meilleure note ici : <strong>13</strong> ». Tu n'entres pas. Le z d'un nœud, c'est cette pancarte.</p>
+<p>Un enfant, c'est le problème du parent <strong>plus une règle</strong>. Il a moins de choix, donc il ne fait jamais mieux : <span class="formula">z enfant ≤ z parent</span> (pour un max). Sur une branche : 8,25 → 7,5 → 7,25 → 6,5.</p>
+<div class="grid2">
+<div class="box trap">Trouver une solution entière n'arrête que <strong>sa</strong> branche. P₄ donne 7, mais P₅ est à 7,25 : il faut encore l'ouvrir.</div>
+<div class="box trap">On ne peut couper que si on a <strong>déjà une candidate</strong>. À égalité (z = candidate), on coupe aussi : on ne ferait pas mieux.</div>
+<div class="box trap">z enfant ≤ z parent ne compare que parent et enfant, pas deux branches différentes.</div>
+<div class="box trap">Pour un <strong>min</strong>, tout s'inverse : z monte en descendant, et on coupe si z ≥ candidate.</div>
+</div>
+<h3><span class="s">§7.3</span>« Résoudre » un nœud, c'est faire quoi ?</h3>
+<p>N'importe quelle méthode de PL. B&amp;B est le chef, le simplexe ou le graphique est l'ouvrier. Avec 2 variables, prends le <strong>graphique</strong> : le simplexe du cours ne gère que les ≤, alors que B&amp;B ajoute des ≥.</p>
+
+<h3 id="p8"><span class="s">§8</span>Rappel : la méthode graphique</h3>
+<ol class="steps">
+<li>Trace chaque contrainte comme une droite : remplace ≤ par =, trouve deux points.</li>
+<li>Garde le bon côté : teste (0, 0).</li>
+<li>Hachure la zone qui respecte tout : le <strong>domaine réalisable</strong>.</li>
+<li>Trace une <strong>ligne isoquante</strong> (points de même z) et pousse-la en parallèle vers les meilleurs z.</li>
+<li>Le dernier point touché est l'optimum. Calcule-le avec ses deux droites.</li>
+<li>Cite les <strong>contraintes actives</strong> : celles qui sont exactement pleines.</li>
+</ol>
+<p>Pour vérifier : calcule z à chaque <strong>coin</strong>. Soldats et trains : (0,0) → 0, (40,0) → 120, (40,20) → 160, <strong>(20,60) → 180</strong>, (0,80) → 160. Actives : finition et menuiserie.</p>
+
+<h3 id="p9"><span class="s">§9</span>Les problèmes types à reconnaître (diapos 32–42)</h3>
+<p>Les diapos les décrivent sans formules. Mais l'examen demande « <strong>comment nomme-t-on ce problème ?</strong> ». Les petits exemples chiffrés sont ajoutés ici.</p>
+<div class="tw"><table>
+<tr><th>Tu lis…</th><th>C'est…</th></tr>
+<tr><td>couvrir <strong>tout le monde</strong> avec le moins d'installations</td><td>localisation : <strong>couverture par ensembles</strong> (set covering). Pompiers, police</td></tr>
+<tr><td>budget ou nombre <strong>limité</strong>, couvrir le plus possible</td><td>localisation : <strong>couverture maximale</strong> (maximum covering). Réseaux cellulaires</td></tr>
+<tr><td>équilibre entre coût de construction et coût de service</td><td>localisation à <strong>charges fixes</strong>. Centres de distribution</td></tr>
+<tr><td>des tâches sur des machines, <strong>dans quel ordre</strong> ?</td><td><strong>ordonnancement</strong> (machine scheduling)</td></tr>
+<tr><td>visiter chaque adresse une fois et <strong>revenir</strong></td><td><strong>voyageur de commerce</strong> (PVC / TSP)</td></tr>
+<tr><td>pareil, avec une <strong>capacité</strong> donc plusieurs tournées</td><td><strong>routage de véhicules</strong> (VRP)</td></tr>
+<tr><td>mélanger des ingrédients au moindre coût</td><td>problème de <strong>mélange</strong> (blending)</td></tr>
+<tr><td>envoyer d'usines vers des villes au moindre coût</td><td>problème de <strong>transport</strong></td></tr>
+<tr><td>éléments en conflit, le moins de groupes possible</td><td><strong>coloration de graphe</strong></td></tr>
+</table></div>
+<div class="grid2">
+<div class="box rem"><span class="lab">Localisation</span>4 quartiers, 3 sites : A couvre Q1, Q2 ; B couvre Q2, Q3 ; C couvre Q3, Q4. Une contrainte par quartier, par ex. Q2 : x<sub>A</sub> + x<sub>B</sub> ≥ 1. Seul A couvre Q1 et seul C couvre Q4 : on construit A et C.</div>
+<div class="box rem"><span class="lab">Ordonnancement</span>Durées A 4 h, B 2 h, C 3 h ; échéances 6, 3, 9. Ordre C-A-B : deux retards. Ordre B-A-C : fins à 2, 6, 9, aucun retard. n tâches = n! ordres. « A avant B ou B avant A » s'écrit avec le grand M du §4.</div>
+<div class="box rem"><span class="lab">Vocabulaire</span><strong>Makespan</strong> : moment où tout est fini. <strong>Flow shop</strong> : même ordre de machines pour tous. <strong>Job shop</strong> : chacun son ordre. <strong>Préemptif</strong> : une tâche peut être interrompue.</div>
+<div class="box rem"><span class="lab">Routage</span>4 adresses = 4! = 24 itinéraires. Capacité 10, charges 5, 7, 4, 3 : total 19, il faut deux tournées (7 + 3 et 5 + 4).</div>
+</div>
+
+<h3 id="p10"><span class="s">§10</span>Les TD, corrigés</h3>
+<p>Cherche d'abord sur papier, puis ouvre.</p>
+<details><summary>Série 1 · PL 1 — Zone agricole (charge fixe)</summary>
+<p>Bénéfice par hectare = rendement × prix − ouvriers × salaire − heures × 30 − eau × 0,1.</p>
+<div class="tw"><table><tr><th></th><th>Blé</th><th>Orge</th><th>Maïs</th><th>Betterave</th><th>Tournesol</th></tr>
+<tr><td>Recette</td><td>4500</td><td>3000</td><td>3630</td><td>5500</td><td>3600</td></tr>
+<tr><td>Main d'œuvre</td><td>1000</td><td>500</td><td>1200</td><td>2100</td><td>1100</td></tr>
+<tr><td>Machine</td><td>900</td><td>720</td><td>600</td><td>840</td><td>750</td></tr>
+<tr><td>Eau</td><td>300</td><td>200</td><td>250</td><td>380</td><td>320</td></tr>
+<tr><td><strong>Bénéfice</strong></td><td><strong>2300</strong></td><td><strong>1580</strong></td><td><strong>1580</strong></td><td><strong>2180</strong></td><td><strong>1430</strong></td></tr></table></div>
+<div class="lp">x<sub>i</sub> = hectares de la culture i     y<sub>i</sub> = 1 si on cultive i, 0 sinon
+max  2300x₁ + 1580x₂ + 1580x₃ + 2180x₄ + 1430x₅
+     − (250y₁ + 180y₂ + 190y₃ + 310y₄ + 320y₅)
+s.c. 2x₁ + x₂ + 2x₃ + 3x₄ + 2x₅ ≤ 3000                      <span class="c">← ouvriers</span>
+     3000x₁ + 2000x₂ + 2500x₃ + 3800x₄ + 3200x₅ ≤ 25 000 000   <span class="c">← eau</span>
+     30x₁ + 24x₂ + 20x₃ + 28x₄ + 25x₅ ≤ 24 000              <span class="c">← machine</span>
+     x₁ + x₂ + x₃ + x₄ + x₅ ≤ 1000                         <span class="c">← surface</span>
+     x<sub>i</sub> ≤ 1000 y<sub>i</sub>                                      <span class="c">← charge fixe</span>
+     x<sub>i</sub> ≥ 0, y<sub>i</sub> ∈ {0,1}</div>
+<div class="box trap">La correction du TD définit y<sub>i</sub> = 1 si x<sub>i</sub> > 0 mais <strong>n'écrit pas</strong> la contrainte x<sub>i</sub> ≤ 1000y<sub>i</sub>. Sans elle, le modèle met tous les y<sub>i</sub> à 0 et ne paie jamais les frais fixes. Écris-la.</div>
+<p>Résolu par ordinateur : 500 ha de maïs, 500 ha de betterave, profit 1 879 500 UM.</p></details>
+<details><summary>Série 1 · PL 2 — ChausseTous (planning sur 4 mois)</summary>
+<p>L'idée : une variable par mois, et des <strong>équations qui relient un mois au suivant</strong>.</p>
+<div class="lp"><span class="c">Décisions, mois i = 1..4 :</span> NCH<sub>i</sub> paires fabriquées, NHS<sub>i</sub> heures sup., NOR<sub>i</sub> recrutés, NOL<sub>i</sub> licenciés
+<span class="c">Auxiliaires :</span> S<sub>i</sub> stock fin de mois i (S₀ = 500), NO<sub>i</sub> ouvriers (NO₀ = 100)
+min  3(S₀+S₁+S₂+S₃) + 1500 ΣNO<sub>i</sub> + 13 ΣNHS<sub>i</sub> + 1600 ΣNOR<sub>i</sub> + 2000 ΣNOL<sub>i</sub> + 15 ΣNCH<sub>i</sub>
+s.c. S<sub>i</sub> = S<sub>i−1</sub> + NCH<sub>i</sub> − D<sub>i</sub>          <span class="c">← stock ; D = 3000, 5000, 2000, 1000</span>
+     NO<sub>i</sub> = NO<sub>i−1</sub> + NOR<sub>i</sub> − NOL<sub>i</sub>       <span class="c">← effectif</span>
+     4 NCH<sub>i</sub> ≤ 160 NO<sub>i</sub> + NHS<sub>i</sub>          <span class="c">← temps de travail (4 h par paire)</span>
+     NHS<sub>i</sub> ≤ 20 NO<sub>i</sub>
+     toutes ≥ 0 ; ouvriers et paires entiers  <span class="c">← S<sub>i</sub> ≥ 0 garantit la demande</span></div>
+<div class="box rem"><span class="lab">Détail</span>L'énoncé compte le stockage « à la fin d'un mois » : on attendrait S₁ à S₄. La correction écrit S₀ à S₃. L'écart est 3(S₀ − S₄) ; S₀ est fixé et garder du stock à la fin ne rapporte rien, donc S₄ = 0 et le planning optimal ne change pas.</div></details>
+<details><summary>Série 1 · PL 3 — Bureau de poste</summary>
+<p>L'astuce : la variable n'est pas « combien travaillent lundi » mais <strong>« combien commencent lundi »</strong>. Quelqu'un qui commence le jour j travaille j, j+1, …, j+4. Le lundi, sont présents ceux qui ont commencé lundi, jeudi, vendredi, samedi ou dimanche.</p>
+<div class="lp">x<sub>i</sub> = employés qui commencent le jour i (1 = lundi … 7 = dimanche)
+min  x₁ + x₂ + x₃ + x₄ + x₅ + x₆ + x₇
+s.c. x₁ + x₄ + x₅ + x₆ + x₇ ≥ 17   <span class="c">lundi</span>
+     x₁ + x₂ + x₅ + x₆ + x₇ ≥ 13   <span class="c">mardi</span>
+     x₁ + x₂ + x₃ + x₆ + x₇ ≥ 15   <span class="c">mercredi</span>
+     x₁ + x₂ + x₃ + x₄ + x₇ ≥ 19   <span class="c">jeudi</span>
+     x₁ + x₂ + x₃ + x₄ + x₅ ≥ 14   <span class="c">vendredi</span>
+     x₂ + x₃ + x₄ + x₅ + x₆ ≥ 16   <span class="c">samedi</span>
+     x₃ + x₄ + x₅ + x₆ + x₇ ≥ 11   <span class="c">dimanche</span>
+     x<sub>i</sub> ≥ 0 et <strong>entiers</strong></div>
+<p>La correction écrit seulement x<sub>i</sub> ≥ 0. En réels, l'optimum est 22,33 employés ; en entiers, <strong>23</strong>. Ajoute « entiers » : on ne recrute pas un tiers de personne.</p></details>
+<details><summary>Série 2 — Antennes (couverture par ensembles)</summary>
+<p>Chaque site est sur la frontière de deux zones et couvre les deux. On lit le plan zone par zone : quels sites touchent cette zone ?</p>
+<div class="lp">x<sub>A</sub> = 1 si une antenne est placée en A, 0 sinon (idem B … G)
+min  x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub> + x<sub>D</sub> + x<sub>E</sub> + x<sub>F</sub> + x<sub>G</sub>
+s.c. x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub> ≥ 1          <span class="c">zone 1</span>
+     x<sub>A</sub> + x<sub>E</sub> + x<sub>F</sub> ≥ 1          <span class="c">zone 2</span>
+     x<sub>B</sub> + x<sub>D</sub> ≥ 1               <span class="c">zone 3</span>
+     x<sub>C</sub> + x<sub>D</sub> + x<sub>E</sub> + x<sub>G</sub> ≥ <strong>2</strong>     <span class="c">zone 4 : au moins deux</span>
+     x<sub>F</sub> + x<sub>G</sub> ≥ 1               <span class="c">zone 5</span>
+     toutes ∈ {0,1}</div><p>Optimum : A, D, G, soit <strong>3 antennes</strong>.</p></details>
+<details><summary>Série 2 — Réseau : le plus court chemin écrit en PLNE</summary>
+<p>Le pont avec les graphes. Une variable par lien, et une règle : <strong>ce qui entre dans un routeur en ressort</strong>.</p>
+<div class="lp">x<sub>AB</sub> = 1 si le lien A→B est emprunté (idem pour chaque lien)
+min  4x<sub>AB</sub> + 3x<sub>AC</sub> + 6x<sub>BD</sub> + 5x<sub>BE</sub> + 3x<sub>CB</sub> + 4x<sub>CE</sub> + 6x<sub>CF</sub> + 2x<sub>DE</sub> + x<sub>DG</sub> + 3x<sub>EG</sub> + 6x<sub>FE</sub>
+s.c. x<sub>AB</sub> + x<sub>AC</sub> = 1                      <span class="c">on quitte A une fois</span>
+     x<sub>DG</sub> + x<sub>EG</sub> = 1                      <span class="c">on arrive en G une fois</span>
+     x<sub>AB</sub> + x<sub>CB</sub> = x<sub>BD</sub> + x<sub>BE</sub>             <span class="c">B : entrées = sorties</span>
+     x<sub>AC</sub> = x<sub>CB</sub> + x<sub>CE</sub> + x<sub>CF</sub>             <span class="c">C</span>
+     x<sub>BD</sub> = x<sub>DE</sub> + x<sub>DG</sub>                   <span class="c">D</span>
+     x<sub>BE</sub> + x<sub>CE</sub> + x<sub>DE</sub> + x<sub>FE</sub> = x<sub>EG</sub>        <span class="c">E</span>
+     x<sub>CF</sub> = x<sub>FE</sub>                         <span class="c">F</span>
+     toutes ∈ {0,1}</div><p>Optimum : A→C→E→G = 3 + 4 + 3 = <strong>10</strong>.</p></details>
+<details><summary>Série 2 — Agences bancaires et DAB</summary>
+<div class="lp">X<sub>i</sub> = 1 si agence en région i     Y<sub>i</sub> = 1 si DAB en région i
+max  Σ<sub>i</sub> X<sub>i</sub>( a%·P<sub>i</sub> + b% Σ<sub>j≠i</sub> a<sub>ij</sub>P<sub>j</sub> ) + Σ<sub>i</sub> c%·P<sub>i</sub>Y<sub>i</sub>
+s.c. X<sub>i</sub> + X<sub>j</sub> ≤ 1   pour chaque paire de régions voisines   <span class="c">a) pas deux agences voisines</span>
+     Σ<sub>j</sub> a<sub>ij</sub>X<sub>j</sub> + Y<sub>i</sub> ≥ 1   ∀ i                      <span class="c">b) des clients partout</span>
+     K ΣX<sub>i</sub> + D ΣY<sub>i</sub> ≤ B                            <span class="c">budget</span>
+     X<sub>i</sub>, Y<sub>i</sub> ∈ {0,1}</div>
+<div class="box trap">La correction écrit la règle a) « Σ<sub>j</sub> a<sub>ij</sub>X<sub>j</sub> ≤ 1 pour chaque i ». C'est <strong>plus strict</strong> que l'énoncé : cela interdit aussi deux agences qui ont seulement un voisin commun (R2 et R7 sont toutes deux voisines de R4, mais pas entre elles). Avec les données du TD : 2 220 clients avec la version du corrigé, <strong>2 730</strong> avec les paires. Si tu écris les paires, justifie-le en une ligne.</div></details>
+
+<h3 id="p11"><span class="s">§11</span>Examens : les parties PL / PLNE</h3>
+<p class="small">Corrigés rédigés pour cette fiche, optimums vérifiés par ordinateur. Pas de corrigé officiel disponible.</p>
+<details><summary>GL3 mai 2025 · Problème 1 — Médicament générique (10 pts)</summary>
+<ol><li><strong>Nom :</strong> problème de <strong>mélange</strong> (blending / formulation).</li>
+<li><strong>Type :</strong> <strong>PL</strong>. Des kilos peuvent être fractionnaires, donc variables continues.</li>
+<li><strong>Exacte ou heuristique ?</strong> <strong>Exacte.</strong> Les spécifications sont strictes (santé), et un PL à 6 variables se résout exactement et très vite.</li>
+<li><strong>Objectif :</strong> minimiser le coût du lot de 1000 kg en respectant toutes les spécifications.</li>
+<li><strong>Formulation :</strong></li></ol>
+<div class="lp">x₁..x₄ = kg de S1..S4,  x₅, x₆ = kg de E1, E2
+<span class="c">Paramètres : coût c<sub>i</sub>, % de principe actif, liant, désintégrant, impuretés de chaque ingrédient, lot = 1000 kg</span>
+min  15x₁ + 12x₂ + 18x₃ + 10x₄ + 2x₅ + 1,5x₆
+s.c. x₁ + x₂ + x₃ + x₄ + x₅ + x₆ = 1000                       <span class="c">lot</span>
+     800 ≤ 0,95x₁ + 0,80x₂ + 0,90x₃ + 0,70x₄ ≤ 850            <span class="c">principe actif 80–85 %</span>
+     50 ≤ 0,02x₁ + 0,05x₂ + 0,03x₃ + 0,08x₄ + 0,70x₅ + 0,50x₆ ≤ 100   <span class="c">liant 5–10 %</span>
+     0,01x₁ + 0,03x₂ + 0,02x₃ + 0,04x₄ + 0,15x₅ + 0,30x₆ ≥ 20     <span class="c">désintégrant ≥ 2 %</span>
+     0,005x₁ + 0,008x₂ + 0,003x₃ + 0,010x₄ + 0,001x₅ + 0,002x₆ ≤ 6  <span class="c">impuretés ≤ 0,6 %</span>
+     x₁ + x₂ + x₃ + x₄ ≥ 900                                <span class="c">substances actives ≥ 90 %</span>
+     x<sub>i</sub> ≥ 0</div>
+<div class="box trap">Les pourcentages portent sur <strong>1000 kg</strong> : 80 % devient 800, 0,6 % devient 6. « Entre » donne <strong>deux</strong> contraintes.</div>
+<p>Pour vérifier : optimum ≈ 654,5 kg de S1, 254,5 kg de S4, 90,9 kg de E2, coût 12 500 U.</p></details>
+<details><summary>GL3 mai 2025 · Problème 2 — Planning d'examens (10 pts)</summary>
+<p><strong>1. Nom :</strong> problème de <strong>coloration de graphe</strong> (ici, planification d'examens). Un créneau = une couleur.</p>
+<div class="lp">x<sub>ik</sub> = 1 si le cours i est au créneau k     y<sub>k</sub> = 1 si le créneau k est utilisé
+min  y₁ + y₂ + y₃ + y₄ + y₅
+s.c. Σ<sub>k</sub> x<sub>ik</sub> = 1            ∀ cours i                 <span class="c">un seul créneau par cours</span>
+     x<sub>ik</sub> + x<sub>jk</sub> ≤ 1         ∀ paire en conflit (i,j), ∀ k   <span class="c">pas en même temps</span>
+     x<sub>ik</sub> ≤ y<sub>k</sub>               ∀ i, ∀ k                 <span class="c">lien : c'est la charge fixe du §5</span>
+     x<sub>ik</sub>, y<sub>k</sub> ∈ {0,1}</div>
+<p><strong>3–4.</strong> Le graphe est un cycle de 5 sommets : C1–C2–C4–C5–C3–C1. Deux couleurs alternées ne ferment pas un cycle impair : il faut <strong>3 créneaux</strong>. Par exemple {C1, C4}, {C2, C3}, {C5}.</p>
+<svg class="g-static" viewBox="0 0 360 255" role="img" aria-label="Graphe de l'exercice"><line x1="163.5" y1="45.4" x2="86.5" y2="98.6" stroke="#4A3F32" stroke-width="1.4"/><line x1="196.5" y1="45.4" x2="273.5" y2="98.6" stroke="#4A3F32" stroke-width="1.4"/><line x1="77.6" y1="128.5" x2="107.4" y2="201.5" stroke="#4A3F32" stroke-width="1.4"/><line x1="282.4" y1="128.5" x2="252.6" y2="201.5" stroke="#4A3F32" stroke-width="1.4"/><line x1="135.0" y1="220.0" x2="225.0" y2="220.0" stroke="#4A3F32" stroke-width="1.4"/><g class="c-teal"><circle cx="180" cy="34" r="20"/><text class="th" x="180" y="39" text-anchor="middle">C1</text></g><g class="c-blue"><circle cx="70" cy="110" r="20"/><text class="th" x="70" y="115" text-anchor="middle">C2</text></g><g class="c-teal"><circle cx="115" cy="220" r="20"/><text class="th" x="115" y="225" text-anchor="middle">C4</text></g><g class="c-coral"><circle cx="245" cy="220" r="20"/><text class="th" x="245" y="225" text-anchor="middle">C5</text></g><g class="c-blue"><circle cx="290" cy="110" r="20"/><text class="th" x="290" y="115" text-anchor="middle">C3</text></g></svg></details>
+<details><summary>RT3 janvier 2025 · Exercice 2 — Transport d'électricité</summary>
+<p>3 centrales (offres 35, 50, 40), 4 villes (demandes 45, 20, 30, 30). Offre totale 125 = demande totale 125 : le problème est <strong>équilibré</strong>.</p>
+<div class="lp">x<sub>ij</sub> = millions de kWh envoyés de la centrale i à la ville j
+min  8x₁₁ + 6x₁₂ + 10x₁₃ + 9x₁₄ + 9x₂₁ + 12x₂₂ + 13x₂₃ + 7x₂₄ + 14x₃₁ + 9x₃₂ + 16x₃₃ + 5x₃₄
+s.c. Σ<sub>j</sub> x<sub>1j</sub> ≤ 35,  Σ<sub>j</sub> x<sub>2j</sub> ≤ 50,  Σ<sub>j</sub> x<sub>3j</sub> ≤ 40              <span class="c">offres</span>
+     Σ<sub>i</sub> x<sub>i1</sub> ≥ 45,  Σ<sub>i</sub> x<sub>i2</sub> ≥ 20,  Σ<sub>i</sub> x<sub>i3</sub> ≥ 30,  Σ<sub>i</sub> x<sub>i4</sub> ≥ 30   <span class="c">demandes</span>
+     x<sub>ij</sub> ≥ 0</div>
+<p>Optimum <strong>1020</strong> : x₁₂ = 10, x₁₃ = 25, x₂₁ = 45, x₂₃ = 5, x₃₂ = 10, x₃₄ = 30.</p>
+<p><strong>Question 2.</strong> Chaque demande +5 : total 145, il manque 20. On ajoute u<sub>j</sub> = demande non satisfaite de la ville j :</p>
+<div class="lp">min  (coût de transport) + 20u₁ + 25u₂ + 22u₃ + 35u₄
+s.c. Σ<sub>i</sub> x<sub>ij</sub> + u<sub>j</sub> = nouvelle demande de j  (50, 25, 35, 35)
+     mêmes offres,  u<sub>j</sub> ≥ 0</div>
+<p>Optimum <strong>1380</strong> : on sacrifie la ville 3 (u₃ = 20). x₁₂ = 20, x₁₃ = 15, x₂₁ = 50, x₃₂ = 5, x₃₄ = 35.</p></details>
+
+<h3 id="p12"><span class="s">§12</span>Recette d'examen et check-list</h3>
+<div class="card"><p class="q">Comment formuler n'importe quel problème ?</p><ol class="steps">
+<li>Écris une phrase : « je choisis … ». C'est ta variable. Donne son unité et son indice.</li>
+<li>Quantité → x ≥ 0 (entier si on ne peut pas couper). Oui/non → x ∈ {0,1}.</li>
+<li>Liste les paramètres, avec une lettre chacun.</li>
+<li>Objectif : max ou min, même unité partout.</li>
+<li>Une contrainte par phrase de l'énoncé, avec un commentaire à droite.</li>
+<li>Frais fixe ? Ajoute y et <span class="m">x ≤ M·y</span>.</li>
+<li>Termine par le signe et le type. C'est ce qu'on oublie le plus.</li></ol></div>
+<div class="kv">
+<div>À savoir énoncer</div><div>PL / PLNE / PLM, relaxation linéaire, borne supérieure, nœud, candidate, INF, bounding, les 3 types de localisation.</div>
+<div>À savoir faire</div><div>Traduire une règle en contrainte 0/1, écrire une charge fixe, dérouler un arbre B&amp;B à 2 variables, résoudre par le graphique.</div>
+<div>Formules clés</div><div>x ≤ My · g<sub>i</sub>(x) − b<sub>i</sub> ≤ M<sub>i</sub>(1 − z<sub>i</sub>) · x₂ ≤ x₃ · Σx ≥ k</div>
+<div>Pièges</div><div>Oublier le lien x ≤ My, oublier « entier », s'arrêter à la première solution entière, couper sans candidate, inverser le sens pour un min.</div>
+</div>
+<div class="box tip"><strong>À toi, sur papier :</strong> 1. Exactement deux articles. 2. Pas 1 et 2 ensemble. 3. Si 4, alors 1. 4. Une boulangerie : four A (30 D, 0,2 D/pain, max 100), four B (10 D, 0,5 D/pain, max 90), au moins 120 pains.
+<details><summary>Réponses</summary><p>1. x₁ + x₂ + x₃ + x₄ = 2. &nbsp; 2. x₁ + x₂ ≤ 1. &nbsp; 3. x₄ ≤ x₁. &nbsp; 4. min 0,2x<sub>A</sub> + 0,5x<sub>B</sub> + 30y<sub>A</sub> + 10y<sub>B</sub> ; x<sub>A</sub> + x<sub>B</sub> ≥ 120 ; x<sub>A</sub> ≤ 100y<sub>A</sub> ; x<sub>B</sub> ≤ 90y<sub>B</sub> ; x ≥ 0 entiers, y ∈ {0,1}. Optimum : 100 + 20 pains, 70 D.</p></details></div>
+</section>
+<section class="tab" id="graphes">
+<nav class="toc" aria-label="Sommaire Graphes"><a href="#g1">1 Vocabulaire</a><a href="#g2">2 Euler</a><a href="#g3">3 Connexité</a><a href="#g4">4 Arbres</a><a href="#g5">5 Quel algorithme ?</a><a href="#g6">6 Circuit absorbant</a><a href="#g7">7 Labo</a><a href="#g8">8 Dijkstra</a><a href="#g9">9 Bellman et Ford</a><a href="#g10">10 Floyd</a><a href="#g11">11 Kruskal</a><a href="#g12">12 PVC</a><a href="#g13">13 Complexité</a><a href="#g14">14 Examens</a><a href="#g15">15 Check-list</a></nav>
+
+<h2><span class="k">Chapitre 4</span>Optimisation dans les graphes</h2>
+<p class="lead">Des points reliés par des traits, et des algorithmes qui y trouvent le meilleur chemin ou le réseau le moins cher.</p>
+<div class="box rem"><span class="lab">Source</span>Basé sur les diapos <strong>2025-2026</strong> (49 diapos). Le chapitre a été fait en cours le 30/12/2026, mais les diapos de cette année n'étaient pas encore disponibles : compare avec tes notes.</div>
+
+<h3 id="g1"><span class="s">§1</span>Vocabulaire (diapos 3–8)</h3>
+<div class="tw"><table>
+<tr><th>Terme</th><th>Sens</th><th>Exemple</th></tr>
+<tr><td><strong>Graphe orienté</strong> G = (X, U)</td><td>X = sommets, U = arcs (avec une direction)</td><td>l'arc (x, y) : x → y</td></tr>
+<tr><td><strong>Graphe non orienté</strong> G = (X, A)</td><td>A = arêtes (sans direction)</td><td>[a, b]</td></tr>
+<tr><td><strong>Ordre n, taille m</strong></td><td>nombre de sommets, nombre d'arcs</td><td></td></tr>
+<tr><td><strong>d⁺(x), d⁻(x)</strong></td><td>arcs qui <strong>partent</strong> de x, qui <strong>arrivent</strong> en x. Degré d = d⁺ + d⁻</td><td>d⁺ = 4, d⁻ = 2, d = 6</td></tr>
+<tr><td><strong>Γ⁺(x), Γ⁻(x)</strong></td><td>successeurs, prédécesseurs de x</td><td>x → y : y ∈ Γ⁺(x), x ∈ Γ⁻(y)</td></tr>
+<tr><td><strong>Simple</strong> (graphe)</td><td>jamais deux arcs avec le même départ et la même arrivée. Sinon : multigraphe</td><td></td></tr>
+<tr><td><strong>Valué</strong></td><td>chaque arc porte un nombre (poids)</td><td>distance, coût</td></tr>
+<tr><td><strong>Chemin / circuit</strong></td><td>suit les flèches / et revient au départ</td><td>A→B→C / A→B→C→A</td></tr>
+<tr><td><strong>Chaîne / cycle</strong></td><td>la même chose <strong>sans regarder</strong> les flèches</td><td>A→B←C est une chaîne</td></tr>
+<tr><td><strong>Simple / élémentaire</strong> (chemin)</td><td>pas deux fois le même <strong>arc</strong> / le même <strong>sommet</strong></td><td>élémentaire ⇒ simple</td></tr>
+<tr><td><strong>Racine</strong></td><td>un sommet d'où on atteint tous les autres</td><td></td></tr>
+</table></div>
+<div class="box prop"><span class="lab">Propriété</span>Somme des d⁺ = somme des d⁻ = m : chaque arc part une fois et arrive une fois.</div>
+
+<h3 id="g2"><span class="s">§2</span>Euler : passer par chaque arête une seule fois (diapo 9)</h3>
+<p><strong>Image :</strong> dessiner une figure sans lever le stylo ni repasser sur un trait. Le nom vient d'Euler (1736) et des 7 ponts de Königsberg.</p>
+<div class="box thm"><span class="lab">Théorème d'Euler</span>Un multigraphe <strong>connexe</strong> admet une chaîne eulérienne si et seulement si le nombre de sommets de degré <strong>impair</strong> est <strong>0 ou 2</strong>.</div>
+<p><strong>Pourquoi ?</strong> Traverser un point utilise 2 traits : un pour entrer, un pour sortir. Seuls le départ et l'arrivée peuvent être impairs. 0 impair : on finit où on a commencé. 2 impairs : on part de l'un, on finit à l'autre.</p>
+<p>❌ Königsberg : degrés 5, 3, 3, 3. ❌ Un carré avec ses 2 diagonales : 3, 3, 3, 3. ✅ Le même avec un toit (la « maison ») : 3, 3, 4, 4, 2.</p>
+
+<h3 id="g3"><span class="s">§3</span>Connexité (diapo 10)</h3>
+<p><strong>Image :</strong> des îles. Deux villes sont liées si on peut rouler de l'une à l'autre, sans tenir compte des sens uniques.</p>
+<div class="box def"><span class="lab">Définition</span>x R y : une <strong>chaîne</strong> relie x et y. C'est une relation d'équivalence (réflexive, symétrique, transitive), donc elle découpe le graphe en groupes séparés : les <strong>composantes connexes</strong>. Une seule composante = graphe <strong>connexe</strong>.</div>
+<p>Arêtes AB, BC, DE et F seul → {A, B, C}, {D, E}, {F} : 3 composantes, donc pas connexe.</p>
+
+<h3 id="g4"><span class="s">§4</span>Arbres : pourquoi n − 1 ? (diapos 11–12)</h3>
+<p><strong>Image :</strong> relier n maisons par des câbles. On part d'une maison, et chaque nouvelle demande <strong>un</strong> câble : n − 1 en tout.</p>
+<div class="tw"><table>
+<tr><th>Nombre d'arcs</th><th>Conséquence</th></tr>
+<tr><td>moins de n − 1</td><td>pas assez : jamais connexe</td></tr>
+<tr><td>exactement n − 1</td><td>juste assez pour un arbre</td></tr>
+<tr><td>n ou plus</td><td>au moins un cycle</td></tr>
+</table></div>
+<div class="box thm"><span class="lab">Théorème : 6 façons de dire « arbre »</span><strong>Deux sur trois</strong> parmi : connexe, sans cycle, n − 1 arcs (3 façons).<br><strong>Équilibre parfait</strong> : en enlever un arc le déconnecte ; en ajouter un crée un cycle (2 façons).<br><strong>Une seule route</strong> : une chaîne et une seule entre deux sommets (1 façon).</div>
+<div class="box trap">Avoir n − 1 arcs ne suffit pas seul : un triangle ABC plus un point D isolé a 4 sommets et 3 arcs, et ce n'est pas un arbre.</div>
+<div class="tw"><table>
+<tr><th>Structure</th><th>Flèches ?</th><th>Connexe ?</th><th>Cycle ?</th><th>À retenir</th></tr>
+<tr><td><strong>Forêt</strong></td><td>peu importe</td><td>pas forcément</td><td>non</td><td>un ou plusieurs arbres</td></tr>
+<tr><td><strong>Arbre</strong></td><td>peu importe</td><td>oui</td><td>non</td><td>n − 1 arcs</td></tr>
+<tr><td><strong>Arborescence</strong></td><td>oui</td><td>oui</td><td>non</td><td>un arbre + une racine qui atteint tout le monde</td></tr>
+<tr><td><strong>Arbre couvrant</strong></td><td>non</td><td>oui</td><td>non</td><td>un arbre qui touche <strong>tous</strong> les sommets du graphe (<em>spanning tree</em>)</td></tr>
+</table></div>
+<p>A→B, A→C, C→D est une arborescence (racine A). A→B←C est un arbre, mais aucun sommet n'atteint les deux autres.</p>
+
+<h3 id="g5"><span class="s">§5</span>Quel algorithme pour quel problème ?</h3>
+<div class="tw"><table>
+<tr><th>Algorithme</th><th>Trouve</th><th>Condition</th><th>En une phrase</th></tr>
+<tr><td><strong>Dijkstra</strong></td><td>d'un sommet vers tous</td><td>poids <strong>≥ 0</strong></td><td>fixer le plus proche, mettre à jour ses successeurs</td></tr>
+<tr><td><strong>Bellman</strong></td><td>d'un sommet vers tous</td><td><strong>aucun circuit</strong> (négatifs OK)</td><td>tri topologique, puis un seul calcul par sommet</td></tr>
+<tr><td><strong>Ford</strong></td><td>d'un sommet vers tous</td><td>pas de circuit <strong>absorbant</strong></td><td>tout recalculer jusqu'à ce que rien ne change</td></tr>
+<tr><td><strong>Floyd</strong></td><td>entre <strong>toutes les paires</strong></td><td>pas de circuit absorbant</td><td>« est-ce plus court de passer par i ? »</td></tr>
+<tr><td><strong>Kruskal</strong></td><td>le <strong>réseau</strong> le moins cher</td><td>non orienté, connexe</td><td>l'arête la moins chère d'abord, sauf si elle fait un cycle</td></tr>
+<tr><td><strong>Glouton 1 et 2</strong></td><td>une <strong>tournée</strong> de tous les sommets</td><td>graphe complet</td><td>une bonne tournée, pas toujours la meilleure</td></tr>
+</table></div>
+<div class="card"><p class="q">Lequel choisir à l'examen ?</p><ol class="steps">
+<li>Relier tout le monde au moindre coût, sans direction → <strong>Kruskal</strong>.</li>
+<li>Toutes les paires → <strong>Floyd</strong>.</li>
+<li>Poids tous ≥ 0 → <strong>Dijkstra</strong>.</li>
+<li>Des négatifs, mais aucun circuit → <strong>Bellman</strong>.</li>
+<li>Des négatifs et des circuits, ou « vérifiez s'il y a un cycle négatif » → <strong>Ford</strong>.</li></ol></div>
+<div class="grid2">
+<div class="box rem"><span class="lab">Dijkstra ≠ Kruskal</span>Dijkstra minimise la distance du départ <strong>à chaque</strong> sommet. Kruskal minimise la longueur <strong>totale</strong> du réseau.</div>
+<div class="box rem"><span class="lab">Euler ≠ PVC</span>Euler passe une fois par chaque <strong>arête</strong>. Le PVC visite une fois chaque <strong>sommet</strong>.</div>
+</div>
+
+<h3 id="g6"><span class="s">§6</span>« Sans circuit » et « circuit absorbant » (diapo 14)</h3>
+<p><strong>Circuit</strong> : on suit les flèches et on revient au départ. « Sans circuit » : quand on quitte un sommet, on ne peut jamais y revenir.</p>
+<div class="box def"><span class="lab">Circuit absorbant</span>Un circuit dont le <strong>total est négatif</strong>. Chaque tour raccourcit le chemin, donc il n'y a <strong>pas</strong> de plus court chemin.</div>
+<p>✅ B→C→D→B = −2 + 2 + 1 = +1 : un tour coûte, personne ne le fait. ❌ −2 + 2 − 1 = −1 : on tournerait sans fin.</p>
+<div class="box trap">Un <strong>arc</strong> négatif n'est pas un problème. C'est le total d'une <strong>boucle</strong> qui compte.</div>
+
+<h3 id="g7"><span class="s">§7</span>Le labo : les 5 algorithmes pas à pas</h3>
+<p><strong>π(x)</strong> = meilleure distance connue jusqu'à x. <strong>pred</strong> = le sommet juste avant. La case « 6, d » : distance 6, en arrivant de d. Dijkstra, Floyd et Kruskal utilisent les graphes du cours (diapos 18, 31, 37) ; ceux de Bellman et Ford sont ajoutés, les diapos n'en ont pas.</p>
+<div class="tool">
+<div id="gx-algos" class="row" role="group" aria-label="Algorithme"></div>
+<div id="gx-w" class="slider"><label for="gx-r">Poids de D→B</label><input type="range" id="gx-r" min="-3" max="3" step="1" value="1"><span id="gx-rv" class="mono"></span></div>
+<div class="scroll"><svg id="gx-s" viewBox="0 0 680 300" role="img" aria-label="Graphe à l'étape courante"></svg></div>
+<div class="legend"><span style="--c:#D85A30">utilisé maintenant</span><span style="--c:#1D9E75">définitif ou choisi</span><span style="--c:#878787">pas encore traité</span></div>
+<div class="row"><button class="btn" id="gx-p">← Retour</button><button class="btn pri" id="gx-n">Étape suivante →</button><button class="btn" id="gx-0">Recommencer</button><span id="gx-c" class="mono"></span></div>
+<p id="gx-m" class="msg" aria-live="polite"></p><div class="tw"><table class="gx-t" id="gx-t"></table></div></div>
+
+<h3 id="g8"><span class="s">§8</span>Dijkstra (diapos 15–21)</h3>
+<ol class="steps"><li>π(départ) = 0, les autres à ∞. D (définitifs) est vide.</li><li>Prends le sommet non fixé avec le plus petit π. Ajoute-le à D : il ne bougera plus.</li><li>Pour chacun de ses successeurs y non fixés : si π(x) + p(x, y) &lt; π(y), remplace et note pred(y) = x.</li><li>Recommence jusqu'à ce que tout soit fixé. Une ligne du tableau par itération.</li><li>Lis le chemin à l'envers avec pred.</li></ol>
+<p><strong>Pourquoi peut-on fixer pour toujours ?</strong> Tout autre trajet vers x passe par un sommet déjà plus loin, et des poids ≥ 0 ne peuvent qu'ajouter. Avec un arc négatif, cet argument tombe : c'est la diapo 21 (l'arc −4).</p>
+
+<h3 id="g9"><span class="s">§9</span>Bellman et Ford : pourquoi deux noms ? (diapos 22–26)</h3>
+<p>Partout ailleurs, « <strong>Bellman-Ford</strong> » désigne ce que le cours appelle <strong>Ford</strong>. Ce que le cours appelle Bellman, c'est le plus court chemin dans un graphe sans circuit. Les deux utilisent la même équation :</p>
+<p><span class="formula">π(y) = min sur les prédécesseurs x de [ π(x) + p(x, y) ]</span></p>
+<div class="tw"><table>
+<tr><th></th><th>Bellman (cours)</th><th>Ford (cours) = Bellman-Ford</th></tr>
+<tr><td>Circuits</td><td>aucun</td><td>permis, s'ils ne sont pas absorbants</td></tr>
+<tr><td>Ordre de calcul</td><td>connu : le <strong>tri topologique</strong></td><td>aucun bon ordre, donc on répète</td></tr>
+<tr><td>Chaque sommet</td><td>calculé <strong>une</strong> fois</td><td>recalculé à chaque ligne k</td></tr>
+<tr><td>Arrêt</td><td>au dernier sommet</td><td>deux lignes identiques</td></tr>
+<tr><td>En plus</td><td>plus rapide</td><td>détecte un circuit absorbant</td></tr>
+</table></div>
+<p><strong>Tri topologique</strong> : retire un sommet sans prédécesseur, numérote-le, recommence. Toutes les flèches vont alors vers l'avant.</p>
+<div class="card"><p class="q">Comment remplir le tableau de Ford ?</p><ol class="steps"><li>Ligne k = 1 : seulement les arcs directs depuis le départ.</li><li>Ligne k : pour chaque sommet, min entre sa valeur de la ligne du dessus et π(prédécesseur) + arc. <strong>N'utilise que la ligne du dessus.</strong></li><li>Ligne identique à la précédente → fini.</li><li>Tu arrives à k = n et ça change encore → <strong>circuit absorbant</strong>.</li></ol></div>
+<p>Pourquoi n ? Un plus court chemin ne repasse pas par un sommet, donc il a au plus n − 1 arcs. S'il s'améliore encore avec n arcs, c'est qu'il tourne en rond et y gagne.</p>
+
+<h3 id="g10"><span class="s">§10</span>Floyd, case par case (diapos 27–32)</h3>
+<div class="box thm"><span class="lab">En une phrase</span>On essaie chaque sommet i comme <strong>escale</strong>, et pour chaque paire (x, y) on demande : « x → i → y est-il plus court que ce que j'ai ? » Si oui, on remplace la case.</div>
+<div class="tool" id="fl-box"><div class="vizgrid"><svg id="fl-s" viewBox="0 0 330 230" role="img" aria-label="Graphe avec l'escale en évidence"></svg><div class="tw"><table id="fl-t"></table></div></div>
+<div class="legend"><span style="--c:#378ADD">les deux cases à additionner</span><span style="--c:#1D9E75">case remplacée</span><span style="--c:#B8924A">case gardée</span></div>
+<div class="row"><button class="btn" id="fl-p">← Retour</button><button class="btn pri" id="fl-n">Test suivant →</button><button class="btn" id="fl-j">Escale suivante</button><button class="btn" id="fl-0">Recommencer</button><span id="fl-c" class="mono"></span></div><p id="fl-m" class="msg" aria-live="polite"></p></div>
+<ol class="steps"><li>Regarde la <strong>colonne i</strong> : les lignes qui ont un nombre peuvent arriver à i.</li><li>Regarde la <strong>ligne i</strong> : les colonnes qui ont un nombre sont là où i peut aller.</li><li>Pour chaque couple : case (x, i) + case (i, y).</li><li>Strictement plus petit que (x, y) ? Remplace, et <strong>copie le pred de la case (i, y)</strong>.</li></ol>
+<div class="box trap">Le nouveau pred n'est <strong>pas toujours i</strong>. À i = 3, la case (2, 2) devient « 3, 1 », car dans la ligne 3 le sommet avant 2 est 1.</div>
+<p><strong>Lire un chemin</strong> de 1 à 4 : (1, 4) = −1, pred 3 ; (1, 3) a pred 2 ; (1, 2) a pred 1. Donc 1→2→3→4 = 4 − 2 − 3 = −1. Un négatif sur la <strong>diagonale</strong> = circuit absorbant.</p>
+
+<h3 id="g11"><span class="s">§11</span>Kruskal : l'arbre couvrant minimal (diapos 34–41)</h3>
+<p><strong>Couvrant</strong> = qui touche tous les sommets. <strong>Minimal</strong> = la plus petite somme possible.</p>
+<ol class="steps"><li>Trie les arêtes par poids croissant.</li><li>Prends la première qui ne forme <strong>pas de cycle</strong> avec celles déjà prises (ses deux bouts ne sont pas encore reliés).</li><li>Arrête-toi à <strong>n − 1</strong> arêtes.</li></ol>
+<p>Exemple du cours : 9 sommets, 8 arêtes, poids <strong>12</strong>. C'est un <strong>glouton</strong> : le meilleur choix du moment, sans jamais revenir dessus. En général un glouton n'est pas optimal ; Kruskal est l'exception.</p>
+
+<h3 id="g12"><span class="s">§12</span>Voyageur de commerce : deux gloutons (diapos 42–49)</h3>
+<p>Visiter chaque ville une fois et revenir : un <strong>cycle hamiltonien</strong> de poids minimal. Le PVC est <strong>NP-difficile</strong> : on ne connaît aucun algorithme rapide qui trouve toujours le meilleur, d'où les gloutons.</p>
+<p>Graphe des diapos 46 et 48 : AE 1, BD 1, AB 2, AC 3, AD 3, BE 3, DE 3, BC 4, CE 4, CD 5.</p>
+<div class="grid2">
+<div class="box prop"><span class="lab">Glouton 1 · Kruskal avec une autre règle</span>La plus courte d'abord. On refuse si une ville aurait <strong>3 routes</strong>, ou si la boucle se ferme <strong>avant d'avoir toutes les villes</strong> (cycle parasite). Arrêt à <strong>n</strong> arêtes.<br>AE ✓, BD ✓, AB ✓, AD ✗, AC ✗ (A a déjà 2 routes), BE ✗, DE ✗ (ferme A-B-D-E sans C), CE ✓, BC ✗, CD ✓.<br><strong>A-B-D-C-E-A = 13</strong></div>
+<div class="box prop"><span class="lab">Glouton 2 · à partir de l'arbre minimal</span>1. Arbre de Kruskal : AE, BD, AB, AC = 7.<br>2. Doubler chaque arête : tous les degrés deviennent pairs, donc un tour eulérien existe (§2).<br>3. Suivre ce tour : E-A-B-D-B-A-C-A-E.<br>4. Sauter les villes déjà vues : E-A-B-D-C-E.<br>Garantie : <strong>au plus 2 fois l'optimum</strong> (si une route directe n'est jamais plus longue qu'un détour).</div>
+</div>
+<div class="box trap">La diapo 48 annonce 12 pour E-A-B-D-C-E. Le calcul donne 1 + 2 + 1 + 5 + 4 = <strong>13</strong>, la même tournée que Glouton 1. En visitant C avant B : E-A-C-B-D-E = 1 + 3 + 4 + 1 + 3 = <strong>12</strong>, le vrai optimum (toutes les tournées ont été testées).</div>
+
+<h3 id="g13"><span class="s">§13</span>Complexité</h3>
+<div class="tw"><table>
+<tr><th>Algorithme</th><th>Diapos</th><th>Pourquoi</th></tr>
+<tr><td>Bellman</td><td class="mono">O(m)</td><td>chaque arc est regardé une fois</td></tr>
+<tr><td>Kruskal</td><td class="mono">O(m log m)</td><td>le tri des arêtes</td></tr>
+<tr><td>Dijkstra</td><td class="mono">O(n²)</td><td>n itérations, chercher le minimum parmi n</td></tr>
+<tr><td>Ford</td><td class="mono">O(n³)</td><td>n lignes × n sommets × n prédécesseurs</td></tr>
+<tr><td>Floyd</td><td class="mono">O(n³)</td><td>3 boucles ; Ford lancé n fois coûterait O(n⁴)</td></tr>
+</table></div>
+<p>En programmation compétitive on lit O((n + m) log n) pour Dijkstra et O(n·m) pour Bellman-Ford. C'est juste aussi, mais à l'examen écris la version du cours. n = sommets, m = arcs.</p>
+
+<h3 id="g14"><span class="s">§14</span>Examen RT3 janvier 2025, corrigé</h3>
+<p class="small">Corrigé rédigé pour cette fiche, calculs vérifiés par programme.</p>
+<details><summary>Exercice 1 · Q1 — Dijkstra depuis le sommet 1</summary><svg class="g-static" viewBox="0 0 420 240" role="img" aria-label="Graphe de l'exercice"><line x1="70.0" y1="40.0" x2="187.0" y2="40.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="130.0" y="58.0" text-anchor="middle">2</text><line x1="50.0" y1="60.0" x2="50.0" y2="137.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="37.0" y="105.0" text-anchor="middle">4</text><line x1="230.0" y1="40.0" x2="347.0" y2="40.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="290.0" y="58.0" text-anchor="middle">3</text><line x1="354.0" y1="52.0" x2="228.4" y2="146.2" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="282.2" y="94.6" text-anchor="middle">0</text><line x1="210.0" y1="140.0" x2="210.0" y2="63.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="223.0" y="105.0" text-anchor="middle">8</text><line x1="70.0" y1="160.0" x2="187.0" y2="160.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="130.0" y="178.0" text-anchor="middle">2</text><line x1="230.0" y1="160.0" x2="347.0" y2="160.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="290.0" y="178.0" text-anchor="middle">5</text><line x1="370.0" y1="140.0" x2="370.0" y2="63.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="383.0" y="105.0" text-anchor="middle">3</text><path d="M64 175 Q210.0 250 354 177" fill="none" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="210.0" y="223.0" text-anchor="middle">1</text><g class="c-gray"><circle cx="50" cy="40" r="20"/><text class="th" x="50" y="45" text-anchor="middle">1</text></g><g class="c-gray"><circle cx="210" cy="40" r="20"/><text class="th" x="210" y="45" text-anchor="middle">2</text></g><g class="c-gray"><circle cx="370" cy="40" r="20"/><text class="th" x="370" y="45" text-anchor="middle">4</text></g><g class="c-gray"><circle cx="50" cy="160" r="20"/><text class="th" x="50" y="165" text-anchor="middle">3</text></g><g class="c-gray"><circle cx="210" cy="160" r="20"/><text class="th" x="210" y="165" text-anchor="middle">5</text></g><g class="c-gray"><circle cx="370" cy="160" r="20"/><text class="th" x="370" y="165" text-anchor="middle">6</text></g></svg>
+<div class="tw"><table class="gx-t"><tr><th></th><th>D</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>init</td><td>–</td><td class="">0</td><td class="">∞</td><td class="">∞</td><td class="">∞</td><td class="">∞</td><td class="">∞</td></tr><tr><td>it.1</td><td>1</td><td class="fx">0</td><td class="ch">2, 1</td><td class="ch">4, 1</td><td class="">∞</td><td class="">∞</td><td class="">∞</td></tr><tr><td>it.2</td><td>1 2</td><td class="fx">0</td><td class="fx">2, 1</td><td class="">4, 1</td><td class="ch">5, 2</td><td class="">∞</td><td class="">∞</td></tr><tr><td>it.3</td><td>1 2 3</td><td class="fx">0</td><td class="fx">2, 1</td><td class="fx">4, 1</td><td class="">5, 2</td><td class="ch">6, 3</td><td class="ch">5, 3</td></tr><tr><td>it.4</td><td>1 2 3 4</td><td class="fx">0</td><td class="fx">2, 1</td><td class="fx">4, 1</td><td class="fx">5, 2</td><td class="ch">5, 4</td><td class="">5, 3</td></tr><tr><td>it.5</td><td>1 2 3 4 5</td><td class="fx">0</td><td class="fx">2, 1</td><td class="fx">4, 1</td><td class="fx">5, 2</td><td class="fx">5, 4</td><td class="">5, 3</td></tr><tr><td>it.6</td><td>1 2 3 4 5 6</td><td class="fx">0</td><td class="fx">2, 1</td><td class="fx">4, 1</td><td class="fx">5, 2</td><td class="fx">5, 4</td><td class="fx">5, 3</td></tr></table></div>
+<p>À l'itération 4, les sommets 4, 5 et 6 ont tous π = 5 ou plus : 4 et 6 sont à égalité à 5. On peut prendre l'un ou l'autre ; ici 4. <strong>Plus court chemin de 1 à 6 : 1 → 3 → 6, longueur 5.</strong></p>
+<div class="box rem"><span class="lab">Dans le sujet</span>L'examen fait remplir des petites cases i | w | π sur le graphe. Attention, les lettres changent : <strong>w = la distance</strong> et <strong>π = le prédécesseur</strong>. S = les sommets candidats au prochain choix.</div></details>
+<details><summary>Exercice 1 · Q2 — Y a-t-il un cycle négatif ? (Bellman-Ford)</summary><svg class="g-static" viewBox="0 0 420 240" role="img" aria-label="Graphe de l'exercice"><line x1="70.0" y1="40.0" x2="187.0" y2="40.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="130.0" y="58.0" text-anchor="middle">2</text><line x1="50.0" y1="60.0" x2="50.0" y2="137.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="37.0" y="105.0" text-anchor="middle">4</text><line x1="230.0" y1="40.0" x2="347.0" y2="40.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="290.0" y="58.0" text-anchor="middle">−1</text><line x1="354.0" y1="52.0" x2="228.4" y2="146.2" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="282.2" y="94.6" text-anchor="middle">0</text><line x1="210.0" y1="140.0" x2="210.0" y2="63.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="223.0" y="105.0" text-anchor="middle">−1</text><line x1="70.0" y1="160.0" x2="187.0" y2="160.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="130.0" y="178.0" text-anchor="middle">2</text><line x1="230.0" y1="160.0" x2="347.0" y2="160.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="290.0" y="178.0" text-anchor="middle">5</text><line x1="370.0" y1="140.0" x2="370.0" y2="63.0" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="383.0" y="105.0" text-anchor="middle">3</text><path d="M64 175 Q210.0 250 354 177" fill="none" stroke="#4A3F32" stroke-width="1.4" marker-end="url(#arrow)"/><text class="th" x="210.0" y="223.0" text-anchor="middle">1</text><g class="c-gray"><circle cx="50" cy="40" r="20"/><text class="th" x="50" y="45" text-anchor="middle">1</text></g><g class="c-gray"><circle cx="210" cy="40" r="20"/><text class="th" x="210" y="45" text-anchor="middle">2</text></g><g class="c-gray"><circle cx="370" cy="40" r="20"/><text class="th" x="370" y="45" text-anchor="middle">4</text></g><g class="c-gray"><circle cx="50" cy="160" r="20"/><text class="th" x="50" y="165" text-anchor="middle">3</text></g><g class="c-gray"><circle cx="210" cy="160" r="20"/><text class="th" x="210" y="165" text-anchor="middle">5</text></g><g class="c-gray"><circle cx="370" cy="160" r="20"/><text class="th" x="370" y="165" text-anchor="middle">6</text></g></svg>
+<div class="tw"><table class="gx-t"><tr><th>au plus k arcs</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>k = 1</td><td class="">0</td><td class="">2, 1</td><td class="">4, 1</td><td class="">∞</td><td class="">∞</td><td class="">∞</td></tr><tr><td>k = 2</td><td class="">0</td><td class="">2, 1</td><td class="">4, 1</td><td class="ch">1, 2</td><td class="ch">6, 3</td><td class="ch">5, 3</td></tr><tr><td>k = 3</td><td class="">0</td><td class="">2, 1</td><td class="">4, 1</td><td class="">1, 2</td><td class="ch">1, 4</td><td class="">5, 3</td></tr><tr><td>k = 4</td><td class="">0</td><td class="ch">0, 5</td><td class="">4, 1</td><td class="">1, 2</td><td class="">1, 4</td><td class="">5, 3</td></tr><tr><td>k = 5</td><td class="">0</td><td class="">0, 5</td><td class="">4, 1</td><td class="ch">−1, 2</td><td class="">1, 4</td><td class="">5, 3</td></tr><tr><td>k = 6</td><td class="">0</td><td class="">0, 5</td><td class="">4, 1</td><td class="">−1, 2</td><td class="ch">−1, 4</td><td class="">5, 3</td></tr></table></div>
+<p>n = 6. La ligne k = 6 est encore différente de la ligne k = 5 (le sommet 5 passe de 1 à −1). <strong>Donc oui, il y a un cycle négatif</strong> : 2 → 4 → 5 → 2 = −1 + 0 − 1 = <strong>−2</strong>.</p></details>
+<p>L'exercice 2 (transport) est dans l'onglet PLNE, §11. La coloration de graphe de l'examen GL 2025 aussi.</p>
+
+<h3 id="g15"><span class="s">§15</span>Check-list</h3>
+<div class="kv">
+<div>À savoir énoncer</div><div>Théorème d'Euler, les 6 caractérisations d'un arbre, circuit absorbant, principe d'optimalité de Bellman (toute sous-politique d'une politique optimale est optimale).</div>
+<div>À savoir faire</div><div>Le tableau de Dijkstra, le tableau de Ford, la matrice de Floyd, la liste de Kruskal, et lire un chemin avec pred.</div>
+<div>Pièges</div><div>Dijkstra avec un poids négatif ; utiliser la ligne en cours dans Ford ; mettre i comme pred dans Floyd ; oublier de refuser un cycle dans Kruskal ; n arêtes pour une tournée, n − 1 pour un arbre.</div>
+<div>Entraînement</div><div>Refais sur papier : le graphe de la diapo 18, Ford avec D→B = −2 dans le labo, puis l'examen RT 2025.</div>
+</div>
+</section>
+
+</main>
+<footer>The Hub · Recherche Opérationnelle, Ch. 3–4 · v1</footer>
+</div>
+<script>
+(function(){
+var b=document.querySelectorAll('.tab-btn'),t=document.querySelectorAll('.tab');
+function show(id){b.forEach(function(x){var o=x.dataset.t===id;x.classList.toggle('active',o);x.setAttribute('aria-selected',o)});t.forEach(function(x){x.classList.toggle('active',x.id===id)});try{localStorage.setItem('ro2-tab',id)}catch(e){}}
+function fromHash(){var h=location.hash.slice(1),e=h&&document.getElementById(h),s=e&&e.closest('.tab');if(!s)return false;show(s.id);if(e!==s)e.scrollIntoView();return true}
+b.forEach(function(x){x.addEventListener('click',function(){show(x.dataset.t);history.replaceState(null,'','#'+x.dataset.t);window.scrollTo(0,document.querySelector('.tabs').offsetTop-4)})});
+window.addEventListener('hashchange',fromHash);
+if(!fromHash()){try{var s=localStorage.getItem('ro2-tab');if(s&&document.getElementById(s))show(s)}catch(e){}}
+})();
+(function(){
+var W=[5,7,4,3],V=[16,22,12,8],s='₁₂₃₄',x=[0,1,0,1];
+var R=[['Au moins 1 parmi 2, 3, 4','x₂ + x₃ + x₄ ≥ 1',function(a){return[a[1]+a[2]+a[3],'≥',1]}],
+['Au plus 2 parmi 1, 3, 4','x₁ + x₃ + x₄ ≤ 2',function(a){return[a[0]+a[2]+a[3],'≤',2]}],
+['L\'article 2, ou 3 et 4 ensemble','2x₂ + x₃ + x₄ ≥ 2',function(a){return[2*a[1]+a[2]+a[3],'≥',2]}],
+['Si 2, alors 3','x₂ ≤ x₃',function(a){return[a[1],'≤',a[2]]}],
+['Si 1, alors ni 3 ni 4','x₃ + x₄ ≤ 2(1 − x₁)',function(a){return[a[2]+a[3],'≤',2*(1-a[0])]}],
+['Si 3, alors 1 et 2','x₁ + x₂ ≥ 2x₃',function(a){return[a[0]+a[1],'≥',2*a[2]]}]];
+var b=document.getElementById('ru-b'),t=document.getElementById('ru-t'),m=document.getElementById('ru-m');if(!b)return;
+x.forEach(function(_,i){var q=document.createElement('button');q.className='btn';q.onclick=function(){x[i]=1-x[i];draw()};b.appendChild(q)});
+function draw(){[].forEach.call(b.children,function(q,i){q.textContent='x'+s[i]+' = '+x[i]+'  ·  '+V[i]+' $, '+W[i]+' kg';q.className='btn'+(x[i]?' pri':'');q.setAttribute('aria-pressed',!!x[i])});
+var w=0,v=0;x.forEach(function(q,i){w+=q*W[i];v+=q*V[i]});m.textContent='Poids : '+w+' / 10 kg '+(w<=10?'✓':'✗ trop lourd')+'   ·   Valeur : '+v+' $'+(w<=10&&v==30?'  ← optimum':'');
+t.textContent='';R.forEach(function(r){var q=r[2](x),ok=q[1]=='≥'?q[0]>=q[2]:q[0]<=q[2],tr=t.insertRow();[r[0],r[1],q.join(' '),ok?'✓ respectée':'✗ violée'].forEach(function(c,i){var d=tr.insertCell();d.textContent=c;if(i==1||i==2)d.className='mono';if(i==3)d.className=ok?'yes':'nope'})})}
+draw()})();
+
+(function(){
+var P=[{n:'Diapos 21–31 : max 3x₁ + x₂',c:[3,1],A:[[4,2,11]],t:['4x₁ + 2x₂ ≤ 11'],X:4,Y:6},
+{n:'Diapo 19 : max 8x₁ + 5x₂',c:[8,5],A:[[1,1,6],[9,5,45]],t:['x₁ + x₂ ≤ 6','9x₁ + 5x₂ ≤ 45'],X:7,Y:9}],E=1e-7;
+function fr(v){v=Math.abs(v)<E?0:v;for(var d=1;d<=60;d++){var n=Math.round(v*d);if(Math.abs(n/d-v)<1e-6)return d==1?String(n):n+'/'+d}return v.toFixed(2)}
+function dec(v){return String(+v.toFixed(2)).replace('.',',')}
+function cons(p,x){var C=p.A.slice().concat([[-1,0,0],[0,-1,0]]);x.forEach(function(r){var v=[0,0];v[r.i]=r.s;C.push([v[0],v[1],r.s*r.b])});return C}
+function verts(C){var V=[];for(var i=0;i<C.length;i++)for(var j=i+1;j<C.length;j++){var a=C[i],b=C[j],D=a[0]*b[1]-a[1]*b[0];if(Math.abs(D)<E)continue;var x=(a[2]*b[1]-a[1]*b[2])/D,y=(a[0]*b[2]-a[2]*b[0])/D;if(C.every(function(c){return c[0]*x+c[1]*y<=c[2]+E})&&!V.some(function(v){return Math.hypot(v[0]-x,v[1]-y)<E}))V.push([x,y])}return V}
+function run(p){var q=[{id:1,x:[],par:null,lab:''}],N=[],S=[],best=null,id=1;
+while(q.length){var o=q.shift(),V=verts(cons(p,o.x));o.V=V;N.push(o);var m;
+if(!V.length){o.st='inf';m='P'+o.id+' : les conditions se contredisent, le domaine est vide. INF, on arrête cette branche.'}
+else{V.forEach(function(v){var z=p.c[0]*v[0]+p.c[1]*v[1];if(o.z==null||z>o.z+E){o.z=z;o.s=v}});
+var fi=o.s.findIndex(function(v){return Math.abs(v-Math.round(v))>1e-6}),pt='('+fr(o.s[0])+', '+fr(o.s[1])+'), z = '+fr(o.z)+(Math.abs(o.z-Math.round(o.z))>1e-6?' = '+dec(o.z):'');
+if(fi<0){if(!best||o.z>best.z+E){m='P'+o.id+' : '+pt+'. Tout est entier'+(best?' et c\'est mieux que '+fr(best.z)+' : nouvelle candidate.':' : c\'est notre première candidate.')+' On arrête cette branche.';if(best)best.st='old';best=o;o.st='best'}else{o.st='old';m='P'+o.id+' : '+pt+'. Tout est entier, mais pas mieux que la candidate ('+fr(best.z)+'). On arrête.'}}
+else if(best&&o.z<=best.z+E){o.st='cut';m='P'+o.id+' : '+pt+'. Fractionnaire, et z n\'est pas meilleur que la candidate ('+fr(best.z)+'). Rien en dessous ne peut faire mieux : on coupe.'}
+else{o.st='br';var k=Math.floor(o.s[fi]+1e-9),w=['x₁','x₂'][fi];m='P'+o.id+' : '+pt+'. '+w+' = '+fr(o.s[fi])+' n\'est pas entier'+(best?' et '+dec(o.z)+' > '+fr(best.z)+', ça peut encore gagner':'')+'. On branche : '+w+' ≤ '+k+' ou '+w+' ≥ '+(k+1)+'.';
+o.ch=[[1,k,'≤'],[-1,k+1,'≥']].map(function(r){var c={id:++id,par:o,lab:w+' '+r[2]+' '+r[1],x:o.x.concat([{i:fi,s:r[0],b:r[1]}])};q.push(c);return c})}}
+S.push({m:m,o:o})}
+S.push({m:'Plus aucun nœud ouvert. L\'optimum entier est la candidate : ('+fr(best.s[0])+', '+fr(best.s[1])+') avec z = '+fr(best.z)+'.',o:best,end:1});
+var leaf=0,md=0;(function lay(o,d){o.d=d;md=Math.max(md,d);if(!o.ch){o.px=leaf++;return}o.ch.forEach(function(c){lay(c,d+1)});o.px=(o.ch[0].px+o.ch[1].px)/2})(N[0],0);
+return{S:S,N:N,L:leaf,D:md}}
+var $=function(i){return document.getElementById('bb-'+i)},ns='http://www.w3.org/2000/svg',R,p,k=0;
+function el(t,a,q,x){var e=document.createElementNS(ns,t);for(var i in a)e.setAttribute(i,a[i]);if(x!=null)e.textContent=x;q.appendChild(e);return e}
+function draw(){var s=R.S[k],v=$('tree');v.textContent='';var W=Math.max(620,R.L*140),dx=W/R.L,H=R.D*92+76;v.setAttribute('viewBox','0 0 '+W+' '+H);
+var seen=R.S.slice(0,k+1).map(function(q){return q.o}),pos=function(o){return[(o.px+.5)*dx,34+o.d*92]};
+var bz=null;seen.forEach(function(o){if((o.st=='best'||o.st=='old')&&(bz==null||o.z>bz))bz=o.z});
+seen.forEach(function(o){if(o.ch)o.ch.forEach(function(c){var a=pos(o),b=pos(c);el('line',{x1:a[0],y1:a[1]+24,x2:b[0],y2:b[1]-24,stroke:'#8A7D6B','stroke-width':1.2},v);el('text',{x:(a[0]+b[0])/2+(b[0]<a[0]?-16:16),y:(a[1]+b[1])/2+1,'text-anchor':b[0]<a[0]?'end':'start','font-size':12.5,fill:'#7B2D26'},v,c.lab)})});
+R.N.forEach(function(o){var i=seen.indexOf(o),vis=i>=0||(o.par&&seen.indexOf(o.par)>=0);if(!vis)return;var a=pos(o),st=i<0?'open':o.st=='best'||o.st=='old'?(o.z===bz?'best':'old'):o.st;
+var F={open:['#F4EFE4','#C9BFAC','#8A7D6B'],br:['#FBF8F0','#2C5664','#1F1A14'],inf:['#F6E6DF','#7B2D26','#7B2D26'],cut:['#F6E6DF','#7B2D26','#7B2D26'],best:['#F7E8B8','#B8924A','#1F1A14'],old:['#ECE5D5','#8A7D6B','#4A3F32']}[st];
+el('rect',{x:a[0]-62,y:a[1]-24,width:124,height:48,rx:5,fill:F[0],stroke:F[1],'stroke-width':o===s.o?3:1.2},v);
+var T=i<0?['P'+o.id,'à résoudre']:st=='inf'?['P'+o.id,'INF ✗']:['P'+o.id+' ('+fr(o.s[0])+', '+fr(o.s[1])+')','z = '+dec(o.z)+(st=='cut'?' ✂':st=='best'?' ★':'')];
+el('text',{x:a[0],y:a[1]-5,'text-anchor':'middle','font-size':12.5,'font-weight':600,fill:F[2]},v,T[0]);el('text',{x:a[0],y:a[1]+13,'text-anchor':'middle','font-size':12.5,fill:F[2]},v,T[1])});
+var g=$('reg');g.textContent='';var ox=34,oy=268,u=Math.min(280/p.X,250/p.Y),X=function(x){return ox+x*u},Y=function(y){return oy-y*u};
+var o=s.o,V=o.V.slice();if(V.length){var cx=0,cy=0;V.forEach(function(q){cx+=q[0]/V.length;cy+=q[1]/V.length});V.sort(function(a,b){return Math.atan2(a[1]-cy,a[0]-cx)-Math.atan2(b[1]-cy,b[0]-cx)});el('polygon',{points:V.map(function(q){return X(q[0])+','+Y(q[1])}).join(' '),fill:'#2C5664','fill-opacity':.2,stroke:'#2C5664','stroke-width':V.length<3?4:1},g)}
+el('line',{x1:ox,y1:oy,x2:X(p.X),y2:oy,stroke:'#1F1A14'},g);el('line',{x1:ox,y1:oy,x2:ox,y2:Y(p.Y),stroke:'#1F1A14'},g);
+for(var i=1;i<=p.X;i++)el('text',{x:X(i),y:oy+15,'font-size':11,'text-anchor':'middle',fill:'#4A3F32'},g,i);for(i=1;i<=p.Y;i++)el('text',{x:ox-7,y:Y(i)+4,'font-size':11,'text-anchor':'end',fill:'#4A3F32'},g,i);
+p.A.forEach(function(c){var a=[],t=function(x,y){if(x>=-E&&y>=-E&&x<=p.X+E&&y<=p.Y+E)a.push([x,y])};t(0,c[2]/c[1]);t(c[2]/c[0],0);t(p.X,(c[2]-c[0]*p.X)/c[1]);t((c[2]-c[1]*p.Y)/c[0],p.Y);if(a.length>1)el('line',{x1:X(a[0][0]),y1:Y(a[0][1]),x2:X(a[1][0]),y2:Y(a[1][1]),stroke:'#4A3F32','stroke-width':1.4},g)});
+o.x.forEach(function(r){var a=r.i?{x1:ox,x2:X(p.X),y1:Y(r.b),y2:Y(r.b)}:{x1:X(r.b),x2:X(r.b),y1:oy,y2:Y(p.Y)};a.stroke='#7B2D26';a['stroke-width']=1.6;a['stroke-dasharray']='5 4';el('line',a,g)});
+for(i=0;i<=p.X;i++)for(var j=0;j<=p.Y;j++)if(p.A.every(function(c){return c[0]*i+c[1]*j<=c[2]+E}))el('circle',{cx:X(i),cy:Y(j),r:2.6,fill:'#8A7D6B'},g);
+if(o.s)el('circle',{cx:X(o.s[0]),cy:Y(o.s[1]),r:6,fill:'#B8924A',stroke:'#1F1A14'},g);
+$('m').textContent=s.m;$('c').textContent='Étape '+(k+1)+' / '+R.S.length;$('t').textContent=p.t.concat(o.x.map(function(r){return['x₁','x₂'][r.i]+(r.s>0?' ≤ ':' ≥ ')+r.b})).join('   ·   ')}
+function load(i){p=P[i];R=run(p);k=0;draw()}
+if($('sel')){P.forEach(function(q,i){$('sel').add(new Option(q.n,i))});$('sel').onchange=function(){load(+this.value)};$('n').onclick=function(){if(k<R.S.length-1){k++;draw()}};$('p').onclick=function(){if(k){k--;draw()}};$('z').onclick=function(){k=0;draw()};load(0)}
+})();
+
+
+(function(){
+var I=Infinity,f=function(v){return v===I?'∞':String(v).replace('-','−')},cell=function(v,p){return f(v)+(p?', '+p:'')};
+function arcs(s){return s.split(' ').map(function(e){var m=e.split(':');return{a:m[0][0],b:m[0][1],w:+m[1]}})}
+var G={
+Dijkstra:{o:1,P:{a:[50,150],b:[190,60],c:[200,245],d:[335,50],e:[325,250],f:[440,175],g:[570,75],h:[630,215]},E:arcs('ab:8 ac:1 bc:1 db:3 cd:2 ce:1 ef:1 fd:1 dg:3 fg:3 fh:1 hg:1')},
+Bellman:{o:1,P:{A:[60,150],B:[200,55],C:[290,240],D:[430,70],E:[600,180]},E:arcs('AB:2 AC:5 BC:-4 BD:6 CD:3 CE:6 DE:1')},
+Ford:{o:1,P:{A:[110,150],B:[310,50],C:[310,250],D:[520,150]},E:arcs('AB:4 AC:3 BC:-2 CD:2 DB:1')},
+Floyd:{o:1,P:{1:[120,150],2:[340,45],3:[340,255],4:[560,150]},E:arcs('12:4 13:3 23:-2 24:-4 31:1 34:-3')},
+Kruskal:{o:0,P:{a:[60,150],b:[180,45],c:[365,45],d:[530,45],h:[230,150],i:[455,150],e:[620,150],g:[270,260],f:[520,260]},E:arcs('ah:1 de:1 di:1 ei:1 hi:1 fg:1 ab:2 bh:2 ci:2 cd:2 bc:3 ch:3 ef:3 gh:3 ag:4 ge:4')}};
+var B={
+Dijkstra:function(g){var N=Object.keys(g.P),d={},p={},D=[],S=[],R=[];N.forEach(function(x){d[x]=I});d.a=0;
+function row(n,ch){R.push([n,D.join(' ')||'–'].concat(N.map(function(x){return{t:cell(d[x],x=='a'?'':p[x]),k:D.indexOf(x)>=0?'fx':ch.indexOf(x)>=0?'ch':''}})))}
+function push(m,cur,es){S.push({m:m,v:Object.assign({},d),done:D.slice(),cur:cur,ce:es,te:N.filter(function(x){return p[x]&&D.indexOf(x)>=0}).map(function(x){return p[x]+x}),R:R.slice(),H:['','D'].concat(N)})}
+row('init',[]);push('Départ : π(a) = 0, tous les autres sommets sont à ∞.',null,[]);
+for(var k=1;k<N.length;k++){var x=N.filter(function(y){return D.indexOf(y)<0}).sort(function(u,v){return d[u]-d[v]})[0];D.push(x);var ch=[],t=[],es=[];
+g.E.forEach(function(e){if(e.a==x&&D.indexOf(e.b)<0){es.push(e.a+e.b);var n=d[x]+e.w,o=d[e.b];if(n<o){d[e.b]=n;p[e.b]=x;ch.push(e.b);t.push(e.b+' = '+d[x]+' + '+e.w+' = '+n+(o<I?' (mieux que '+o+')':''))}else t.push(e.b+' garde '+o+' (par '+x+': '+n+')')}});
+row('it.'+k,ch);push('Le plus petit non fixé : '+x+' (π = '+d[x]+'). On le fixe. '+(t.length?'On met à jour ses successeurs : '+t.join('; ')+'.':'Aucun successeur à mettre à jour.'),x,es)}
+D.push(N.filter(function(y){return D.indexOf(y)<0})[0]);var l=D[D.length-1];R[R.length-1]=R[R.length-1].map(function(c,i){return i>1?{t:c.t,k:'fx'}:c});push('Il ne reste que '+l+', à '+d[l]+'. Fini. Pour lire un chemin, on remonte les pred : g ← h ← f ← e ← c ← a, longueur '+d.g+'.',null,[]);return S},
+Bellman:function(g){var N=Object.keys(g.P),d={},p={},D=[],S=[],R=[];N.forEach(function(x){d[x]=I});
+function push(m,c,es){S.push({m:m,v:Object.assign({},d),done:D.slice(),cur:c,ce:es,te:N.filter(function(x){return p[x]&&D.indexOf(x)>=0}).map(function(x){return p[x]+x}),R:R.slice(),H:['sommet','calcul sur les prédécesseurs','π','pred']})}
+push('Pas de circuit, donc un tri topologique existe : A, B, C, D, E. Dans cet ordre, toutes les flèches vont vers l\'avant.',null,[]);
+N.forEach(function(x){var es=g.E.filter(function(e){return e.b==x});if(!es.length){d[x]=0;D.push(x);R.push([x,'départ','0','–']);push('A est le départ : π(A) = 0.',x,[]);return}
+var b=es.slice().sort(function(u,v){return d[u.a]+u.w-d[v.a]-v.w})[0],c='min( '+es.map(function(e){return f(d[e.a])+(e.w<0?' − ':' + ')+Math.abs(e.w)+' par '+e.a}).join(' ;  ')+' )';d[x]=d[b.a]+b.w;p[x]=b.a;D.push(x);R.push([x,c,{t:f(d[x]),k:'fx'},b.a]);
+push('Tous les prédécesseurs de '+x+' sont définitifs, donc π('+x+') = '+f(d[x])+' l\'est du premier coup.',x,es.map(function(e){return e.a+e.b}))});return S},
+Ford:function(g){var N=Object.keys(g.P),n=N.length,d={},p={},S=[],R=[];N.forEach(function(x){d[x]=I});d.A=0;
+g.E.forEach(function(e){if(e.a=='A'){d[e.b]=e.w;p[e.b]='A'}});
+function push(m,ch,k,dn){R.push(['k = '+k].concat(N.map(function(x){return{t:cell(d[x],p[x]),k:dn?'fx':ch.indexOf(x)>=0?'ch':''}})));S.push({m:m,v:Object.assign({},d),done:dn?N:[],cur:null,cs:ch,ce:ch.map(function(x){return p[x]+x}),te:dn?N.filter(function(x){return p[x]}).map(function(x){return p[x]+x}):[],R:R.slice(),H:['au plus k arcs'].concat(N)})}
+push('k = 1 : seulement les arcs directs depuis A.',[],1);
+for(var k=2;k<=n;k++){var o=Object.assign({},d),q=Object.assign({},p),ch=[],t=[];g.E.forEach(function(e){var v=o[e.a]+e.w;if(v<d[e.b]){d[e.b]=v;q[e.b]=e.a;if(ch.indexOf(e.b)<0)ch.push(e.b)}});p=q;
+ch.forEach(function(x){var e=g.E.filter(function(y){return y.a==p[x]&&y.b==x})[0];t.push(x+' = π('+p[x]+') '+(e.w<0?'− ':'+ ')+Math.abs(e.w)+' = '+f(d[x]))});
+if(!ch.length){push('k = '+k+' : même ligne qu\'avant, on s\'arrête. Ce sont les plus courtes distances.',[],k,1);return S}
+if(k==n)push('k = '+n+' = n et ça change encore ('+t.join('; ')+'). Il y a donc un circuit absorbant : B→C→D→B.',ch,k);
+else push('k = '+k+', avec seulement la ligne du dessus : '+t.join('; ')+'.',ch,k)}return S},
+Floyd:function(g){var N=['1','2','3','4'],d={},p={},S=[];N.forEach(function(x){N.forEach(function(y){d[x+y]=I;p[x+y]=x})});g.E.forEach(function(e){d[e.a+e.b]=e.w});
+function push(m,ch,i){S.push({m:m,cur:i,done:[],ce:i?g.E.filter(function(e){return e.a==i||e.b==i}).map(function(e){return e.a+e.b}):[],te:[],H:['de \\ vers'].concat(N),R:N.map(function(x){return[x].concat(N.map(function(y){return{t:cell(d[x+y],p[x+y]),k:ch.indexOf(x+y)>=0?'ch':''}}))})})}
+push('Départ : la matrice contient seulement les arcs directs. Chaque case = π, pred.',[],null);
+N.forEach(function(i){var o=Object.assign({},d),q=Object.assign({},p),ch=[],t=[];N.forEach(function(x){N.forEach(function(y){var v=o[x+i]+o[i+y];if(v<d[x+y]){t.push(x+'→'+y+': '+f(o[x+i])+' + ('+f(o[i+y])+') = '+f(v));d[x+y]=v;q[x+y]=p[i+y];ch.push(x+y)}})});p=q;
+push('Peut-on passer par '+i+' ? '+(ch.length?'Mieux pour '+t.join(' ;  ')+'.':'Rien ne s\'améliore : aucun arc ne part de '+i+'. Fini : aucun négatif sur la diagonale, donc pas de circuit absorbant.'),ch,i)});return S},
+Kruskal:function(g){var c={},S=[],T=[],X=[],R=[],w=0,n=Object.keys(g.P).length;Object.keys(g.P).forEach(function(x){c[x]=x});
+function push(m,e){var ns={};T.forEach(function(t){ns[t[0]]=ns[t[1]]=1});S.push({m:m,done:Object.keys(ns),cur:null,ce:e?[e]:[],te:T.slice(),xe:X.slice(),H:['arête','poids','décision','k'],R:R.slice()})}
+push('Arêtes triées par poids croissant. Il en faut n − 1 = '+(n-1)+'.',null);
+for(var j=0;j<g.E.length&&T.length<n-1;j++){var e=g.E[j],id=e.a+e.b;if(c[e.a]==c[e.b]){X.push(id);R.push([id,e.w,{t:'refusée, cycle',k:'no'},T.length]);push('['+e.a+','+e.b+'] : ses deux bouts sont déjà reliés, elle ferait un cycle. Refusée.',null)}
+else{var u=c[e.a],v=c[e.b];Object.keys(c).forEach(function(x){if(c[x]==u)c[x]=v});T.push(id);w+=e.w;R.push([id,e.w,{t:'prise',k:'fx'},T.length]);push('['+e.a+','+e.b+'] relie deux morceaux séparés. On la prend (k = '+T.length+', total '+w+').'+(T.length==n-1?' On a n − 1 arêtes : stop. Poids minimal = '+w+'.':''),id)}}return S}};
+var $=function(i){return document.getElementById(i)},A='Dijkstra',S,k=0,ns='http://www.w3.org/2000/svg';
+function el(t,a,p,x){var e=document.createElementNS(ns,t);for(var i in a)e.setAttribute(i,a[i]);if(x!=null)e.textContent=x;p.appendChild(e);return e}
+function draw(){var g=G[A],s=S[k],v=$('gx-s');v.textContent='';
+g.E.forEach(function(e){var a=g.P[e.a],b=g.P[e.b],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,rv=g.o&&g.E.some(function(q){return q.a==e.b&&q.b==e.a}),o=rv?8:0,ox=-uy*o,oy=ux*o,id=e.a+e.b,cu=s.ce.indexOf(id)>=0,te=s.te.indexOf(id)>=0,xe=s.xe&&s.xe.indexOf(id)>=0;
+var at={x1:a[0]+ux*22+ox,y1:a[1]+uy*22+oy,x2:b[0]-ux*(g.o?25:22)+ox,y2:b[1]-uy*(g.o?25:22)+oy,stroke:cu?'#D85A30':te?'#1D9E75':'#878787','stroke-width':cu||te?2.5:1};if(xe)at['stroke-dasharray']='3 5';if(g.o)at['marker-end']='url(#arrow)';el('line',at,v);
+var z=rv?22:13,m=.5;el('text',{x:a[0]+dx*m-uy*z,y:a[1]+dy*m+ux*z,class:'th','text-anchor':'middle','dominant-baseline':'central'},v,f(e.w))});
+Object.keys(g.P).forEach(function(x){var q=g.P[x],r=s.cur==x||(s.cs&&s.cs.indexOf(x)>=0)?'c-coral':s.done.indexOf(x)>=0?'c-teal':'c-gray',c=el('g',{class:r},v);el('circle',{cx:q[0],cy:q[1],r:21,'stroke-width':1},c);
+el('text',{x:q[0],y:q[1]-(s.v?7:0),class:'th','text-anchor':'middle','dominant-baseline':'central'},c,x);if(s.v)el('text',{x:q[0],y:q[1]+9,class:'ts','text-anchor':'middle','dominant-baseline':'central'},c,f(s.v[x]))});
+$('gx-m').textContent=s.m;$('gx-c').textContent='Étape '+(k+1)+' / '+S.length;
+var t=$('gx-t');t.textContent='';function tr(r,h){var o=document.createElement('tr');r.forEach(function(c){var d=document.createElement(h?'th':'td');d.textContent=c&&c.t!=null?c.t:c;if(c&&c.k)d.className=c.k;o.appendChild(d)});t.appendChild(o)}tr(s.H,1);s.R.forEach(function(r){tr(r)})}
+function load(a){A=a;k=0;S=B[a](G[a]);[].forEach.call($('gx-algos').children,function(b){b.setAttribute('aria-pressed',b.textContent==a)});$('gx-w').style.visibility=a=='Ford'?'visible':'hidden';draw()}
+Object.keys(G).forEach(function(a){var b=document.createElement('button');b.className='btn';b.textContent=a;b.onclick=function(){load(a)};$('gx-algos').appendChild(b)});
+function sl(){var w=+$('gx-r').value;G.Ford.E[4].w=w;$('gx-rv').textContent=f(w)+'  (total du circuit '+f(w)+(w<0?' : absorbant)':' : pas de souci)')}
+$('gx-r').oninput=function(){sl();load('Ford')};
+$('gx-n').onclick=function(){if(k<S.length-1){k++;draw()}};$('gx-p').onclick=function(){if(k>0){k--;draw()}};$('gx-0').onclick=function(){k=0;draw()};
+sl();load(A)})();
+
+
+(function(){
+var I=Infinity,N=[1,2,3,4],E=[[1,2,4],[1,3,3],[2,3,-2],[2,4,-4],[3,1,1],[3,4,-3]],d={},p={},S=[];
+function f(v){return v===I?'∞':String(v).replace('-','−')}function g(v){return v<0?'('+f(v)+')':f(v)}
+N.forEach(function(x){N.forEach(function(y){d[x+''+y]=I;p[x+''+y]=x})});E.forEach(function(e){d[e[0]+''+e[1]]=e[2]});
+function push(m,i,x,y,r){S.push({m:m,i:i,x:x,y:y,r:r,d:Object.assign({},d),p:Object.assign({},p)})}
+push('Départ : seulement les arcs directs. Pas d\'arc = ∞. Chaque case = distance, pred.',0);
+N.forEach(function(i){
+var inn=N.filter(function(x){return x!=i&&d[x+''+i]<I}),out=N.filter(function(y){return y!=i&&d[i+''+y]<I});
+push('Escale '+i+'. Qui peut arriver à '+i+' ? '+(inn.join(', ')||'personne')+'. Où peut aller '+i+' ? '+(out.length?out.join(', ')+'. Il suffit de tester ces couples.':'nulle part. Rien ne peut changer. Fini !'),i);
+if(!out.length)return;
+inn.forEach(function(x){out.forEach(function(y){var a=d[x+''+i],b=d[i+''+y],o=d[x+''+y],v=a+b,ok=v<o;if(ok){d[x+''+y]=v;p[x+''+y]=p[i+''+y]}
+push(x+'→'+i+'→'+y+' = '+f(a)+' + '+g(b)+' = '+f(v)+'. Avant : '+f(o)+'. '+(ok?'Plus court : on remplace, et on copie le pred de la case ('+i+','+y+') : '+p[i+''+y]+'.':'Pas plus court : on garde '+f(o)+'.'),i,x,y,ok)})})});
+var $=function(q){return document.getElementById('fl-'+q)},k=0,P={1:[35,115],2:[165,30],3:[165,200],4:[295,115]},ns='http://www.w3.org/2000/svg';
+function el(t,a,q,x){var e=document.createElementNS(ns,t);for(var i in a)e.setAttribute(i,a[i]);if(x!=null)e.textContent=x;q.appendChild(e)}
+function draw(){var s=S[k],v=$('s'),t=$('t');v.textContent='';t.textContent='';
+E.forEach(function(e){var a=P[e[0]],b=P[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),x=dx/L,y=dy/L,r=(e[0]+e[1]==4),o=r?7:0,z=r?20:13;
+el('line',{x1:a[0]+x*20-y*o,y1:a[1]+y*20+x*o,x2:b[0]-x*23-y*o,y2:b[1]-y*23+x*o,stroke:'#878787','stroke-width':1.2,'marker-end':'url(#arrow)'},v);
+el('text',{x:a[0]+dx/2-y*z,y:a[1]+dy/2+x*z,class:'th','text-anchor':'middle','dominant-baseline':'central'},v,f(e[2]))});
+N.forEach(function(n){var c=document.createElementNS(ns,'g');c.setAttribute('class',n==s.i?'c-coral':n==s.x||n==s.y?'c-blue':'c-gray');v.appendChild(c);el('circle',{cx:P[n][0],cy:P[n][1],r:18,'stroke-width':1},c);el('text',{x:P[n][0],y:P[n][1],class:'th','text-anchor':'middle','dominant-baseline':'central'},c,n)});
+function row(a,h){var o=document.createElement('tr');a.forEach(function(c,j){var q=document.createElement(h||!j?'th':'td');q.textContent=c.t!=null?c.t:c;if(c.k)q.className=c.k;o.appendChild(q)});t.appendChild(o)}
+row(['de \\ vers'].concat(N),1);N.forEach(function(x){row([x].concat(N.map(function(y){var c=x+''+y;return{t:f(s.d[c])+', '+s.p[c],k:!s.x?'':x==s.x&&y==s.y?(s.r?'y':'n'):(x==s.x&&y==s.i)||(x==s.i&&y==s.y)?'u':''}})))});
+$('m').textContent=s.m;$('c').textContent=(s.i?'Escale '+s.i:'Départ')+', étape '+(k+1)+' / '+S.length}
+$('n').onclick=function(){if(k<S.length-1){k++;draw()}};$('p').onclick=function(){if(k){k--;draw()}};$('0').onclick=function(){k=0;draw()};
+$('j').onclick=function(){var i=S[k].i;for(var q=k+1;q<S.length;q++)if(S[q].i>i){k=q;draw();return}k=S.length-1;draw()};
+draw()})();
+
+</script>
+</body>
+</html>

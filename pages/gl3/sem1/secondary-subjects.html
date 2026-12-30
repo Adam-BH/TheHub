@@ -135,6 +135,8 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;text-align:center}
 @media(max-width:560px){h2{font-size:28px}.tab-btn{padding:10px 10px;font-size:14.5px}body{font-size:16px}}
 @media print{.tabs,.hub-back,.toolbar,.btn{display:none}.tab{display:block!important}.ans{display:block}}
 </style>
+<script src="../../../assets/catalog.js"></script>
+<script src="../../../assets/page-nav.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1035,6 +1037,14 @@ const checks={
 const done=store.get('checks',{});
 $('#checklist').innerHTML=Object.entries(checks).map(([k,arr])=>`<div class="card"><h4>${k}</h4>${arr.map((t,i)=>{const id=k+'|'+i;return `<label class="opt" style="cursor:pointer"><input type="checkbox" data-id="${esc(id)}" ${done[id]?'checked':''} style="margin-top:5px;accent-color:#7B2D26"> <span>${t}</span></label>`}).join('')}</div>`).join('');
 $('#checklist').addEventListener('change',e=>{const c=e.target;if(c.dataset.id){done[c.dataset.id]=c.checked;store.set('checks',done)}});
+})();
+
+/* liens directs : #socio, #commerce, #arabe */
+(function(){
+  function btn(id){return id&&document.querySelector('.tab-btn[data-tab="'+id+'"]')}
+  function go(){var b=btn(location.hash.slice(1));if(b&&!b.classList.contains('active'))b.click()}
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){var h='#'+b.dataset.tab;if(location.hash!==h){history.replaceState(null,'',h);window.dispatchEvent(new Event('hashchange'))}})});
+  window.addEventListener('hashchange',go);go();
 })();
 </script>
 </body>

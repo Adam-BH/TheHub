@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="The Hub par Adam Bhouri: fiches de révision organisées automatiquement depuis le dossier pages." />
+  <meta name="description" content="The Hub par Adam Bhouri: résumés, DS et examens corrigés, rangés par matière." />
   <title>The Hub · Adam Bhouri</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/design-system.css?v=4" />
+  <link rel="stylesheet" href="assets/design-system.css?v=5" />
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Aller au catalogue</a>
@@ -26,128 +26,33 @@
       <img class="brand-mark" src="assets/icon.svg" alt="The Hub logo" width="88" height="88" />
       <div class="eyebrow"><span class="tag">INSAT · GL2 → GL3 · révisions</span></div>
       <h1 class="title">The <span class="accent">Hub</span></h1>
-      <p class="subtitle">Résumés, fiches interactives et cartes de révision rangés par niveau, semestre et matière.</p>
+      <p class="subtitle">Résumés, DS et examens corrigés, rangés par matière.</p>
       <p class="byline">made by Adam Bhouri</p>
-      <output class="status-line" id="hubStatus" aria-live="polite">Initialisation de l'index...</output>
+      <a class="resume-link" id="resume" href="#catalogue" hidden></a>
     </header>
 
     <main id="catalogue">
-      <section class="control-panel" aria-label="Filtres du catalogue">
-        <div class="field">
-          <label for="hubSearch">Recherche</label>
-          <input class="input" id="hubSearch" type="search" autocomplete="off" placeholder="Analyse, Taylor, diagonalisation..." />
-        </div>
-
-        <div class="field">
-          <label for="programFilter">Niveau</label>
-          <select class="select" id="programFilter">
-            <option value="all">Tous les niveaux</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="termFilter">Semestre</label>
-          <select class="select" id="termFilter">
-            <option value="all">Tous les semestres</option>
-          </select>
-        </div>
-
-        <button class="btn btn-secondary" id="resetFilters" type="button">Réinitialiser</button>
+      <section class="finder" aria-label="Recherche et filtres">
+        <input class="input" id="search" type="search" autocomplete="off" aria-label="Rechercher" placeholder="Chercher : Dijkstra, DS 2025, HAL…  (touche /)" />
+        <div class="chip-row"><div class="chips" id="types" role="group" aria-label="Type de document"></div><div class="chips" id="niveaux" role="group" aria-label="Niveau"></div></div>
       </section>
 
-      <section class="overview-grid" aria-label="Aperçu du hub">
-        <article class="stat-card">
-          <span class="stat-number" id="statCount">0</span>
-          <span class="stat-label">fiches indexées</span>
-          <p class="stat-caption">Révisions prêtes dans le catalogue.</p>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-number" id="statTracks">0</span>
-          <span class="stat-label">niveaux</span>
-          <p class="stat-caption">Parcours détectés dans l'arborescence.</p>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-number" id="statTerms">0</span>
-          <span class="stat-label">semestres</span>
-          <p class="stat-caption">Périodes de cours disponibles.</p>
-        </article>
-      </section>
-
-      <section class="catalog-layout" aria-label="Catalogue des fiches">
-        <aside class="folder-rail" aria-label="Arborescence">
-          <span class="section-kicker">Structure</span>
-          <h2>Pages</h2>
-          <p class="section-note">Arborescence des fiches.</p>
-          <ul class="folder-tree" id="folderTree"></ul>
-        </aside>
-
+      <section class="catalog-layout" aria-label="Catalogue">
+        <nav class="folder-rail" aria-label="Matières">
+          <div id="rail"></div>
+          <output class="rail-status" id="status" aria-live="polite"></output>
+        </nav>
         <div>
-          <div class="semester-stack" id="pageGroups"></div>
-          <div class="empty-state" id="emptyState">
-            <span class="section-kicker">Aucun résultat</span>
-            <h2 class="section-title">Rien ne correspond à ces filtres.</h2>
-            <p class="section-note">Essaie un autre mot-clé ou réinitialise le catalogue.</p>
-          </div>
+          <div class="semester-stack" id="groups"></div>
+          <p class="nothing" id="empty" hidden>Aucun document ne correspond. Essaie un autre mot ou choisis « Tout ».</p>
+          <noscript><p>Active JavaScript, ou ouvre <a href="https://github.com/Adam-BH/TheHub/blob/main/INDEX.md">la liste complète</a>.</p></noscript>
         </div>
       </section>
     </main>
   </div>
 
-  <script>
-    window.HUB_REPO = { owner: "Adam-BH", repo: "TheHub" };
-    window.HUB_REPO_URL = "https://github.com/Adam-BH/TheHub";
-    window.HUB_FALLBACK_PAGES = [
-      { path: "pages/gl3/sem1/reseau/examen-2024-corrige.html", title: "Corrigé examen 2024 — Ingénierie des protocoles", summary: "20 QCM corrigés, chaque option expliquée : vérification formelle, graphe d'accessibilité, tests de conformité, méthode W.", topics: ["Examen 2024","Corrigé","Méthode W","Tests"] },
-      { path: "pages/gl3/sem1/reseau/ingenierie-protocoles.html", title: "Ingénierie des protocoles — ARQ, FSM, vérification", summary: "Après le DS : Idle RQ, Selective Repeat et Go-Back-N avec calcul de U, ABP en FSM/CFSM, graphe d'accessibilité et exercices corrigés.", topics: ["ARQ","ABP","CFSM","Graphe d'accessibilité"] },
-      { path: "pages/gl3/sem1/conception/ds-2025-corrige.html", title: "Corrigé DS 2025 — Conception des logiciels", summary: "DS du 04/11/2025 (S. Bouzidi) : 20 QCU + 10 QCM sur SOLID et les patterns de création/structure, chaque réponse justifiée.", topics: ["DS 2025","Corrigé","Design patterns","SOLID"] },
-      { path: "pages/gl3/sem1/recherche-operationnelle.html", title: "Recherche Opérationnelle — Programmation linéaire", summary: "Ch. 1 Introduction + Ch. 2 PL (DS) : terminologie, formulation, résolution graphique, simplexe pas à pas, variables d'écart, glossaire de tous les termes techniques.", topics: ["PL","Simplexe","Variables d'écart","Résolution graphique","Glossaire"] },
-      { path: "pages/gl3/sem1/conception/qcm-examen.html", title: "QCM blanc — Conception & design patterns", summary: "80 questions de type examen (QCU, QCM, vrai/faux, code, sorties, associations, calculs) sur Intro, SOLID, création et structure, chacune expliquée. Mode entraînement ou examen chronométré.", topics: ["QCM","SOLID","Design patterns","Examen blanc"] },
-      { path: "pages/gl3/sem1/bas-niveau/hal-mindmap.html", title: "Carte HAL GPIO — étape par étape", summary: "Chap. 3 : carte mentale librairie (GPIO_TypeDef, constantes, GPIO_InitTypeDef, GPIO_Init) → main (struct, horloge, champs, Init, traitement) + simulateur des registres RCC/CRH/ODR en 3 versions.", topics: ["HAL","GPIO","Carte mentale","Simulateur"] },
-      { path: "pages/gl3/sem1/modelisation/ds-2025-video.html", title: "Corrigé vidéo du DS 2025", summary: "6 min sous-titrées : digicode, drones + station, réseaux de Petri, dessinés étape par étape.", topics: ["Vidéo","DS 2025","Corrigé"] },
-      { path: "pages/gl3/sem1/modelisation/feux-controleur.html", title: "Feux + contrôleur — couche par couche", summary: "DS Modélisation 2023-24, ex. 2 (Q3–Q4) : 2 feux indépendants, puis signaux, puis contrôleur, puis composition. Animation + perturbations.", topics: ["Automates temporisés","Contrôleur","Composition","Simulateur"] },
-      { path: "pages/gl3/sem1/modelisation/drones-simulateur.html", title: "Simulateur drones — automates temporisés", summary: "DS Modélisation 2025, ex. 2 : 2 drones + station de contrôle. Clique les synchronisations, fais avancer le temps, vérifie C1–C6.", topics: ["Automates temporisés","Synchronisation","Simulateur"] },
-      { path: "pages/gl3/sem1/secondary-subjects.html", title: "SECONDARY SUBJECTS — Socio · Commerce · Arabe", summary: "Sociologie des organisations, Commerce international (Smith, Ricardo, HOS, Vernon, Incoterms) et Arabe scientifique (الحاسوب) avec DS 2024-2025 corrigés, simulateurs et flashcards.", topics: ["Sociologie","Commerce international","Arabe","DS corrigés"] },
-      { path: "pages/gl3/sem1/reseau.html", title: "Ingénierie des protocoles et réseaux", summary: "IPv4 et IPv6 (en-têtes, fragmentation), adressage et sous-réseaux, NAT, CIDR, VLSM, routage RIP et OSPF.", topics: ["IPv4","IPv6","Fragmentation","Sous-réseaux","NAT","CIDR","VLSM","RIP","OSPF"] },
-      {
-        path: "pages/gl3/sem1/logique.html",
-        title: "Logique formelle",
-        summary: "Logique des propositions et des prédicats : tables de vérité, FNC/FND, conséquence logique, quantificateurs, forme prénexe.",
-        topics: ["LP0", "LP1", "Conséquence", "FNP"]
-      },
-      {
-        path: "pages/gl3/sem1/modelisation.html",
-        title: "Modélisation des systèmes",
-        summary: "Machines à états communicantes, automates temporisés et bases des réseaux de Petri, avec simulateurs.",
-        topics: ["Machines à états", "Automates temporisés", "Petri"]
-      },
-      {
-        path: "pages/gl3/sem1/bas-niveau.html",
-        title: "Architectures & programmation bas niveau",
-        summary: "Résumé v2 (Ch1–Ch5 diapo 52) : interfaçage mémoire, GPIO par registres et masquage, HAL GPIO, UART/I2C en polling, interruptions et NVIC, avec fiche de code.",
-        topics: ["Interfaçage", "Masquage", "GPIO", "HAL", "UART", "I2C", "NVIC"]
-      },
-      {
-        path: "pages/gl3/sem1/conception.html",
-        title: "Conception des logiciels & design patterns",
-        summary: "Principes SOLID, cinq patrons de création et sept patrons de structure, diagrammes et exercices corrigés.",
-        topics: ["SOLID", "Création", "Structure"]
-      },
-      {
-        path: "pages/gl2/sem2/analyse.html",
-        title: "Analyse à plusieurs variables",
-        summary: "Topologie de R^m, normes, continuité, différentielles, Taylor et recherche d'extrema.",
-        topics: ["Topologie", "Différentielle", "Taylor", "Extrema"]
-      },
-      {
-        path: "pages/gl2/sem2/algebre.html",
-        title: "Algèbre linéaire & espaces euclidiens",
-        summary: "Sommes directes, diagonalisation, formes bilinéaires, orthogonalité, Gram-Schmidt et théorème spectral.",
-        topics: ["Diagonalisation", "Euclidien", "Orthogonalité", "Spectral"]
-      }
-    ];
-  </script>
-  <script defer src="assets/hub.js?v=4"></script>
+  <script>window.HUB_REPO = { owner: "Adam-BH", repo: "TheHub" };</script>
+  <script src="assets/catalog.js?v=5"></script>
+  <script src="assets/hub.js?v=5"></script>
 </body>
 </html>
