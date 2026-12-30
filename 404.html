@@ -16,17 +16,22 @@
     "modelisation/ds-2025-video.html": "modelisation/ds/ds-2025-video.html",
     "recherche-operationnelle/ds-2025-corrige.html": "recherche-operationnelle/ds/ds-2025-corrige.html",
     "reseau/ingenierie-protocoles.html": "reseau/cours/ingenierie-protocoles.html",
-    "reseau/examen-2024-corrige.html": "reseau/examen/examen-2024-corrige.html"
+    "reseau/examen-2024-corrige.html": "reseau/examen/examen-2024-corrige.html",
+    "sociologie/ds/ds-2025-corrige.html": "sociologie.html#corriges",
+    "sociologie/cours/psychosocial-structures.html": "sociologie.html#examen",
+    "commerce/ds/ds-2025-corrige.html": "commerce.html#c-ds25",
+    "commerce/ds/ds-2024-corrige.html": "commerce.html#c-ds24",
+    "commerce/cours/ch3-techniques.html": "commerce.html#examen",
+    "arabe/ds/ds-2025-corrige.html": "arabe.html#corriges"
   }, i = location.pathname.indexOf(R);
   if (i < 0) return;
   if (location.pathname.slice(i + R.length) === "secondary-subjects.html") {
     var h = location.hash.slice(1), s = { socio: "sociologie", commerce: "commerce", arabe: "arabe", s: "sociologie", c: "commerce", a: "arabe" }[h.split("-")[0]];
-    var p = { "s-ds": "sociologie/ds/ds-2025-corrige", "s-exam": "sociologie/cours/psychosocial-structures", "c-tech": "commerce/cours/ch3-techniques", "c-ds25": "commerce/ds/ds-2025-corrige", "c-ds24": "commerce/ds/ds-2024-corrige", "a-ds": "arabe/ds/ds-2025-corrige" }[h];
-    location.replace(p ? location.pathname.slice(0, i + R.length) + p + ".html" : s ? location.pathname.slice(0, i + R.length) + s + ".html" + (h.indexOf("-") > 0 ? "#" + h : "") : location.pathname.slice(0, i) + "index.html#sociologie");
+    location.replace(s ? location.pathname.slice(0, i + R.length) + s + ".html" + (h.indexOf("-") > 0 ? "#" + h : "") : location.pathname.slice(0, i) + "index.html#sociologie");
     return;
   }
   var base = location.pathname.slice(0, i + R.length), to = M[location.pathname.slice(i + R.length)];
-  if (to) location.replace(base + to + location.hash);
+  if (to) location.replace(base + to + (to.indexOf("#") < 0 ? location.hash : ""));
 }());
 </script>
 </head>

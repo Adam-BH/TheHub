@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Arabe scientifique · الحاسوب · DS</title>
+<title>Arabe scientifique · الحاسوب · DS et examen</title>
 <link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +148,13 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;text-align:center}
 h2,h3,h4{scroll-margin-top:16px}
 main{display:block;max-width:980px;margin:0 auto;padding-block:8px 48px}
 h2{font-style:italic}h2 .k{font-style:normal}
+.tabs{justify-content:center}
+.vieux{margin:18px 0;border:1px solid var(--rule);border-radius:6px;padding:0 16px}
+.vieux[open]{padding-bottom:14px}
+.vieux summary{cursor:pointer;padding:12px 0;font-weight:600}
+.vieux summary:hover{color:var(--burgundy)}
+@media(max-width:560px){.tabs{justify-content:flex-start}.tab-btn{padding:10px 9px;font-size:15px}}
+@media print{.tab{display:block!important}}
 </style>
 <script src="../../../assets/catalog.js"></script>
 <script src="../../../assets/page-nav.js"></script>
@@ -156,19 +163,19 @@ h2{font-style:italic}h2 .k{font-style:normal}
 <div class="wrap">
 <a class="hub-back" href="../../../index.html" aria-label="Retourner au Hub">← Hub</a>
 <header>
-  <div class="eyebrow">INSAT · GL3 · Semestre 1 · thème الحاسوب · programme du DS</div>
+  <div class="eyebrow">INSAT · GL3 · Semestre 1 · DS + examen</div>
   <h1>Arabe <em>scientifique</em></h1>
-  <p class="subtitle">Le cours sur l'ordinateur en deux langues, le glossaire, les flashcards et les méthodes de traduction et d'expression.</p>
+  <p class="subtitle">Le cours الحاسوب en deux langues, le glossaire, les flashcards, et le DS 2025 corrigé. La partie examen s'ajoutera ici.</p>
   <div class="orn">◆ ◆ ◆</div>
   <p class="meta">Mme I. Basti · sources : cours manuscrit (6 p.), livret DS 2025-26</p>
 </header>
 <main>
-<section class="add-docs" id="additional-docs" aria-labelledby="add-docs-title">
-  <h2 id="add-docs-title"><span class="k">Dans la même matière</span>Docs additionnelles</h2>
-  <div class="grid">
-    <a class="add-doc" href="arabe/ds/ds-2025-corrige.html"><span class="t">DS · 06/11/2025</span><strong>DS 2025, corrigé</strong><span class="d">« الإنسان والآلة » : expression, définitions, tableau de termes et traduction.</span><span class="o">Ouvrir →</span></a>
-  </div>
-</section>
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cours"><span class="n">I</span>Cours du DS</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="corriges"><span class="n">II</span>DS corrigé</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="examen"><span class="n">III</span>Partie examen</button>
+</nav>
+<section class="tab active" id="cours">
   <nav class="subnav" aria-label="Sommaire">
     <a href="#format">Format du DS</a><a href="#a-def">الحاسوب</a><a href="#a-in">وحدة الإدخال</a><a href="#a-cpu">المعالجة المركزية</a><a href="#a-out">الإخراج والتخزين</a><a href="#a-schema">Schéma</a><a href="#a-lex">Glossaire</a><a href="#a-flash">Flashcards</a><a href="#a-trad">Traduction</a><a href="#a-expr">Expression</a><a href="#check">Check-list</a>
   </nav>
@@ -290,7 +297,22 @@ h2{font-style:italic}h2 .k{font-style:normal}
   <div class="grid2">
     <div class="card"><h4>Arabe ↔ tout le reste</h4><p>« الإنسان والآلة » = la critique de l'homme-machine de Chaplin et du fordisme. Une phrase d'exemple réutilisable en expression arabe : <span class="ar">أصبح الإنسان عبدًا للآلة</span>.</p></div>
   </div>
+</section>
+<section class="tab" id="corriges">
+  <div class="box tip"><p>Le corrigé est <strong>caché par défaut</strong> : réponds d'abord dans ta tête, puis clique « Révéler ». Les cases cochées en vert = réponses attendues.</p></div>
+  <div class="box rem"><span class="t">Fiabilité</span><p>Pas de corrigé officiel : celui-ci est établi à partir du cours. Une question ambiguë est signalée par <span class="pill b">⚠ ambigu</span>.</p></div>
+  <h2 id="a-ds"><span class="k">Livret DS 2025-26 p. 31-33</span>إمتحان مراقبة — العربيّة العلميّة (06/11/2025) — corrigé</h2>
+  <p class="meta">Mme Ilhem Basti · 1h30 · documents non autorisés · Texte : « الإنسان والآلة » (L'homme et la machine)</p>
+  <div class="box rem"><span class="t">Résumé du texte</span><p>Depuis le début du XXe siècle, la relation homme–technologie préoccupe les inventeurs. La vie s'est améliorée (transports, ordinateurs, téléphones) mais l'homme craint de devenir lui-même une machine : réveil routinier, esclave de la montre et des horaires ; la machine remplace même ses organes (dents, lunettes, prothèses, cœur). Le robot remplace l'homme (lave-vaisselle, distributeurs de café ou d'or à l'aéroport de Dubaï). L'homme a conçu l'ordinateur à son image : processeur = cerveau, mémoire centrale = réflexes inconscients, disque magnétique = mémoire consciente, unité d'entrée = sens, unité de sortie = organes du mouvement, programme = nos compétences et notre culture.</p></div>
+  <div class="toolbar"><button class="btn pri" data-reveal="arDS">Révéler / cacher le corrigé</button></div>
+  <div id="arDS" class="dsblock"></div>
 
+</section>
+<section class="tab" id="examen">
+  <h2><span class="k">Après le DS</span>Partie examen : pas encore publiée</h2>
+  <div class="box prop"><span class="t">À venir</span><p>Le cours vu après le DS n'est pas encore là. Le programme change d'une année à l'autre : cette partie sera rédigée à partir du cours de cette année.</p></div>
+
+</section>
 </main>
 <footer>
   <div class="orn">◆ ◆ ◆</div>
@@ -300,8 +322,22 @@ h2{font-style:italic}h2 .k{font-style:normal}
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- onglets ---------- */
+function show(id){$$('.tab-btn').forEach(b=>{const o=b.dataset.tab===id;b.classList.toggle('active',o);b.setAttribute('aria-selected',o)});$$('.tab').forEach(t=>t.classList.toggle('active',t.id===id))}
+function fromHash(){const h=location.hash.slice(1),e=h&&document.getElementById(h),t=e&&e.closest('.tab');if(!t)return;show(t.id);if(e!==t)e.scrollIntoView()}
+$$('.tab-btn').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);history.replaceState(null,'','#'+b.dataset.tab);window.scrollTo(0,$('.tabs').offsetTop-4)}));
+window.addEventListener('hashchange',fromHash);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('ss_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ss_'+k,JSON.stringify(v))}catch(e){}}};
+/* ---------- DS renderer ---------- */
+function renderDS(el,items){
+  el.innerHTML=items.map((it,i)=>{
+    const opts=(it.o||[]).map(([t,ok])=>`<div class="opt ${ok?'ok':'no'}"><span class="c"></span><span>${t}</span></div>`).join('');
+    return `<div class="q"><div class="qn">${it.n}${it.amb?' <span class="pill b">⚠ ambigu</span>':''}${it.pts?' · '+it.pts:''}</div><div class="qt">${it.q}</div>${it.extra||''}${opts}<div class="ans">${it.a}</div></div>`;
+  }).join('');
+}
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.reveal);el.classList.toggle('reveal')}));
 function flash(prefix,cards,render){
   let order=cards.map((_,i)=>i),pos=0,ok=0,seen=0;const fc=$('#'+prefix);
   const show=()=>{fc.classList.remove('flip');render(cards[order[pos]]);$('#'+prefix+'Score').textContent=`${ok} / ${seen} su · carte ${pos+1}/${cards.length}`};
@@ -311,6 +347,7 @@ function flash(prefix,cards,render){
   $('#'+prefix+'Shuffle').addEventListener('click',()=>{order.sort(()=>Math.random()-.5);pos=0;ok=0;seen=0;show()});
   show();return {refresh:show};
 }
+const T=(h)=>`<div class="tw"><table>${h}</table></div>`;
 /* ---------- ARABE : PC schema ---------- */
 const units=[
  {id:'in',x:20,y:40,w:170,h:200,ar:'وحدة الإدخال',fr:'Unité d\'entrée',items:['لوحة المفاتيح · clavier','الفأرة · souris','الميكروفون · micro','الماسح الضوئي · scanner'],txt:'تُستخدم في إدخال البيانات والبرامج للحاسب.'},
@@ -340,11 +377,19 @@ $('#lexFilter').addEventListener('input',lexRender);lexRender();
 let arDir=1;
 const afc=flash('afc',lex,c=>{const ar=`<span class="ar" style="font-size:26px">${esc(c[2])}</span>`,fr=`<span style="font-family:var(--serif);font-style:italic;font-size:24px">${esc(c[0])}</span>`;$('#afcQ').innerHTML=arDir?ar:fr;$('#afcA').innerHTML=(arDir?fr:ar)+`<div class="meta" style="margin-top:6px">${esc(c[1])}</div>`});
 $('#afcDir').addEventListener('click',()=>{arDir=1-arDir;$('#afcDir').textContent='Sens : '+(arDir?'AR → FR':'FR → AR');afc.refresh()});
+
+renderDS($('#arDS'),[
+{n:'I · 3 pts',q:'<span class="ar">لا شكّ أنّ حياة الإنسان قد تحسّنت كثيرًا بظهور الآلات المختلفة. إلّا أنّ هذه التكنولوجيا، بسبب تطوّرها المتسارع، باتت تقلق مبتكرها وتشغل باله، بل وتخيفه أحيانًا. تحدّث موضّحًا كلامك بأمثلة.</span>',a:'Voir le <a href="#a-expr">modèle rédigé</a> : intro → avantages (حاسوب، هاتف، نقل، طبّ) → craintes (روتين، عبد للآلة، روبوت يعوّض الإنسان ← بطالة، إدمان) → خاتمة « سلاح ذو حدّين ». Reprends les exemples du texte (montre, prothèses, robot de Dubaï).'},
+{n:'II.1 · 4 pts',q:'Compléter les définitions',a:`<p class="ar">• كلمة COMPUTER تعني في العربيّة <strong>«حاسب» (من الحساب، أي العدّ والحساب)</strong>، أمّا كلمة ORDINATEUR فتعني <strong>«مُنظِّم»</strong>.</p><p class="ar">• <strong>وحدة المعالجة المركزيّة</strong> هي الوحدة الرئيسيّة في الحاسوب، وتنقسم إلى ثلاثة أقسام هي: <strong>وحدة الحساب والمنطق</strong> و<strong>وحدة الذاكرة الأوّليّة</strong> و<strong>وحدة التحكّم</strong>.</p><p class="ar">• تُسمّى الروم <strong>ذاكرة القراءة فقط</strong> بينما تُسمّى الرام ذاكرة القراءة والكتابة أو <strong>ذاكرة الوصول العشوائي</strong>.</p><p class="ar">• CD ROM هو: <strong>القرص المدمج للقراءة فقط</strong> (Compact Disc Read Only Media).</p>`},
+{n:'II.2 · 4 pts',q:'Compléter le tableau (traduire chaque terme dans l\'autre langue)',a:T(`<tr><th>Terme du sujet</th><th>Réponse</th></tr><tr><td class="ar">ملفّات</td><td>fichiers</td></tr><tr><td class="ar">امتداد الملفّ</td><td>extension de fichier</td></tr><tr><td class="ar">برمجيّة</td><td>logiciel</td></tr><tr><td class="ar">الطابعة</td><td>imprimante</td></tr><tr><td>Puce</td><td class="ar">شريحة / رقاقة</td></tr><tr><td>Périphériques</td><td class="ar">الأجهزة الطرفيّة (الملحقات)</td></tr><tr><td>Les instructions</td><td class="ar">التعليمات</td></tr><tr><td>Les registres</td><td class="ar">السجلّات (المسجّلات)</td></tr><tr><td class="ar">لوحة المفاتيح</td><td>clavier</td></tr><tr><td class="ar">المفاتيح</td><td>les touches</td></tr><tr><td class="ar">العتاد</td><td>matériel (hardware)</td></tr><tr><td class="ar">الذاكرة</td><td>mémoire</td></tr><tr><td>P.C</td><td class="ar">الحاسوب الشخصي</td></tr><tr><td>C.D</td><td class="ar">القرص المدمج</td></tr><tr><td>D.V.D</td><td class="ar">القرص المتنوّع الرقمي</td></tr><tr><td>le signal</td><td class="ar">الإشارة</td></tr>`)},
+{n:'III · 9 pts',q:'<span class="ar">أنقل إلى الفرنسيّة ما وُضع تحته سطر في النصّ</span><p class="ar" style="margin-top:6px;font-weight:400">وقد سعى الإنسان إلى جعل الكمبيوتر على شاكلته أو شبيهًا به. ودليلنا على ذلك هو وجود نقاط التشابه التالية: يلعب المعالج دور دماغ الإنسان الذي ينظّم ويراقب جميع وظائف الجسم. وتشبه الذاكرة المركزيّة الانعكاسات اللاواعية. فهذه الذاكرة ليست خاضعة لإرادتنا بل تحتوي على البرنامج الذي يتحكّم بضربات القلب وحركات المعدة والتنفّس وغيرها. وتقارن الإسطوانة المغناطيسيّة بالذاكرة الواعية التي نستعملها في حياتنا اليوميّة. فيما تشبه وحدة الدخول أعضاء الحواسّ التي نتلقّى بواسطتها المعلومات من العالم الخارجي.</p>',a:'<p><em>Traduction proposée :</em></p><p>« L\'homme a cherché à faire l\'ordinateur à son image, ou semblable à lui. La preuve en est l\'existence des points de ressemblance suivants : <strong>le processeur joue le rôle du cerveau humain, qui organise et contrôle toutes les fonctions du corps. La mémoire centrale ressemble aux réflexes inconscients : cette mémoire n\'est pas soumise à notre volonté, mais elle contient le programme qui commande les battements du cœur, les mouvements de l\'estomac, la respiration, etc. Le disque magnétique est comparé à la mémoire consciente que nous utilisons dans notre vie quotidienne, tandis que l\'unité d\'entrée ressemble aux organes des sens par lesquels nous recevons les informations du monde extérieur.</strong> »</p><p class="meta">Termes à ne pas rater : المعالج = processeur · الذاكرة المركزيّة = mémoire centrale · الانعكاسات اللاواعية = réflexes inconscients · الإسطوانة المغناطيسيّة = disque magnétique · وحدة الدخول = unité d\'entrée · أعضاء الحواسّ = organes des sens.</p>'}
+]);
 /* ---------- CHECK-LIST ---------- */
 const checks={'Arabe':['Définition du حاسوب + origine Computer / Ordinateur (حاسب / مُنظِّم)','Fonction : إدخال → معالجة → تخزين / إخراج → الشبكات','عتاد vs برامج','4 أجهزة الإدخال + phrase de chacun','CPU : 3 أقسام (الحساب والمنطق، الذاكرة الأوّليّة، التحكّم)','ROM / RAM / CD ROM / CD (Philips-Sony 1981) / DVD en arabe','اللوحة الأمّ، المعالج (ميغاهرتز، تعاقبي، البنية المتوازية)','الإخراج (الشاشة، الطابعة) + التخزين الثانوي (متسلسل / مباشر)','Glossaire : 100 % en flashcards dans les deux sens','Traduction du paragraphe processeur = cerveau sans regarder','Paragraphe d\'expression « الإنسان والآلة » (8 lignes)']};
 const done=store.get('checks',{});
 $('#checklist').innerHTML=Object.entries(checks).map(([k,arr])=>`<div class="card"><h4>${k}</h4>${arr.map((t,i)=>{const id=k+'|'+i;return `<label class="opt" style="cursor:pointer"><input type="checkbox" data-id="${esc(id)}" ${done[id]?'checked':''} style="margin-top:5px;accent-color:#7B2D26"> <span>${t}</span></label>`}).join('')}</div>`).join('');
 $('#checklist').addEventListener('change',e=>{const c=e.target;if(c.dataset.id){done[c.dataset.id]=c.checked;store.set('checks',done)}});
+fromHash();
 })();
 </script>
 </body>

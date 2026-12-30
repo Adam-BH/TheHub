@@ -24,7 +24,7 @@ Chaque doc porte un badge : **DS** (chapitres vus avant le DS) ou **Examen** (ch
 
 1. Place le fichier dans le bon dossier.
 2. Ajoute une ligne dans [`assets/catalog.js`](assets/catalog.js) : type (`resume`, `ds`, `examen`, `extra`), `pour` (`ds` ou `examen`), chemin, titre avec les chapitres (« Ch. 1–3 · … »), description, mots-clés de recherche.
-3. Avant `</head>`, charge la barre de navigation commune (adapte le nombre de `../`) :
+3. Avant `</head>`, charge l'en-tête commun (adapte le nombre de `../`) :
 
 ```html
 <script src="../../../../../assets/catalog.js"></script>
@@ -42,7 +42,7 @@ Une page poussée sans passer par le catalogue apparaît quand même sur l'accue
 |---|---|
 | `assets/catalog.js` | la liste des matières et des documents |
 | `assets/hub.js` | l'accueil : recherche, filtres, cartes |
-| `assets/page-nav.js` | la barre en haut de chaque page, avec les autres docs de la matière |
+| `assets/page-nav.js` | l'en-tête de chaque page : fil d'Ariane et menu « Documents » de la matière |
 | `assets/design-system.css` | le style de l'accueil (`design-system.html` pour l'aperçu) |
 | `assets/prompt.md` | les règles de style pour créer un résumé |
 | `AGENTS.md` | les règles de rangement et de publication pour les agents IA |

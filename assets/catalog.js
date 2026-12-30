@@ -77,29 +77,22 @@ window.HUB_CATALOG = [
   {
     id: "sociologie", niveau: "gl3", sem: "sem1", nom: "Sociologie des organisations",
     docs: [
-      { type: "resume", pour: "ds", path: "pages/gl3/sem1/sociologie.html", titre: "Écoles de pensée · de Taylor à la théorie Z", desc: "Classique, relations humaines, néoclassique, X/Y/Z, flashcards et plans rédigés.", mots: "Ford Fayol Weber Mayo Herzberg Sloan Drucker socio" },
-      { type: "resume", pour: "examen", path: "pages/gl3/sem1/sociologie/cours/psychosocial-structures.html", titre: "Aperçu · Psychosocial et structures", desc: "Leadership, pouvoir, conflits, structures. Court, non vérifié avec le cours.", mots: "communication culture stress matricielle socio" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Résumé complet · Psychosocial et structures", desc: "Les deux chapitres après les écoles, programme à confirmer.", mots: "socio" },
-      { type: "ds", pour: "ds", path: "pages/gl3/sem1/sociologie/ds/ds-2025-corrige.html", titre: "Écoles de pensée · DS 07/11/2025, corrigé", desc: "20 questions courtes et la question de réflexion.", mots: "socio" }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/sociologie.html", titre: "Cours du DS et DS 2025 corrigé", desc: "Écoles de pensée, de Taylor à la théorie Z, flashcards, plans rédigés.", mots: "Ford Fayol Weber Mayo Herzberg Sloan Drucker socio" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Partie examen", desc: "S'ajoutera dans le même fichier, d'après le cours de cette année.", mots: "socio leadership structures" }
     ]
   },
   {
     id: "commerce", niveau: "gl3", sem: "sem1", nom: "Commerce international",
     docs: [
-      { type: "resume", pour: "ds", path: "pages/gl3/sem1/commerce.html", titre: "Ch. 0–1 · Définitions et théories", desc: "Smith, Ricardo, HOS, Vernon, Krugman, avec simulateurs.", mots: "avantage comparatif Leontief protectionnisme" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 2 · Accords et organismes", desc: "GATT, OMC, accords régionaux. Support pas encore reçu." },
-      { type: "resume", pour: "examen", path: "pages/gl3/sem1/commerce/cours/ch3-techniques.html", titre: "Ch. 3 · Techniques, Incoterms", desc: "Les 11 Incoterms animés : frais, risques, transport.", mots: "EXW FOB CIF DDP" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 3 (suite) · Paiement et change", desc: "Crédit documentaire, balance des paiements, change." },
-      { type: "ds", pour: "ds", path: "pages/gl3/sem1/commerce/ds/ds-2025-corrige.html", titre: "Ch. 0–1 · DS 05/11/2025, corrigé", desc: "QCM, tableaux Smith / Ricardo, analyse documentaire." },
-      { type: "ds", pour: "ds", path: "pages/gl3/sem1/commerce/ds/ds-2024-corrige.html", titre: "Ch. 0–1 · DS 29/10/2024, corrigé", desc: "Même format, autres chiffres." }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/commerce.html", titre: "Ch. 0–1 · Cours du DS, DS 2025 et 2024 corrigés", desc: "Smith, Ricardo, HOS, Vernon, Krugman, avec simulateurs.", mots: "avantage comparatif Leontief protectionnisme" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 2–3 · Partie examen", desc: "Accords et organismes, techniques. S'ajoutera dans le même fichier, d'après le cours de cette année.", mots: "GATT OMC Incoterms credit documentaire change" }
     ]
   },
   {
     id: "arabe", niveau: "gl3", sem: "sem1", nom: "Arabe scientifique",
     docs: [
-      { type: "resume", pour: "ds", path: "pages/gl3/sem1/arabe.html", titre: "الحاسوب · Cours, glossaire, traduction", desc: "Le cours en deux langues, flashcards, méthodes de traduction et d'expression.", mots: "ordinateur" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Suite du cours", desc: "Programme de l'examen à confirmer." },
-      { type: "ds", pour: "ds", path: "pages/gl3/sem1/arabe/ds/ds-2025-corrige.html", titre: "الحاسوب · DS 06/11/2025, corrigé", desc: "Expression, définitions, termes et traduction." }
+      { type: "resume", pour: "ds", path: "pages/gl3/sem1/arabe.html", titre: "الحاسوب · Cours du DS et DS 2025 corrigé", desc: "Cours en deux langues, glossaire, flashcards, traduction et expression.", mots: "ordinateur" },
+      { type: "resume", pour: "examen", avenir: true, titre: "Partie examen", desc: "S'ajoutera dans le même fichier, d'après le cours de cette année." }
     ]
   },
   {

@@ -23,6 +23,7 @@ Ask in this order, and stop at the first yes:
 4. Anything else → `extra/`
 
 - **One page, one use.** Do not mix DS material, exam material, and corrected papers in one file. Chapters of the DS, chapters of the exam, and each corrected DS or exam get their own page, linked to each other. Corrected TDs stay with their chapters.
+- **Exception, secondary subjects** (Sociologie, Commerce, Arabe): one file per matière holds everything, in three tabs: `#cours` (DS material), `#corriges` (corrected DS), `#examen` (after the DS). Their exam content changes every year, so the exam tab stays "à venir" until this year's course is available. Add it in that tab, not in a new file, then remove the placeholder.
 - **Never** put a page directly in `<matiere>/` or in `pages/`.
 - Images, videos and other files used by one page sit next to that page. Keep each under 25 MB.
 - Reuse an existing matière id from `assets/catalog.js`. Do not create a near-duplicate (`reseaux` next to `reseau`).
@@ -37,7 +38,7 @@ Ask in this order, and stop at the first yes:
 ## 3. Adding a page: checklist
 
 1. Put the file in the right folder (section 1).
-2. Add one entry to **`assets/catalog.js`**. It drives the home page, the search and the top bar:
+2. Add one entry to **`assets/catalog.js`**. It drives the home page, the search and the "Documents" menu:
    `{ type, pour, path, titre, desc, mots }`
    - `type`: `resume` | `ds` | `examen` | `extra`, and it must match the folder (`cours/` → `resume`)
    - `pour`: `ds` | `examen`, the test this page prepares for. It is shown as a badge. Chapters taught before the DS are `ds`, later ones are `examen`
@@ -46,7 +47,7 @@ Ask in this order, and stop at the first yes:
    - No "Nouveau" mark on anything
    - The page's `<title>` and header line carry the same chapters and DS or Examen
    - **Placeholder:** material that exists in the course but is not published yet gets `avenir: true` and **no `path`**. It shows greyed out as "À venir". When you publish it, replace the placeholder with the real entry. If the scope is not certain, say "à confirmer" in `desc`
-3. Load the shared top bar just before `</head>`, with the right number of `../`:
+3. Load the shared header (breadcrumb and "Documents" menu) just before `</head>`, with the right number of `../`:
    ```html
    <script src="../../../../../assets/catalog.js"></script>
    <script src="../../../../../assets/page-nav.js"></script>
@@ -66,6 +67,7 @@ Ask in this order, and stop at the first yes:
 - Follow the look described in `assets/prompt.md` (parchment, burgundy, teal, gold). When you split or add a page, start from a sibling page of the same kind so headers, boxes, tables and buttons match. For file location and delivery, this file wins over `prompt.md`.
 - Write in the language of the course, usually French. Keep the prof's terms and notation.
 - Explain from zero: say where each term comes from, give an example that works and one that fails, then an exam recipe.
+- **Sources: this year's Google Classroom first.** The Drive holds older years. When both exist, follow Classroom for the chapter list, notation and exercises. Use Drive only for what Classroom does not have, and say on the page that it comes from another year.
 - Check every number by computing it. If the course or an official correction is wrong, say so and show why.
 - Say what a correction is based on. Label it as unofficial when it is, and mark slides from another year.
 - **The repo is public.** Never commit course PDFs, exam scans, other students' files, personal data, keys or tokens.

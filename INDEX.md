@@ -76,29 +76,22 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
-| Résumé | DS | [Écoles de pensée · de Taylor à la théorie Z](https://adam-bh.github.io/TheHub/pages/gl3/sem1/sociologie.html) | `pages/gl3/sem1/sociologie.html` |
-| Résumé | Examen | [Aperçu · Psychosocial et structures](https://adam-bh.github.io/TheHub/pages/gl3/sem1/sociologie/cours/psychosocial-structures.html) | `pages/gl3/sem1/sociologie/cours/psychosocial-structures.html` |
-| Résumé | Examen | *Résumé complet · Psychosocial et structures* | à venir |
-| Corrigé | DS | [Écoles de pensée · DS 07/11/2025, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/sociologie/ds/ds-2025-corrige.html) | `pages/gl3/sem1/sociologie/ds/ds-2025-corrige.html` |
+| Résumé | DS | [Cours du DS et DS 2025 corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/sociologie.html) | `pages/gl3/sem1/sociologie.html` |
+| Résumé | Examen | *Partie examen* | à venir |
 
 ### Commerce international
 
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
-| Résumé | DS | [Ch. 0–1 · Définitions et théories](https://adam-bh.github.io/TheHub/pages/gl3/sem1/commerce.html) | `pages/gl3/sem1/commerce.html` |
-| Résumé | Examen | *Ch. 2 · Accords et organismes* | à venir |
-| Résumé | Examen | [Ch. 3 · Techniques, Incoterms](https://adam-bh.github.io/TheHub/pages/gl3/sem1/commerce/cours/ch3-techniques.html) | `pages/gl3/sem1/commerce/cours/ch3-techniques.html` |
-| Résumé | Examen | *Ch. 3 (suite) · Paiement et change* | à venir |
-| Corrigé | DS | [Ch. 0–1 · DS 05/11/2025, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/commerce/ds/ds-2025-corrige.html) | `pages/gl3/sem1/commerce/ds/ds-2025-corrige.html` |
-| Corrigé | DS | [Ch. 0–1 · DS 29/10/2024, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/commerce/ds/ds-2024-corrige.html) | `pages/gl3/sem1/commerce/ds/ds-2024-corrige.html` |
+| Résumé | DS | [Ch. 0–1 · Cours du DS, DS 2025 et 2024 corrigés](https://adam-bh.github.io/TheHub/pages/gl3/sem1/commerce.html) | `pages/gl3/sem1/commerce.html` |
+| Résumé | Examen | *Ch. 2–3 · Partie examen* | à venir |
 
 ### Arabe scientifique
 
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
-| Résumé | DS | [الحاسوب · Cours, glossaire, traduction](https://adam-bh.github.io/TheHub/pages/gl3/sem1/arabe.html) | `pages/gl3/sem1/arabe.html` |
-| Résumé | Examen | *Suite du cours* | à venir |
-| Corrigé | DS | [الحاسوب · DS 06/11/2025, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/arabe/ds/ds-2025-corrige.html) | `pages/gl3/sem1/arabe/ds/ds-2025-corrige.html` |
+| Résumé | DS | [الحاسوب · Cours du DS et DS 2025 corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/arabe.html) | `pages/gl3/sem1/arabe.html` |
+| Résumé | Examen | *Partie examen* | à venir |
 
 ### Anglais
 

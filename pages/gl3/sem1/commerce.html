@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Commerce international · Ch. 0–1 · DS</title>
+<title>Commerce international · Ch. 0–1 · DS et examen</title>
 <link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +148,13 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;text-align:center}
 h2,h3,h4{scroll-margin-top:16px}
 main{display:block;max-width:980px;margin:0 auto;padding-block:8px 48px}
 h2{font-style:italic}h2 .k{font-style:normal}
+.tabs{justify-content:center}
+.vieux{margin:18px 0;border:1px solid var(--rule);border-radius:6px;padding:0 16px}
+.vieux[open]{padding-bottom:14px}
+.vieux summary{cursor:pointer;padding:12px 0;font-weight:600}
+.vieux summary:hover{color:var(--burgundy)}
+@media(max-width:560px){.tabs{justify-content:flex-start}.tab-btn{padding:10px 9px;font-size:15px}}
+@media print{.tab{display:block!important}}
 </style>
 <script src="../../../assets/catalog.js"></script>
 <script src="../../../assets/page-nav.js"></script>
@@ -156,21 +163,19 @@ h2{font-style:italic}h2 .k{font-style:normal}
 <div class="wrap">
 <a class="hub-back" href="../../../index.html" aria-label="Retourner au Hub">← Hub</a>
 <header>
-  <div class="eyebrow">INSAT · GL3 · Semestre 1 · Ch. 0–1 · programme du DS</div>
+  <div class="eyebrow">INSAT · GL3 · Semestre 1 · DS (Ch. 0–1) + examen</div>
   <h1>Commerce <em>international</em></h1>
-  <p class="subtitle">Ch. 0 Définitions + Ch. 1 Théories : Smith, Ricardo, HOS, Vernon, Krugman, avec les simulateurs de calcul.</p>
+  <p class="subtitle">Ch. 0 Définitions + Ch. 1 Théories avec les simulateurs, et les DS 2025 et 2024 corrigés. La partie examen s'ajoutera ici.</p>
   <div class="orn">◆ ◆ ◆</div>
   <p class="meta">Mme H. Belaid · sources : cours ch. 0 et 1, DS 2024 et 2025</p>
 </header>
 <main>
-<section class="add-docs" id="additional-docs" aria-labelledby="add-docs-title">
-  <h2 id="add-docs-title"><span class="k">Dans la même matière</span>Docs additionnelles</h2>
-  <div class="grid">
-    <a class="add-doc" href="commerce/ds/ds-2025-corrige.html"><span class="t">DS · 05/11/2025</span><strong>DS 2025, corrigé</strong><span class="d">QCM, tableaux Smith / Ricardo et analyse documentaire.</span><span class="o">Ouvrir →</span></a>
-    <a class="add-doc" href="commerce/ds/ds-2024-corrige.html"><span class="t">DS · 29/10/2024</span><strong>DS 2024, corrigé</strong><span class="d">Même format, autres chiffres : bon deuxième entraînement.</span><span class="o">Ouvrir →</span></a>
-    <a class="add-doc" href="commerce/cours/ch3-techniques.html"><span class="t">Examen · Ch. 3</span><strong>Techniques et Incoterms</strong><span class="d">Les 11 Incoterms animés : qui paie, qui prend le risque, et jusqu'où.</span><span class="o">Ouvrir →</span></a>
-  </div>
-</section>
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cours"><span class="n">I</span>Cours du DS</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="corriges"><span class="n">II</span>DS corrigés</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="examen"><span class="n">III</span>Partie examen</button>
+</nav>
+<section class="tab active" id="cours">
   <nav class="subnav" aria-label="Sommaire">
     <a href="#format">Format du DS</a><a href="#c-intro">Ch.0 Définitions</a><a href="#c-le">Libre-échange / protection</a><a href="#c-smith">Smith</a><a href="#c-ricardo">Ricardo + simulateur</a><a href="#c-hos">HOS + Leontief</a><a href="#c-trans">Néo-factoriel · Posner · Vernon</a><a href="#c-new">Nouvelles théories</a><a href="#c-doc">Analyse documentaire</a><a href="#check">Check-list</a>
   </nav>
@@ -326,7 +331,55 @@ h2{font-style:italic}h2 .k{font-style:normal}
     <div class="card"><h4>Toyotisme ↔ chaînes de valeur</h4><p><strong>Kanban / juste-à-temps</strong> + chaînes mondiales = vulnérabilité aux chocs (Covid, tensions géopolitiques) : remarque du prof de socio <em>et</em> analyse documentaire OMPI 2023.</p></div>
     <div class="card"><h4>Taylor ↔ Ricardo</h4><p>Les deux reposent sur la <strong>division du travail et la spécialisation</strong> : dans l'atelier (OST) ou entre nations (avantages comparatifs).</p></div>
   </div>
+</section>
+<section class="tab" id="corriges">
+  <div class="box tip"><p>Le corrigé est <strong>caché par défaut</strong> : réponds d'abord dans ta tête, puis clique « Révéler ». Les cases cochées en vert = réponses attendues.</p></div>
+  <div class="box rem"><span class="t">Fiabilité</span><p>Pas de corrigé officiel : celui-ci est établi à partir du cours. Une question ambiguë est signalée par <span class="pill b">⚠ ambigu</span>.</p></div>
+  <nav class="subnav" aria-label="Sommaire">
+    <a href="#c-ds25">DS 05/11/2025</a><a href="#c-ds24">DS 29/10/2024</a>
+  </nav>
+  <h2 id="c-ds25"><span class="k">Livret DS 2025-26 p. 24-27</span>DS Commerce international du 05/11/2025 — corrigé</h2>
+  <p class="meta">H. Belaid · 5 pages · 1h30 · I. QCM 12 pts · II. Analyse documentaire 8 pts</p>
+  <div class="toolbar"><button class="btn pri" data-reveal="comDS25">Révéler / cacher le corrigé</button></div>
+  <div id="comDS25" class="dsblock"></div>
 
+  <h2 id="c-ds24"><span class="k">Drive · DS 2024</span>DS Commerce international du 29/10/2024 — corrigé</h2>
+  <p class="meta">QCM 14 pts · analyse documentaire 6 pts (balance commerciale du textile tunisien)</p>
+  <div class="toolbar"><button class="btn pri" data-reveal="comDS24">Révéler / cacher le corrigé</button></div>
+  <div id="comDS24" class="dsblock"></div>
+
+</section>
+<section class="tab" id="examen">
+  <h2><span class="k">Après le DS</span>Partie examen : pas encore publiée</h2>
+  <div class="box prop"><span class="t">À venir</span><p>Au plan du cours : Ch. 2 Accords et organismes, Ch. 3 Techniques (Incoterms, crédit documentaire, balance des paiements, change). Le programme change d'une année à l'autre : cette partie sera rédigée à partir du cours de cette année.</p></div>
+  <details class="vieux"><summary>En attendant : les années précédentes</summary>
+  <p class="lead">Ch. 3, d'après le support du Drive. À comparer avec le cours de cette année.</p>
+  <h2 id="c-tech"><span class="k">Chapitre 3</span>Techniques du commerce international</h2>
+  <div class="grid2">
+    <div class="box prop"><span class="t">Exporter depuis la Tunisie — 8 étapes</span><ol><li>Conditions particulières (autorisation, contrôle technique, agrément)</li><li>Contrat commercial (prix, paiement, livraison, Incoterm)</li><li>Domiciliation bancaire</li><li>Certificat d'origine (avantages tarifaires)</li><li>Réservation d'embarquement (<em>booking</em>)</li><li>Imputation douanière : DDM + BAE (bon à embarquer)</li><li>Règlement financier</li><li>Apurement du dossier (BCT)</li></ol></div>
+    <div class="box prop"><span class="t">Importer — formalités préalables</span><ul><li>Code en douane</li><li>Facture définitive</li><li>Certificat d'origine</li><li>Autorisation d'importation (TCE)</li><li>Domiciliation bancaire</li><li>Contrôles technique et sanitaire</li></ul><p>Loi n° 94-41 du 7 mars 1994 : liberté du commerce extérieur comme règle.</p></div>
+  </div>
+  <div class="box def"><span class="t">Incoterms (CCI, 1936)</span><p><strong>International Commercial Terms</strong> = conditions internationales de vente définies par la Chambre de Commerce Internationale. Ils fixent : (1) le point de <strong>transfert des risques</strong>, (2) qui conclut le <strong>contrat de transport</strong>, (3) la <strong>répartition des frais</strong>, (4) emballage/chargement, (5) les <strong>formalités douanières</strong> export/import. Ils n'ont pas force de loi ; 11 Incoterms, code de 3 lettres + lieu (« FOB Le Havre »). Ils ne règlent ni le transfert de propriété ni le paiement.</p></div>
+  <div class="grid2">
+    <div class="card"><h4>Par famille (1re lettre)</h4><ul><li><strong>E</strong> — EXW : chez le vendeur (obligation <em>minimale</em>)</li><li><strong>F</strong> — FCA, FAS, FOB : transport principal <em>non payé</em> par le vendeur</li><li><strong>C</strong> — CFR, CIF, CPT, CIP : transport principal <em>payé</em> par le vendeur, risque transféré au départ</li><li><strong>D</strong> — DAP, DPU (ex-DAT), DDP : arrivée (DDP = obligation <em>maximale</em>)</li></ul></div>
+    <div class="card"><h4>Vente au départ / à l'arrivée</h4><p><strong>Départ</strong> (risques chez l'acheteur pendant le transport principal) : EXW, FCA, FAS, FOB, CFR, CIF, CPT, CIP.</p><p><strong>Arrivée</strong> (risques chez le vendeur jusqu'à destination) : DAP, DPU/DAT, DDP.</p><p><strong>Maritimes uniquement</strong> : FAS, FOB, CFR, CIF.</p></div>
+  </div>
+
+  <div class="viz" id="incoViz">
+    <div class="vh"><span class="vt">▶ Explication animée — qui porte le risque, qui paie ?</span><div class="toolbar" style="margin:0"><button class="btn pri" id="incoPlay">▶ Lecture</button><button class="btn" id="incoAll">Parcourir les 11</button></div></div>
+    <div class="chips" id="incoChips"></div>
+    <svg id="incoSvg" viewBox="0 0 900 250" role="img" aria-label="Chaîne logistique et transfert de risque"></svg>
+    <div class="vgrid" style="margin-top:8px">
+      <div class="panel" id="incoOut"></div>
+      <div class="panel"><div class="row"><span><span style="display:inline-block;width:12px;height:12px;background:#7B2D26;border-radius:2px"></span> Risques vendeur</span><span><span style="display:inline-block;width:12px;height:12px;background:#2C5664;border-radius:2px"></span> Risques acheteur</span></div><div class="row"><span>▲ or = point de transfert des <strong>risques</strong></span></div><div class="row"><span>◆ = point de transfert des <strong>frais</strong></span></div><p class="meta" style="margin-top:6px">Termes en C : les frais (◆) vont plus loin que le risque (▲) — deux points distincts à identifier dans le contrat.</p></div>
+    </div>
+  </div>
+  <div class="box prop"><span class="t">Incoterms 2020 — ce qui change par rapport à 2010</span><ul><li>Toujours <strong>11</strong> Incoterms ; <strong>DAT devient DPU</strong> (Delivered at Place Unloaded : livraison déchargée dans un terminal, entrepôt ou usine).</li><li><strong>FCA</strong> : option de connaissement « à bord » remis par l'acheteur (paiement par crédit documentaire).</li><li>Assurance différenciée : <strong>CIP = tous risques</strong>, <strong>CIF = couverture minimale</strong>.</li><li>Transport par moyens propres possible (EXW, FCA, DAP, DPU, DDP).</li></ul></div>
+  <div class="box trap"><p>FOB 2020 = « chargé à bord » : risques et frais transférés quand la marchandise est <strong>à bord</strong>. En CFR/CIF le risque passe au <strong>même moment qu'en FOB</strong>, même si le vendeur paie le fret jusqu'au port de destination. Le diaporama du cours écrit « DAP … déchargement compris » : dans la règle officielle, en DAP la marchandise est livrée <em>prête à être déchargée</em> ; c'est en <strong>DPU</strong> qu'elle est déchargée.</p></div>
+
+  </details>
+
+</section>
 </main>
 <footer>
   <div class="orn">◆ ◆ ◆</div>
@@ -336,8 +389,58 @@ h2{font-style:italic}h2 .k{font-style:normal}
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- onglets ---------- */
+function show(id){$$('.tab-btn').forEach(b=>{const o=b.dataset.tab===id;b.classList.toggle('active',o);b.setAttribute('aria-selected',o)});$$('.tab').forEach(t=>t.classList.toggle('active',t.id===id))}
+function fromHash(){const h=location.hash.slice(1),e=h&&document.getElementById(h),t=e&&e.closest('.tab');if(!t)return;show(t.id);if(e!==t)e.scrollIntoView()}
+$$('.tab-btn').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);history.replaceState(null,'','#'+b.dataset.tab);window.scrollTo(0,$('.tabs').offsetTop-4)}));
+window.addEventListener('hashchange',fromHash);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('ss_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ss_'+k,JSON.stringify(v))}catch(e){}}};
+/* ---------- DS renderer ---------- */
+function renderDS(el,items){
+  el.innerHTML=items.map((it,i)=>{
+    const opts=(it.o||[]).map(([t,ok])=>`<div class="opt ${ok?'ok':'no'}"><span class="c"></span><span>${t}</span></div>`).join('');
+    return `<div class="q"><div class="qn">${it.n}${it.amb?' <span class="pill b">⚠ ambigu</span>':''}${it.pts?' · '+it.pts:''}</div><div class="qt">${it.q}</div>${it.extra||''}${opts}<div class="ans">${it.a}</div></div>`;
+  }).join('');
+}
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.reveal);el.classList.toggle('reveal')}));
+const T=(h)=>`<div class="tw"><table>${h}</table></div>`;
+renderDS($('#comDS25'),[
+{n:'Q1',q:'Les effets positifs du libre-échange sont :',o:[['Hausse du pouvoir d\'achat',1],['Spécialisation inégale',0],['Hausse de la variété des biens',1],['Protection des industries naissantes',0],['Meilleure allocation des ressources',1]],a:'Prix plus bas → pouvoir d\'achat ; plus de variétés (Krugman) ; spécialisation selon les avantages → meilleure allocation. La spécialisation <em>inégale</em> est un effet négatif ; la protection des industries naissantes est un argument <em>protectionniste</em>.'},
+{n:'Q2',q:'La fragmentation internationale du processus productif peut se réaliser par :',o:[['Un IDE, investissement direct étranger vertical',1],['Une externalisation internationale',1],['Une filialisation',1],['Un IDE horizontal',1],['Une coopération internationale',0]],amb:true,a:'Cours : 2 voies — (1) IDE pour <em>créer ou acquérir une filiale</em>, vertical (un segment) ou horizontal (duplication) ; (2) externalisation (licences, sous-traitance). La filialisation est la forme concrète de l\'IDE. ⚠ Certains profs ne retiennent que le vertical pour la « fragmentation » au sens strict ; le cours cite les deux.'},
+{n:'Q3',q:'Tableau 3 pays (heures) — Smith',extra:T('<tr><th></th><th>Allemagne</th><th>Chine</th><th>Vietnam</th></tr><tr><td>1 machine à laver</td><td>30h</td><td>63h</td><td>63h</td></tr><tr><td>1 coupon de drap</td><td>45h</td><td>30h</td><td>20h</td></tr>'),
+ o:[['3-a : Allemagne et Chine',0],['3-a : Allemagne et Vietnam',1],['3-a : Chine et Vietnam',0],['3-b : Allemagne → les machines à laver',1],['3-b : Allemagne → le tissu',0],['3-c : partenariat avec la Chine',0],['3-c : partenariat avec le Vietnam',1]],
+ a:'Machines : 30h (Allemagne) &lt; 63h → AA Allemagne. Drap : 20h (Vietnam) &lt; 30h &lt; 45h → AA Vietnam. La Chine n\'a aucun avantage absolu. <strong>3-d :</strong> l\'Allemagne se spécialise dans les machines et échange avec le pays qui a l\'avantage absolu dans l\'autre bien, le <strong>Vietnam</strong> (le drap le moins coûteux, 20h) : chacun produit là où il est le plus productif et la production totale augmente.'},
+{n:'Q4',q:'France / Inde (heures) — Smith puis Ricardo',extra:T('<tr><th></th><th>France</th><th>Inde</th></tr><tr><td>1 machine à laver</td><td>32h</td><td>57h</td></tr><tr><td>1 ordinateur</td><td>40h</td><td>45h</td></tr>'),
+ o:[['4-a : La France a deux avantages absolus, sur les deux secteurs',1],['4-a : L\'Inde a deux avantages absolus',0],['4-a : Selon Smith il y a intérêt à la spécialisation et le CI',0],['4-b : La France est plus désavantagée dans les ordinateurs',0],['4-b : L\'Inde est plus désavantagée dans la production des machines à laver',1],['4-b : La France est plus avantagée dans la production des machines à laver',1]],
+ a:'<strong>Smith</strong> : 32&lt;57 et 40&lt;45 → France 2 AA → pas d\'échange selon Smith. <strong>Ricardo (4-c)</strong> : ratios France/Inde = 32/57 = <strong>0,56</strong> (machines) &lt; 40/45 = <strong>0,89</strong> (ordinateurs) → l\'avantage de la France est relativement le plus grand dans les machines ; l\'Inde est la moins désavantagée dans les ordinateurs (45/40 = 1,125 contre 57/32 = 1,78). Coûts d\'opportunité d\'une machine : France 32/40 = 0,8 ordi, Inde 57/45 = 1,27 ordi → <strong>France → machines, Inde → ordinateurs</strong>. « La France est désavantagée » est faux : elle n\'est désavantagée nulle part en absolu. (Teste-le dans le simulateur, preset DS 2025.)'},
+{n:'Q5',q:'Le protectionnisme monétaire se manifeste par :',o:[['Les subventions à l\'exportation',0],['Les quotas',0],['Les droits douaniers',0],['La manipulation du taux de change',1],['L\'interdiction d\'entrée ou de sortie d\'un produit',0]],a:'Monétaire = jouer sur la monnaie : <strong>dévaluation / manipulation du taux de change</strong> pour rendre les exportations moins chères. Les autres sont tarifaires (droits) ou non tarifaires (quotas, subventions, interdictions).'},
+{n:'Q6',q:'Selon Ricardo, un pays a un avantage comparatif dans la production d\'un bien :',o:[['Si le coût d\'opportunité de la production de ce bien par rapport à d\'autres biens est moins élevé dans ce pays que dans un autre',1],['Si son coût relatif est le plus bas',1],['Si le rapport de ses productivités relatives dans les deux pays est le plus élevé entre tous les biens',1]],amb:true,a:'Trois formulations équivalentes du même critère : coût d\'opportunité le plus bas = coût relatif le plus bas = productivité relative la plus élevée. ⚠ La 1re est la définition mot pour mot du cours : si tu ne dois en cocher qu\'une, c\'est elle.'},
+{n:'Q7',q:'Selon la thèse du cycle de vie de Vernon :',o:[['Au cycle de vie du produit correspond un cycle de commerce international',1],['Les produits en fin de cycle seront exportés par les pays en avance technologique',0],['Les produits en fin de cycle seront exportés par les pays abondants en travail peu qualifié',1],['Les pays suiveurs pourront développer exactement le même produit grâce au cycle du commerce extérieur',1],['Le CI permet la diffusion de l\'innovation',1]],amb:true,a:'Cours : début de cycle → pays en avance ; fin de cycle → pays abondants en travail peu qualifié ; en maturité, des concurrents proposent des produits <em>très proches</em> et la production se délocalise → le CI diffuse l\'innovation. ⚠ « exactement le même produit » : le cours dit « très proches » — case discutable.'},
+{n:'Q8',q:'Les économies d\'échelle externes s\'expliquent plutôt par :',o:[['L\'augmentation de la taille de l\'entreprise',0],['L\'augmentation de la taille du secteur d\'activité',1],['Développement d\'une main d\'œuvre spécialisée',1],['L\'importance des charges fixes d\'une entreprise',0]],a:'Externes = taille du <strong>secteur / pays</strong> (infrastructures, main-d\'œuvre spécialisée, retombées de connaissances). Taille de l\'entreprise et coûts fixes = économies <em>internes</em> (c\'était la question du DS 2024).'},
+{n:'Q9',q:'Allemagne / Chine — HOS. KA=600, LA=150, KC=150, LC=800 ; tissu intensif en travail, voitures intensives en capital.',o:[['rA/wA &lt; rC/wC',1],['wA/rA &gt; wC/rC',1],['LA/KA &lt; LC/KC',1],['P<sup>A</sup>tissu/P<sup>A</sup>voiture &gt; P<sup>C</sup>tissu/P<sup>C</sup>voiture',1]],a:'KA/LA = 4 ≫ KC/LC = 0,19 → l\'Allemagne est abondante en capital : capital bon marché (r/w plus faible, w/r plus élevé), LA/KA = 0,25 &lt; LC/KC = 5,3, et le tissu (intensif en travail, facteur cher en Allemagne) y est relativement plus cher. <strong>Les 4 cases sont vraies</strong> — vérifie-le dans le calculateur HOS.'},
+{n:'Q10',q:'Le paradoxe de Leontief a montré que :',o:[['Les USA étaient abondants en main d\'œuvre non qualifiée',0],['Les X américaines étaient composées de biens intensifs en capital humain',1],['Les pays abondants en capital devraient importer des biens intensifs en travail peu qualifié',1]],amb:true,a:'Constat : les X des USA sont moins intensives en capital physique que leurs M ; explication : elles sont intensives en <strong>travail qualifié / capital humain</strong>. La 3e case est la relecture néo-factorielle (un pays riche en capital exporte du travail qualifié et importe du travail peu qualifié) — ⚠ c\'est la conséquence tirée du paradoxe plutôt que le paradoxe lui-même.'},
+{n:'Q11',q:'Les limites du protectionnisme sont :',o:[['Augmentation des prix',1],['Spécialisation inégale',0],['Manque de concurrence et d\'innovation',1],['Protection des industries vieillissantes',0]],a:'Prix plus élevés (inflation) et entreprises protégées moins incitées à innover. La spécialisation inégale est une critique du libre-échange.'},
+{n:'Q12',q:'Peugeot 308 / VW Golf (même gamme, ≈ 30 000 €) : échanges croisés France–Allemagne car :',o:[['Elles sont verticalement différenciées',0],['Elles sont de parfaites substituts',0],['Elles sont horizontalement différenciées',1]],a:'Même qualité et même prix, mais goûts différents (confort vs technologie) → <strong>différenciation horizontale</strong> → commerce intra-branche. Exemple pris mot pour mot du cours.'},
+{n:'II · Q1 (analyse doc.)',q:'Tendances du commerce international 2019-2023 ; dynamiques des produits high-tech : smartphones, panneaux électriques, véhicules électriques.',a:'<p><strong>Constat général</strong> : évolution « en dents de scie » — forte reprise post-Covid en 2021, ralentissement en 2022, puis 2023 : commerce de marchandises +0,8 % seulement et produits high-tech <strong>−4 %</strong> (Trade Data Monitor / OMPI). Causes : reconfiguration des chaînes de valeur, tensions géopolitiques, inflation des coûts.</p><p><strong>Smartphones</strong> : recul chinois (−7 %, 106,8 Md$), essor de l\'Inde (+140,5 %, 11,6 Md$) et de l\'Indonésie (+49,3 %), hausse des X américaines → relocalisation de l\'assemblage (chaînes de valeur, coûts du travail → HOS / Vernon).</p><p><strong>Panneaux électriques / solaires</strong> : forte croissance (Autriche +17,3 % ; cellules solaires indiennes +548,6 %) portée par la transition énergétique.</p><p><strong>Véhicules électriques</strong> : boom — Allemagne +86 % (30,4 Md$), Chine +112 % (25,1 Md$), Belgique +78,1 %, Corée +89 %, USA +41,4 % ; oxydes de lithium pour batteries +80,1 %. Ces secteurs nouveaux <em>atténuent</em> le ralentissement global.</p>'},
+{n:'II · Q2',q:'Pourquoi les exportations chinoises de high-tech ont-elles reculé vers ses partenaires traditionnels ?',a:'<p>X chinoises high-tech −11,4 % (728,2 Md$) ; vers les USA −21 %, Corée −13,4 %, Pays-Bas −20 %. Raisons :</p><ul><li><strong>Tensions géopolitiques</strong> USA–Chine : droits de douane, contrôles à l\'exportation des semi-conducteurs (retour du protectionnisme, « guerre commerciale » de Trump — chapitre 2).</li><li><strong>Reconfiguration des chaînes de valeur</strong> : diversification / <em>de-risking</em> des FMN vers l\'Inde, le Vietnam, l\'Indonésie (« Chine + 1 ») — IDE et externalisation déplacés.</li><li><strong>Hausse des coûts</strong> en Chine (salaires, inflation) : avantage comparatif en travail peu qualifié qui s\'érode (HOS, cycle de Vernon : le produit mûr part vers des pays à travail moins cher).</li><li><strong>Demande plus faible</strong> après le rebond Covid (moins d\'ordinateurs et smartphones), concurrence de nouveaux producteurs.</li></ul><p>Conclusion : la Chine reste le 1er exportateur mais sa domination s\'effrite au profit d\'une régionalisation des échanges.</p>'}
+]);
+renderDS($('#comDS24'),[
+{n:'Q1',q:'Les limites des théories traditionnelles du CI sont :',o:[['La prise en compte du commerce intra-branche',1],['Elles privilégient le cadre d\'analyse de la concurrence imparfaite',0],['L\'existence d\'économies d\'échelle',1],['Le CI se développe davantage entre nations de niveaux de développement différents',0]],amb:true,a:'Les théories traditionnelles n\'expliquent ni le <strong>commerce intra-branche</strong> ni les <strong>économies d\'échelle</strong> (elles supposent rendements constants). Ce sont les <em>nouvelles</em> théories qui utilisent la concurrence imparfaite. ⚠ La formulation du sujet est maladroite (« la prise en compte » = ce qui leur manque).'},
+{n:'Q2',q:'Le coût d\'opportunité de la production d\'un bien est défini comme :',o:[['La quantité de l\'autre bien à laquelle on doit renoncer pour produire une unité supplémentaire du bien en question',1],['La quantité produite de l\'autre bien à laquelle on renonce, rapportée à la quantité additionnelle du bien… en réallouant un travailleur',1]],a:'Les deux phrases sont dans le cours (deux formulations de la même définition).'},
+{n:'Q3',q:'Angleterre / Italie / Japon',extra:T('<tr><th></th><th>Angleterre</th><th>Italie</th><th>Japon</th></tr><tr><td>1 ordinateur</td><td>60h</td><td>60h</td><td>20h</td></tr><tr><td>1 t de tomates</td><td>30h</td><td>15h</td><td>45h</td></tr>'),o:[['3-a : Italie et Japon',1],['3-a : Japon et Angleterre',0],['3-a : Italie et Angleterre',0],['3-c : Japon → ordinateurs',1],['3-c : Japon → tomates',0],['3-d : échanger avec l\'Angleterre',0],['3-d : échanger avec l\'Italie',1]],a:'Ordinateurs : Japon 20h (AA). Tomates : Italie 15h (AA). 3-b : ce sont eux qui ont le plus petit nombre d\'heures par unité (productivité la plus élevée). L\'Angleterre n\'a aucun AA.'},
+{n:'Q4',q:'France / Italie',extra:T('<tr><th></th><th>France</th><th>Italie</th></tr><tr><td>1 ordinateur</td><td>40h</td><td>70h</td></tr><tr><td>1 t de tomates</td><td>18h</td><td>25h</td></tr>'),o:[['4-a : La France a deux avantages absolus',1],['4-a : L\'Italie a deux avantages absolus',0],['4-a : Les deux pays ont intérêt à se spécialiser (selon Smith)',0],['4-b : Sa productivité relative dans les tomates est meilleure 0,57 &lt; 0,72',1],['4-b : Sa productivité relative dans les ordinateurs est meilleure',0],['4-c : COT/O en France = 0,35',0],['4-c : COT/O en France = 0,45',1]],a:'Ratios France/Italie : ordinateurs 40/70 = 0,57 ; tomates 18/25 = 0,72 → l\'avantage français est plus fort dans les ordinateurs, l\'Italie est moins désavantagée dans les tomates. Coût d\'opportunité des tomates en ordinateurs en France : 18/40 = <strong>0,45</strong>.'},
+{n:'Q5',q:'Les instruments du protectionnisme non tarifaire sont :',o:[['Les subventions à l\'exportation',1],['Les quotas',1],['Les droits douaniers',0],['La manipulation du taux de change',1],['L\'interdiction d\'entrée ou de sortie d\'un produit',1]],a:'Seuls les droits de douane sont <em>tarifaires</em>.'},
+{n:'Q6',q:'Selon Ricardo, les pays ont intérêt à se spécialiser :',o:[['Dans la production du drap et du vin',0],['Dans la production pour laquelle ils ont relativement les moindres coûts de production',1],['Dans la production pour laquelle ils ont les moindres coûts de production',0]],a:'« Relativement » = Ricardo ; sans « relativement » = Smith.'},
+{n:'Q7',q:'Selon Vernon :',o:[['Au cycle de vie du produit correspond un cycle de CI',1],['Les produits en début de cycle seront exportés par les pays en avance technologique',1],['Les produits en fin de cycle seront exportés par les pays abondants en travail peu qualifié',1],['Les produits en début de cycle seront exportés par les pays abondants en travail peu qualifié',0]],a:'Trois premières = phrases du cours.'},
+{n:'Q8',q:'Les économies d\'échelle internes s\'expliquent plutôt par :',o:[['L\'augmentation de la taille de l\'entreprise',1],['L\'augmentation de la taille du secteur',0],['Développement d\'une main d\'œuvre spécialisée',0],['L\'importance des charges fixes',1]],a:'Internes = taille de la firme et coûts fixes ; externes = secteur, main-d\'œuvre spécialisée.'},
+{n:'Q9',q:'Allemagne / Inde : KA=600, LA=200, KI=100, LI=400 ; riz intensif en travail, voitures en capital.',o:[['rA/wA &gt; rI/wI',0],['wA/rA &gt; wI/rI',1],['KA/LA &lt; KI/LI',0],['P<sup>A</sup>riz/P<sup>A</sup>voiture &gt; P<sup>I</sup>riz/P<sup>I</sup>voiture',1]],a:'KA/LA = 3 &gt; KI/LI = 0,25 → capital relativement bon marché en Allemagne (r/w faible, w/r élevé) ; le riz (travail) y est relativement cher.'},
+{n:'Q10',q:'Quels types d\'avantages procurent les dotations technologiques ?',o:[['Un avantage supérieur',0],['Un avantage comparatif',1],['Un avantage absolu',0],['Un avantage économique',0]],a:'Posner : « l\'avance technologique confère un avantage comparatif ».'},
+{n:'Q11',q:'Les limites du protectionnisme sont :',o:[['L\'inflation',1],['Le dumping',0],['Le manque de concurrence et d\'innovation',1],['La protection des industries naissantes',0]],a:'Le dumping est une pratique déloyale (vendre à l\'étranger sous le coût) qui justifie des mesures protectionnistes ; les industries naissantes = argument pour.'},
+{n:'Q12',q:'Le commerce intra-branche capture différentes formes dont :',o:[['Commerce de produits similaires à différents stades de la production',1],['Commerce de produits variés à différents stades',0],['Commerce de produits différenciés verticalement (qualité et prix)',1]],a:'Les 3 formes du cours : horizontal, vertical, stades de production de produits <em>similaires</em>.'},
+{n:'III · Analyse doc.',q:'Balance commerciale du textile-habillement tunisien (janv.-mai 2024) : analysez l\'évolution et les facteurs.',a:'<p><strong>Constat</strong> : taux de couverture 132,1 % → 129 % (−3,1 pts) : toujours excédentaire mais en détérioration. X −8,64 % (3 845,74 MD ; −11,81 % en volume) dont habillement −10,59 % (3 584 → 3 205 MD) ; textile +2,51 % (641 MD). M −6,44 % (2 981,5 MD).</p><p><strong>Facteurs</strong> : baisse de la demande européenne (marchés traditionnels), concurrence asiatique (coûts du travail plus bas → HOS / Ricardo), dépendance au régime suspensif (sous-traitance, faible valeur ajoutée sur la chaîne de valeur), baisse des intrants importés = activité en recul.</p><p><strong>Pistes</strong> : diversifier les marchés, monter en gamme (différenciation, qualité, innovation), partenariats ; la hausse du textile montre une résilience possible.</p>'}
+]);
 /* ---------- RICARDO SIMULATOR ---------- */
 const presets={
  app1:{A:'Angleterre',B:'Portugal',g1:'Vin (hl)',g2:'Drap (coupon)',a1:120,b1:80,a2:90,b2:100},
@@ -423,11 +526,55 @@ function vernon(){
   $('#vernOut').innerHTML=`<p style="margin:0">${txt[ph]}</p><div class="row"><span>Solde commercial USA sur ce produit</span><b>${pr>0.02?'exportateur':(pr<-0.02?'importateur':'≈ équilibre')}</b></div>`;
 }
 $('#vernT').addEventListener('input',vernon);vernon();
+/* ---------- INCOTERMS ---------- */
+const stages=['Usine vendeur','Remis au 1er transporteur','Le long du navire (quai)','À bord (port départ)','Transport principal','Arrivée (prêt à décharger)','Déchargé à destination','Dédouané import, droits payés'];
+const inco=[
+ {c:'EXW',f:'Ex Works — à l\'usine',r:0,k:0,mode:'tous modes',exp:'acheteur',imp:'acheteur',ins:'—',d:'Obligation minimale du vendeur : marchandise mise à disposition dans ses locaux, non chargée. L\'acheteur supporte tous frais et risques, y compris le dédouanement export.',fam:'E',dep:true},
+ {c:'FCA',f:'Free Carrier — franco transporteur',r:1,k:1,mode:'tous modes',exp:'vendeur',imp:'acheteur',ins:'—',d:'Le vendeur remet la marchandise dédouanée à l\'export au transporteur choisi par l\'acheteur ; frais et risques transférés à la prise en charge. 2020 : option connaissement « à bord ».',fam:'F',dep:true},
+ {c:'FAS',f:'Free Alongside Ship — franco le long du navire',r:2,k:2,mode:'maritime',exp:'vendeur (2020)',imp:'acheteur',ins:'—',d:'Livraison le long du navire sur le quai ; l\'acheteur supporte les risques dès ce moment (retard du navire, annulation d\'escale). ⚠ Le cours dit que l\'acheteur dédouane à l\'export (règle ancienne) ; depuis 2010 c\'est le vendeur.',fam:'F',dep:true},
+ {c:'FOB',f:'Free On Board — franco bord',r:3,k:3,mode:'maritime (conventionnel, vrac)',exp:'vendeur',imp:'acheteur',ins:'—',d:'Le vendeur place la marchandise à bord du navire choisi par l\'acheteur, qui paie le fret maritime. Transfert risques ET frais : marchandise à bord.',fam:'F',dep:true},
+ {c:'CFR',f:'Cost and Freight — coût et fret',r:3,k:5,mode:'maritime',exp:'vendeur',imp:'acheteur',ins:'—',d:'Le vendeur choisit le navire et paie le fret jusqu\'au port de destination, mais le risque passe à bord comme en FOB. Pas d\'obligation de déchargement.',fam:'C',dep:true},
+ {c:'CIF',f:'Cost, Insurance and Freight — coût, assurance, fret',r:3,k:5,mode:'maritime',exp:'vendeur',imp:'acheteur',ins:'vendeur — couverture minimale',d:'Comme CFR + assurance maritime payée par le vendeur (au profit de l\'acheteur, qui porte le risque pendant le voyage). Documents : facture, liste de colisage, connaissement « clean on board ».',fam:'C',dep:true},
+ {c:'CPT',f:'Carriage Paid To — port payé jusqu\'à',r:1,k:5,mode:'tous modes',exp:'vendeur',imp:'acheteur',ins:'—',d:'Le vendeur choisit et paie le transport jusqu\'à destination ; le risque passe dès la remise au premier transporteur (le diaporama dit « remise à l\'acheteur » : retiens « au 1er transporteur »).',fam:'C',dep:true},
+ {c:'CIP',f:'Carriage and Insurance Paid To — port payé, assurance comprise',r:1,k:5,mode:'tous modes',exp:'vendeur',imp:'acheteur',ins:'vendeur — tous risques (2020)',d:'Comme CPT + assurance fournie par le vendeur. 2020 : couverture « tous risques » (≠ CIF minimale).',fam:'C',dep:true},
+ {c:'DAP',f:'Delivered At Place — rendu au lieu de destination',r:5,k:5,mode:'tous modes',exp:'vendeur',imp:'acheteur',ins:'—',d:'Vente à l\'arrivée : marchandise mise à disposition au lieu convenu, prête à être déchargée ; l\'acheteur dédouane à l\'import et paie droits et taxes.',fam:'D',dep:false},
+ {c:'DPU',f:'Delivered at Place Unloaded — ex-DAT (rendu au terminal)',r:6,k:6,mode:'tous modes',exp:'vendeur',imp:'acheteur',ins:'—',d:'Remplace DAT en 2020 : livraison déchargée au terminal / lieu convenu. Seul Incoterm où le vendeur décharge.',fam:'D',dep:false},
+ {c:'DDP',f:'Delivered Duty Paid — rendu droits acquittés',r:7,k:7,mode:'tous modes',exp:'vendeur',imp:'vendeur',ins:'—',d:'Obligation maximale du vendeur (inverse de EXW) : il fait tout, y compris le dédouanement import et le paiement des droits et taxes.',fam:'D',dep:false}];
+let incoIdx=3,anim=null;
+const X=i=>60+i*112;
+function incoDraw(i,prog){
+  const t=inco[i];const p=prog==null?7:prog;
+  let s='';
+  for(let j=0;j<7;j++){const sell=j<t.r;s+=`<line x1="${X(j)}" y1="120" x2="${X(j+1)}" y2="120" stroke="${sell?'#7B2D26':'#2C5664'}" stroke-width="8" stroke-linecap="round" opacity="${j<p?1:.25}"/>`}
+  stages.forEach((st,j)=>{const words=st.split(' ');const l1=words.slice(0,Math.ceil(words.length/2)).join(' '),l2=words.slice(Math.ceil(words.length/2)).join(' ');s+=`<circle cx="${X(j)}" cy="120" r="9" fill="#FBF8F0" stroke="#1F1A14" stroke-width="1.5"/><text x="${X(j)}" y="160" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#4A3F32">${l1}</text><text x="${X(j)}" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#4A3F32">${l2}</text>`});
+  // icons
+  s+=`<text x="${X(0)}" y="95" text-anchor="middle" font-size="22">🏭</text><text x="${X(4)}" y="95" text-anchor="middle" font-size="22">${t.mode.startsWith('maritime')?'🚢':'🚚 🚢 ✈'}</text><text x="${X(7)}" y="95" text-anchor="middle" font-size="22">🏬</text>`;
+  // risk & cost markers
+  s+=`<polygon points="${X(t.r)},${132} ${X(t.r)-9},${148} ${X(t.r)+9},${148}" fill="#B8924A"/><text x="${X(t.r)}" y="205" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#7a5a20">▲ risque</text>`;
+  s+=`<rect x="${X(t.k)-7}" y="${98}" width="14" height="14" transform="rotate(45 ${X(t.k)} ${105})" fill="#1F1A14"/><text x="${X(t.k)}" y="${t.k===t.r?222:205}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1F1A14">◆ frais</text>`;
+  // export / import customs
+  s+=`<text x="${(X(1)+X(2))/2}" y="${40}" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="${t.exp.startsWith('vendeur')?'#7B2D26':'#2C5664'}">douane export : ${t.exp}</text><text x="${X(7)-40}" y="${40}" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="${t.imp==='vendeur'?'#7B2D26':'#2C5664'}">douane import : ${t.imp}</text>`;
+  // cargo
+  const cx=X(0)+(X(7)-X(0))*Math.min(p,7)/7;const owner=(p<t.r)?'#7B2D26':'#2C5664';
+  s+=`<g transform="translate(${cx-14},106)"><rect width="28" height="20" rx="3" fill="${owner}" stroke="#1F1A14"/><text x="14" y="14" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#fff">${p<t.r?'V':'A'}</text></g>`;
+  s+=`<text x="450" y="245" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="18" fill="#7B2D26">${t.c} — ${t.f}</text>`;
+  $('#incoSvg').innerHTML=s;
+  $('#incoOut').innerHTML=`<div class="row"><span>Famille · type de vente</span><b>${t.fam} · ${t.dep?'vente au départ':'vente à l\'arrivée'}</b></div><div class="row"><span>Mode</span><b>${t.mode}</b></div><div class="row"><span>Transfert des risques</span><b>${stages[t.r]}</b></div><div class="row"><span>Transport principal payé par</span><b>${t.k>=5?'vendeur':'acheteur'}</b></div><div class="row"><span>Assurance</span><b>${t.ins}</b></div><p style="margin:6px 0 0">${t.d}</p>`;
+  $$('#incoChips .chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+}
+$('#incoChips').innerHTML=inco.map((t,i)=>`<button class="chip" data-i="${i}">${t.c}</button>`).join('');
+$('#incoChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;stop();incoIdx=+b.dataset.i;incoDraw(incoIdx)});
+function stop(){if(anim){cancelAnimationFrame(anim);anim=null}}
+function play(i,done){stop();const t0=performance.now(),dur=4200;const step=now=>{const p=Math.min(7,(now-t0)/dur*7);incoDraw(i,p);if(p<7)anim=requestAnimationFrame(step);else{anim=null;done&&done()}};anim=requestAnimationFrame(step)}
+$('#incoPlay').addEventListener('click',()=>play(incoIdx));
+$('#incoAll').addEventListener('click',()=>{let i=0;const nx=()=>{if(i>=inco.length)return;incoIdx=i;play(i++,()=>setTimeout(nx,700))};nx()});
+incoDraw(incoIdx);
 /* ---------- CHECK-LIST ---------- */
 const checks={'Commerce international':['Définition du CI + 2 indicateurs (balance commerciale, ouverture) + taux de couverture','Libre-échange : effets + ; protectionnisme : tarifaire / non tarifaire / monétaire, limites','Smith : avantage absolu + limite (2 AA → pas d\'échange)','Ricardo : ratios, coût d\'opportunité, spécialisation, gain — sans calculatrice','HOS : K/L, r/w, w/r, prix relatifs ; Stolper-Samuelson ; égalisation','Leontief : paradoxe + capital humain ; néo-factoriel ; Posner ; Vernon (4 phases)','Économies d\'échelle internes vs externes ; Krugman','Intra-branche : 3 formes ; horizontal vs vertical (308/Golf vs iPhone/Xiaomi)','Chaîne de valeur : IDE vertical / horizontal, externalisation (MASCOT)','Méthode analyse documentaire : constat chiffré → théorie → conséquence']};
 const done=store.get('checks',{});
 $('#checklist').innerHTML=Object.entries(checks).map(([k,arr])=>`<div class="card"><h4>${k}</h4>${arr.map((t,i)=>{const id=k+'|'+i;return `<label class="opt" style="cursor:pointer"><input type="checkbox" data-id="${esc(id)}" ${done[id]?'checked':''} style="margin-top:5px;accent-color:#7B2D26"> <span>${t}</span></label>`}).join('')}</div>`).join('');
 $('#checklist').addEventListener('change',e=>{const c=e.target;if(c.dataset.id){done[c.dataset.id]=c.checked;store.set('checks',done)}});
+fromHash();
 })();
 </script>
 </body>

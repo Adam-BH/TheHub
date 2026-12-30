@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sociologie des organisations · écoles de pensée · DS</title>
+<title>Sociologie des organisations · DS et examen</title>
 <link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,6 +148,13 @@ footer{border-top:1px solid var(--rule);padding:20px 0 40px;text-align:center}
 h2,h3,h4{scroll-margin-top:16px}
 main{display:block;max-width:980px;margin:0 auto;padding-block:8px 48px}
 h2{font-style:italic}h2 .k{font-style:normal}
+.tabs{justify-content:center}
+.vieux{margin:18px 0;border:1px solid var(--rule);border-radius:6px;padding:0 16px}
+.vieux[open]{padding-bottom:14px}
+.vieux summary{cursor:pointer;padding:12px 0;font-weight:600}
+.vieux summary:hover{color:var(--burgundy)}
+@media(max-width:560px){.tabs{justify-content:flex-start}.tab-btn{padding:10px 9px;font-size:15px}}
+@media print{.tab{display:block!important}}
 </style>
 <script src="../../../assets/catalog.js"></script>
 <script src="../../../assets/page-nav.js"></script>
@@ -156,20 +163,19 @@ h2{font-style:italic}h2 .k{font-style:normal}
 <div class="wrap">
 <a class="hub-back" href="../../../index.html" aria-label="Retourner au Hub">← Hub</a>
 <header>
-  <div class="eyebrow">INSAT · GL3 · Semestre 1 · programme du DS</div>
+  <div class="eyebrow">INSAT · GL3 · Semestre 1 · DS + examen</div>
   <h1>Sociologie des <em>organisations</em></h1>
-  <p class="subtitle">Les écoles de pensée, de Taylor à la théorie Z : auteurs, idées, critiques, flashcards et plans rédigés.</p>
+  <p class="subtitle">Les écoles de pensée, de Taylor à la théorie Z, et le DS 2025 corrigé. La partie examen s'ajoutera ici.</p>
   <div class="orn">◆ ◆ ◆</div>
   <p class="meta">M. Jouini · sources : cours de révision Socio (14 p.), livret DS 2025-26</p>
 </header>
 <main>
-<section class="add-docs" id="additional-docs" aria-labelledby="add-docs-title">
-  <h2 id="add-docs-title"><span class="k">Dans la même matière</span>Docs additionnelles</h2>
-  <div class="grid">
-    <a class="add-doc" href="sociologie/ds/ds-2025-corrige.html"><span class="t">DS · 07/11/2025</span><strong>DS 2025, corrigé</strong><span class="d">20 questions courtes + question de réflexion, réponses cachées puis révélées.</span><span class="o">Ouvrir →</span></a>
-    <a class="add-doc" href="sociologie/cours/psychosocial-structures.html"><span class="t">Examen · aperçu</span><strong>Phénomènes psychosociaux et structures</strong><span class="d">Leadership, pouvoir, conflits, structures : première vue de la partie examen.</span><span class="o">Ouvrir →</span></a>
-  </div>
-</section>
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cours"><span class="n">I</span>Cours du DS</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="corriges"><span class="n">II</span>DS corrigé</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="examen"><span class="n">III</span>Partie examen</button>
+</nav>
+<section class="tab active" id="cours">
   <nav class="subnav" aria-label="Sommaire">
     <a href="#format">Format du DS</a><a href="#s-intro">Intro</a><a href="#s-classique">École classique</a><a href="#s-rh">Relations humaines</a><a href="#s-neo">Néoclassique</a><a href="#s-xyz">X · Y · Z</a><a href="#s-tableau">Tableau</a><a href="#s-flash">Flashcards</a><a href="#s-redac">Rédactions</a><a href="#check">Check-list</a>
   </nav>
@@ -358,7 +364,40 @@ h2{font-style:italic}h2 .k{font-style:normal}
     <div class="card"><h4>Toyotisme ↔ chaînes de valeur</h4><p><strong>Kanban / juste-à-temps</strong> + chaînes mondiales = vulnérabilité aux chocs (Covid, tensions géopolitiques) : remarque du prof de socio <em>et</em> analyse documentaire OMPI 2023.</p></div>
     <div class="card"><h4>Taylor ↔ Ricardo</h4><p>Les deux reposent sur la <strong>division du travail et la spécialisation</strong> : dans l'atelier (OST) ou entre nations (avantages comparatifs).</p></div>
   </div>
+</section>
+<section class="tab" id="corriges">
+  <div class="box tip"><p>Le corrigé est <strong>caché par défaut</strong> : réponds d'abord dans ta tête, puis clique « Révéler ». Les cases cochées en vert = réponses attendues.</p></div>
+  <div class="box rem"><span class="t">Fiabilité</span><p>Pas de corrigé officiel : celui-ci est établi à partir du cours. Une question ambiguë est signalée par <span class="pill b">⚠ ambigu</span>.</p></div>
+  <h2 id="s-ds"><span class="k">Livret DS 2025-26 p. 37-38</span>DS « Théorie des organisations » du 07/11/25 — corrigé</h2>
+  <p class="meta">M. Jouini · 2 pages · 1h30 · Ex.1 questions de cours (10 pts) + question de réflexion (10 pts)</p>
+  <div class="toolbar"><button class="btn pri" data-reveal="socioDS">Révéler / cacher le corrigé</button></div>
+  <div id="socioDS" class="dsblock"></div>
+  <div class="box trap"><p>Le prof glisse des <strong>affirmations fausses</strong> sans dire « vrai ou faux » (« Alfred Sloan a proposé la DPPO… », « Elton Mayo était Américain… »). Réponds toujours « <strong>Faux</strong>, c'est X » ou « <strong>Vrai</strong> » + une précision.</p></div>
 
+</section>
+<section class="tab" id="examen">
+  <h2><span class="k">Après le DS</span>Partie examen : pas encore publiée</h2>
+  <div class="box prop"><span class="t">À venir</span><p>Le cours vu après les écoles n'est pas encore là. Le programme change d'une année à l'autre : cette partie sera rédigée à partir du cours de cette année.</p></div>
+  <details class="vieux"><summary>En attendant : les années précédentes</summary>
+  <p class="lead">Résumé d'examen de l'an dernier (E. Harzallah), non vérifié. À lire pour se faire une idée, pas comme programme.</p>
+  <div class="grid2">
+    <div class="card"><h4>Phénomènes psychosociaux</h4>
+      <ul><li><strong>Leadership</strong> = capacité d'influencer et de fédérer un groupe pour atteindre un but, dans une relation de confiance mutuelle. 6 styles : directif (« faites ce que je dis », urgence), visionnaire (« rejoignez-moi », crise), collaboratif (« les personnes d'abord »), participatif (« qu'en pensez-vous ? »), chef de file (« faites comme moi »), coach (« continue pour t'améliorer »).</li>
+      <li><strong>Communication</strong> : émetteur → codage → message → décodage → récepteur, bruit, feed-back ; intrapersonnelle, interpersonnelle, de groupe, de masse. Obstacles psychologiques, sociaux, organisationnels, techniques.</li>
+      <li><strong>Pouvoir</strong> : capacité d'influencer ; sources : hiérarchique, expertise, référence (charisme), information.</li>
+      <li><strong>Conflits</strong> : causes (communication, rôles ambigus, ressources limitées, personnalités) ; effets négatifs (stress) et positifs (créativité).</li>
+      <li><strong>Culture organisationnelle</strong>, <strong>stress</strong> (exigences &gt; capacités → burn-out), <strong>changement</strong> (acceptation / résistance ; réussir = communication, implication).</li></ul></div>
+    <div class="card"><h4>Structures organisationnelles</h4>
+      <ul><li><strong>Simple</strong> : peu de niveaux, décisions centralisées, petites entreprises.</li>
+      <li><strong>Fonctionnelle</strong> : par fonctions, forte spécialisation, risque de mauvaise coordination.</li>
+      <li><strong>Divisionnelle</strong> (1945-70) : par produits / clients / zones, divisions autonomes (→ Sloan).</li>
+      <li><strong>Matricielle</strong> (1990) : double hiérarchie fonction + projet, flexible mais conflits d'autorité.</li>
+      <li>Facteurs de choix : taille, stratégie, environnement, technologie, culture.</li>
+      <li>Depuis 2010-2020 : entreprises distribuées, plateformes, IA générative.</li></ul></div>
+  </div>
+  </details>
+
+</section>
 </main>
 <footer>
   <div class="orn">◆ ◆ ◆</div>
@@ -368,8 +407,22 @@ h2{font-style:italic}h2 .k{font-style:normal}
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- onglets ---------- */
+function show(id){$$('.tab-btn').forEach(b=>{const o=b.dataset.tab===id;b.classList.toggle('active',o);b.setAttribute('aria-selected',o)});$$('.tab').forEach(t=>t.classList.toggle('active',t.id===id))}
+function fromHash(){const h=location.hash.slice(1),e=h&&document.getElementById(h),t=e&&e.closest('.tab');if(!t)return;show(t.id);if(e!==t)e.scrollIntoView()}
+$$('.tab-btn').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);history.replaceState(null,'','#'+b.dataset.tab);window.scrollTo(0,$('.tabs').offsetTop-4)}));
+window.addEventListener('hashchange',fromHash);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('ss_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ss_'+k,JSON.stringify(v))}catch(e){}}};
+/* ---------- DS renderer ---------- */
+function renderDS(el,items){
+  el.innerHTML=items.map((it,i)=>{
+    const opts=(it.o||[]).map(([t,ok])=>`<div class="opt ${ok?'ok':'no'}"><span class="c"></span><span>${t}</span></div>`).join('');
+    return `<div class="q"><div class="qn">${it.n}${it.amb?' <span class="pill b">⚠ ambigu</span>':''}${it.pts?' · '+it.pts:''}</div><div class="qt">${it.q}</div>${it.extra||''}${opts}<div class="ans">${it.a}</div></div>`;
+  }).join('');
+}
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.reveal);el.classList.toggle('reveal')}));
 /* ---------- SOCIO ---------- */
 const authors=[
  {k:'Taylor',d:'1856-1915 · ingénieur américain, ex-ouvrier',e:'Classique',c:'OST : division verticale (cols blancs / cols bleus), division horizontale, salaire au rendement ; chronométrage, « one best way ». Aujourd\'hui : centres d\'appels.'},
@@ -450,11 +503,35 @@ function flash(prefix,cards,render){
   show();return {refresh:show};
 }
 flash('sfc',socioCards,c=>{$('#sfcCat').textContent=c[0];$('#sfcQ').textContent=c[1];$('#sfcA').textContent=c[2]});
+renderDS($('#socioDS'),[
+{n:'Q1',q:'Quel est le concept lié à celui de l\'organisation ?',a:'<strong>L\'organe</strong> : partie du corps qui possède une fonction (organisation ← organe ; la fonction précède l\'organe).'},
+{n:'Q2',q:'Alfred Sloan a proposé la DPPO.',a:'<strong>Faux.</strong> La DPPO est d\'<strong>Octave Gélinier</strong>. Sloan = organisation décentralisée et coordonnée (General Motors).'},
+{n:'Q3',q:'Donnez 2 principes de l\'école néoclassique.',a:'La <strong>décentralisation</strong> (Sloan) et la <strong>direction par objectifs</strong> (Drucker) — aussi : participation (DPPO), contingence, juste-à-temps.'},
+{n:'Q4',q:'Qui a proposé la DPO ?',a:'<strong>Peter Drucker</strong>.'},
+{n:'Q5',q:'Quelle est l\'équation de Herzberg ?',a:'<strong>Motivation = absence d\'insatisfaction + satisfaction.</strong>'},
+{n:'Q6',q:'La division du travail est un principe de l\'école néoclassique.',a:'<strong>Faux.</strong> C\'est un principe de l\'<strong>école classique</strong> (Taylor, Fayol, Weber).'},
+{n:'Q7',q:'Mayo a proposé la motivation par les objectifs.',a:'<strong>Faux.</strong> Motivation par les objectifs = <strong>Drucker</strong> (DPO). Mayo : groupe, organisation informelle, le salaire n\'est pas l\'unique motivation.'},
+{n:'Q8',q:'Ford a apporté le travail à la chaîne.',a:'<strong>Vrai.</strong> (+ standardisation et 5 $ a day.)'},
+{n:'Q9',q:'Quels types de facteurs ont été apportés par Mayo ?',amb:true,a:'Des facteurs <strong>sociaux / psychologiques (humains)</strong> de la productivité : appartenance au groupe, organisation informelle, reconnaissance — pas seulement le salaire. <em>Si le prof pense aux « 2 facteurs », ceux-là sont de Herzberg (hygiène / motivation) : précise-le dans ta réponse.</em>'},
+{n:'Q10',q:'Quelle est la signification de l\'OST ?',a:'<strong>Organisation Scientifique du Travail</strong> (Taylor).'},
+{n:'Q11',q:'Les cols bleus correspondent à qui ?',a:'Aux <strong>ouvriers</strong>, ceux qui <strong>exécutent</strong> (≠ cols blancs qui conçoivent).'},
+{n:'Q12',q:'Quel est le principal apport de Ford ?',a:'Le <strong>travail à la chaîne</strong> (production de masse : 12h30 → 1h30 par voiture).'},
+{n:'Q13',q:'Quel est le prénom de Fayol ?',a:'<strong>Henri</strong>.'},
+{n:'Q14',q:'Quelle a été la principale contribution de Max Weber ?',a:'L\'<strong>organisation bureaucratique</strong> (et les 3 types d\'autorité).'},
+{n:'Q15',q:'Elton Mayo était Américain.',a:'<strong>Faux.</strong> Il était <strong>australien</strong> (il a enseigné aux USA, à Harvard).'},
+{n:'Q16',q:'Max Weber était chrétien.',amb:true,a:'<strong>Vrai</strong> — plus précisément <strong>protestant</strong> (cf. <em>L\'Éthique protestante et l\'esprit du capitalisme</em>). Écris « Vrai, protestant » pour couvrir les deux lectures.'},
+{n:'Q17',q:'Les cols verts sont les jardiniers.',amb:true,a:'Hors cours (le cours ne parle que des cols blancs / bleus). Réponse prudente : <strong>Faux</strong> — les « cols verts » désignent les emplois liés à l\'environnement / l\'écologie (et parfois l\'agriculture), pas simplement les jardiniers.'},
+{n:'Q18',q:'Taylor a élaboré l\'OST.',a:'<strong>Vrai.</strong>'},
+{n:'Q19',q:'Quels sont les auteurs de l\'école classique ?',a:'<strong>Taylor, Ford, Fayol, Weber.</strong>'},
+{n:'Q20',q:'Quels sont les auteurs de l\'école des relations humaines ?',a:'<strong>Elton Mayo, Frederick Herzberg</strong> (le prof y rattache aussi McGregor-Y).'},
+{n:'Réflexion · 10 pts',q:'La décentralisation permet la réussite des entreprises : analysez et commentez.',a:'Voir le <a href="#s-redac">plan rédigé</a> : définition + Sloan (thèse) / limites et coordination (antithèse) / conditions et contingence (conclusion).'}
+]);
 /* ---------- CHECK-LIST ---------- */
 const checks={'Sociologie':['Refaire le tableau des 4 écoles (auteurs, vision de l\'homme, mots-clés)','Taylor 3 principes + 3 étapes ; cols blancs / bleus ; centres d\'appels','Ford 3 principes + chiffres 12h30→1h30, 850$→260$','Fayol : Henri, 6 fonctions, POCCC, 14 principes, pourquoi pas de RH','Weber : bureaucratie (autorité + discipline), 3 autorités + exemples, 6 principes, protestant','Mayo australien, Western Electric, 3 principes, counseling, manipulation','Herzberg : hygiène → insatisfaction, motivation → satisfaction, équation','Sloan ≠ DPPO ; Drucker = DPO ; Gélinier = DPPO ; 6 facteurs de contingence','Toyotisme : 3 objectifs, Kanban, 5 zéros + exemple TikTok = zéro défaut','X / Y / Z (McGregor, Ouchi) + castes','Plan rédigé « décentralisation » + « profil de l\'auteur »']};
 const done=store.get('checks',{});
 $('#checklist').innerHTML=Object.entries(checks).map(([k,arr])=>`<div class="card"><h4>${k}</h4>${arr.map((t,i)=>{const id=k+'|'+i;return `<label class="opt" style="cursor:pointer"><input type="checkbox" data-id="${esc(id)}" ${done[id]?'checked':''} style="margin-top:5px;accent-color:#7B2D26"> <span>${t}</span></label>`}).join('')}</div>`).join('');
 $('#checklist').addEventListener('change',e=>{const c=e.target;if(c.dataset.id){done[c.dataset.id]=c.checked;store.set('checks',done)}});
+fromHash();
 })();
 </script>
 </body>
