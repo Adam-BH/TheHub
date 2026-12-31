@@ -20,7 +20,8 @@ window.HUB_CATALOG = [
     id: "logique", niveau: "gl3", sem: "sem1", nom: "Logique formelle",
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/logique.html", titre: "Ch. 1–3 · Propositions et prédicats", desc: "Tables de vérité, FNC/FND, conséquence logique, quantificateurs, forme prénexe.", mots: "LP0 LP1 FNP" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 4–7 · Systèmes formels et résolution", desc: "Systèmes formels, LP0, système formel des prédicats, processus d'inférence.", mots: "axiomes deduction unification resolution" }
+      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 4–7 · Systèmes formels et résolution", desc: "Systèmes formels, LP0, système formel des prédicats, processus d'inférence.", mots: "axiomes deduction unification resolution" },
+      { type: "extra", pour: "examen", path: "pages/gl3/sem1/logique/extra/reels.html", titre: "Ch. 1–7 · Reels, 18 vidéos à faire défiler", desc: "24 min en anglais, termes en français : rappel des ch. 1–3, puis ch. 4–7 en détail, avec le TD3 corrigé.", mots: "video tiktok systeme formel deduction skolem herbrand unification resolution modus ponens" }
     ]
   },
   {
