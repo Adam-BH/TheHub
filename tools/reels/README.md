@@ -1,0 +1,66 @@
+# Reels: how to make them
+
+For any agent, when Adam asks for "reels" of a matière. Goal: the same style and quality for every subject.
+Reference result: `pages/gl3/sem1/logique/extra/reels.html`, written in `scripts/logique.py`.
+
+## 1. What Adam gets
+
+- One page per matière that scrolls like TikTok: `pages/<niveau>/<semestre>/<matiere>/extra/reels.html`, videos and posters in `extra/reels/`.
+- Vertical videos, 1080×1920, 30 fps, about 60 to 100 s each, one idea per reel.
+- Chapters he has already studied: 1 reel per chapter at most, as a quick recap. New chapters: in detail.
+- Every TD exercise on the scope gets solved in a reel. Number of reels follows the content (Logique: 18 for 7 chapters).
+
+## 2. Connectors and tools
+
+| Need | Use | Note |
+|---|---|---|
+| Course content | 9rayaCTX folder on Adam's PC, then Google Classroom, then Drive | this year's Classroom first |
+| Voice | **Kokoro**, free, runs locally (`pip install kokoro-onnx soundfile`) | voice `af_heart`, speed 1.08 |
+| Animation | `engine.html` filmed with Playwright and Chrome | needs the Poppins and DejaVu Sans fonts |
+| Editing | ffmpeg | |
+| Publishing | the bridge, see `AGENTS.md` section 7 | |
+
+No connector is required beyond access to the course. **ElevenLabs is not used**: the free plan (10,000 credits a month) barely covers one subject, and the cloud workspace could not download its audio.
+Voice model files (not in the repo), from https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 : save `kokoro-v1.0.onnx` as `kokoro.onnx` and `voices-v1.0.bin` as `voices.bin` in this folder.
+
+## 3. Method
+
+1. **Read everything first**: all the slides on the scope, the TD and their corrections. Render slides that are images or that lose symbols (¬, ∀) and look at them.
+2. **List the reels** in course order: id, chapter, title. Put each TD exercise right after the reel that teaches its method.
+3. **Write** `scripts/<matiere>.py` (copy the shape of `scripts/logique.py`; the bricks are explained in `dsl.py`).
+4. **Check every result** by redoing it: tables, proofs, calculations. Where the slides and a correction disagree, or an exercise has no official correction, say so in the reel or in `META['note']`.
+5. `python3 build.py <matiere>`: voice and timing. Slow (over 10 min for 17 reels): run it in the background.
+6. `python3 render.py stills <matiere> 01 02 …`: **look at each `m.jpg`** before filming. No cut text, nothing under about 34 px, no empty scene. The printed list shows the formulas that were shrunk.
+7. `python3 render.py film <matiere> 01 02 …`: about 1 to 1.5 min per reel; two processes at once is fine.
+8. Copy `work/<matiere>/final/*` to `extra/reels/`, then `python3 feed.py <matiere> <path>/extra/reels.html`.
+9. Catalogue entry of type `extra`, `node tools/check.js --write`, test at desktop width and at 390 px, publish.
+
+## 4. Shape of a reel
+
+1. **Hook** (`H`): a question or a surprising claim, one red word. Never "In this video".
+2. **Real-life picture** before the formal version (coin + machine = modus ponens, "everyone has a mother" = Skolem function).
+3. **The idea**, one brick at a time, each appearing when the voice says it.
+4. **The prof's own example**, with her letters and notation.
+5. **The trap**: the mistake that costs marks, or a case that works against one that fails.
+6. **Your turn**: an exercise and a 5 s countdown (`W`), "Pause here".
+7. **Solution**, line by line, with the source of each line.
+
+Follow the "explain from zero" rule: no symbol before it is explained, say what each name means.
+
+## 5. Style
+
+- **Language:** simple English, course terms in French (théorème, déduction, clause vide). Page buttons in French.
+- **Sentences:** short, spoken, one idea each. Read formulas aloud in words ("A implies B"), show the symbols on screen.
+- **Screen:** 3 to 6 bricks per scene, few words. The voice explains, the screen shows.
+- **Look:** flat pastel background, one colour per chapter block (`META['bg']`), ink `#211C15`, red `#C9351F`, blue `#2B4FB3`, green `#23704A`, Poppins bold, dark band for formulas, white card for definitions. Red = trap or key word, green = correct, blue = justification.
+- **Captions:** always on, word by word, 4 or 5 words at a time. **Sound:** a soft tap when a brick appears, no music.
+- **Bottom of the frame** (below y = 1650) stays empty: the page buttons sit there.
+- No real people, logos or copied characters.
+
+## 6. Limits to know
+
+- An agent cannot hear the voice. Tell Adam, and ask him which words sound wrong. Write the letter A as `^A`, and French words in `[ ]`.
+- Keep each video under about 4 MB, and never commit `work/`, the voice model or course files: the repo is public.
+- The bridge takes patches under 25 MB: split the videos over several commits, page last.
+- Every video replaced stays in the git history, so fix the script and check the stills before filming, not after.
+- Reel 04 of Logique (matchsticks) was the pilot, made with an older engine. Do not copy it as a template.

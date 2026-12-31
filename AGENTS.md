@@ -73,6 +73,10 @@ Ask in this order, and stop at the first yes:
 - **The repo is public.** Never commit course PDFs, exam scans, other students' files, personal data, keys or tokens.
 - Publish only what Adam asked to publish. His side projects and drafts stay offline.
 
+### Reels
+
+When Adam asks for reels of a matière, read **`tools/reels/README.md`** first and follow it. It holds the method, the style, the voice and the tools, so every matière gets the same kind of reels. Result: one page `pages/<niveau>/<semestre>/<matiere>/extra/reels.html`, type `extra`, with its videos in `extra/reels/`.
+
 ## 6. Before pushing
 
 1. `node tools/check.js` prints `OK`.
