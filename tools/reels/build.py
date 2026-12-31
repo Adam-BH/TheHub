@@ -48,7 +48,7 @@ for id,ch,title,scs in R:
                     a=voix(ph(p.strip()))
                     L.append(dict(s=t,e=t+len(a)/sr,w=words(p)));buf.append(a);t+=len(a)/sr
             for j,q in enumerate(pend): q['at']=p0+j*.35;taps.append(q['at'])
-            pend=[];g=PAUSE_LIGNE if kind=='d' else PAUSE;buf.append(np.zeros(int(g*sr)));t+=g
+            pend=[];g=PAUSE_LIGNE if kind in('d','uf','fr') else PAUSE;buf.append(np.zeros(int(g*sr)));t+=g
         last=max([i['at'] for i in its if i['at'] is not None] or [sat])
         for j,q in enumerate(pend):q['at']=last+.35*(j+1)
         S.append(dict(title=st,at=sat,items=its));buf.append(np.zeros(int(PAUSE_SCENE*sr)));t+=PAUSE_SCENE

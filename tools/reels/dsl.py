@@ -107,3 +107,74 @@ def A_(s,hot=(),h=104):
             d=f'M{x:.0f} {m:.0f}h{w:.0f}M{x+w/2:.0f} {m-w/2:.0f}v{w:.0f}' if c=='+' else f'M{x:.0f} {m-h*.11:.0f}h{w:.0f}M{x:.0f} {m+h*.11:.0f}h{w:.0f}'
             o+=f'<path d="{d}" stroke="#211C15" stroke-width="{h*.085:.1f}" stroke-linecap="round"/>';x+=w+p
     return f'<svg width="{x:.0f}" height="{h*1.05:.0f}" viewBox="0 {-h*.05:.0f} {x:.0f} {h*1.05:.0f}" style="display:inline-block;overflow:visible;vertical-align:middle">{o}</svg>'
+
+def FR(images,s=None):return('fr',images,s)    # figure animée : liste d'images (HTML ou GV) au même endroit ; la première s'affiche avec la phrase
+def FF(i,s):return('uf',i,s)                   # remplace l'image affichée par l'image n° i de la figure FR de la scène, avec la phrase
+_K=[0]
+_C={'':'#211C15','r':'#C9351F','g':'#23704A','b':'#2B4FB3','x':'#211c1545'}
+_B={'':'#fffdf8','r':'#FFD9CF','g':'#CDE8D5','b':'#DCE5F6','y':'#FFE3A3','x':'#F3EEE2'}
+def GV(N,E,h=430,nc={},ec={},under={},w=900,fs=36,r=38):
+    """Graphe, automate ou réseau de Petri. N = {id: (x, y, genre, texte)} ; genre : 'o' cercle, 'i' état initial, 'd' état final (double cercle), 'e' initial et final,
+    'p' place de Petri (texte = nombre de jetons, ou lettres), 't' transition (barre), 'b' boîte à texte. Le 4e élément est facultatif (sinon l'id) ; un 5e : étiquette à côté, un 6e : son côté h b g d.
+    E = [(de, vers, étiquette, courbure, 'n' si non orienté)] ; de == vers : boucle, courbure > 0 au-dessus, < 0 en dessous.
+    nc = {id: couleur} et ec = {numéro d'arc: couleur} avec r g b x (estompé) ; under = {id: texte bleu sous le nœud}."""
+    import math
+    _K[0]+=1;U=f'{_K[0]}_'
+    o=[];T=lambda x,y,t,c='#211C15',z=fs,a='middle',W=700:f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{a}" font-size="{z}" font-weight="{W}" fill="{c}" stroke="#fffdf8" stroke-width="9" paint-order="stroke" stroke-linejoin="round">{t}</text>'
+    R={};lab=[]
+    for k,v in N.items():
+        g=v[2] if len(v)>2 else 'o';t=str(v[3]) if len(v)>3 and v[3] is not None else str(k)
+        R[k]=(v[0],v[1],g,t,(_w(re.sub('<[^>]+>','',t),fs,1)/2+18) if g=='b' else r)
+    def rim(k,ux,uy):   # distance du centre au bord dans la direction (ux, uy)
+        x,y,g,t,q=R[k]
+        if g=='t':a,b=(9,40) if len(N[k])<7 else (40,9)
+        elif g=='b':a,b=q,32
+        else:return q+3
+        return min(a/abs(ux) if abs(ux)>1e-6 else 1e9,b/abs(uy) if abs(uy)>1e-6 else 1e9)+3
+    for n,e in enumerate(E):
+        a,b=e[0],e[1];L=e[2] if len(e)>2 else '';c=e[3] if len(e)>3 else 0;und=len(e)>4 and e[4]=='n'
+        kc=ec.get(n,'');col=_C[kc];sw=9 if kc in('r','g','b') else 4
+        x1,y1,x2,y2=R[a][0],R[a][1],R[b][0],R[b][1]
+        if a==b:
+            s=-1 if c>=0 else 1;q=r;X=q*.55;Y=32 if R[a][2]=='b' else q*.85
+            o.append(f'<path d="M{x1-X:.0f} {y1+s*Y:.0f}C{x1-q*1.7:.0f} {y1+s*q*3:.0f} {x1+q*1.7:.0f} {y1+s*q*3:.0f} {x1+X:.0f} {y1+s*(Y+4):.0f}" fill="none" stroke="{col}" stroke-width="{sw}" marker-end="url(#m{U}{kc})"/>')
+            if L!='':lab.append(T(x1,y1+s*q*2.45+(-12 if s<0 else 40),L,_C[kc] if kc!='' else '#211C15'))
+            continue
+        dx,dy=x2-x1,y2-y1;d=math.hypot(dx,dy);nx,ny=-dy/d,dx/d
+        mx,my=(x1+x2)/2+nx*c*2,(y1+y2)/2+ny*c*2
+        u=math.hypot(mx-x1,my-y1);p,q=(mx-x1)/u,(my-y1)/u;t1=rim(a,p,q);sx,sy=x1+p*t1,y1+q*t1
+        u=math.hypot(mx-x2,my-y2);p,q=(mx-x2)/u,(my-y2)/u;t2=rim(b,p,q)+(0 if und else 6+sw*1.6);ex,ey=x2+p*t2,y2+q*t2
+        o.append(f'<path d="M{sx:.0f} {sy:.0f}Q{mx:.0f} {my:.0f} {ex:.0f} {ey:.0f}" fill="none" stroke="{col}" stroke-width="{sw}"'+('' if und else f' marker-end="url(#m{U}{kc})"')+'/>')
+        if L!='':
+            lx,ly=(sx+2*mx+ex)/4,(sy+2*my+ey)/4
+            k=0 if not c else (1 if c>0 else -1);wl=_w(re.sub('<[^>]+>','',str(L)),fs,1)
+            if k:lx+=nx*k*(14+abs(nx)*wl/2);ly+=ny*k*(16+abs(ny)*8)
+            elif abs(dy)<20:ly-=20
+            elif wl>45 or abs(dx)<20:
+                p,q=(nx,ny) if nx>0 else (-nx,-ny);lx+=p*(12+abs(p)*wl/2);ly+=q*22
+            lab.append(T(lx,ly+12,L,_C[kc] if kc!='' else '#211C15'))
+    for k,(x,y,g,t,q) in R.items():
+        kc=nc.get(k,'');st=_C.get(kc,'#211C15') if kc!='y' else '#211C15';bg=_B[kc];sw=6 if kc and kc!='x' else 4
+        if g in 'ie':o.append(f'<path d="M{x-q-52:.0f} {y-q-14:.0f}L{x-q*.72-9:.0f} {y-q*.72-5:.0f}" stroke="#211C15" stroke-width="5" marker-end="url(#m{U})"/>')
+        if g=='t':
+            a,b=(9,40) if len(N[k])<7 else (40,9)
+            o.append(f'<rect x="{x-a}" y="{y-b}" width="{2*a}" height="{2*b}" rx="3" fill="{st if kc else "#211C15"}"/>')
+        elif g=='b':
+            o.append(f'<rect x="{x-q:.0f}" y="{y-32}" width="{2*q:.0f}" height="64" rx="18" fill="{bg}" stroke="{st}" stroke-width="{sw}"/>'+T(x,y+13,t,st))
+        else:
+            o.append(f'<circle cx="{x}" cy="{y}" r="{q}" fill="{bg}" stroke="{st}" stroke-width="{sw}"/>')
+            if g in 'de':o.append(f'<circle cx="{x}" cy="{y}" r="{q-8}" fill="none" stroke="{st}" stroke-width="3"/>')
+            if g=='p' and t.isdigit():
+                m=int(t);P={0:[],1:[(0,0)],2:[(-13,0),(13,0)],3:[(-13,9),(13,9),(0,-13)],4:[(-12,-12),(12,-12),(-12,12),(12,12)]}.get(m)
+                if P is None:o.append(f'<text x="{x}" y="{y+14}" text-anchor="middle" font-size="40" font-weight="800">{m}</text>')
+                else:o+=[f'<circle cx="{x+i}" cy="{y+j}" r="9.5" fill="#211C15"/>' for i,j in P]
+            else:o.append(f'<text x="{x}" y="{y+13}" text-anchor="middle" font-size="{fs if _w(t,fs,1)<2*q-10 else fs*(2*q-10)/_w(t,fs,1):.0f}" font-weight="700" fill="{st}">{t}</text>')
+        if len(N[k])>4 and N[k][4]:
+            s=N[k][5] if len(N[k])>5 and N[k][5] else 'b';dq=40 if g=='t' and len(N[k])<7 else (12 if g=='t' else q);dl=12 if g=='t' and len(N[k])<7 else (42 if g=='t' else q)
+            lab.append({'h':T(x,y-dq-12,N[k][4]),'b':T(x,y+dq+38,N[k][4]),'g':T(x-dl-12,y+13,N[k][4],a='end'),'d':T(x+dl+12,y+13,N[k][4],a='start')}[s])
+        if k in under:lab.append(T(x,y+q+38,under[k],'#2B4FB3'))
+    mk=''.join(f'<marker id="m{U}{k}" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="8" refY="12" orient="auto"><path d="M0 0L24 12L0 24Z" fill="{c}"/></marker>' for k,c in _C.items())
+    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Poppins,DejaVu Sans"><defs>{mk}</defs>{"".join(o)}{"".join(lab)}</svg>'
+def TB(rows,now=(),fix=()):   # petit tableau dans une figure FR ; now / fix = {(ligne, colonne)} surlignées
+    return '<table>'+''.join('<tr>'+''.join(f'<td class="{"now" if (i,j) in now else "fix" if (i,j) in fix else ""}">{c}</td>' for j,c in enumerate(r))+'</tr>' for i,r in enumerate(rows))+'</table>'
+def NT(t):return f'<div class=n2>{t}</div>'    # ligne de texte dans une figure FR
