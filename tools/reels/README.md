@@ -1,7 +1,7 @@
 # Reels: how to make them
 
 For any agent, when Adam asks for "reels" of a matière. Goal: the same style and quality for every subject.
-Reference result: `pages/gl3/sem1/logique/extra/reels.html`, written in `scripts/logique.py`.
+Reference results: `pages/gl3/sem1/logique/extra/reels.html` (`scripts/logique.py`) and, for diagrams and code, `pages/gl3/sem1/conception/extra/reels.html` (`scripts/conception.py`).
 
 ## 1. What Adam gets
 
@@ -27,7 +27,7 @@ Voice model files (not in the repo), from https://github.com/thewh1teagle/kokoro
 
 1. **Read everything first**: all the slides on the scope, the TD and their corrections. Render slides that are images or that lose symbols (¬, ∀) and look at them.
 2. **List the reels** in course order: id, chapter, title. Put each TD exercise right after the reel that teaches its method.
-3. **Write** `scripts/<matiere>.py` (copy the shape of `scripts/logique.py`; the bricks are explained in `dsl.py`).
+3. **Write** `scripts/<matiere>.py` (copy the shape of `scripts/logique.py`; the bricks are explained in `dsl.py`). Two bricks for code subjects: `K` (several lines of code, 43 characters per line at most) and `U` (UML class diagram, laid out from a list of boxes and links). `scripts/conception.py` shows both.
 4. **Check every result** by redoing it: tables, proofs, calculations. Where the slides and a correction disagree, or an exercise has no official correction, say so in the reel or in `META['note']`.
 5. `python3 build.py <matiere>`: voice and timing. Slow (over 10 min for 17 reels): run it in the background.
 6. `python3 render.py stills <matiere> 01 02 …`: **look at each `m.jpg`** before filming. No cut text, nothing under about 34 px, no empty scene. The printed list shows the formulas that were shrunk.
@@ -63,4 +63,6 @@ Follow the "explain from zero" rule: no symbol before it is explained, say what 
 - Keep each video under about 4 MB, and never commit `work/`, the voice model or course files: the repo is public.
 - The bridge takes patches under 25 MB: split the videos over several commits, page last.
 - Every video replaced stays in the git history, so fix the script and check the stills before filming, not after.
+- `U` prints a warning when two boxes touch. It does not see arrows that share a line: on the stills, check that each child points to the right parent.
+- Code shown on screen must compile: a method that implements an interface is `public`.
 - Reel 04 of Logique (matchsticks) was the pilot, made with an older engine. Do not copy it as a template.
