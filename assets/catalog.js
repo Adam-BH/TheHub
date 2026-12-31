@@ -22,7 +22,7 @@ window.HUB_CATALOG = [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/logique.html", titre: "Ch. 1–3 · Propositions et prédicats", desc: "Tables de vérité, FNC/FND, conséquence logique, quantificateurs, forme prénexe.", mots: "LP0 LP1 FNP" },
       { type: "resume", pour: "examen", path: "pages/gl3/sem1/logique/cours/systemes-formels-resolution.html", titre: "Ch. 4–7 · Systèmes formels et résolution", desc: "Axiomes, déduction, Skolem, unification, résolution, avec le TD3 corrigé et « C'est quel chapitre ? ».", mots: "SA1 SA2 SA3 modus ponens deduction LP0 LP1 Pr herbrand clause Marcus" },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/logique/examen/examen-2022-corrige.html", titre: "Ch. 2–5 · Examen janvier 2022, corrigé", desc: "Vrai ou faux, variables libres, interprétation, traduction. Avec les questions des ch. 4–5 de 2016 et 2017.", mots: "polycopiés classeurs predicats" },
-      { type: "extra", pour: "examen", path: "pages/gl3/sem1/logique/extra/reels.html", titre: "Ch. 1–7 · Reels, 20 vidéos à faire défiler", desc: "36 min en anglais, termes en français : ch. 1–7, TD3 corrigé, reconnaître le chapitre d'une question, examen 2022 pas à pas.", mots: "video tiktok systeme formel deduction skolem herbrand unification resolution modus ponens" }
+      { type: "extra", pour: "examen", path: "pages/gl3/sem1/logique/extra/reels.html", titre: "Ch. 1–7 · Reels, 23 vidéos à faire défiler", desc: "49 min en anglais, termes en français : ch. 1–7, TD3 corrigé, examens de janvier 2026, mai 2024 et janvier 2022 pas à pas.", mots: "video tiktok systeme formel deduction skolem herbrand unification resolution modus ponens" }
     ]
   },
   {

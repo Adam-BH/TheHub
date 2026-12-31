@@ -8,7 +8,7 @@ Reference results: `pages/gl3/sem1/logique/extra/reels.html` (`scripts/logique.p
 - One page per matière that scrolls like TikTok: `pages/<niveau>/<semestre>/<matiere>/extra/reels.html`, videos and posters in `extra/reels/`.
 - Vertical videos, 1080×1920, 30 fps, about 70 to 120 s each, one idea per reel.
 - Chapters he has already studied: 1 reel per chapter at most, as a quick recap. New chapters: in detail.
-- Every TD exercise on the scope gets solved in a reel. Number of reels follows the content (Logique: 20 for 7 chapters).
+- Every TD exercise on the scope gets solved in a reel. Number of reels follows the content (Logique: 23 for 7 chapters).
 
 ## 2. Connectors and tools
 
@@ -31,7 +31,7 @@ Voice model files (not in the repo), from https://github.com/thewh1teagle/kokoro
 4. **Check every result** by redoing it: tables, proofs, calculations. Where the slides and a correction disagree, or an exercise has no official correction, say so in the reel or in `META['note']`.
 5. `python3 build.py <matiere>`: voice and timing. Slow (over 10 min for 17 reels): run it in the background.
 6. `python3 render.py stills <matiere> 01 02 …`: **look at each `m.jpg`** before filming. No cut text, nothing under about 34 px, no empty scene. The printed list shows the formulas that were shrunk.
-7. `python3 render.py film <matiere> 01 02 …`: about 1 to 1.5 min per reel; two processes at once is fine.
+7. `python3 render.py film <matiere> 01 02 …`: (it skips a reel whose `work/<matiere>/final/<id>.mp4` exists: move the old file away first to film it again) about 1 to 1.5 min per reel; two processes at once is fine.
 8. Copy `work/<matiere>/final/*` to `extra/reels/`, then `python3 feed.py <matiere> <path>/extra/reels.html`. It writes the page **and** adds the matière to `assets/reels-data.js`, so the reels also show up in `reels.html` (all matières together) and on the home page. Commit both.
    The player is shared: `assets/reels.js` and `assets/reels.css`. Never copy it into a page. `<matiere>` must be the id used in `assets/catalog.js`.
 9. Catalogue entry of type `extra`, `node tools/check.js --write`, test at desktop width and at 390 px, publish.
@@ -57,9 +57,9 @@ Follow the "explain from zero" rule: no symbol before it is explained, say what 
 **The last two reels of a subject prepared for an exam:**
 
 1. *Which chapter is this question?* What each chapter covers and what he must know how to do, the words that give the chapter away, the pairs he could mix up side by side, then a drill on real exam questions.
-2. *A past exam, step by step.* The most recent full exam found. Every question, statement always visible. This one may last 4 to 6 minutes.
+2. *A past exam, step by step.* The most recent full exam found. Every question, statement always visible. This one may last 4 to 6 minutes. Longer: split it in two reels at the end of an exercise.
 
-Look for past exams in the "Past exams" Drive (`_system/drive-map.md` in 9rayaCTX) and check the teacher's name: say it when the exam is by another teacher. Do not name teachers on the public site.
+Look for past exams in `_system/past-exams.md` of 9rayaCTX (all the Drives, per subject; the class Drive opens only in Chrome, account /u/2). Prefer the latest paper **of this year's teacher**. Check the teacher's name: say it when the exam is by another teacher. Do not name teachers on the public site.
 
 ## 5. Style
 
