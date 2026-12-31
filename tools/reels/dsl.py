@@ -79,3 +79,7 @@ def U(boxes,links,s=None):
             t+=16;o.append(f'<path d="M{x:.0f} {t}h{b["w"]:.0f}" stroke="{c}" stroke-width="3"/>')
             for m in b['m']:t+=44;o.append(f'<text x="{x+18:.0f}" y="{t-6}" font-size="{M}" font-weight="500" fill="#211C15">{html.escape(m)}</text>')
     return('u',f'<svg class=u width="{W}" height="{H:.0f}" viewBox="0 0 {W} {H:.0f}">{"".join(o)}</svg>',s)
+def KB(t,s=None):return('kb',t,s)          # code pour C : le texte tel quel (< et & permis), commentaires // en vert, ligne commençant par ! = surlignée ; 42 caractères max
+def G(rows,s=None,n=99,span=None):         # chronogramme : lignes (début, fin, texte, couleur) ; début == fin → évènement ; n = lignes visibles au départ
+    a,b=span or (min(r[0] for r in rows),max(r[1] for r in rows));return('g',dict(rows=rows,n=n,a=a,b=b),s)
+def UG(n,s):return('ug',n,s)               # affiche le chronogramme G de la scène jusqu'à la ligne n, avec la phrase

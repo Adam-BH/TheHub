@@ -27,7 +27,7 @@ Voice model files (not in the repo), from https://github.com/thewh1teagle/kokoro
 
 1. **Read everything first**: all the slides on the scope, the TD and their corrections. Render slides that are images or that lose symbols (¬, ∀) and look at them.
 2. **List the reels** in course order: id, chapter, title. Put each TD exercise right after the reel that teaches its method.
-3. **Write** `scripts/<matiere>.py` (copy the shape of `scripts/logique.py`; the bricks are explained in `dsl.py`). Two bricks for code subjects: `K` (several lines of code, 43 characters per line at most) and `U` (UML class diagram, laid out from a list of boxes and links). `scripts/conception.py` shows both.
+3. **Write** `scripts/<matiere>.py` (copy the shape of `scripts/logique.py`; the bricks are explained in `dsl.py`). Two bricks for code subjects: `K` (several lines of code, 43 characters per line at most) and `U` (UML class diagram, laid out from a list of boxes and links). `scripts/conception.py` shows both. For C and hardware: `KB` (C code as is, highlighted lines) and `G` + `UG` (chronogram, revealed step by step with the voice), shown in `scripts/bas-niveau.py`.
 4. **Check every result** by redoing it: tables, proofs, calculations. Where the slides and a correction disagree, or an exercise has no official correction, say so in the reel or in `META['note']`.
 5. `python3 build.py <matiere>`: voice and timing. Slow (over 10 min for 17 reels): run it in the background.
 6. `python3 render.py stills <matiere> 01 02 …`: **look at each `m.jpg`** before filming. No cut text, nothing under about 34 px, no empty scene. The printed list shows the formulas that were shrunk.
@@ -59,6 +59,7 @@ Follow the "explain from zero" rule: no symbol before it is explained, say what 
 
 ## 6. Limits to know
 
+- Acronyms: list them once in the `SAY` table at the end of `scripts/bas-niveau.py` (ISR → “I S R”) instead of writing `{ISR|I S R}` in every sentence.
 - An agent cannot hear the voice. Tell Adam, and ask him which words sound wrong. Write the letter A as `^A`, and French words in `[ ]`.
 - Keep each video under about 4 MB, and never commit `work/`, the voice model or course files: the repo is public.
 - The bridge takes patches under 25 MB: split the videos over several commits, page last.
