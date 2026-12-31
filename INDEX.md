@@ -19,8 +19,9 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
 | Résumé | DS | [Ch. 1–3 · Propositions et prédicats](https://adam-bh.github.io/TheHub/pages/gl3/sem1/logique.html) | `pages/gl3/sem1/logique.html` |
-| Résumé | Examen | *Ch. 4–7 · Systèmes formels et résolution* | à venir |
-| Extra | Examen | [Ch. 1–7 · Reels, 18 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/logique/extra/reels.html) | `pages/gl3/sem1/logique/extra/reels.html` |
+| Résumé | Examen | [Ch. 4–7 · Systèmes formels et résolution](https://adam-bh.github.io/TheHub/pages/gl3/sem1/logique/cours/systemes-formels-resolution.html) | `pages/gl3/sem1/logique/cours/systemes-formels-resolution.html` |
+| Corrigé | Examen | [Ch. 2–5 · Examen janvier 2022, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/logique/examen/examen-2022-corrige.html) | `pages/gl3/sem1/logique/examen/examen-2022-corrige.html` |
+| Extra | Examen | [Ch. 1–7 · Reels, 20 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/logique/extra/reels.html) | `pages/gl3/sem1/logique/extra/reels.html` |
 
 ### Modélisation des systèmes
 
