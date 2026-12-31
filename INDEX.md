@@ -43,7 +43,9 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 |---|---|---|---|
 | Résumé | DS | [Ch. 1–5 · IPv4, IPv6, adressage, routage](https://adam-bh.github.io/TheHub/pages/gl3/sem1/reseau.html) | `pages/gl3/sem1/reseau.html` |
 | Résumé | Examen | [Ch. 6 · Ingénierie des protocoles](https://adam-bh.github.io/TheHub/pages/gl3/sem1/reseau/cours/ingenierie-protocoles.html) | `pages/gl3/sem1/reseau/cours/ingenierie-protocoles.html` |
+| Corrigé | Examen | [Ch. 4 et 6 · Examen janvier 2026, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/reseau/examen/examen-2026-corrige.html) | `pages/gl3/sem1/reseau/examen/examen-2026-corrige.html` |
 | Corrigé | Examen | [Ch. 6 · Examen 2024, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/reseau/examen/examen-2024-corrige.html) | `pages/gl3/sem1/reseau/examen/examen-2024-corrige.html` |
+| Extra | Examen | [Ch. 6 et VLSM · Reels, 15 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/reseau/extra/reels.html) | `pages/gl3/sem1/reseau/extra/reels.html` |
 
 ### Conception des logiciels
 

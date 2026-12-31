@@ -13,7 +13,7 @@ window.HUB_CATALOG = [
       { type: "resume", pour: "examen", path: "pages/gl3/sem1/recherche-operationnelle/cours/plne-graphes.html", titre: "Ch. 3–4 · PLNE et graphes", desc: "Variables 0/1, Branch & Bound, Dijkstra, Bellman, Ford, Floyd, Kruskal, avec les trois TD corrigés.", mots: "B&B bellman euler arbre couvrant PVC glouton charge fixe big M sac à dos coloration transport examen RT GL" },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/recherche-operationnelle/ds/ds-2025-corrige.html", titre: "Ch. 1–2 · DS 03/11/2025, corrigé", desc: "Les 35 QCU expliquées, mode entraînement avec score." },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-gl-corrige.html", titre: "Ch. 2–3 · Examen GL3 mai 2025, corrigé", desc: "Mélange (médicament générique) et coloration de graphe (planning d'examens).", mots: "PL PLNE formulation blending" },
-      { type: "examen", pour: "examen", path: "pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-rt-corrige.html", titre: "Ch. 2 et 4 · Examen RT3 janvier 2025, corrigé", desc: "Dijkstra, cycle négatif avec Bellman-Ford, transport d'électricité.", mots: "PL graphes" }
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-rt-corrige.html", titre: "Ch. 2 et 4 · Examen RT3 janvier 2025, corrigé", desc: "Dijkstra, cycle négatif avec Bellman-Ford, transport d'électricité.", mots: "PL graphes" },
     ]
   },
   {
@@ -36,7 +36,7 @@ window.HUB_CATALOG = [
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2024-corrige.html", titre: "Ch. 5, 7, 8 · Examen janvier 2024, corrigé", desc: "Dépliage et trains, ascenseur en B, promeneur et machines en panne. Sans l'exercice Z.", mots: "inhibiteur ascenseur panne" },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2023-corrige.html", titre: "Ch. 4, 5, 7, 8 · Examen janvier 2023, corrigé", desc: "Dépliage, station de transbordement, carrefour en B, météo en Markov.", mots: "feux chariot camion" },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2021-corrige.html", titre: "Ch. 5, 8 · Examen janvier 2021, corrigé", desc: "Dépliage, fautes d'impression (Poisson), météo. Sans Z ni les réseaux communicants." },
-      { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2020-corrige.html", titre: "Ch. 4, 5 · Examen janvier 2020, corrigé", desc: "Machines en pipeline et cinq philosophes. Sans l'exercice Z.", mots: "fourchettes asynchrone" }
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2020-corrige.html", titre: "Ch. 4, 5 · Examen janvier 2020, corrigé", desc: "Machines en pipeline et cinq philosophes. Sans l'exercice Z.", mots: "fourchettes asynchrone" },
     ]
   },
   {
@@ -44,7 +44,9 @@ window.HUB_CATALOG = [
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/reseau.html", titre: "Ch. 1–5 · IPv4, IPv6, adressage, routage", desc: "En-têtes, fragmentation, sous-réseaux, NAT, CIDR, VLSM, RIP et OSPF.", mots: "ingénierie TCP/IP" },
       { type: "resume", pour: "examen", path: "pages/gl3/sem1/reseau/cours/ingenierie-protocoles.html", titre: "Ch. 6 · Ingénierie des protocoles", desc: "ARQ et calcul de U, ABP en FSM/CFSM, graphe d'accessibilité.", mots: "go-back-n selective repeat idle RQ" },
-      { type: "examen", pour: "examen", path: "pages/gl3/sem1/reseau/examen/examen-2024-corrige.html", titre: "Ch. 6 · Examen 2024, corrigé", desc: "20 QCM, chaque option expliquée. Méthode W, mode entraînement." }
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/reseau/examen/examen-2026-corrige.html", titre: "Ch. 4 et 6 · Examen janvier 2026, corrigé", desc: "Graphe d'accessibilité, plan d'adressage VLSM et 7 QCM expliqués.", mots: "interblocage deadlock VLSM CFSM" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/reseau/examen/examen-2024-corrige.html", titre: "Ch. 6 · Examen 2024, corrigé", desc: "20 QCM, chaque option expliquée. Méthode W, mode entraînement." },
+      { type: "extra", pour: "examen", path: "pages/gl3/sem1/reseau/extra/reels.html", titre: "Ch. 6 et VLSM · Reels, 15 vidéos à faire défiler", desc: "21 min en anglais, termes en français : ARQ, FSM et CFSM, graphe d'accessibilité, les 6 erreurs, VLSM, examen de janvier 2026 pas à pas.", mots: "video tiktok ARQ go-back-n ABP CFSM accessibilite interblocage VLSM" }
     ]
   },
   {
