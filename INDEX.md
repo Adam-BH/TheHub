@@ -77,6 +77,7 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Résumé | Examen | [Ch. 1–9 · Résumé pour l’examen](https://adam-bh.github.io/TheHub/pages/gl3/sem1/dotnet.html) | `pages/gl3/sem1/dotnet.html` |
 | Corrigé | Examen | [Ch. 1–9 · QCM 2023 à 2026](https://adam-bh.github.io/TheHub/pages/gl3/sem1/dotnet/examen/qcm-annales.html) | `pages/gl3/sem1/dotnet/examen/qcm-annales.html` |
 | Corrigé | Examen | [Ch. 3–9 · Problèmes 2024 à 2026, corrigés](https://adam-bh.github.io/TheHub/pages/gl3/sem1/dotnet/examen/problemes-corriges.html) | `pages/gl3/sem1/dotnet/examen/problemes-corriges.html` |
+| Extra | Examen | [Ch. 1–9 · Reels, 30 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/dotnet/extra/reels.html) | `pages/gl3/sem1/dotnet/extra/reels.html` |
 
 ### Administration UNIX
 
@@ -84,6 +85,7 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 |---|---|---|---|
 | Résumé | Examen | [Administration système · Résumé pour l’examen](https://adam-bh.github.io/TheHub/pages/gl3/sem1/unix.html) | `pages/gl3/sem1/unix.html` |
 | Corrigé | Examen | [Scripts d’examen 2019 à 2026, corrigés](https://adam-bh.github.io/TheHub/pages/gl3/sem1/unix/examen/scripts-annales.html) | `pages/gl3/sem1/unix/examen/scripts-annales.html` |
+| Extra | Examen | [Cours et examens · Reels, 19 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/unix/extra/reels.html) | `pages/gl3/sem1/unix/extra/reels.html` |
 
 ### Sociologie des organisations
 

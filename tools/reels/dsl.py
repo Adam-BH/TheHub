@@ -178,3 +178,16 @@ def GV(N,E,h=430,nc={},ec={},under={},w=900,fs=36,r=38,coin=False):
 def TB(rows,now=(),fix=()):   # petit tableau dans une figure FR ; now / fix = {(ligne, colonne)} surlignées
     return '<table>'+''.join('<tr>'+''.join(f'<td class="{"now" if (i,j) in now else "fix" if (i,j) in fix else ""}">{c}</td>' for j,c in enumerate(r))+'</tr>' for i,r in enumerate(rows))+'</table>'
 def NT(t):return f'<div class=n2>{t}</div>'    # ligne de texte dans une figure FR
+def dire(R,SAY):
+    """Prononciation automatique : SAY = {affiché: prononcé}, appliqué aux phrases hors {affiché|prononcé} et [français]."""
+    rx=re.compile(r'\{[^}]*\}|\[[^\]]*\]|(?<![\w/])('+'|'.join(sorted(map(re.escape,SAY),key=len,reverse=True))+r')(?!\w)')
+    f=lambda s:rx.sub(lambda m:'{%s|%s}'%(m[1],SAY[m[1]]) if m[1] else m[0],s) if s else None
+    return [(i,c,t,[(st,[(x[0],x[1],f(x[2])) for x in its]) for st,its in sc]) for i,c,t,sc in R]
+def QZ(titre,question,options,rep,dit,pourquoi,piege=None):
+    """Scène de QCM : question, options (a, b, c...), 5 s pour répondre, bonne(s) réponse(s) en vert. rep = 'c' ou 'ab' ; pourquoi = (texte, phrase)."""
+    L='abcdef'
+    n=len(options)-1   # la phrase est sur la dernière option : question et options s'affichent ensemble, avant le compte à rebours
+    it=[P('<b>'+question+'</b>')]+[P(f'<b>{L[i]})</b> {o}',dit if i==n else None) for i,o in enumerate(options)]+[W()]
+    it+=[C(', '.join(rep),pourquoi[0],pourquoi[1],'grn')]
+    if piege:it.append(P('<b>Trap:</b> '+piege[0],piege[1]))
+    return (titre,it)

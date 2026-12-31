@@ -77,14 +77,16 @@ window.HUB_CATALOG = [
     docs: [
       { type: "resume", pour: "examen", path: "pages/gl3/sem1/dotnet.html", titre: "Ch. 1–9 · Résumé pour l’examen", desc: "CLR, MVC, EF Core, LINQ, vues Razor, Identity, Web API, architectures, triés par ce qui tombe.", mots: "dotnet C# ASP.NET Entity Framework frameworks middleware injection" },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/dotnet/examen/qcm-annales.html", titre: "Ch. 1–9 · QCM 2023 à 2026", desc: "76 questions des examens 2024, 2025, 2026 et du DS 2023, avec score et explications.", mots: "dotnet QCM annales entrainement" },
-      { type: "examen", pour: "examen", path: "pages/gl3/sem1/dotnet/examen/problemes-corriges.html", titre: "Ch. 3–9 · Problèmes 2024 à 2026, corrigés", desc: "Architectes et parcelles, vente de produits, bibliothèque : classes, vues et LINQ.", mots: "dotnet annotations relations layout RenderBody ViewModel" }
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/dotnet/examen/problemes-corriges.html", titre: "Ch. 3–9 · Problèmes 2024 à 2026, corrigés", desc: "Architectes et parcelles, vente de produits, bibliothèque : classes, vues et LINQ.", mots: "dotnet annotations relations layout RenderBody ViewModel" },
+      { type: "extra", pour: "examen", path: "pages/gl3/sem1/dotnet/extra/reels.html", titre: "Ch. 1–9 · Reels, 30 vidéos à faire défiler", desc: "33 min en anglais, termes en français : le cours en 20 reels, puis les QCM 2023 à 2026 avec compte à rebours et le problème 2026.", mots: "video tiktok dotnet QCM" }
     ]
   },
   {
     id: "unix", niveau: "gl3", sem: "sem1", nom: "Administration UNIX",
     docs: [
       { type: "resume", pour: "examen", path: "pages/gl3/sem1/unix.html", titre: "Administration système · Résumé pour l’examen", desc: "Script, démarrage, modules, comptes, processus, sécurité, réseau, sauvegarde, et 24 questions courtes.", mots: "linux runlevel shell init inittab bash" },
-      { type: "examen", pour: "examen", path: "pages/gl3/sem1/unix/examen/scripts-annales.html", titre: "Scripts d’examen 2019 à 2026, corrigés", desc: "Les 12 scripts demandés chaque année, et le sujet de janvier 2026 corrigé.", mots: "adminboot ufstool adminmod pstool admintool secadmin lsfils" }
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/unix/examen/scripts-annales.html", titre: "Scripts d’examen 2019 à 2026, corrigés", desc: "Les 12 scripts demandés chaque année, et le sujet de janvier 2026 corrigé.", mots: "adminboot ufstool adminmod pstool admintool secadmin lsfils" },
+      { type: "extra", pour: "examen", path: "pages/gl3/sem1/unix/extra/reels.html", titre: "Cours et examens · Reels, 19 vidéos à faire défiler", desc: "17 min en anglais, termes en français : le squelette de script, chaque sujet de l’examen, et le sujet 2026 pas à pas.", mots: "video tiktok linux script" }
     ]
   },
   {
