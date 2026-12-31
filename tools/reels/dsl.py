@@ -113,11 +113,11 @@ def FF(i,s):return('uf',i,s)                   # remplace l'image affichée par 
 _K=[0]
 _C={'':'#211C15','r':'#C9351F','g':'#23704A','b':'#2B4FB3','x':'#211c1545'}
 _B={'':'#fffdf8','r':'#FFD9CF','g':'#CDE8D5','b':'#DCE5F6','y':'#FFE3A3','x':'#F3EEE2'}
-def GV(N,E,h=430,nc={},ec={},under={},w=900,fs=36,r=38):
+def GV(N,E,h=430,nc={},ec={},under={},w=900,fs=36,r=38,coin=False):
     """Graphe, automate ou réseau de Petri. N = {id: (x, y, genre, texte)} ; genre : 'o' cercle, 'i' état initial, 'd' état final (double cercle), 'e' initial et final,
     'p' place de Petri (texte = nombre de jetons, ou lettres), 't' transition (barre), 'b' boîte à texte. Le 4e élément est facultatif (sinon l'id) ; un 5e : étiquette à côté, un 6e : son côté h b g d.
     E = [(de, vers, étiquette, courbure, 'n' si non orienté)] ; de == vers : boucle, courbure > 0 au-dessus, < 0 en dessous.
-    nc = {id: couleur} et ec = {numéro d'arc: couleur} avec r g b x (estompé) ; under = {id: texte bleu sous le nœud}."""
+    nc = {id: couleur} et ec = {numéro d'arc: couleur} avec r g b x (estompé) ; under = {id: texte bleu sous le nœud}, ou en haut à gauche avec coin=True (grilles)."""
     import math
     _K[0]+=1;U=f'{_K[0]}_'
     o=[];T=lambda x,y,t,c='#211C15',z=fs,a='middle',W=700:f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{a}" font-size="{z}" font-weight="{W}" fill="{c}" stroke="#fffdf8" stroke-width="9" paint-order="stroke" stroke-linejoin="round">{t}</text>'
@@ -172,7 +172,7 @@ def GV(N,E,h=430,nc={},ec={},under={},w=900,fs=36,r=38):
         if len(N[k])>4 and N[k][4]:
             s=N[k][5] if len(N[k])>5 and N[k][5] else 'b';dq=40 if g=='t' and len(N[k])<7 else (12 if g=='t' else q);dl=12 if g=='t' and len(N[k])<7 else (42 if g=='t' else q)
             lab.append({'h':T(x,y-dq-12,N[k][4]),'b':T(x,y+dq+38,N[k][4]),'g':T(x-dl-12,y+13,N[k][4],a='end'),'d':T(x+dl+12,y+13,N[k][4],a='start')}[s])
-        if k in under:lab.append(T(x,y+q+38,under[k],'#2B4FB3'))
+        if k in under:lab.append(T(x-q-6,y-q+4,under[k],'#2B4FB3',a='end') if coin else T(x,y+q+38,under[k],'#2B4FB3'))
     mk=''.join(f'<marker id="m{U}{k}" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="8" refY="12" orient="auto"><path d="M0 0L24 12L0 24Z" fill="{c}"/></marker>' for k,c in _C.items())
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Poppins,DejaVu Sans"><defs>{mk}</defs>{"".join(o)}{"".join(lab)}</svg>'
 def TB(rows,now=(),fix=()):   # petit tableau dans une figure FR ; now / fix = {(ligne, colonne)} surlignées

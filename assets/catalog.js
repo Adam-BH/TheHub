@@ -33,10 +33,12 @@ window.HUB_CATALOG = [
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/ds-2025-video.html", titre: "Ch. 2–4 · DS 2025, corrigé vidéo", desc: "6 min sous-titrées : digicode, drones + station, réseaux de Petri." },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/drones-simulateur.html", titre: "Ch. 3 · DS 2025, ex. 2, simulateur drones", desc: "Clique les synchronisations, fais avancer le temps, vérifie C1–C6.", mots: "automates temporisés" },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/modelisation/ds/feux-controleur.html", titre: "Ch. 3 · DS 2023-24, ex. 2, feux + contrôleur", desc: "Deux feux, les signaux, le contrôleur, puis la composition.", mots: "simulateur animation" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2026-corrige.html", titre: "Ch. 5, 7, 8 · Examen janvier 2026, corrigé", desc: "Dépliage et requêtes clients, réservation de trains en B, Poisson et météo en Markov.", mots: "reservation ferroviaire ampoule banque Z" },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2024-corrige.html", titre: "Ch. 5, 7, 8 · Examen janvier 2024, corrigé", desc: "Dépliage et trains, ascenseur en B, promeneur et machines en panne. Sans l'exercice Z.", mots: "inhibiteur ascenseur panne" },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2023-corrige.html", titre: "Ch. 4, 5, 7, 8 · Examen janvier 2023, corrigé", desc: "Dépliage, station de transbordement, carrefour en B, météo en Markov.", mots: "feux chariot camion" },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2021-corrige.html", titre: "Ch. 5, 8 · Examen janvier 2021, corrigé", desc: "Dépliage, fautes d'impression (Poisson), météo. Sans Z ni les réseaux communicants." },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/modelisation/examen/examen-2020-corrige.html", titre: "Ch. 4, 5 · Examen janvier 2020, corrigé", desc: "Machines en pipeline et cinq philosophes. Sans l'exercice Z.", mots: "fourchettes asynchrone" },
+      { type: "extra", pour: "examen", path: "pages/gl3/sem1/modelisation/extra/reels.html", titre: "Ch. 1–8 · Reels, 30 vidéos à faire défiler", desc: "38 min en anglais, termes en français. 13 pour le DS (badge bleu), 17 pour l'examen (badge rouge), avec les TD, le DS 2025 et l'examen de janvier 2026.", mots: "video tiktok automate temporise petri depliage methode B markov poisson DS" }
     ]
   },
   {
