@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conception des logiciels · Patrons de comportement · Examen</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--bg-card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--burgundy-light:#A04438;--teal:#2C5664;--teal-light:#4A7A88;--gold:#B8924A;--gold-light:#E8C77B;
+  --rule:#C9BFAC;--rule-soft:#DDD3BF;--highlight:#F7E8B8;--shadow:rgba(80,60,30,.08);
+  --math:'Newsreader','Cambria Math','STIX Two Math',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgba(184,146,74,.04) 0%,transparent 50%),radial-gradient(circle at 80% 90%,rgba(123,45,38,.04) 0%,transparent 50%);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.65;min-height:100vh;padding:0 0 80px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+
+/* hub back */
+.hub-back{position:absolute;top:16px;left:16px;z-index:80;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 12px;border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.88);color:var(--ink);box-shadow:0 10px 28px -22px rgba(31,26,20,.42);font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;line-height:1;text-decoration:none;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(8px);transition:transform .15s,border-color .15s}
+.hub-back:hover{transform:translateY(-1px);border-color:var(--burgundy)}
+@media(max-width:560px){.hub-back{top:10px;left:10px;min-height:34px;padding:6px 10px;font-size:.66rem}}
+
+header{padding:64px 32px 24px;max-width:1200px;margin:0 auto;text-align:center;border-bottom:1px solid var(--rule)}
+header::after{content:'◆ ◆ ◆';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 14px;font-size:10px;color:var(--gold);letter-spacing:8px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--burgundy);margin-bottom:12px;font-weight:500}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.01em;margin-bottom:8px}
+h1 em{font-style:italic;color:var(--burgundy)}
+.subtitle{font-style:italic;font-size:19px;color:var(--ink-soft);font-weight:300;margin-top:8px}
+.ds-strip{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+.tabs-wrapper{max-width:1200px;margin:32px auto 0;padding:0 32px;position:sticky;top:0;z-index:50;background:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:32px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:'Newsreader',serif;font-size:16px;font-weight:500;padding:14px 20px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;transition:all .25s;margin-bottom:-1px;white-space:nowrap}
+.tab-btn .tab-num{font-family:'JetBrains Mono',monospace;font-size:11px;margin-right:8px;opacity:.6}
+.tab-btn:hover{color:var(--ink);background:rgba(184,146,74,.08)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+.tab-btn.active .tab-num{opacity:1}
+
+.tab-content{display:none;max-width:1200px;margin:0 auto;padding:0 32px;animation:fadeIn .4s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){header{padding:64px 16px 24px}.tabs-wrapper,.tab-content{padding:0 16px}.tab-btn{padding:12px 12px;font-size:15px}}
+
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;margin:48px 0 8px;letter-spacing:-.01em;line-height:1.1}
+h2 .h-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:.15em;display:block;margin-bottom:6px;text-transform:uppercase}
+h2::after{content:'';display:block;width:60px;height:1px;background:var(--burgundy);margin-top:12px}
+h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;color:var(--burgundy);margin:32px 0 12px;font-style:italic}
+h4{font-weight:600;font-size:18px;color:var(--teal);margin:20px 0 8px}
+p{margin-bottom:14px;color:var(--ink-soft)}
+p strong,li strong,td strong{color:var(--ink);font-weight:600}
+ul,ol{padding-left:24px;margin-bottom:14px;color:var(--ink-soft)}
+li{margin-bottom:6px}
+
+.box{background:var(--bg-card);border-left:3px solid var(--rule);padding:18px 22px;margin:16px 0;border-radius:0 4px 4px 0;box-shadow:0 1px 2px var(--shadow)}
+.box>*:last-child{margin-bottom:0}
+.box-def{border-left-color:var(--teal)}.box-thm{border-left-color:var(--burgundy)}.box-prop{border-left-color:var(--gold)}
+.box-remark{border-left-color:var(--ink-faint);background:rgba(138,125,107,.05)}
+.box-method{border-left-color:var(--burgundy);background:linear-gradient(180deg,rgba(123,45,38,.04),transparent)}
+.box-ex{border-left-color:var(--teal-light);background:linear-gradient(180deg,rgba(44,86,100,.04),transparent)}
+.box-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;display:inline-block;margin-bottom:8px;font-weight:500;padding:2px 8px;border-radius:2px}
+.box-def .box-label{background:var(--teal);color:var(--bg-card)}.box-thm .box-label{background:var(--burgundy);color:var(--bg-card)}
+.box-prop .box-label{background:var(--gold);color:var(--ink)}.box-remark .box-label{background:var(--ink-faint);color:var(--bg-card)}
+.box-method .box-label{background:var(--burgundy);color:var(--bg-card)}.box-ex .box-label{background:var(--teal-light);color:var(--bg-card)}
+.src{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-faint);float:right;margin-left:12px}
+
+/* formulas */
+.fx{font-family:var(--math);font-style:italic;color:var(--ink);white-space:nowrap}
+.formula{font-family:var(--math);font-size:20px;text-align:center;margin:14px 0;color:var(--ink);overflow-x:auto;padding:4px 0}
+.formula .c{font-style:normal;color:var(--burgundy)}
+.steps-eq{font-family:var(--math);font-size:17px;margin:10px 0 14px;overflow-x:auto}
+.steps-eq div{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px dashed var(--rule-soft);align-items:baseline}
+.steps-eq div:last-child{border-bottom:none}
+.steps-eq .eq{color:var(--gold);font-weight:600}
+.steps-eq .why{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em;white-space:nowrap}
+@media(max-width:600px){.steps-eq div{grid-template-columns:20px 1fr}.steps-eq .why{grid-column:2}}
+
+/* tables */
+.tt-wrap{overflow-x:auto;margin:14px 0}
+table.tt{border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-card);margin:0 auto;min-width:240px}
+table.tt th,table.tt td{border:1px solid var(--rule-soft);padding:6px 12px;text-align:center}
+table.tt th{background:var(--bg-deep);color:var(--ink);font-weight:600;font-family:var(--math);font-size:15px;font-style:italic;white-space:nowrap}
+table.tt td.T{color:var(--teal);font-weight:600}table.tt td.F{color:var(--burgundy-light)}
+table.tt tr.hit td{background:rgba(247,232,184,.55)}
+table.tt th.res,table.tt td.res{border-left:2px solid var(--burgundy)}
+.recap-wrap{overflow-x:auto;margin:14px 0 28px;border:1px solid var(--rule);border-radius:6px;background:var(--bg-card)}
+table.recap{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+table.recap th{background:var(--bg-deep);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+table.recap td{padding:9px 12px;border-bottom:1px dashed var(--rule-soft);vertical-align:top;line-height:1.5}
+table.recap td:first-child{width:170px;color:var(--burgundy)}
+table.recap td:first-child b{font-weight:600}
+table.recap td small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-faint);letter-spacing:.04em}
+table.recap tr.grp td{background:rgba(184,146,74,.10);color:var(--ink);font-style:italic;padding:7px 12px;border-bottom:1px solid var(--rule)}
+table.recap tbody tr:not(.grp):hover td{background:rgba(247,232,184,.35)}
+table.recap.diff td:first-child{width:190px}table.recap.diff td:last-child{font-style:italic;color:var(--ink-soft)}
+table.recap .fx{white-space:normal}
+table.law{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg-card)}
+table.law td{border-bottom:1px dashed var(--rule-soft);padding:8px 10px;vertical-align:top}
+table.law td:first-child{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);width:150px}
+table.law td.fx{white-space:normal}
+
+.kv{display:grid;grid-template-columns:minmax(180px,auto) 1fr;gap:10px 24px;margin:16px 0;padding:16px 0;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.kv dt{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;padding-top:2px}
+.kv dd{color:var(--ink)}
+@media(max-width:700px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:10px}}
+
+/* viz */
+.viz-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:24px;margin:28px 0;box-shadow:0 2px 8px var(--shadow)}
+.viz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--rule-soft);gap:16px;flex-wrap:wrap}
+.viz-title{font-family:'Instrument Serif',serif;font-size:24px;color:var(--burgundy);font-style:italic}
+.viz-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);background:rgba(184,146,74,.12);padding:4px 10px;border-radius:2px}
+.viz-body{display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:start}
+@media(max-width:860px){.viz-body{grid-template-columns:1fr}.viz-card{padding:16px}}
+.viz-controls{background:var(--bg-deep);padding:16px;border-radius:4px;font-size:14px}
+.viz-controls h5{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px;font-weight:500}
+.viz-controls h5:not(:first-child){margin-top:16px}
+.viz-stat{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--rule-soft);font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.viz-stat:last-child{border-bottom:none}.viz-stat-key{color:var(--ink-soft)}.viz-stat-val{color:var(--burgundy);font-weight:600;text-align:right}
+.viz-svg{width:100%;height:auto;background:#FCFAF3;border:1px solid var(--rule-soft);border-radius:4px;display:block}
+.viz-svg text:not([font-family]){font-family:'JetBrains Mono',monospace}.viz-svg text:not([font-size]){font-size:12px}.viz-svg text:not([fill]){fill:var(--ink-soft)}
+.fx-input{width:100%;font-family:var(--math);font-size:20px;padding:10px 12px;border:1px solid var(--rule);background:#FCFAF3;color:var(--ink);border-radius:4px;outline:none}
+.fx-input:focus{border-color:var(--burgundy)}
+.fx-err{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--burgundy-light);min-height:18px;margin-top:6px}
+.btn-group{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.btn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;padding:7px 12px;border:1px solid var(--rule);background:var(--bg-card);color:var(--ink-soft);cursor:pointer;border-radius:3px;transition:all .15s;font-weight:500}
+.btn:hover,.btn-active{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default;background:var(--bg-card);color:var(--ink-soft);border-color:var(--rule)}
+.btn-sym{font-family:var(--math);font-size:16px;min-width:38px;text-transform:none}
+.verdict{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;margin:2px 0 6px}
+.verdict.v-valid{color:var(--teal)}.verdict.v-sat{color:var(--gold)}.verdict.v-unsat{color:var(--burgundy)}
+.canon{font-family:var(--math);font-size:15px;color:var(--ink);word-break:break-word;background:var(--bg-card);border:1px solid var(--rule-soft);border-radius:3px;padding:8px 10px;margin-top:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:10px}
+.legend-item{display:flex;align-items:center;gap:6px}.legend-swatch{width:14px;height:14px;border-radius:3px;border:1px solid var(--rule)}
+
+/* grid toggles (LP1 lab) */
+.pgrid{border-collapse:separate;border-spacing:6px;margin:6px auto}
+.pgrid th{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-faint);font-weight:500;padding:2px 6px}
+.pgrid td button{width:54px;height:44px;border-radius:5px;border:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.pgrid td button.on{background:var(--teal);color:var(--bg-card);border-color:var(--teal)}
+.pgrid td button.off{background:#FCFAF3;color:var(--burgundy-light)}
+.pgrid td button.wit{box-shadow:0 0 0 3px var(--gold-light)}
+.q-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin:6px 0;background:var(--bg-card);border:1px solid var(--rule-soft);border-radius:4px;cursor:pointer;transition:border-color .15s}
+.q-row:hover,.q-row.sel{border-color:var(--burgundy)}
+.q-row .fx{font-size:16px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.badge.T{background:var(--teal);color:var(--bg-card)}.badge.F{background:var(--burgundy);color:var(--bg-card)}
+.explain{font-size:14.5px;color:var(--ink-soft);margin-top:10px;padding:10px 12px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(247,232,184,.5),transparent)}
+
+/* stepper */
+.stepper .st-step{background:var(--bg-card);border-left:3px solid var(--rule);padding:10px 16px;margin:8px 0;border-radius:0 4px 4px 0;transition:all .3s;opacity:.35}
+.stepper .st-step.active{border-left-color:var(--burgundy);opacity:1;background:linear-gradient(90deg,rgba(123,45,38,.06),transparent)}
+.stepper .st-step.done{opacity:.8;border-left-color:var(--teal)}
+.st-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-faint);text-transform:uppercase}
+.st-f{font-family:var(--math);font-size:18px;color:var(--ink);overflow-x:auto;white-space:nowrap;padding:2px 0}
+.st-why{font-size:14px;color:var(--ink-soft);font-style:italic}
+
+/* method cards */
+.method-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:24px;margin:20px 0;box-shadow:0 2px 6px var(--shadow);position:relative;overflow:hidden}
+.method-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--burgundy),var(--gold))}
+.method-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.method-question{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;color:var(--ink);margin-bottom:16px;line-height:1.3}
+.method-question::before{content:'Q.';font-family:'JetBrains Mono',monospace;font-size:12px;font-style:normal;color:var(--burgundy);margin-right:10px;letter-spacing:.1em;vertical-align:super}
+.method-steps{counter-reset:step;list-style:none;padding:0;margin-bottom:0}
+.method-steps>li{counter-increment:step;padding:10px 0 10px 44px;border-bottom:1px dashed var(--rule-soft);position:relative;color:var(--ink-soft)}
+.method-steps>li:last-child{border-bottom:none}
+.method-steps>li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);font-weight:600;width:32px;text-align:right;padding-right:8px;border-right:1px solid var(--rule-soft)}
+.method-tip{background:linear-gradient(90deg,var(--highlight),transparent);padding:10px 14px;margin-top:14px;border-radius:3px;font-size:14.5px;font-style:italic;color:var(--ink-soft);border-left:2px solid var(--gold)}
+.method-tip::before{content:'✦ Astuce  ';font-family:'JetBrains Mono',monospace;font-style:normal;font-size:10px;letter-spacing:.15em;color:var(--gold);font-weight:600}
+details.sol{margin-top:12px;border:1px solid var(--rule-soft);border-radius:4px;background:#FCFAF3}
+details.sol summary{cursor:pointer;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);list-style:none}
+details.sol summary::before{content:'▸ ';}
+details.sol[open] summary::before{content:'▾ ';}
+details.sol>div{padding:4px 14px 12px}
+.method-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:20px 0 8px}
+.method-index a{display:block;padding:10px 12px;border:1px solid var(--rule-soft);border-radius:4px;background:var(--bg-card);color:var(--ink-soft);text-decoration:none;font-size:14.5px;transition:border-color .15s}
+.method-index a:hover{border-color:var(--burgundy);color:var(--ink)}
+.method-index a span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);margin-right:6px}
+
+/* flow / synth */
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.flow-node{background:var(--bg-card);border:1px solid var(--rule);padding:18px;border-radius:4px}
+.flow-node.future{border-style:dashed;opacity:.75}
+.flow-node-title{font-family:'Instrument Serif',serif;font-size:20px;color:var(--burgundy);margin-bottom:8px;font-style:italic}
+.flow-node-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--bg-deep);color:var(--ink-soft);margin:2px 4px 2px 0;letter-spacing:.04em;border:1px solid var(--rule-soft)}
+.pill-burgundy{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.pill-teal{background:var(--teal);color:var(--bg-card);border-color:var(--teal)}
+.pill-gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.pattern-card{background:linear-gradient(135deg,var(--bg-card),var(--bg-deep));border:1px solid var(--rule);border-radius:6px;padding:22px;margin:16px 0}
+.pattern-card-title{font-family:'Instrument Serif',serif;font-size:24px;margin-bottom:4px}
+.pattern-card-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--burgundy);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px}
+.chain span.k{background:var(--bg-card);border:1px solid var(--rule-soft);padding:4px 10px;border-radius:3px}
+.chain span.ar{color:var(--gold)}
+.intro{font-size:19px;font-style:italic;color:var(--ink-soft);max-width:760px;margin:0 auto 32px;text-align:center;line-height:1.5}
+.hl{background:linear-gradient(180deg,transparent 60%,var(--highlight) 60%);padding:0 2px}
+.warn{background:rgba(184,146,74,.12);border-left:3px solid var(--gold);padding:12px 16px;margin:14px 0;border-radius:0 3px 3px 0;font-size:15.5px;color:var(--ink-soft)}
+.warn::before{content:'⚠ Piège  ';color:var(--gold);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em}
+.warn.amb::before{content:'⚑ Ambiguïté du cours  ';color:var(--burgundy)}
+.warn.amb{border-left-color:var(--burgundy);background:rgba(123,45,38,.06)}
+code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--bg-deep);padding:1px 6px;border-radius:3px;color:var(--burgundy)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.timeline div{border-top:2px solid var(--gold);padding-top:10px}
+.timeline b{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.1em;display:block}
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0}
+.flash{perspective:900px;height:150px;cursor:pointer}
+.flash-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.flash-f,.flash-b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule);border-radius:6px;padding:14px 16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15.5px}
+.flash-f{background:var(--bg-card);font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:var(--ink)}
+.flash-b{background:var(--bg-deep);transform:rotateY(180deg);color:var(--ink-soft)}
+footer{max-width:1200px;margin:64px auto 0;padding:32px;text-align:center;color:var(--ink-faint);font-size:13px;border-top:1px solid var(--rule);font-style:italic}
+footer .footer-ornament{color:var(--gold);font-size:10px;letter-spacing:.5em;margin-bottom:12px}
+@media print{.hub-back,.tabs-wrapper,.viz-card{display:none}.tab-content{display:block!important}body::before{display:none}}
+</style>
+<style>
+pre.code{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;background:#1F1A14;color:#ECE5D5;padding:14px 16px;border-radius:5px;overflow-x:auto;margin:12px 0}
+pre.code .k{color:#E8C77B}pre.code .c{color:#8A7D6B;font-style:italic}pre.code .n{color:#9FC4CF}pre.code .s{color:#E9A79C}
+.pat{background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 6px var(--shadow);position:relative;overflow:hidden}
+.pat::before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:var(--teal)}
+.pat.str::before{background:var(--gold)}
+.pat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pat-name{font-family:'Instrument Serif',serif;font-size:30px;font-style:italic;color:var(--ink)}
+.pat-name small{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;margin-left:10px}
+.pat-grid{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;font-size:15.5px}
+.pat-grid dt{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);padding-top:4px}
+.pat-grid dd{color:var(--ink-soft);margin:0}
+@media(max-width:700px){.pat-grid{grid-template-columns:1fr}.pat-grid dd{margin-bottom:8px}}
+.uml text{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#1F1A14}
+.uml .bx{fill:#FBF8F0;stroke:#4A3F32;stroke-width:1.3}
+.uml .bx.if{fill:#EEF3F4;stroke:#2C5664}
+.uml .bx.ab{fill:#F6EFE3;stroke:#B8924A}
+.uml .hd{font-weight:600;font-size:12px}
+.uml .st{font-size:10px;fill:#2C5664}
+.uml .ln{stroke:#4A3F32;stroke-width:1.2;fill:none}
+.uml .ln.d{stroke-dasharray:5 4}
+.uml .lbl{font-size:10px;fill:#8A7D6B}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:6px 10px;border:1px solid var(--rule);border-radius:99px;background:var(--bg-card);cursor:pointer;margin:3px;transition:all .15s;user-select:none}
+.chip.on{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.nest{font-family:'JetBrains Mono',monospace;font-size:13px;margin:8px 0}
+.nest .lyr{border:1px solid var(--rule);border-radius:6px;padding:6px 8px 6px 10px;margin:4px 0 0;background:rgba(184,146,74,.06)}
+.nest .lyr .lyr{background:rgba(123,45,38,.05)}
+.nest b{color:var(--burgundy)}
+.scn{border:1px solid var(--rule-soft);border-radius:6px;background:var(--bg-card);padding:14px 16px;margin:10px 0}
+.scn p{margin-bottom:8px}
+.scn .opts{display:flex;flex-wrap:wrap;gap:6px}
+.scn .fb{font-size:14.5px;margin-top:8px;min-height:20px}
+.scn .fb.ok{color:var(--teal)}.scn .fb.ko{color:var(--burgundy)}
+</style>
+<style>
+.add-docs{max-width:1200px;margin:28px auto 0;padding:0 32px;position:relative;z-index:1}
+@media(max-width:600px){.add-docs{padding:0 16px}}
+.add-docs h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px;color:var(--ink)}
+.add-docs h2::after{display:none}
+.add-docs h2 .k{display:block;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.add-docs p.lead{font-style:italic;color:var(--ink-soft);margin:0 0 14px}
+.add-docs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.add-doc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:10px;background:var(--bg-card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.add-doc:hover{transform:translateY(-2px);border-color:var(--burgundy)}
+.add-doc .t{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.add-doc strong{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.15}
+.add-doc span.d{font-size:15px;color:var(--ink-soft);line-height:1.45}
+.add-doc span.o{margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--burgundy)}
+
+.pat.cpt::before{background:var(--burgundy)}
+.pat.cpt{margin:28px 0;scroll-margin-top:80px}
+.pat.cpt h2.pat-name{margin:0;font-size:32px}.pat.cpt h2.pat-name::after{display:none}
+.quest{font-family:'Instrument Serif',serif;font-style:italic;font-size:23px;line-height:1.3;color:var(--burgundy);margin:4px 0 14px}
+.mini{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);margin:16px 0 0}
+pre.code{color:#ECE5D5}pre.code.bad{border-left:4px solid var(--burgundy-light)}pre.code.use{margin-top:-6px;background:#2b241c}pre.code .c{color:#a99c88}
+.out{margin:-6px 0 18px;padding:10px 16px;background:var(--bg-deep);border-radius:5px;overflow-x:auto}.out b{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}.out pre{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;margin:2px 0 0}
+table.recap.roles{min-width:560px}.pm{margin:0}.pm h4{margin-top:8px}
+.indice{padding:12px 16px;background:rgba(44,86,100,.07);border-radius:4px}.indice b{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+details.sol summary{font-family:'Newsreader',serif;font-size:16.5px;letter-spacing:0;text-transform:none;padding:12px 14px;line-height:1.45}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.toc a{padding:8px 13px;border:1px solid var(--rule);border-radius:99px;background:var(--bg-card);color:var(--ink-soft);text-decoration:none;font-size:15px}.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.uscroll,.tscroll{overflow-x:auto}.uscroll .viz-svg{min-width:680px}
+.uml .lbl{font-size:11px;fill:#6d6151}
+.eyebrow{letter-spacing:.14em}
+#eta-ch .k.on{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.viz-card pre.code{min-height:112px}
+.chip:focus-visible,.btn:focus-visible,.tab-btn:focus-visible,.toc a:focus-visible,summary:focus-visible,.flash:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.chip{color:inherit}button.chip.on{color:var(--bg-card)}
+table.law td:first-child{width:220px;color:#6d6151;letter-spacing:.02em;text-transform:none;font-size:12.5px}
+.check{list-style:none;padding:0}.check label{display:flex;gap:10px;padding:7px 0;cursor:pointer}.check input{width:18px;height:18px;margin:5px 0 0;flex:none;accent-color:var(--teal)}
+main .box a{color:var(--teal)}
+@media(max-width:600px){.recap-wrap{overflow:visible}table.recap,table.recap.roles{min-width:0;display:block}table.recap thead{display:none}table.recap tbody,table.recap tr,table.recap td,table.recap td:first-child,table.recap.diff td:first-child{display:block;width:auto}table.recap td{border:0;padding:0 14px 4px}table.recap tr{padding:10px 0 8px;border-bottom:1px solid var(--rule-soft)}table.recap tr:last-child{border:0}.pat{padding:18px 16px}h2{font-size:32px}.uscroll::before{content:'glisse pour voir tout le diagramme →';font-family:'JetBrains Mono',monospace;font-size:11px;color:#6d6151}table.law td:first-child{width:130px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+</head>
+<body>
+<header>
+  <div class="eyebrow">INSAT · GL3 · Semestre 1 · programme de l'examen</div>
+  <h1>Patrons de <em>comportement</em></h1>
+  <p class="subtitle">Ce qui vient après le DS : les 11 patrons, expliqués depuis zéro, avec code, diagrammes et exercices.</p>
+</header>
+<main>
+<div class="tabs-wrapper"><nav class="tabs" role="tablist" aria-label="Parties">
+  <button class="tab-btn active" data-tab="quatre"><span class="tab-num">I</span>Les 4 principaux</button>
+  <button class="tab-btn" data-tab="sept"><span class="tab-num">II</span>Les 7 autres</button>
+  <button class="tab-btn" data-tab="methods"><span class="tab-num">M</span>Méthodes et TD</button>
+  <button class="tab-btn" data-tab="synth"><span class="tab-num">S</span>Synthèse et quiz</button>
+</nav></div>
+
+<section class="tab-content active" id="quatre">
+  <div class="box box-remark"><span class="box-label">D'où vient ce contenu</span><p>Au 31/12/2026, le chapitre sur les patrons de comportement n'est pas sur le Classroom. Stratégie, Observateur et la liste des 11 viennent de l'introduction de cette année (S. Bouzidi). Le reste suit la définition du GoF, avec des exemples rédigés pour cette page. Si le cours sort, compare les noms et les diagrammes : <strong>le cours gagne</strong>.</p></div>
+  <div class="box box-def"><span class="box-label">La question de cette famille</span><p>Création : comment <strong>créer</strong> les objets ? Structure : comment les <strong>assembler</strong> ? Comportement : comment ils <strong>se parlent</strong> et se <strong>partagent le travail</strong> ?</p></div>
+  <p>Commence par ces quatre. Stratégie, Observateur et Patron de méthode sont dans la carte « patterns et SOLID » de l'introduction (diapo 30). État s'y ajoute parce qu'il a le même diagramme que Stratégie, donc c'est le piège classique.</p>
+  <nav class="toc" aria-label="Sommaire"><a href="#p-strategie">Stratégie</a><a href="#p-observateur">Observateur</a><a href="#p-template">Patron de méthode</a><a href="#p-etat">État</a></nav>
+  <div class="viz-card uml-viewer" data-set="main4"><div class="viz-header"><div class="viz-title">Les diagrammes des 4 principaux</div><div class="viz-tag">Structures</div></div><div class="btn-group uv-btns" style="margin:0 0 14px"></div><div class="uscroll"><svg class="viz-svg uml" role="img" aria-label="Diagramme de classes"></svg></div></div>
+  
+  <article class="pat cpt" id="p-strategie">
+    <div class="pat-head"><h2 class="pat-name">Stratégie<small>Strategy · 1/11</small></h2><span class="pill pill-burgundy">changer d’algorithme</span></div>
+    <p class="quest">Comment changer une façon de calculer sans toucher à celui qui l’utilise ?</p>
+    <p><strong>Dans la vraie vie.</strong> Un GPS : en voiture, à pied, en train. Le trajet demandé est le même, seul le <strong>calcul</strong> change. Le nom vient de là : on choisit une stratégie pour atteindre le même but.</p>
+    <p class="mini">Sans le patron</p><pre class="code bad" tabindex="0"><span class="k">double</span> total(String typeClient) {
+  <span class="k">double</span> t = sousTotal();
+  <span class="k">if</span> (typeClient.equals(<span class="s">"FIDELE"</span>)) <span class="k">return</span> t * 0.95;
+  <span class="k">else</span> <span class="k">if</span> (typeClient.equals(<span class="s">"VIP"</span>)) <span class="k">return</span> t * 0.85;
+  <span class="k">return</span> t;   <span class="c">// PREMIUM ? ETUDIANT ? SOLDES ? On rouvre la méthode à chaque fois.</span>
+}</pre><p>Chaque nouvelle remise oblige à modifier <code>Panier</code> : violation d’<strong>OCP</strong>. C’est l’étude de cas 1 de l’introduction de cette année (diapos 26 et 27).</p>
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Stratégie</td><td><span class="fx">StrategieRemise</span></td><td>l’interface commune à toutes les variantes</td></tr><tr><td>Stratégie concrète</td><td><span class="fx">RemiseFidele, RemiseVIP</span></td><td>une variante de l’algorithme, dans sa classe</td></tr><tr><td>Contexte</td><td><span class="fx">Panier</span></td><td>garde une référence vers l’interface et <strong>délègue</strong></td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">interface</span> StrategieRemise {                 <span class="c">// Stratégie</span>
+  <span class="k">double</span> appliquer(<span class="k">double</span> montant);
+}
+<span class="k">class</span> RemiseFidele <span class="k">implements</span> StrategieRemise {   <span class="c">// une classe par variante</span>
+  <span class="k">public</span> <span class="k">double</span> appliquer(<span class="k">double</span> m) { <span class="k">return</span> m * 0.95; }
+}
+<span class="k">class</span> RemiseVIP <span class="k">implements</span> StrategieRemise {
+  <span class="k">public</span> <span class="k">double</span> appliquer(<span class="k">double</span> m) { <span class="k">return</span> m * 0.85; }
+}
+<span class="k">class</span> Panier {                               <span class="c">// Contexte</span>
+  <span class="k">private</span> <span class="k">double</span> sousTotal;
+  <span class="k">private</span> StrategieRemise remise;            <span class="c">// il connaît l&#x27;interface, pas les classes</span>
+  Panier(<span class="k">double</span> st, StrategieRemise r) { sousTotal = st; remise = r; }
+  <span class="k">void</span> setRemise(StrategieRemise r) { remise = r; }      <span class="c">// changer à l&#x27;exécution</span>
+  <span class="k">double</span> total() { <span class="k">return</span> remise.appliquer(sousTotal); } <span class="c">// il délègue, aucun if</span>
+}</pre>
+<pre class="code use" tabindex="0">Panier p = <span class="k">new</span> Panier(200, <span class="k">new</span> RemiseFidele());
+System.out.println(p.total());
+p.setRemise(<span class="k">new</span> RemiseVIP());                <span class="c">// même panier, autre calcul</span>
+System.out.println(p.total());</pre>
+<div class="out"><b>Affiche</b><pre>190.0
+170.0</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Nouvelle variante = nouvelle classe, rien d’autre ne change (O).</li><li>Le contexte dépend d’une abstraction (D), chaque classe a une seule règle (S).</li><li>On peut changer pendant l’exécution avec le setter.</li></ul></div><div><h4>Limites</h4><ul><li>Plus de classes.</li><li>Le <strong>client</strong> doit connaître les stratégies pour en choisir une.</li></ul></div></div>
+    <div class="warn">le choix se fait <strong>à l’extérieur</strong> du contexte. Si l’objet change de comportement tout seul, c’est État.</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « plusieurs façons de faire la même chose », « interchangeables », « changer d’algorithme à l’exécution », un <code>if/else</code> sur un type de calcul.</p>
+    <details class="sol"><summary>À toi : une liste de produits triée par nom ou par prix, au choix de l’utilisateur. Donne les rôles et le code.</summary><div><p>Contexte = <code>Catalogue</code>, Stratégie = <code>Tri</code>, concrètes = <code>TriNom</code> et <code>TriPrix</code>.</p><pre class="code" tabindex="0"><span class="k">class</span> Produit { String nom; <span class="k">double</span> prix; Produit(String n, <span class="k">double</span> p) { nom = n; prix = p; } }
+
+<span class="k">interface</span> Tri { <span class="k">void</span> trier(List&lt;Produit&gt; l); }
+<span class="k">class</span> TriPrix <span class="k">implements</span> Tri {
+  <span class="k">public</span> <span class="k">void</span> trier(List&lt;Produit&gt; l) { l.sort((a, b) -&gt; Double.compare(a.prix, b.prix)); }
+}
+<span class="k">class</span> TriNom <span class="k">implements</span> Tri {
+  <span class="k">public</span> <span class="k">void</span> trier(List&lt;Produit&gt; l) { l.sort((a, b) -&gt; a.nom.compareTo(b.nom)); }
+}
+<span class="k">class</span> Catalogue {                                   <span class="c">// Contexte</span>
+  <span class="k">private</span> <span class="k">final</span> List&lt;Produit&gt; produits = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">private</span> Tri tri = <span class="k">new</span> TriNom();
+  <span class="k">void</span> ajouter(Produit p) { produits.add(p); }
+  <span class="k">void</span> setTri(Tri t) { tri = t; }
+  <span class="k">void</span> afficher() {
+    tri.trier(produits);
+    <span class="k">for</span> (Produit p : produits) System.out.print(p.nom + <span class="s">" "</span>);
+    System.out.println();
+  }
+}</pre>
+<pre class="code use" tabindex="0">Catalogue c = <span class="k">new</span> Catalogue();
+c.ajouter(<span class="k">new</span> Produit(<span class="s">"Clavier"</span>, 90));
+c.ajouter(<span class="k">new</span> Produit(<span class="s">"Souris"</span>, 25));
+c.ajouter(<span class="k">new</span> Produit(<span class="s">"Ecran"</span>, 400));
+c.afficher();
+c.setTri(<span class="k">new</span> TriPrix());
+c.afficher();</pre>
+<div class="out"><b>Affiche</b><pre>Clavier Ecran Souris 
+Souris Clavier Ecran</pre></div></div></details>
+  </article>
+  <article class="pat cpt" id="p-observateur">
+    <div class="pat-head"><h2 class="pat-name">Observateur<small>Observer · 2/11</small></h2><span class="pill pill-burgundy">prévenir les abonnés</span></div>
+    <p class="quest">Comment prévenir plusieurs objets quand un autre change, sans qu’il les connaisse ?</p>
+    <p><strong>Dans la vraie vie.</strong> Tu t’abonnes à une chaîne. Une vidéo sort, tous les abonnés reçoivent la notification. La chaîne ne connaît pas ses abonnés un par un : elle a juste une <strong>liste</strong>.</p>
+    <p class="mini">Sans le patron</p><pre class="code bad" tabindex="0"><span class="k">class</span> StationMeteo {
+  <span class="k">private</span> Ecran ecran; <span class="k">private</span> Graphique graphique; <span class="k">private</span> Journal journal;
+  <span class="k">void</span> nouvelleMesure(Mesure m) {
+    ecran.afficher(m);
+    graphique.ajouterPoint(m);
+    journal.enregistrer(m);   <span class="c">// + appli mobile ? + alertes SMS ? On rouvre la station.</span>
+  }
+}</pre><p>C’est la question 1 du quiz de cette année (diapos 34 et 36). La station dépend de chaque affichage concret : elle casse <strong>OCP</strong> et <strong>DIP</strong>.</p>
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Sujet</td><td><span class="fx">StationMeteo</span></td><td>garde la liste des abonnés, les prévient quand il change</td></tr><tr><td>Observateur</td><td><span class="fx">Observateur</span></td><td>l’interface avec la méthode de mise à jour</td></tr><tr><td>Observateur concret</td><td><span class="fx">Ecran, AlerteSMS</span></td><td>réagit à sa façon</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">interface</span> Observateur { <span class="k">void</span> actualiser(<span class="k">double</span> temperature); }
+
+<span class="k">class</span> StationMeteo {                                   <span class="c">// Sujet</span>
+  <span class="k">private</span> <span class="k">final</span> List&lt;Observateur&gt; abonnes = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">void</span> abonner(Observateur o)    { abonnes.add(o); }
+  <span class="k">void</span> desabonner(Observateur o) { abonnes.remove(o); }
+  <span class="k">private</span> <span class="k">void</span> notifier(<span class="k">double</span> t) {
+    <span class="k">for</span> (Observateur o : abonnes) o.actualiser(t);     <span class="c">// une boucle, pour n&#x27;importe qui</span>
+  }
+  <span class="k">void</span> nouvelleMesure(<span class="k">double</span> t) { notifier(t); }
+}
+<span class="k">class</span> Ecran <span class="k">implements</span> Observateur {                   <span class="c">// Observateur concret</span>
+  <span class="k">public</span> <span class="k">void</span> actualiser(<span class="k">double</span> t) { System.out.println(<span class="s">"Écran : "</span> + t); }
+}
+<span class="k">class</span> AlerteSMS <span class="k">implements</span> Observateur {
+  <span class="k">public</span> <span class="k">void</span> actualiser(<span class="k">double</span> t) { <span class="k">if</span> (t &gt; 40) System.out.println(<span class="s">"SMS : canicule !"</span>); }
+}</pre>
+<pre class="code use" tabindex="0">StationMeteo s = <span class="k">new</span> StationMeteo();
+Observateur ecran = <span class="k">new</span> Ecran();
+s.abonner(ecran);
+s.abonner(<span class="k">new</span> AlerteSMS());
+s.nouvelleMesure(42);
+s.desabonner(ecran);
+s.nouvelleMesure(43);</pre>
+<div class="out"><b>Affiche</b><pre>Écran : 42.0
+SMS : canicule !
+SMS : canicule !</pre></div>
+    <div class="viz-card" id="obs"><div class="viz-header"><div class="viz-title">Abonne, désabonne, mesure</div><div class="viz-tag">Observateur en action</div></div>
+    <p>Clique sur un observateur pour l'abonner ou le désabonner, puis envoie une mesure. Regarde qui est prévenu : la station ne change jamais.</p>
+    <div id="obs-chips"></div><div class="btn-group"><button class="btn" id="obs-go">Nouvelle mesure</button></div><pre class="code" id="obs-log" aria-live="polite"></pre></div>
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Ajouter un affichage = écrire une classe et l’abonner. Le sujet ne change pas (O, D).</li><li>On s’abonne et se désabonne pendant l’exécution.</li></ul></div><div><h4>Limites</h4><ul><li>Il ne faut pas compter sur l’<strong>ordre</strong> des notifications.</li><li>Un observateur jamais désabonné reste en mémoire.</li><li>Des mises à jour en cascade sont difficiles à suivre.</li></ul></div></div>
+    <div class="warn">deux façons de transmettre l’information. <strong>Push</strong> : le sujet envoie la donnée, <code>actualiser(t)</code>. <strong>Pull</strong> : il s’envoie lui-même, <code>actualiser(this)</code>, et l’observateur lit ce qu’il veut.</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « quand X change, plusieurs objets doivent réagir », « s’abonner », « notifier », « événement ». En Java : <code>bouton.addActionListener(…)</code> (diapo 14).</p>
+    <details class="sol"><summary>À toi : un produit revient en stock. Il faut envoyer un email aux clients intéressés et mettre à jour le site. Qui est le sujet, qui sont les observateurs ?</summary><div><p>Sujet = <code>Produit</code> : c’est lui qui change (son stock). Observateurs = <code>AlerteEmail</code> et <code>SiteWeb</code>. Interface : <code>actualiser(Produit p)</code>. La notification part de <code>setStock()</code>, quand le stock passe de 0 à plus de 0.</p><p>Erreur fréquente : prendre le client comme sujet parce que c’est lui qui « demande ». Le sujet est celui <strong>dont l’état change</strong>.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-template">
+    <div class="pat-head"><h2 class="pat-name">Patron de méthode<small>Template Method · 3/11</small></h2><span class="pill pill-burgundy">mêmes étapes, détails différents</span></div>
+    <p class="quest">Comment garder le même ordre d’étapes quand seules certaines étapes changent ?</p>
+    <p><strong>Dans la vraie vie.</strong> Un formulaire : les lignes sont imprimées, tu remplis les blancs. En anglais, <em>template</em> veut dire gabarit. La classe mère écrit l’<strong>ordre</strong>, les sous-classes écrivent les <strong>blancs</strong>.</p>
+    <p>Sans lui, <code>TartePommes</code> et <code>TartePoires</code> recopient toutes les deux « préparer, cuire, emballer ». Changer l’ordre oblige à corriger chaque classe.</p>
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Classe abstraite</td><td><span class="fx">Tarte</span></td><td>contient le patron de méthode et les étapes communes</td></tr><tr><td>Patron de méthode</td><td><span class="fx">fabriquer()</span></td><td>appelle les étapes dans l’ordre, en <span class="fx">final</span></td></tr><tr><td>Opérations primitives</td><td><span class="fx">preparer(), cuire()</span></td><td>abstraites, à définir par les sous-classes</td></tr><tr><td>Classe concrète</td><td><span class="fx">TartePommes</span></td><td>remplit les blancs</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">abstract</span> <span class="k">class</span> Tarte {
+  <span class="k">public</span> <span class="k">final</span> <span class="k">void</span> fabriquer() {        <span class="c">// LE patron de méthode : l&#x27;ordre, verrouillé par final</span>
+    preparer();
+    cuire();
+    emballer();
+  }
+  <span class="k">protected</span> <span class="k">abstract</span> <span class="k">void</span> preparer();    <span class="c">// étapes laissées aux sous-classes</span>
+  <span class="k">protected</span> <span class="k">abstract</span> <span class="k">void</span> cuire();
+  <span class="k">protected</span> <span class="k">void</span> emballer() { System.out.println(<span class="s">"boîte en carton"</span>); } <span class="c">// étape commune</span>
+}
+<span class="k">class</span> TartePommes <span class="k">extends</span> Tarte {
+  <span class="k">protected</span> <span class="k">void</span> preparer() { System.out.println(<span class="s">"pommes en tranches"</span>); }
+  <span class="k">protected</span> <span class="k">void</span> cuire()    { System.out.println(<span class="s">"35 min à 180 °C"</span>); }
+}</pre>
+<pre class="code use" tabindex="0">Tarte t = <span class="k">new</span> TartePommes();
+t.fabriquer();</pre>
+<div class="out"><b>Affiche</b><pre>pommes en tranches
+35 min à 180 °C
+boîte en carton</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Le code commun est écrit une seule fois.</li><li>L’ordre est garanti par <code>final</code>.</li><li>Nouvelle variante = nouvelle sous-classe (O).</li></ul></div><div><h4>Limites</h4><ul><li>Basé sur l’héritage : figé à la création de l’objet.</li><li>Une sous-classe qui vide une étape de son sens casse <strong>LSP</strong>.</li></ul></div></div>
+    <div class="warn">c’est la <strong>mère</strong> qui appelle les méthodes de la fille, pas l’inverse. On appelle ça le principe de Hollywood : « ne nous appelez pas, on vous appellera ».</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « la même procédure », « les étapes sont toujours les mêmes mais… », « seule l’étape X change selon le type ».</p>
+    <details class="sol"><summary>À toi : importer un fichier : ouvrir, lire les lignes, sauvegarder, fermer. Seule la lecture change entre CSV et XML. Qu’est-ce qui est final, qu’est-ce qui est abstrait ?</summary><div><p><code>importer()</code> est <code>final</code> : c’est le patron de méthode. <code>lireLignes()</code> est <code>abstract</code>. <code>ouvrir()</code>, <code>sauvegarder()</code> et <code>fermer()</code> sont écrites une fois dans la classe mère <code>Import</code>. Sous-classes : <code>ImportCSV</code> et <code>ImportXML</code>, avec une seule méthode chacune.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-etat">
+    <div class="pat-head"><h2 class="pat-name">État<small>State · 4/11</small></h2><span class="pill pill-burgundy">changer de comportement tout seul</span></div>
+    <p class="quest">Comment un objet peut-il réagir différemment au même appel selon son état ?</p>
+    <p><strong>Dans la vraie vie.</strong> Le bouton de ton téléphone : verrouillé, il allume l’écran ; déverrouillé, il l’éteint. Même bouton, autre <strong>état</strong>, autre effet.</p>
+    <p class="mini">Sans le patron</p><pre class="code bad" tabindex="0"><span class="k">void</span> annuler() {
+  <span class="k">if</span> (etat == NOUVELLE)     { /* … */ }
+  <span class="k">else</span> <span class="k">if</span> (etat == PAYEE)   { /* … */ }
+  <span class="k">else</span> <span class="k">if</span> (etat == ANNULEE) { /* … */ }
+}
+<span class="k">void</span> payer() { /* les mêmes <span class="k">if</span>, encore */ }</pre><p>Tu connais déjà le dessin : une <strong>machine à états</strong> (Nouvelle → Payée → Annulée). Ici chaque état devient une classe, et chaque transition un appel à <code>setEtat()</code>.</p>
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Contexte</td><td><span class="fx">Commande</span></td><td>garde l’état courant et lui délègue chaque action</td></tr><tr><td>État</td><td><span class="fx">Etat</span></td><td>l’interface : une méthode par action possible</td></tr><tr><td>État concret</td><td><span class="fx">Nouvelle, Payee, Annulee</span></td><td>répond pour cet état, et choisit l’état suivant</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">interface</span> Etat {
+  <span class="k">void</span> payer(Commande c);
+  <span class="k">void</span> annuler(Commande c);
+}
+<span class="k">class</span> Commande {                                  <span class="c">// Contexte</span>
+  <span class="k">private</span> Etat etat = <span class="k">new</span> Nouvelle();
+  <span class="k">void</span> setEtat(Etat e) { etat = e; }
+  <span class="k">void</span> payer()   { etat.payer(<span class="k">this</span>); }            <span class="c">// il se passe lui-même : this</span>
+  <span class="k">void</span> annuler() { etat.annuler(<span class="k">this</span>); }
+}
+<span class="k">class</span> Nouvelle <span class="k">implements</span> Etat {
+  <span class="k">public</span> <span class="k">void</span> payer(Commande c) {
+    System.out.println(<span class="s">"Paiement accepté"</span>);
+    c.setEtat(<span class="k">new</span> Payee());                       <span class="c">// l&#x27;état choisit l&#x27;état suivant</span>
+  }
+  <span class="k">public</span> <span class="k">void</span> annuler(Commande c) {
+    System.out.println(<span class="s">"Annulée sans frais"</span>);
+    c.setEtat(<span class="k">new</span> Annulee());
+  }
+}
+<span class="k">class</span> Payee <span class="k">implements</span> Etat {
+  <span class="k">public</span> <span class="k">void</span> payer(Commande c) { System.out.println(<span class="s">"Déjà payée"</span>); }
+  <span class="k">public</span> <span class="k">void</span> annuler(Commande c) {
+    System.out.println(<span class="s">"Annulée et remboursée"</span>);
+    c.setEtat(<span class="k">new</span> Annulee());
+  }
+}
+<span class="k">class</span> Annulee <span class="k">implements</span> Etat {
+  <span class="k">public</span> <span class="k">void</span> payer(Commande c)   { System.out.println(<span class="s">"Impossible : annulée"</span>); }
+  <span class="k">public</span> <span class="k">void</span> annuler(Commande c) { System.out.println(<span class="s">"Déjà annulée"</span>); }
+}</pre>
+<pre class="code use" tabindex="0">Commande c = <span class="k">new</span> Commande();
+c.payer();
+c.annuler();
+c.payer();                          <span class="c">// même appel qu&#x27;au début, autre effet</span></pre>
+<div class="out"><b>Affiche</b><pre>Paiement accepté
+Annulée et remboursée
+Impossible : annulée</pre></div>
+    <div class="viz-card" id="eta"><div class="viz-header"><div class="viz-title">Même bouton, autre effet</div><div class="viz-tag">État en action</div></div>
+    <p>Appuie dans l'ordre que tu veux. L'appel est toujours le même, c'est l'objet état qui répond.</p>
+    <div class="chain" id="eta-ch"></div><div class="btn-group"><button class="btn" data-a="payer">commande.payer()</button><button class="btn" data-a="annuler">commande.annuler()</button><button class="btn" data-a="reset">↺ nouvelle commande</button></div><pre class="code" id="eta-log" aria-live="polite"></pre></div>
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Plus de <code>if</code> répétés dans chaque méthode.</li><li>Les règles d’un état sont dans une seule classe (S).</li><li>Nouvel état = nouvelle classe.</li></ul></div><div><h4>Limites</h4><ul><li>Beaucoup de classes pour peu d’états.</li><li>Les états se connaissent entre eux (pour la transition).</li></ul></div></div>
+    <div class="warn">le diagramme est <strong>le même</strong> que Stratégie. La différence est dans qui décide : le client (Stratégie) ou l’objet lui-même (État).</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « selon son état », « passe de… à… », « statut », un cycle de vie, les mêmes <code>if (etat == …)</code> dans plusieurs méthodes.</p>
+    <details class="sol"><summary>À toi : un lecteur audio avec une seule touche play : arrêté, il démarre ; en lecture, il met en pause ; en pause, il reprend.</summary><div><p>Trois états, une action. Chaque état fait son travail puis installe le suivant.</p><pre class="code" tabindex="0"><span class="k">interface</span> EtatLecteur { <span class="k">void</span> play(Lecteur l); }
+
+<span class="k">class</span> Lecteur {
+  <span class="k">private</span> EtatLecteur etat = <span class="k">new</span> Arrete();
+  <span class="k">void</span> setEtat(EtatLecteur e) { etat = e; }
+  <span class="k">void</span> play() { etat.play(<span class="k">this</span>); }
+}
+<span class="k">class</span> Arrete <span class="k">implements</span> EtatLecteur {
+  <span class="k">public</span> <span class="k">void</span> play(Lecteur l) { System.out.println(<span class="s">"démarre au début"</span>); l.setEtat(<span class="k">new</span> EnLecture()); }
+}
+<span class="k">class</span> EnLecture <span class="k">implements</span> EtatLecteur {
+  <span class="k">public</span> <span class="k">void</span> play(Lecteur l) { System.out.println(<span class="s">"pause"</span>); l.setEtat(<span class="k">new</span> EnPause()); }
+}
+<span class="k">class</span> EnPause <span class="k">implements</span> EtatLecteur {
+  <span class="k">public</span> <span class="k">void</span> play(Lecteur l) { System.out.println(<span class="s">"reprend"</span>); l.setEtat(<span class="k">new</span> EnLecture()); }
+}</pre>
+<pre class="code use" tabindex="0">Lecteur l = <span class="k">new</span> Lecteur();
+l.play();
+l.play();
+l.play();</pre>
+<div class="out"><b>Affiche</b><pre>démarre au début
+pause
+reprend</pre></div></div></details>
+  </article>
+</section>
+
+<section class="tab-content" id="sept">
+  <p class="intro">Pour ceux-ci, retiens d'abord l'image, le rôle de chaque classe et l'indice dans l'énoncé. Le code vient ensuite.</p>
+  <nav class="toc" aria-label="Sommaire"><a href="#p-commande">Commande</a><a href="#p-memento">Mémento</a><a href="#p-chaine">Chaîne de responsabilité</a><a href="#p-mediateur">Médiateur</a><a href="#p-iterateur">Itérateur</a><a href="#p-visiteur">Visiteur</a><a href="#p-interpreteur">Interpréteur</a></nav>
+  <div class="viz-card uml-viewer" data-set="autres"><div class="viz-header"><div class="viz-title">Les diagrammes des 7 autres</div><div class="viz-tag">Structures</div></div><div class="btn-group uv-btns" style="margin:0 0 14px"></div><div class="uscroll"><svg class="viz-svg uml" role="img" aria-label="Diagramme de classes"></svg></div></div>
+  
+  <article class="pat cpt" id="p-commande">
+    <div class="pat-head"><h2 class="pat-name">Commande<small>Command · 5/11</small></h2><span class="pill pill-burgundy">une action devient un objet</span></div>
+    <p class="quest">Comment mettre une action en attente, la garder dans un historique ou l’annuler ?</p>
+    <p><strong>Dans la vraie vie.</strong> Au restaurant, le serveur écrit ta commande sur un papier. Le papier peut attendre, changer de mains ou être annulé. L’action est devenue un <strong>objet</strong>.</p>
+    <p>Un appel de méthode disparaît dès qu’il est fait : on ne peut ni le stocker, ni l’annuler. Un objet, si.</p>
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Commande</td><td><span class="fx">Commande</span></td><td>l’interface : <span class="fx">executer()</span> et souvent <span class="fx">annuler()</span></td></tr><tr><td>Commande concrète</td><td><span class="fx">Ecrire</span></td><td>relie une action à son récepteur</td></tr><tr><td>Invocateur</td><td><span class="fx">Invocateur</span></td><td>déclenche, sans savoir ce que ça fait</td></tr><tr><td>Récepteur</td><td><span class="fx">Editeur</span></td><td>sait faire le vrai travail</td></tr><tr><td>Client</td><td>le programme principal</td><td>crée la commande et la donne à l’invocateur</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">interface</span> Commande { <span class="k">void</span> executer(); <span class="k">void</span> annuler(); }
+
+<span class="k">class</span> Editeur {                                        <span class="c">// Récepteur : fait le vrai travail</span>
+  StringBuilder texte = <span class="k">new</span> StringBuilder();
+  <span class="k">void</span> ajouter(String s)   { texte.append(s); }
+  <span class="k">void</span> retirerFin(<span class="k">int</span> n)   { texte.setLength(texte.length() - n); }
+}
+<span class="k">class</span> Ecrire <span class="k">implements</span> Commande {                     <span class="c">// Commande concrète</span>
+  <span class="k">private</span> <span class="k">final</span> Editeur ed; <span class="k">private</span> <span class="k">final</span> String mot;
+  Ecrire(Editeur ed, String mot) { <span class="k">this</span>.ed = ed; <span class="k">this</span>.mot = mot; }
+  <span class="k">public</span> <span class="k">void</span> executer() { ed.ajouter(mot); }
+  <span class="k">public</span> <span class="k">void</span> annuler()  { ed.retirerFin(mot.length()); }  <span class="c">// l&#x27;action inverse</span>
+}
+<span class="k">class</span> Invocateur {                                     <span class="c">// bouton, menu, file d&#x27;attente…</span>
+  <span class="k">private</span> <span class="k">final</span> Deque&lt;Commande&gt; historique = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  <span class="k">void</span> lancer(Commande c) { c.executer(); historique.push(c); }
+  <span class="k">void</span> ctrlZ() { <span class="k">if</span> (!historique.isEmpty()) historique.pop().annuler(); }
+}</pre>
+<pre class="code use" tabindex="0">Editeur ed = <span class="k">new</span> Editeur();
+Invocateur inv = <span class="k">new</span> Invocateur();
+inv.lancer(<span class="k">new</span> Ecrire(ed, <span class="s">"Bon"</span>));
+inv.lancer(<span class="k">new</span> Ecrire(ed, <span class="s">"jour"</span>));
+System.out.println(ed.texte);
+inv.ctrlZ();
+System.out.println(ed.texte);</pre>
+<div class="out"><b>Affiche</b><pre>Bonjour
+Bon</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Annuler, refaire, mettre en file, journaliser.</li><li>Celui qui déclenche ne connaît pas celui qui exécute.</li></ul></div><div><h4>Limites</h4><ul><li>Une classe par action.</li></ul></div></div>
+    <div class="warn">ne confonds pas invocateur et récepteur. Le bouton (invocateur) <strong>déclenche</strong>, l’éditeur (récepteur) <strong>fait</strong>.</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « annuler / refaire », « file d’attente », « historique des actions », « exécuter plus tard », « journaliser les requêtes ».</p>
+    <details class="sol"><summary>À toi : une télécommande a un bouton qui allume une lampe. Donne les rôles.</summary><div><p>Commande concrète = <code>AllumerLampe</code>, invocateur = <code>Bouton</code>, récepteur = <code>Lampe</code>. <code>executer()</code> appelle <code>lampe.allumer()</code> et <code>annuler()</code> appelle <code>lampe.eteindre()</code>.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-memento">
+    <div class="pat-head"><h2 class="pat-name">Mémento<small>Memento · 6/11</small></h2><span class="pill pill-burgundy">sauvegarder et restaurer</span></div>
+    <p class="quest">Comment revenir à un état passé sans ouvrir les attributs privés de l’objet ?</p>
+    <p><strong>Dans la vraie vie.</strong> Un point de sauvegarde dans un jeu vidéo. Tu ne défais pas chaque action : tu remets la <strong>photo</strong>. Memento veut dire « souviens-toi » en latin.</p>
+    <p>Sans lui, il faudrait rendre <code>niveau</code> et <code>vie</code> publics pour que quelqu’un d’autre les sauvegarde. L’encapsulation serait cassée.</p>
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Auteur (Originator)</td><td><span class="fx">Joueur</span></td><td>crée la photo et se restaure avec</td></tr><tr><td>Mémento</td><td><span class="fx">Sauvegarde</span></td><td>contient l’état ; seul l’auteur peut le lire</td></tr><tr><td>Gardien (Caretaker)</td><td>le programme principal</td><td>garde les photos sans les ouvrir</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">class</span> Joueur {                                   <span class="c">// Auteur (Originator)</span>
+  <span class="k">private</span> <span class="k">int</span> niveau = 1, vie = 100;
+  <span class="k">void</span> jouer(<span class="k">int</span> n, <span class="k">int</span> v) { niveau = n; vie = v; }
+
+  <span class="k">static</span> <span class="k">class</span> Sauvegarde {                      <span class="c">// Mémento : la photo, fermée aux autres</span>
+    <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> niveau, vie;
+    <span class="k">private</span> Sauvegarde(<span class="k">int</span> n, <span class="k">int</span> v) { niveau = n; vie = v; }
+  }
+  Sauvegarde sauver()            { <span class="k">return</span> <span class="k">new</span> Sauvegarde(niveau, vie); }
+  <span class="k">void</span> restaurer(Sauvegarde s)   { niveau = s.niveau; vie = s.vie; }
+  <span class="k">public</span> String toString()       { <span class="k">return</span> <span class="s">"niveau "</span> + niveau + <span class="s">", vie "</span> + vie; }
+}</pre>
+<pre class="code use" tabindex="0">Joueur j = <span class="k">new</span> Joueur();
+j.jouer(5, 80);
+Joueur.Sauvegarde photo = j.sauver();   <span class="c">// ici, main joue le Gardien : il garde sans ouvrir</span>
+j.jouer(6, 0);
+System.out.println(j);
+j.restaurer(photo);
+System.out.println(j);</pre>
+<div class="out"><b>Affiche</b><pre>niveau 6, vie 0
+niveau 5, vie 80</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>L’encapsulation est respectée.</li><li>L’auteur reste simple : l’historique est géré ailleurs.</li></ul></div><div><h4>Limites</h4><ul><li>Coûte de la <strong>mémoire</strong> si l’état est gros ou sauvegardé souvent.</li></ul></div></div>
+    <div class="warn">Commande stocke l’<strong>action</strong> (annuler = faire l’inverse). Mémento stocke l’<strong>état</strong> (annuler = le remettre).</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « point de sauvegarde », « restaurer l’état », « revenir en arrière sans exposer les détails internes ».</p>
+    <details class="sol"><summary>À toi : pour un Ctrl+Z dans un dessin de 500 Mo où chaque action est petite et réversible, Commande ou Mémento ?</summary><div><p><strong>Commande</strong>. Mémento garderait une copie de 500 Mo à chaque action. Commande garde seulement l’action et son inverse. Si une action n’était pas réversible (un flou, par exemple), on ajouterait un mémento pour celle-là.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-chaine">
+    <div class="pat-head"><h2 class="pat-name">Chaîne de responsabilité<small>Chain of Responsibility · 7/11</small></h2><span class="pill pill-burgundy">passer au suivant</span></div>
+    <p class="quest">Comment envoyer une demande sans savoir qui va la traiter ?</p>
+    <p><strong>Dans la vraie vie.</strong> Le support technique : l’agent ne sait pas, il passe au technicien, puis à l’ingénieur. Tu ne parles qu’au <strong>premier</strong>.</p>
+    
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Gestionnaire (Handler)</td><td><span class="fx">Support</span></td><td>classe abstraite avec une référence <span class="fx">suivant</span> vers un objet de son propre type</td></tr><tr><td>Gestionnaire concret</td><td><span class="fx">Agent, Technicien, Ingenieur</span></td><td>traite, ou passe au suivant</td></tr><tr><td>Client</td><td>le programme principal</td><td>envoie au premier maillon</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">abstract</span> <span class="k">class</span> Support {
+  <span class="k">private</span> Support suivant;                         <span class="c">// un maillon du même type</span>
+  Support puis(Support s) { suivant = s; <span class="k">return</span> s; }
+  <span class="k">void</span> traiter(<span class="k">int</span> niveau) {
+    <span class="k">if</span> (peutTraiter(niveau))   System.out.println(getClass().getSimpleName() + <span class="s">" s'en occupe"</span>);
+    <span class="k">else</span> <span class="k">if</span> (suivant != <span class="k">null</span>)  suivant.traiter(niveau);        <span class="c">// pas moi, au suivant</span>
+    <span class="k">else</span>                       System.out.println(<span class="s">"Personne ne peut traiter"</span>);
+  }
+  <span class="k">protected</span> <span class="k">abstract</span> <span class="k">boolean</span> peutTraiter(<span class="k">int</span> niveau);
+}
+<span class="k">class</span> Agent      <span class="k">extends</span> Support { <span class="k">protected</span> <span class="k">boolean</span> peutTraiter(<span class="k">int</span> n) { <span class="k">return</span> n &lt;= 1; } }
+<span class="k">class</span> Technicien <span class="k">extends</span> Support { <span class="k">protected</span> <span class="k">boolean</span> peutTraiter(<span class="k">int</span> n) { <span class="k">return</span> n &lt;= 2; } }
+<span class="k">class</span> Ingenieur  <span class="k">extends</span> Support { <span class="k">protected</span> <span class="k">boolean</span> peutTraiter(<span class="k">int</span> n) { <span class="k">return</span> n &lt;= 3; } }</pre>
+<pre class="code use" tabindex="0">Support debut = <span class="k">new</span> Agent();
+debut.puis(<span class="k">new</span> Technicien()).puis(<span class="k">new</span> Ingenieur());
+debut.traiter(1);
+debut.traiter(3);
+debut.traiter(9);</pre>
+<div class="out"><b>Affiche</b><pre>Agent s'en occupe
+Ingenieur s'en occupe
+Personne ne peut traiter</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>L’émetteur ne connaît pas celui qui traite.</li><li>On ajoute, retire ou réordonne des maillons facilement.</li></ul></div><div><h4>Limites</h4><ul><li><strong>Rien ne garantit</strong> que la demande sera traitée : il faut prévoir la fin de chaîne.</li></ul></div></div>
+    <div class="warn">l’ordre des maillons compte. Et n’oublie pas le test <code>suivant != null</code>, sinon le dernier maillon plante.</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « niveaux de validation », « si le premier ne peut pas, il transmet », « filtres successifs », « plusieurs objets peuvent traiter la requête ».</p>
+    <details class="sol"><summary>À toi : un chef valide un achat jusqu’à 500 D, un directeur jusqu’à 5000 D, le PDG au-delà. Comment ajouter un « chef de service » à 1500 D ?</summary><div><p>On écrit une classe <code>ChefService</code> et on l’insère entre le chef et le directeur : <code>chef.puis(chefService).puis(directeur).puis(pdg)</code>. Aucune classe existante n’est modifiée. Un achat de 1000 D s’arrête maintenant chez le chef de service.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-mediateur">
+    <div class="pat-head"><h2 class="pat-name">Médiateur<small>Mediator · 8/11</small></h2><span class="pill pill-burgundy">tout passe par un centre</span></div>
+    <p class="quest">Comment éviter que tous les objets se connaissent entre eux ?</p>
+    <p><strong>Dans la vraie vie.</strong> Les avions ne se parlent pas entre eux : ils parlent tous à la <strong>tour de contrôle</strong>. Avec 10 avions reliés deux à deux, il y a 10 × 9 / 2 = <strong>45</strong> liens. Avec une tour : <strong>10</strong>.</p>
+    
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Médiateur</td><td><span class="fx">Salon</span></td><td>connaît les collègues et coordonne. Dans le GoF, une interface Médiateur et un médiateur concret ; ici une seule classe pour rester court</td></tr><tr><td>Collègue</td><td><span class="fx">Utilisateur</span></td><td>ne connaît que le médiateur</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">class</span> Salon {                                     <span class="c">// Médiateur</span>
+  <span class="k">private</span> <span class="k">final</span> List&lt;Utilisateur&gt; membres = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">void</span> entrer(Utilisateur u) { membres.add(u); }
+  <span class="k">void</span> diffuser(String msg, Utilisateur de) {
+    <span class="k">for</span> (Utilisateur u : membres) <span class="k">if</span> (u != de) u.recevoir(de.nom + <span class="s">" : "</span> + msg);
+  }
+}
+<span class="k">class</span> Utilisateur {                               <span class="c">// Collègue</span>
+  <span class="k">final</span> String nom; <span class="k">private</span> <span class="k">final</span> Salon salon;    <span class="c">// il ne connaît QUE le médiateur</span>
+  Utilisateur(String nom, Salon s) { <span class="k">this</span>.nom = nom; salon = s; s.entrer(<span class="k">this</span>); }
+  <span class="k">void</span> envoyer(String msg)  { salon.diffuser(msg, <span class="k">this</span>); }
+  <span class="k">void</span> recevoir(String msg) { System.out.println(<span class="s">"["</span> + nom + <span class="s">"] "</span> + msg); }
+}</pre>
+<pre class="code use" tabindex="0">Salon salon = <span class="k">new</span> Salon();
+Utilisateur ali = <span class="k">new</span> Utilisateur(<span class="s">"Ali"</span>, salon);
+<span class="k">new</span> Utilisateur(<span class="s">"Sarra"</span>, salon);
+<span class="k">new</span> Utilisateur(<span class="s">"Yassine"</span>, salon);
+ali.envoyer(<span class="s">"Salut"</span>);</pre>
+<div class="out"><b>Affiche</b><pre>[Sarra] Ali : Salut
+[Yassine] Ali : Salut</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Couplage faible entre les collègues.</li><li>Les règles d’interaction sont à un seul endroit.</li></ul></div><div><h4>Limites</h4><ul><li>Le médiateur peut devenir une <strong>classe géante</strong> qui sait tout (attention à S).</li></ul></div></div>
+    <div class="warn">dans Observateur, un sujet annonce et les autres écoutent. Dans Médiateur, tout le monde parle, dans les deux sens, à travers le centre.</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « les composants interagissent tous entre eux », « centraliser les échanges », « salon de discussion », « tour de contrôle », un formulaire dont les champs dépendent les uns des autres.</p>
+    <details class="sol"><summary>À toi : un formulaire : cocher « livraison » active le champ adresse et change le prix. Où mettre ce code ?</summary><div><p>Dans un médiateur <code>Formulaire</code>. La case dit seulement « j’ai changé ». Le formulaire active l’adresse et recalcule le prix. La case, le champ et le prix ne se connaissent pas, donc on peut réutiliser la case ailleurs.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-iterateur">
+    <div class="pat-head"><h2 class="pat-name">Itérateur<small>Iterator · 9/11</small></h2><span class="pill pill-burgundy">parcourir sans voir dedans</span></div>
+    <p class="quest">Comment parcourir une collection sans savoir comment elle est rangée ?</p>
+    <p><strong>Dans la vraie vie.</strong> La touche « suivant » d’une télécommande. Tu passes d’une chaîne à l’autre sans savoir comment la télé les stocke.</p>
+    
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Itérateur</td><td><span class="fx">Iterator</span></td><td><span class="fx">hasNext()</span> : y en a-t-il encore ? <span class="fx">next()</span> : donne, puis avance</td></tr><tr><td>Itérateur concret</td><td>la classe anonyme</td><td>retient la position courante</td></tr><tr><td>Agrégat</td><td><span class="fx">Iterable</span></td><td>sait fournir un itérateur avec <span class="fx">iterator()</span></td></tr><tr><td>Agrégat concret</td><td><span class="fx">Playlist</span></td><td>la collection</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">class</span> Playlist <span class="k">implements</span> Iterable&lt;String&gt; {
+  <span class="k">private</span> <span class="k">final</span> String[] titres = { <span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"C"</span> };     <span class="c">// structure cachée</span>
+  <span class="k">public</span> Iterator&lt;String&gt; iterator() {
+    <span class="k">return</span> <span class="k">new</span> Iterator&lt;String&gt;() {
+      <span class="k">private</span> <span class="k">int</span> i = 0;                                 <span class="c">// la position vit dans l&#x27;itérateur</span>
+      <span class="k">public</span> <span class="k">boolean</span> hasNext() { <span class="k">return</span> i &lt; titres.length; }  <span class="c">// y en a-t-il encore ?</span>
+      <span class="k">public</span> String  next()    { <span class="k">return</span> titres[i++]; }        <span class="c">// donne, puis avance</span>
+    };
+  }
+}</pre>
+<pre class="code use" tabindex="0"><span class="k">for</span> (String t : <span class="k">new</span> Playlist())              <span class="c">// for-each utilise hasNext() et next()</span>
+  System.out.println(t);</pre>
+<div class="out"><b>Affiche</b><pre>A
+B
+C</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Le même code parcourt un tableau, une liste ou un arbre.</li><li>Plusieurs parcours en même temps : chaque itérateur a sa position.</li></ul></div><div><h4>Limites</h4><ul><li>Inutile pour une collection simple et connue.</li></ul></div></div>
+    <div class="warn">la position est dans l’<strong>itérateur</strong>, pas dans la collection. C’est ce qui permet deux parcours en même temps.</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « parcourir séquentiellement », « sans exposer la représentation interne », <code>hasNext</code>, <code>next</code>, <code>for-each</code>.</p>
+    <details class="sol"><summary>À toi : pourquoi ne pas simplement donner le tableau <code>titres</code> au client ?</summary><div><p>Parce que le client pourrait le modifier, et parce qu’il dépendrait du tableau. Le jour où <code>Playlist</code> utilise une liste chaînée, tout le code client casse. Avec un itérateur, il ne voit aucune différence.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-visiteur">
+    <div class="pat-head"><h2 class="pat-name">Visiteur<small>Visitor · 10/11</small></h2><span class="pill pill-burgundy">ajouter une opération de l’extérieur</span></div>
+    <p class="quest">Comment ajouter une opération à des classes sans les modifier à chaque fois ?</p>
+    <p><strong>Dans la vraie vie.</strong> Un inspecteur visite un magasin, une banque, une ferme. Il fait <strong>son</strong> travail dans chaque lieu, et les bâtiments ne changent pas. Demain vient un autre inspecteur, avec un autre travail.</p>
+    
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Visiteur</td><td><span class="fx">Visiteur</span></td><td>une méthode <span class="fx">visiter(…)</span> par type d’élément</td></tr><tr><td>Visiteur concret</td><td><span class="fx">CalculTaille</span></td><td>une opération complète</td></tr><tr><td>Élément</td><td><span class="fx">Element</span></td><td>déclare <span class="fx">accepter(Visiteur v)</span></td></tr><tr><td>Élément concret</td><td><span class="fx">Fichier, Dossier</span></td><td>répond <span class="fx">v.visiter(this)</span></td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">interface</span> Visiteur { <span class="k">void</span> visiter(Fichier f); <span class="k">void</span> visiter(Dossier d); }
+
+<span class="k">interface</span> Element { <span class="k">void</span> accepter(Visiteur v); }
+<span class="k">class</span> Fichier <span class="k">implements</span> Element {
+  <span class="k">final</span> <span class="k">int</span> taille; Fichier(<span class="k">int</span> t) { taille = t; }
+  <span class="k">public</span> <span class="k">void</span> accepter(Visiteur v) { v.visiter(<span class="k">this</span>); }     <span class="c">// this est un Fichier</span>
+}
+<span class="k">class</span> Dossier <span class="k">implements</span> Element {
+  <span class="k">final</span> List&lt;Element&gt; contenu = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">public</span> <span class="k">void</span> accepter(Visiteur v) { v.visiter(<span class="k">this</span>); }     <span class="c">// this est un Dossier</span>
+}
+<span class="k">class</span> CalculTaille <span class="k">implements</span> Visiteur {                    <span class="c">// une opération = une classe</span>
+  <span class="k">int</span> total = 0;
+  <span class="k">public</span> <span class="k">void</span> visiter(Fichier f) { total += f.taille; }
+  <span class="k">public</span> <span class="k">void</span> visiter(Dossier d) { <span class="k">for</span> (Element e : d.contenu) e.accepter(<span class="k">this</span>); }
+}</pre>
+<pre class="code use" tabindex="0">Dossier d = <span class="k">new</span> Dossier();
+d.contenu.add(<span class="k">new</span> Fichier(30));
+d.contenu.add(<span class="k">new</span> Fichier(12));
+CalculTaille v = <span class="k">new</span> CalculTaille();
+d.accepter(v);
+System.out.println(v.total);</pre>
+<div class="out"><b>Affiche</b><pre>42</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Nouvelle <strong>opération</strong> = une nouvelle classe visiteur.</li><li>Le code d’une opération est regroupé.</li></ul></div><div><h4>Limites</h4><ul><li>Nouveau <strong>type d’élément</strong> = modifier tous les visiteurs.</li><li>Le visiteur a besoin d’accéder aux données des éléments.</li></ul></div></div>
+    <div class="warn">pourquoi <code>accepter</code> au lieu d’appeler <code>visiter</code> directement ? Avec une variable de type <code>Element</code>, Java ne sait pas à la compilation quelle version de <code>visiter</code> choisir. Dans <code>Fichier</code>, <code>this</code> est un <code>Fichier</code>, donc le choix est bon. On appelle ça le <strong>double dispatch</strong> (double aiguillage).</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « ajouter des opérations (export, statistiques…) sans modifier les classes », « hiérarchie stable ».</p>
+    <details class="sol"><summary>À toi : on ajoute souvent des <em>types de fichiers</em>, mais jamais d’opérations. Visiteur est-il un bon choix ?</summary><div><p><strong>Non</strong>. Chaque nouveau type oblige à ajouter une méthode dans tous les visiteurs. Ici, mieux vaut une méthode dans chaque élément, comme dans Composite. Visiteur convient dans le cas inverse : types stables, opérations nouvelles.</p></div></details>
+  </article>
+  <article class="pat cpt" id="p-interpreteur">
+    <div class="pat-head"><h2 class="pat-name">Interpréteur<small>Interpreter · 11/11</small></h2><span class="pill pill-burgundy">une classe par règle</span></div>
+    <p class="quest">Comment évaluer les phrases d’un petit langage ?</p>
+    <p><strong>Dans la vraie vie.</strong> Un filtre de recherche : « prix &lt; 50 ET délai &lt; 3 ». C’est une phrase dans un petit langage. Chaque règle de grammaire devient une <strong>classe</strong>, et la phrase devient un arbre d’objets.</p>
+    
+    <h4>Qui fait quoi</h4>
+    <div class="recap-wrap"><table class="recap roles"><thead><tr><th>Rôle (GoF)</th><th>Dans l'exemple</th><th>Son travail</th></tr></thead><tbody><tr><td>Expression abstraite</td><td><span class="fx">Expression</span></td><td>déclare <span class="fx">interpreter(contexte)</span></td></tr><tr><td>Expression terminale</td><td><span class="fx">Inferieur</span></td><td>une feuille : pas de sous-expression</td></tr><tr><td>Expression non terminale</td><td><span class="fx">Et</span></td><td>contient d’autres expressions</td></tr><tr><td>Contexte</td><td><span class="fx">Map</span></td><td>les valeurs des variables</td></tr></tbody></table></div>
+    <h4>Le code</h4>
+    <pre class="code" tabindex="0"><span class="k">interface</span> Expression { <span class="k">boolean</span> interpreter(Map&lt;String, Integer&gt; contexte); }
+
+<span class="k">class</span> Inferieur <span class="k">implements</span> Expression {                     <span class="c">// expression terminale</span>
+  <span class="k">final</span> String nom; <span class="k">final</span> <span class="k">int</span> max;
+  Inferieur(String nom, <span class="k">int</span> max) { <span class="k">this</span>.nom = nom; <span class="k">this</span>.max = max; }
+  <span class="k">public</span> <span class="k">boolean</span> interpreter(Map&lt;String, Integer&gt; c) { <span class="k">return</span> c.get(nom) &lt; max; }
+}
+<span class="k">class</span> Et <span class="k">implements</span> Expression {                            <span class="c">// non terminale : contient des expressions</span>
+  <span class="k">final</span> Expression g, d;
+  Et(Expression g, Expression d) { <span class="k">this</span>.g = g; <span class="k">this</span>.d = d; }
+  <span class="k">public</span> <span class="k">boolean</span> interpreter(Map&lt;String, Integer&gt; c) { <span class="k">return</span> g.interpreter(c) &amp;&amp; d.interpreter(c); }
+}</pre>
+<pre class="code use" tabindex="0"><span class="c">// la phrase « prix &lt; 50 ET delai &lt; 3 »</span>
+Expression filtre = <span class="k">new</span> Et(<span class="k">new</span> Inferieur(<span class="s">"prix"</span>, 50), <span class="k">new</span> Inferieur(<span class="s">"delai"</span>, 3));
+System.out.println(filtre.interpreter(Map.of(<span class="s">"prix"</span>, 40, <span class="s">"delai"</span>, 2)));
+System.out.println(filtre.interpreter(Map.of(<span class="s">"prix"</span>, 40, <span class="s">"delai"</span>, 7)));</pre>
+<div class="out"><b>Affiche</b><pre>true
+false</pre></div>
+    
+    <div class="two-col pm"><div><h4>Avantages</h4><ul><li>Facile d’ajouter une règle (<code>Ou</code>, <code>Non</code>) : une classe.</li></ul></div><div><h4>Limites</h4><ul><li>Trop de classes si la grammaire est grande.</li></ul></div></div>
+    <div class="warn">la structure est celle de <strong>Composite</strong>. On dit Interpréteur quand l’arbre représente une <strong>phrase</strong> que l’on évalue. Pour l’exercice 6 du TD, 1 + (2 × 3) + (−4), la réponse attendue est Composite : la question porte sur la représentation en arbre.</div>
+    <p class="indice"><b>Indice dans l'énoncé</b> « grammaire », « règles », « évaluer une expression », « petit langage ».</p>
+    <details class="sol"><summary>À toi : écris la classe <code>Ou</code>, puis la phrase « prix &lt; 50 OU délai &lt; 3 ».</summary><div><p>Même classe que <code>Et</code>, avec <code>||</code> à la place de <code>&amp;&amp;</code>. Phrase : <code>new Ou(new Inferieur("prix", 50), new Inferieur("delai", 3))</code>.</p></div></details>
+  </article>
+</section>
+
+<section class="tab-content" id="methods">
+  <p class="intro">Le DS 2025 était un QCM, mais l'examen peut aussi demander un diagramme ou du code. Six cartes : choisir, dessiner, refactorer, justifier.</p>
+  <div class="method-index"><a href="#m1"><span>M1</span>Reconnaître le patron dans un énoncé</a><a href="#m2"><span>M2</span>Dessiner le bon diagramme</a><a href="#m3"><span>M3</span>Remplacer des if par des classes</a><a href="#m4"><span>M4</span>Diagramme de séquence</a><a href="#m5"><span>M5</span>TD, exercice 5, situation 3</a><a href="#m6"><span>M6</span>Justifier sa réponse</a></div>
+  
+  <div class="method-card" id="m1"><div class="method-meta"><span class="pill pill-burgundy">Choisir</span></div><div class="method-question">Quel patron se cache dans l’énoncé ?</div><div class="tscroll"><table class="law"><tr><td>changer d’algorithme</td><td><strong>Stratégie</strong></td></tr><tr><td>quand X change, plusieurs réagissent</td><td><strong>Observateur</strong></td></tr><tr><td>mêmes étapes, une seule varie</td><td><strong>Patron de méthode</strong></td></tr><tr><td>selon son état / statut</td><td><strong>État</strong></td></tr><tr><td>annuler, file d’attente, historique</td><td><strong>Commande</strong></td></tr><tr><td>sauvegarder / restaurer</td><td><strong>Mémento</strong></td></tr><tr><td>sinon, passer au suivant</td><td><strong>Chaîne de responsabilité</strong></td></tr><tr><td>tous parlent à tous</td><td><strong>Médiateur</strong></td></tr><tr><td>parcourir une collection</td><td><strong>Itérateur</strong></td></tr><tr><td>nouvelle opération, classes stables</td><td><strong>Visiteur</strong></td></tr><tr><td>grammaire, petit langage</td><td><strong>Interpréteur</strong></td></tr></table></div><div class="method-tip">Cherche d’abord <strong>ce qui varie</strong> (diapo 33) : un algorithme, les objets à prévenir, une étape, un état… Le patron suit.</div></div>
+  <div class="method-card" id="m2"><div class="method-meta"><span class="pill pill-burgundy">Modéliser</span></div><div class="method-question">Comment retenir 11 diagrammes sans les apprendre un par un ?</div><p>Il n’y a que quatre formes. Repère la forme, puis change les noms.</p><div class="tscroll"><table class="law"><tr><td>un contexte ◇→ une interface</td><td><strong>Stratégie, État</strong> (une seule référence), <strong>Observateur</strong> (0..*), <strong>Commande</strong> (l’invocateur garde des commandes). Les classes concrètes réalisent l’interface.</td></tr><tr><td>héritage seul</td><td><strong>Patron de méthode</strong> : une classe abstraite, des sous-classes, aucun losange.</td></tr><tr><td>une classe ◇→ elle-même</td><td><strong>Chaîne de responsabilité</strong> : attribut <code>suivant</code> (0..1). <strong>Interpréteur</strong> : l’expression non terminale contient des expressions.</td></tr><tr><td>deux familles qui se répondent</td><td><strong>Visiteur</strong> (visiteurs / éléments), <strong>Itérateur</strong> (itérateurs / collections), <strong>Médiateur</strong> (médiateur / collègues), <strong>Mémento</strong> (auteur / photo / gardien).</td></tr></table></div><div class="method-tip">Flèches : réalisation = pointillé + triangle vide. Héritage = trait plein + triangle vide. Agrégation = losange vide du côté du <strong>tout</strong>.</div></div>
+  <div class="method-card" id="m3"><div class="method-meta"><span class="pill pill-burgundy">Refactorer</span></div><div class="method-question">On te donne un code plein de if. Comment le transformer ?</div><ol class="method-steps"><li>Regarde <strong>sur quoi</strong> porte le <code>if</code> : un type de calcul → Stratégie. Un état interne → État. Un type d’étape dans une procédure → Patron de méthode.</li><li>Nomme le principe violé : <strong>OCP</strong>, car chaque nouveau cas rouvre la méthode.</li><li>Crée une <strong>interface</strong> avec la méthode qui contenait les <code>if</code>.</li><li>Déplace <strong>chaque branche</strong> dans une classe.</li><li>Dans la classe d’origine : un attribut du type de l’interface, et un seul appel qui délègue.</li><li>Montre l’ajout d’un nouveau cas : une classe, rien d’autre.</li></ol><div class="method-tip">Le corrigé complet est l’exemple des remises, dans la fiche Stratégie.</div></div>
+  <div class="method-card" id="m4"><div class="method-meta"><span class="pill pill-burgundy">Séquence</span></div><div class="method-question">Comment dessiner le diagramme de séquence d’Observateur ?</div><ol class="method-steps"><li>Lignes de vie : <code>:Client</code>, <code>station:StationMeteo</code>, <code>e:Ecran</code>, <code>a:AlerteSMS</code>.</li><li>Client → station : <code>abonner(e)</code>, puis <code>abonner(a)</code>.</li><li>Client → station : <code>nouvelleMesure(42)</code>.</li><li>station → station : <code>notifier(42)</code> (message vers soi-même).</li><li>Cadre <strong>loop</strong> [pour chaque observateur o] : station → o : <code>actualiser(42)</code>.</li></ol><div class="method-tip">Le cadre <strong>loop</strong> montre que tu as compris : la station ne sait pas combien d’observateurs il y a.</div></div>
+  <div class="method-card" id="m5"><div class="method-meta"><span class="pill pill-burgundy">TD Design Patterns</span></div><div class="method-question">« Le retour d’une commande lance une série de procédures qui varient selon le type de retour. »</div><p>Deux cas. <strong>Changement d’avis</strong> : le produit retourne au stock, on rembourse moins l’emballage et le transport. <strong>Produit défectueux</strong> : il retourne au fabricant, on rembourse tout.</p><ol class="method-steps"><li>Ce qui est fixe : la <strong>série d’étapes</strong>, retourner le produit puis rembourser.</li><li>Ce qui varie : le <strong>contenu</strong> de chaque étape, selon le type.</li><li>Donc <strong>Patron de méthode</strong> : <code>traiter()</code> en <code>final</code>, deux étapes abstraites, une sous-classe par type de retour.</li></ol><details class="sol"><summary>Corrigé proposé, avec un exemple chiffré</summary><div><pre class="code" tabindex="0"><span class="k">class</span> Order { <span class="k">double</span> total = 100, emballage = 5, transport = 7; }   <span class="c">// montants d&#x27;exemple</span>
+
+<span class="k">abstract</span> <span class="k">class</span> RetourProcess {
+  <span class="k">public</span> <span class="k">final</span> <span class="k">double</span> traiter(Order o) {      <span class="c">// patron de méthode</span>
+    retournerProduit();
+    <span class="k">return</span> rembourser(o);
+  }
+  <span class="k">protected</span> <span class="k">abstract</span> <span class="k">void</span> retournerProduit();
+  <span class="k">protected</span> <span class="k">abstract</span> <span class="k">double</span> rembourser(Order o);
+}
+<span class="k">class</span> RetourAvisChange <span class="k">extends</span> RetourProcess {
+  <span class="k">protected</span> <span class="k">void</span> retournerProduit() { System.out.println(<span class="s">"produit -&gt; stock"</span>); }
+  <span class="k">protected</span> <span class="k">double</span> rembourser(Order o) { <span class="k">return</span> o.total - o.emballage - o.transport; }
+}
+<span class="k">class</span> RetourDefectueux <span class="k">extends</span> RetourProcess {
+  <span class="k">protected</span> <span class="k">void</span> retournerProduit() { System.out.println(<span class="s">"produit -&gt; fabricant"</span>); }
+  <span class="k">protected</span> <span class="k">double</span> rembourser(Order o) { <span class="k">return</span> o.total; }
+}</pre>
+<pre class="code use" tabindex="0">System.out.println(<span class="k">new</span> RetourAvisChange().traiter(<span class="k">new</span> Order()));
+System.out.println(<span class="k">new</span> RetourDefectueux().traiter(<span class="k">new</span> Order()));</pre>
+<div class="out"><b>Affiche</b><pre>produit -&gt; stock
+88.0
+produit -&gt; fabricant
+100.0</pre></div><p>100 − 5 − 7 = 88. Les montants 100, 5 et 7 sont inventés pour vérifier le calcul.</p><p>La correction du TD dans le Drive s’arrête à l’exercice 3 : cette solution n’est pas officielle. <strong>Stratégie</strong> se défend aussi, si tu remplaces le processus entier par un objet. Écris toujours pourquoi tu choisis l’un ou l’autre.</p></div></details></div>
+  <div class="method-card" id="m6"><div class="method-meta"><span class="pill pill-burgundy">Rédiger</span></div><div class="method-question">Comment justifier un patron en trois lignes ?</div><ol class="method-steps"><li><strong>Problème</strong> : « À chaque nouvelle remise, il faut modifier <code>Panier.total()</code>, ce qui viole OCP. »</li><li><strong>Patron</strong> : « On applique Stratégie : une interface <code>StrategieRemise</code>, une classe par remise, <code>Panier</code> délègue. »</li><li><strong>Gain</strong> : « Une nouvelle remise est une nouvelle classe, et on peut la changer à l’exécution. »</li></ol><div class="method-tip">Ajoute une limite (« plus de classes »). L’introduction insiste : un pattern a toujours des conséquences (diapo 31).</div></div>
+</section>
+
+<section class="tab-content" id="synth">
+  <h2><span class="h-num">S · 1</span>Les 11 en un tableau</h2>
+  <div class="recap-wrap"><table class="recap"><thead><tr><th>Patron</th><th>En une phrase</th><th>Exemples</th></tr></thead><tbody><tr><td><b>Stratégie</b><small>Strategy</small></td><td>Des algorithmes interchangeables derrière une interface.</td><td>Remises, tri, paiement : le client choisit.</td></tr><tr><td><b>Observateur</b><small>Observer</small></td><td>Un sujet prévient tous ses abonnés quand il change.</td><td>Station météo, interface graphique, notifications.</td></tr><tr><td><b>Patron de méthode</b><small>Template Method</small></td><td>La mère fixe l’ordre, les filles remplissent des étapes.</td><td>Tartes, import de fichiers, retour de commande.</td></tr><tr><td><b>État</b><small>State</small></td><td>Un objet change de comportement quand son état change.</td><td>Commande, lecteur audio, connexion réseau.</td></tr><tr><td><b>Commande</b><small>Command</small></td><td>Une action devient un objet que l’on stocke ou annule.</td><td>Ctrl+Z, file d’impression, macros.</td></tr><tr><td><b>Mémento</b><small>Memento</small></td><td>Une photo de l’état, que seul l’auteur sait lire.</td><td>Point de sauvegarde.</td></tr><tr><td><b>Chaîne de responsabilité</b><small>Chain of Responsibility</small></td><td>Chaque maillon traite ou passe au suivant.</td><td>Support, validation, filtres web.</td></tr><tr><td><b>Médiateur</b><small>Mediator</small></td><td>Les objets se parlent à travers un centre.</td><td>Tour de contrôle, salon, formulaire.</td></tr><tr><td><b>Itérateur</b><small>Iterator</small></td><td>Parcourir sans connaître la structure.</td><td>for-each en Java.</td></tr><tr><td><b>Visiteur</b><small>Visitor</small></td><td>Ajouter une opération sans modifier les classes visitées.</td><td>Export, statistiques sur une hiérarchie stable.</td></tr><tr><td><b>Interpréteur</b><small>Interpreter</small></td><td>Une classe par règle de grammaire.</td><td>Filtres, règles métier.</td></tr></tbody></table></div>
+  <h2><span class="h-num">S · 2</span>Quel principe SOLID ?</h2>
+  <div class="recap-wrap"><table class="recap"><thead><tr><th>Patron</th><th>Principes servis</th><th>Pourquoi</th></tr></thead><tbody>
+  <tr><td><b>Stratégie</b></td><td>O, D, S</td><td>Nouvelle classe, interface, une règle par classe.</td></tr>
+  <tr><td><b>Observateur</b></td><td>O, D</td><td>Nouvel abonné sans modifier le sujet, qui ne voit qu'une interface.</td></tr>
+  <tr><td><b>Patron de méthode</b></td><td>O, L</td><td>On étend par sous-classe, et chaque sous-classe respecte le contrat des étapes.</td></tr></tbody></table></div>
+  <p>Les principes viennent de la diapo 30, les explications sont ajoutées. Pour les huit autres patrons de comportement, cette diapo ne dit rien.</p>
+  <h2><span class="h-num">S · 3</span>Les ressemblants</h2>
+  <div class="recap-wrap"><table class="recap diff"><thead><tr><th>On confond</th><th>La différence</th></tr></thead><tbody><tr><td><b>Stratégie / État</b></td><td style="font-style:normal">Même diagramme. Stratégie : le <strong>client</strong> choisit, les stratégies s’ignorent. État : l’objet <strong>change seul</strong>, un état connaît le suivant.</td></tr><tr><td><b>Stratégie / Patron de méthode</b></td><td style="font-style:normal">Stratégie : <strong>composition</strong>, tout l’algorithme change, à l’exécution. Patron de méthode : <strong>héritage</strong>, quelques étapes changent, fixé à la création.</td></tr><tr><td><b>Observateur / Médiateur</b></td><td style="font-style:normal">Observateur : un sujet <strong>annonce</strong>, les autres écoutent. Médiateur : tous <strong>échangent</strong> à travers un centre.</td></tr><tr><td><b>Commande / Mémento</b></td><td style="font-style:normal">Commande garde l’<strong>action</strong> et son inverse. Mémento garde l’<strong>état</strong> complet.</td></tr><tr><td><b>Commande / Stratégie</b></td><td style="font-style:normal">Deux objets qui contiennent du code. Stratégie : <strong>comment</strong> faire une chose. Commande : <strong>quoi</strong> faire, maintenant ou plus tard.</td></tr><tr><td><b>Chaîne / Décorateur</b></td><td style="font-style:normal">Même forme (chacun tient le suivant). Chaîne : un maillon peut <strong>arrêter</strong> la demande. Décorateur : chacun <strong>ajoute</strong> et transmet toujours.</td></tr><tr><td><b>Médiateur / Façade</b></td><td style="font-style:normal">Médiateur : dans les <strong>deux sens</strong>, les collègues le connaissent. Façade : <strong>un seul sens</strong>, le sous-système l’ignore.</td></tr><tr><td><b>Interpréteur / Composite</b></td><td style="font-style:normal">Même arbre. Composite : <strong>représenter</strong> tout et parties. Interpréteur : <strong>évaluer</strong> une phrase.</td></tr><tr><td><b>Patron de méthode / Factory Method</b></td><td style="font-style:normal">Factory Method est souvent <strong>une étape</strong> d’un patron de méthode : l’étape qui crée un objet.</td></tr><tr><td><b>Visiteur / Itérateur</b></td><td style="font-style:normal">Itérateur : <strong>parcourir</strong>. Visiteur : <strong>agir</strong> selon le type. Ils se combinent bien.</td></tr></tbody></table></div>
+  <h2><span class="h-num">S · 4</span>Quiz : quel patron ?</h2>
+  <p>Score : <strong id="score">0 / 14</strong>. Seul ton premier choix compte.</p>
+  <div id="quiz"></div>
+  <h2><span class="h-num">S · 5</span>Cartes à retourner</h2>
+  <div class="flash-grid" id="flash"></div>
+  <h2><span class="h-num">S · 6</span>Check-list avant l'examen</h2>
+  <ul class="check" id="check"><li><label><input type="checkbox">Je sais écrire Stratégie de tête, avec le setter.</label></li><li><label><input type="checkbox">Je sais écrire Observateur : liste, abonner, notifier.</label></li><li><label><input type="checkbox">Je sais pourquoi le patron de méthode est final, et qui appelle qui.</label></li><li><label><input type="checkbox">J’explique Stratégie contre État en une phrase.</label></li><li><label><input type="checkbox">Je dessine les 11 diagrammes à partir des 4 formes.</label></li><li><label><input type="checkbox">Je cite les 5 rôles de Commande.</label></li><li><label><input type="checkbox">Je sais ce que coûte chaque patron (au moins une limite).</label></li><li><label><input type="checkbox">Je sais dire quel principe SOLID est servi.</label></li><li><label><input type="checkbox">J’ai fait le quiz à 12/14 ou plus.</label></li><li><label><input type="checkbox">J’ai refait l’exercice 5 du TD sans regarder.</label></li></ul>
+  <div class="box box-prop"><span class="box-label">Le reste du programme</span><p>SOLID, création et structure restent à réviser : <a href="../../conception.html">résumé Ch. 1–4</a>, <a href="../examen/qcm-examen.html">QCM blanc</a>, <a href="../ds/ds-2025-corrige.html">DS 2025 corrigé</a>. En vidéo : <a href="../extra/reels.html">les reels</a>, 19 à 27 pour cette page.</p></div>
+</section>
+</main>
+<footer><div class="footer-ornament">◆ ◆ ◆</div>Conception des logiciels · patrons de comportement · les codes complets ont été compilés et exécutés · document non officiel</footer>
+<script>
+(function(){
+/* ─── Tabs ─── */
+const btns=document.querySelectorAll('.tab-btn'),tabs=document.querySelectorAll('.tab-content');
+function show(id,scroll){btns.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));tabs.forEach(t=>t.classList.toggle('active',t.id===id));
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(scroll!==false)window.scrollTo({top:document.querySelector('.tabs-wrapper').offsetTop-4,behavior:'smooth'})}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+const h=(location.hash||'').slice(1);
+if(h){if(document.getElementById(h)&&document.getElementById(h).classList.contains('tab-content'))show(h,false);
+  else if(/^m\d+$/.test(h)){show('methods',false);setTimeout(()=>document.getElementById(h)&&document.getElementById(h).scrollIntoView(),50)}}
+document.querySelectorAll('.method-index a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})}));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+
+const vis=()=>{const b=document.querySelector('.tab-btn.active'),n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-40};btns.forEach(b=>b.addEventListener('click',vis));vis();
+document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})}));
+if(/^p-/.test(h)){const t=document.getElementById(h);if(t){show(t.closest('.tab-content').id,false);setTimeout(()=>t.scrollIntoView(),50)}}
+const U={"main4": {"Stratégie": {"b": [["c", "Contexte", "c", ["- strategie : Strategie", "+ setStrategie(s)", "+ operation()"], 20, 30], ["s", "Strategie", "i", ["+ algorithme()"], 440, 30], ["a", "StrategieA", "c", ["+ algorithme()"], 330, 220], ["b", "StrategieB", "c", ["+ algorithme()"], 560, 220]], "e": [["c", "s", "agg", "1"], ["a", "s", "impl"], ["b", "s", "impl"]], "n": "operation() appelle strategie.algorithme(). Le client appelle setStrategie()."}, "Observateur": {"b": [["s", "Sujet", "c", ["- observateurs : List<Observateur>", "+ abonner(o)", "+ desabonner(o)", "+ notifier()"], 20, 30], ["o", "Observateur", "i", ["+ actualiser()"], 500, 30], ["a", "ObservateurA", "c", ["+ actualiser()"], 390, 230], ["b", "ObservateurB", "c", ["+ actualiser()"], 600, 230]], "e": [["s", "o", "agg", "0..*"], ["a", "o", "impl"], ["b", "o", "impl"]], "n": "notifier() parcourt la liste et appelle actualiser() sur chacun. Certains cours ajoutent un SujetConcret qui hérite de Sujet."}, "Patron de méthode": {"b": [["a", "ClasseAbstraite", "a", ["+ patronDeMethode()  {final}", "# etape1()  {abstract}", "# etape2()  {abstract}", "# etapeCommune()"], 250, 20], ["x", "ClasseConcreteA", "c", ["# etape1()", "# etape2()"], 130, 230], ["y", "ClasseConcreteB", "c", ["# etape1()", "# etape2()"], 450, 230]], "e": [["x", "a", "inh"], ["y", "a", "inh"]], "n": "Héritage seul, aucun losange. patronDeMethode() appelle les étapes dans l’ordre."}, "État": {"b": [["c", "Contexte", "c", ["- etat : Etat", "+ setEtat(e)", "+ action()"], 20, 30], ["s", "Etat", "i", ["+ action(c : Contexte)"], 400, 30], ["a", "EtatA", "c", ["+ action(c)"], 290, 220], ["b", "EtatB", "c", ["+ action(c)"], 590, 220]], "e": [["c", "s", "agg", "1"], ["a", "s", "impl"], ["b", "s", "impl"], ["a", "b", "dep", "c.setEtat(…)"]], "n": "Comme Stratégie, avec une différence : EtatA installe EtatB. La flèche en bas est la transition."}}, "autres": {"Commande": {"b": [["cl", "Client", "c", [], 20, 30], ["i", "Invocateur", "c", ["- historique", "+ lancer(c)"], 160, 30], ["c", "Commande", "i", ["+ executer()", "+ annuler()"], 470, 30], ["k", "CommandeConcrete", "c", ["- recepteur", "+ executer()", "+ annuler()"], 500, 210], ["r", "Recepteur", "c", ["+ action()"], 160, 230]], "e": [["i", "c", "agg", "0..*"], ["k", "c", "impl"], ["k", "r", "assoc", "recepteur.action()"], ["cl", "r", "assoc"]], "n": "Le client crée la CommandeConcrete et lui donne son récepteur. L’invocateur ne voit que l’interface."}, "Mémento": {"b": [["a", "Auteur", "c", ["- etat", "+ sauver() : Memento", "+ restaurer(m : Memento)"], 20, 60], ["m", "Memento", "c", ["- etat"], 360, 80], ["g", "Gardien", "c", ["- photos : List<Memento>"], 540, 80]], "e": [["a", "m", "dep", "crée"], ["g", "m", "agg", "0..*"]], "n": "Le gardien garde les mémentos sans lire leur contenu."}, "Chaîne": {"b": [["cl", "Client", "c", [], 20, 60], ["h", "Gestionnaire", "a", ["- suivant : Gestionnaire", "+ traiter(demande)"], 260, 40], ["a", "GestionnaireA", "c", ["+ traiter(demande)"], 180, 220], ["b", "GestionnaireB", "c", ["+ traiter(demande)"], 430, 220]], "e": [["cl", "h", "assoc"], ["a", "h", "inh"], ["b", "h", "inh"], ["h", "h", "self", "suivant 0..1"]], "n": "La boucle à droite est le cœur du patron : une classe qui tient un objet de son propre type."}, "Médiateur": {"b": [["m", "Mediateur", "i", ["+ notifier(emetteur, msg)"], 30, 30], ["mc", "MediateurConcret", "c", ["+ notifier(emetteur, msg)"], 30, 230], ["c", "Collegue", "a", ["# mediateur : Mediateur"], 470, 30], ["a", "CollegueA", "c", [], 420, 230], ["b", "CollegueB", "c", [], 590, 230]], "e": [["mc", "m", "impl"], ["c", "m", "assoc", "mediateur"], ["a", "c", "inh"], ["b", "c", "inh"], ["mc", "a", "assoc"]], "n": "Aucune flèche entre CollegueA et CollegueB : c’est tout l’intérêt."}, "Itérateur": {"b": [["g", "Agregat", "i", ["+ iterator() : Iterateur"], 30, 30], ["gc", "AgregatConcret", "c", ["+ iterator() : Iterateur"], 30, 210], ["i", "Iterateur", "i", ["+ hasNext() : boolean", "+ next() : Element"], 470, 30], ["ic", "IterateurConcret", "c", ["- position", "+ hasNext()", "+ next()"], 480, 200]], "e": [["gc", "g", "impl"], ["ic", "i", "impl"], ["gc", "ic", "dep", "crée"]], "n": "L’agrégat concret crée son itérateur concret : iterator() est une Factory Method."}, "Visiteur": {"b": [["v", "Visiteur", "i", ["+ visiter(a : ElementA)", "+ visiter(b : ElementB)"], 30, 30], ["vc", "VisiteurConcret", "c", ["+ visiter(a : ElementA)", "+ visiter(b : ElementB)"], 30, 230], ["e", "Element", "i", ["+ accepter(v : Visiteur)"], 470, 30], ["a", "ElementA", "c", ["+ accepter(v)"], 380, 230], ["b", "ElementB", "c", ["+ accepter(v)"], 580, 230]], "e": [["vc", "v", "impl"], ["a", "e", "impl"], ["b", "e", "impl"], ["e", "v", "dep", "v.visiter(this)"]], "n": "Une méthode visiter par type d’élément. accepter() contient toujours la même ligne : v.visiter(this)."}, "Interpréteur": {"b": [["cl", "Client", "c", [], 20, 50], ["x", "Contexte", "c", [], 20, 220], ["e", "Expression", "i", ["+ interpreter(c : Contexte)"], 280, 30], ["t", "ExprTerminale", "c", ["+ interpreter(c)"], 200, 220], ["n", "ExprNonTerminale", "c", ["- fils : Expression", "+ interpreter(c)"], 470, 210]], "e": [["cl", "e", "assoc"], ["cl", "x", "assoc"], ["t", "e", "impl"], ["n", "e", "impl", null, -30], ["n", "e", "agg", "1..*", 50]], "n": "Même forme que Composite : la non terminale réalise Expression et en contient."}}};
+function boxSize(b){const lines=[b[1]+'  ',...b[3],...(b[2]!=='c'?['«interface»  ']:[])];const w=Math.max(...lines.map(l=>l.length))*6.9+24;const hh=b[2]==='c'?24:36;return{w,h:hh+b[3].length*15+(b[3].length?8:2)}}
+function ray(B,px,py,dx,dy){let t=Infinity;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+  if(dx>0)t=Math.min(t,(B.x+B.w-px)/dx);if(dx<0)t=Math.min(t,(B.x-px)/dx);if(dy>0)t=Math.min(t,(B.y+B.h-py)/dy);if(dy<0)t=Math.min(t,(B.y-py)/dy);return{x:px+dx*t,y:py+dy*t}}
+function clip(B,tx,ty){const cx=B.x+B.w/2,cy=B.y+B.h/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return{x:cx,y:cy};const sx=Math.abs(dx)>0?(B.w/2)/Math.abs(dx):Infinity,sy=Math.abs(dy)>0?(B.h/2)/Math.abs(dy):Infinity;const s=Math.min(sx,sy);return{x:cx+dx*s,y:cy+dy*s}}
+function drawUML(svg,spec,P){
+  const B={};spec.b.forEach(b=>{const s=boxSize(b);B[b[0]]={x:b[4],y:b[5],w:s.w,h:s.h,d:b}});
+  let s=`<defs>
+  <marker id="${P}tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L12,6 L0,12z" fill="#FBF8F0" stroke="#4A3F32"/></marker>
+  <marker id="${P}arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#4A3F32"/></marker>
+  <marker id="${P}dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="13" markerHeight="10" orient="auto"><path d="M0,5 L7,0 L14,5 L7,10z" fill="#FBF8F0" stroke="#4A3F32"/></marker></defs>`;
+  spec.e.forEach(([f,t,ty,lbl,off])=>{const A=B[f],C=B[t];off=off||0;
+    if(ty==='self'){const x=A.x+A.w,y=A.y+16,h=A.h-26;s+=`<path class="ln" d="M${x},${y} H${x+46} V${y+h} H${x}" marker-start="url(#${P}dia)" marker-end="url(#${P}arr)"/><text class="lbl" x="${x+54}" y="${y+h/2+4}">${esc(lbl)}</text>`;return}
+    const ac={x:A.x+A.w/2+off,y:A.y+A.h/2},cc={x:C.x+C.w/2+off,y:C.y+C.h/2};
+    const p1=ray(A,ac.x,ac.y,cc.x-ac.x,cc.y-ac.y),p2=ray(C,cc.x,cc.y,ac.x-cc.x,ac.y-cc.y);
+    const dash=(ty==='impl'||ty==='dep')?' d':'';
+    const me=ty==='inh'||ty==='impl'?'url(#'+P+'tri)':(ty==='assoc'||ty==='dep')?'url(#'+P+'arr)':'';
+    const ms=ty==='agg'?'url(#'+P+'dia)':'';
+    s+=`<path class="ln${dash}" d="M${p1.x},${p1.y} L${p2.x},${p2.y}"${me?` marker-end="${me}"`:''}${ms?` marker-start="${ms}"`:''}/>`;
+    if(lbl)s+=`<text class="lbl" x="${(p1.x+p2.x)/2+(Math.abs(p1.y-p2.y)<30?0:8)}"${Math.abs(p1.y-p2.y)<30?' text-anchor="middle"':''} y="${(p1.y+p2.y)/2-7}">${esc(lbl)}</text>`;});
+  Object.values(B).forEach(o=>{const [id,name,k,mem]=o.d;const cls=k==='i'?'bx if':k==='a'?'bx ab':'bx';
+    s+=`<rect class="${cls}" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="3"/>`;
+    let y=o.y+16;if(k!=='c'){s+=`<text class="st" x="${o.x+o.w/2}" y="${y}" text-anchor="middle">${k==='i'?'«interface»':'«abstract»'}</text>`;y+=13}
+    s+=`<text class="hd" x="${o.x+o.w/2}" y="${y}" text-anchor="middle"${k!=='c'?' font-style="italic"':''}>${esc(name)}</text>`;
+    if(mem.length){s+=`<line x1="${o.x}" y1="${y+6}" x2="${o.x+o.w}" y2="${y+6}" stroke="#C9BFAC"/>`;mem.forEach((m,i)=>s+=`<text x="${o.x+8}" y="${y+21+i*15}">${esc(m)}</text>`)}});
+  const maxX=Math.max(760,...Object.values(B).map(o=>o.x+o.w+10)),maxY=Math.max(...Object.values(B).map(o=>o.y+o.h+10));
+  svg.setAttribute('viewBox',`0 0 ${maxX} ${maxY}`);svg.innerHTML=s;
+}
+document.querySelectorAll('.uml-viewer').forEach(v=>{
+  const set=U[v.dataset.set],bt=v.querySelector('.uv-btns'),svg=v.querySelector('svg');
+  const note=document.createElement('p');note.style.cssText='font-size:14.5px;margin:10px 0 0;font-style:italic;color:var(--ink-soft)';v.appendChild(note);
+  Object.keys(set).forEach((k,i)=>{const b=document.createElement('button');b.className='btn'+(i===0?' btn-active':'');b.textContent=k;b.onclick=()=>{bt.querySelectorAll('.btn').forEach(x=>x.classList.toggle('btn-active',x===b));drawUML(svg,set[k],v.dataset.set);note.textContent=set[k].n};bt.appendChild(b)});
+  const k0=Object.keys(set)[0];drawUML(svg,set[k0],v.dataset.set);note.textContent=set[k0].n;
+});
+
+
+/* Observateur */
+(function(){const $=i=>document.getElementById(i),N={'Écran':t=>'Écran : '+t+' °C','Graphique':t=>'Graphique : point ajouté à '+t,'Alerte SMS':t=>t>40?'SMS : canicule !':null,'Journal':t=>'Journal : '+t+' enregistré'},on=['Écran','Alerte SMS'],T=[42,18,45,31,27];let i=0;
+function r(){$('obs-chips').innerHTML=Object.keys(N).map(k=>`<button class="chip${on.includes(k)?' on':''}" aria-pressed="${on.includes(k)}" data-k="${k}">${on.includes(k)?'✓ abonné':'+ abonner'} · ${k}</button>`).join('');$('obs-chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,j=on.indexOf(k);$('obs-log').textContent=j<0?'station.abonner('+k+')':'station.desabonner('+k+')';j<0?on.push(k):on.splice(j,1);r();$('obs-chips').querySelector('[data-k="'+k+'"]').focus()})}
+$('obs-go').onclick=()=>{const t=T[i++%T.length];$('obs-log').textContent='station.nouvelleMesure('+t+')\n'+(on.length?on.map(k=>'  → '+(N[k](t)||k+' prévenue, mais '+t+' ≤ 40 : elle ne fait rien')).join('\n'):'  → liste vide, personne n\'est prévenu')};r();$('obs-log').textContent='Aucune mesure pour l\'instant.'})();
+/* État */
+(function(){const $=i=>document.getElementById(i),M={Nouvelle:{payer:['Paiement accepté','Payee'],annuler:['Annulée sans frais','Annulee']},Payee:{payer:['Déjà payée'],annuler:['Annulée et remboursée','Annulee']},Annulee:{payer:['Impossible : annulée'],annuler:['Déjà annulée']}};let e='Nouvelle',log=[];
+function r(){$('eta-ch').innerHTML='état courant : '+Object.keys(M).map(k=>`<span class="k${k===e?' on':''}">${k}</span>`).join('');$('eta-log').textContent=log.slice(-5).join('\n')||'commande = new Commande();   // état : Nouvelle'}
+document.querySelectorAll('#eta [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='reset'){e='Nouvelle';log=[]}else{const [m,n]=M[e][a];log.push(e+'.'+a+'(c) → « '+m+' »'+(n?'  puis setEtat('+n+')':''));if(n)e=n}r()});r()})();
+const Q=[["Une application de trajets calcule l’itinéraire en voiture, à vélo ou à pied. L’utilisateur change de mode quand il veut.", "Stratégie", ["État", "Stratégie", "Patron de méthode", "Commande"], "Plusieurs algorithmes interchangeables, choisis par le client."], ["Quand le cours d’une action change, un graphique, un tableau et une alerte doivent se mettre à jour.", "Observateur", ["Médiateur", "Observateur", "Chaîne de responsabilité", "Itérateur"], "Un sujet change, plusieurs observateurs réagissent."], ["Un distributeur réagit différemment au bouton selon qu’il attend une pièce, qu’il a reçu une pièce ou qu’il est vide.", "État", ["Stratégie", "État", "Mémento", "Commande"], "Le comportement dépend de l’état interne, et l’objet change seul."], ["Tous les rapports suivent : collecter, analyser, mettre en page, envoyer. Seule l’analyse change selon le service.", "Patron de méthode", ["Patron de méthode", "Stratégie", "Chaîne de responsabilité", "Visiteur"], "Squelette fixe, une étape redéfinie. Stratégie serait possible en isolant l’analyse, mais l’énoncé insiste sur la procédure fixe."], ["Un logiciel de dessin garde la liste des actions pour pouvoir les annuler et les refaire une par une.", "Commande", ["Mémento", "Commande", "Observateur", "Itérateur"], "Ce sont les actions que l’on stocke."], ["Un jeu enregistre l’état complet du personnage à chaque point de contrôle, sans rendre ses attributs publics.", "Mémento", ["Mémento", "État", "Commande", "Médiateur"], "On stocke l’état, et l’encapsulation est respectée."], ["Une requête web passe par l’authentification, puis les droits, puis le cache. Chaque étape peut répondre ou transmettre.", "Chaîne de responsabilité", ["Patron de méthode", "Médiateur", "Chaîne de responsabilité", "Observateur"], "Chaque maillon traite ou passe au suivant."], ["Dans une maison connectée, capteurs, volets et chauffage dépendent tous les uns des autres. On veut supprimer ces liens directs.", "Médiateur", ["Observateur", "Médiateur", "Interpréteur", "Stratégie"], "Interactions nombreuses dans les deux sens : on les centralise."], ["Le même code doit parcourir un arbre, une liste ou un tableau, sans connaître leur structure.", "Itérateur", ["Visiteur", "Itérateur", "Chaîne de responsabilité", "Mémento"], "Parcourir sans exposer la représentation."], ["Sur 12 classes stables, on veut ajouter un export XML, puis un export JSON, puis des statistiques, sans rouvrir les classes.", "Visiteur", ["Visiteur", "Stratégie", "Itérateur", "État"], "Nouvelles opérations, types stables."], ["Une règle comme « age > 18 ET (admin OU invite) » est saisie par l’utilisateur et doit être évaluée.", "Interpréteur", ["Commande", "Chaîne de responsabilité", "Interpréteur", "Patron de méthode"], "Une petite grammaire, une classe par règle."], ["Une classe a un attribut privé de type interface, un setter, et une méthode qui délègue. Les classes concrètes ne se connaissent pas. Le client appelle le setter.", "Stratégie", ["Stratégie", "État", "Observateur", "Médiateur"], "Diagramme commun avec État, mais ici le client choisit et les variantes s’ignorent."], ["En Java, bouton.addActionListener(…) utilise…", "Observateur", ["Commande", "Observateur", "Itérateur", "Médiateur"], "On s’abonne à l’événement clic. C’est l’exemple de la diapo 14."], ["Une classe abstraite contient une méthode final qui appelle trois méthodes protected abstract.", "Patron de méthode", ["Factory Method", "Patron de méthode", "État", "Visiteur"], "La méthode final est le squelette, les trois autres sont les blancs."]];
+const qz=document.getElementById('quiz');let good=0;
+qz.innerHTML=Q.map((q,i)=>`<div class="scn"><p><strong>${i+1}.</strong> ${esc(q[0])}</p><div class="opts">${q[2].map(o=>`<button class="chip" data-o="${o}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+qz.querySelectorAll('.scn').forEach((s,i)=>{let tried=false;s.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const ok=c.dataset.o===Q[i][1],fb=s.querySelector('.fb');if(!tried&&ok)good++;tried=true;document.getElementById('score').textContent=good+' / '+Q.length;
+  s.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',ok&&x===c));fb.className='fb '+(ok?'ok':'ko');fb.textContent=ok?'✓ '+Q[i][3]:'✗ Pas '+c.dataset.o+'. Relis ce qui varie dans l\'énoncé, puis réessaie.'})});
+const CARDS=[["Stratégie ou État ?", "Le client choisit : Stratégie. L’objet change seul : État."], ["Stratégie ou Patron de méthode ?", "Composition, à l’exécution · héritage, à la compilation."], ["Pourquoi final dans le patron de méthode ?", "Pour qu’une sous-classe ne change pas l’ordre des étapes."], ["Observateur : que connaît le sujet ?", "Seulement l’interface Observateur, dans une liste."], ["Push ou pull ?", "Push : le sujet envoie la donnée. Pull : l’observateur vient la lire."], ["Commande : les 5 rôles", "Commande, commande concrète, invocateur, récepteur, client."], ["Mémento : les 3 rôles", "Auteur, mémento, gardien."], ["Chaîne : le risque", "Personne ne traite la demande. Prévoir la fin."], ["Médiateur : le risque", "Une classe géante qui sait tout."], ["Itérateur : 2 méthodes", "hasNext() et next()."], ["Visiteur : facile / difficile", "Facile : une opération. Difficile : un nouveau type."], ["v.visiter(this)", "Le double dispatch : this donne le type exact."]];
+/* check-list mémorisée */
+(function(){const K='conception-comportement-check',B=[...document.querySelectorAll('#check input')];let v=[];try{v=JSON.parse(localStorage.getItem(K))||[]}catch(e){}B.forEach((b,i)=>{b.checked=!!v[i];b.onchange=()=>{try{localStorage.setItem(K,JSON.stringify(B.map(x=>x.checked)))}catch(e){}}})})();
+const fg=document.getElementById('flash');
+if(fg){fg.innerHTML=CARDS.map(c=>'<div class="flash" tabindex="0"><div class="flash-in"><div class="flash-f">'+c[0]+'</div><div class="flash-b">'+c[1]+'</div></div></div>').join('');
+fg.querySelectorAll('.flash').forEach(f=>{f.onclick=()=>f.classList.toggle('flip');f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('flip')}}})}
+})();
+</script>
+</body>
+</html>

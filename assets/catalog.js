@@ -50,7 +50,7 @@ window.HUB_CATALOG = [
     id: "conception", niveau: "gl3", sem: "sem1", nom: "Conception des logiciels",
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/conception.html", titre: "Ch. 1–4 · SOLID et design patterns", desc: "Cinq patrons de création, sept de structure, diagrammes et exercices corrigés.", mots: "UML analyse" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Patrons de comportement", desc: "Observer, Strategy, State… Au programme de l'examen, support pas encore reçu.", mots: "design patterns comportementaux" },
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/conception/cours/patrons-comportement.html", titre: "Patrons de comportement · les 11, depuis zéro", desc: "Stratégie, Observateur, État, Commande… : code, diagrammes, exercice 5 du TD et quiz.", mots: "design patterns comportementaux strategy observer template method state command memento chain mediator iterator visitor interpreter" },
       { type: "ds", pour: "ds", path: "pages/gl3/sem1/conception/ds/ds-2025-corrige.html", titre: "Ch. 1–4 · DS 04/11/2025, corrigé", desc: "20 QCU + 10 QCM, chaque réponse justifiée." },
       { type: "examen", pour: "examen", path: "pages/gl3/sem1/conception/examen/qcm-examen.html", titre: "Ch. 1–4 · QCM blanc, 80 questions", desc: "Type examen : code, scénarios, vrai/faux. Entraînement ou chronométré." },
       { type: "extra", pour: "examen", path: "pages/gl3/sem1/conception/extra/reels.html", titre: "Ch. 1–4 et comportement · Reels, 27 vidéos à faire défiler", desc: "34 min en anglais, termes en français : SOLID, les 23 patrons, et les 6 exercices du TD.", mots: "video tiktok design patterns strategie observateur etat commande decorateur composite bridge singleton factory" }

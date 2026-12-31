@@ -49,7 +49,7 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
 | Résumé | DS | [Ch. 1–4 · SOLID et design patterns](https://adam-bh.github.io/TheHub/pages/gl3/sem1/conception.html) | `pages/gl3/sem1/conception.html` |
-| Résumé | Examen | *Patrons de comportement* | à venir |
+| Résumé | Examen | [Patrons de comportement · les 11, depuis zéro](https://adam-bh.github.io/TheHub/pages/gl3/sem1/conception/cours/patrons-comportement.html) | `pages/gl3/sem1/conception/cours/patrons-comportement.html` |
 | Corrigé | DS | [Ch. 1–4 · DS 04/11/2025, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/conception/ds/ds-2025-corrige.html) | `pages/gl3/sem1/conception/ds/ds-2025-corrige.html` |
 | Corrigé | Examen | [Ch. 1–4 · QCM blanc, 80 questions](https://adam-bh.github.io/TheHub/pages/gl3/sem1/conception/examen/qcm-examen.html) | `pages/gl3/sem1/conception/examen/qcm-examen.html` |
 | Extra | Examen | [Ch. 1–4 et comportement · Reels, 27 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/conception/extra/reels.html) | `pages/gl3/sem1/conception/extra/reels.html` |
