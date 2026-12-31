@@ -32,7 +32,8 @@ Voice model files (not in the repo), from https://github.com/thewh1teagle/kokoro
 5. `python3 build.py <matiere>`: voice and timing. Slow (over 10 min for 17 reels): run it in the background.
 6. `python3 render.py stills <matiere> 01 02 …`: **look at each `m.jpg`** before filming. No cut text, nothing under about 34 px, no empty scene. The printed list shows the formulas that were shrunk.
 7. `python3 render.py film <matiere> 01 02 …`: about 1 to 1.5 min per reel; two processes at once is fine.
-8. Copy `work/<matiere>/final/*` to `extra/reels/`, then `python3 feed.py <matiere> <path>/extra/reels.html`.
+8. Copy `work/<matiere>/final/*` to `extra/reels/`, then `python3 feed.py <matiere> <path>/extra/reels.html`. It writes the page **and** adds the matière to `assets/reels-data.js`, so the reels also show up in `reels.html` (all matières together) and on the home page. Commit both.
+   The player is shared: `assets/reels.js` and `assets/reels.css`. Never copy it into a page. `<matiere>` must be the id used in `assets/catalog.js`.
 9. Catalogue entry of type `extra`, `node tools/check.js --write`, test at desktop width and at 390 px, publish.
 
 ## 4. Shape of a reel

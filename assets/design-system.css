@@ -782,3 +782,24 @@ button {
   .finder { margin-bottom: 18px; }
   .chip { min-height: 40px; }
 }
+
+/* ---------- Accueil : reels ---------- */
+.reels { margin: 0 0 30px; }
+.reels-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 14px; }
+.reels-head p { margin: 0; color: var(--ink-muted); }
+.reels-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.reel-tile { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-card); box-shadow: var(--shadow); text-decoration: none; }
+.reel-tile:hover { border-color: var(--burgundy); }
+.reel-tile:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.reel-tile img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 38%; }
+.reel-tile span { padding: 10px 14px 12px; color: var(--ink-muted); font-size: 0.92rem; line-height: 1.4; }
+.reel-tile strong { display: block; color: var(--ink); font-family: var(--display); font-size: 1.45rem; font-style: italic; font-weight: 400; line-height: 1.15; }
+.reel-all { justify-content: space-between; border-color: var(--burgundy); background: var(--burgundy); }
+.reel-all:hover { background: var(--burgundy-soft); }
+.reel-all svg { width: 44px; height: 44px; margin: 16px 14px 0; }
+.reel-all span { color: #f3ddd8; }
+.reel-all strong { color: #fff; font-size: 1.8rem; }
+@media (max-width: 560px) {
+  .reels-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .reel-tile span { padding: 8px 10px 10px; }
+}

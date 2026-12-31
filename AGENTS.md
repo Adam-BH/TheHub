@@ -75,7 +75,7 @@ Ask in this order, and stop at the first yes:
 
 ### Reels
 
-When Adam asks for reels of a matière, read **`tools/reels/README.md`** first and follow it. It holds the method, the style, the voice and the tools, so every matière gets the same kind of reels. Result: one page `pages/<niveau>/<semestre>/<matiere>/extra/reels.html`, type `extra`, with its videos in `extra/reels/`.
+When Adam asks for reels of a matière, read **`tools/reels/README.md`** first and follow it. It holds the method, the style, the voice and the tools, so every matière gets the same kind of reels. Result: one page `pages/<niveau>/<semestre>/<matiere>/extra/reels.html`, type `extra`, with its videos in `extra/reels/`. The page `reels.html` at the root plays the reels of every matière together. It and the reels row on the home page are fed by `assets/reels-data.js`, which `tools/reels/feed.py` writes: never edit it by hand.
 
 ## 6. Before pushing
 

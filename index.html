@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/design-system.css?v=9" />
+  <link rel="stylesheet" href="assets/design-system.css?v=10" />
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Aller au catalogue</a>
@@ -18,6 +18,7 @@
   <div class="page-shell">
     <nav class="top-nav" aria-label="Navigation principale">
       <a class="nav-link" aria-current="page" href="index.html">Hub</a>
+      <a class="nav-link" href="reels.html">Reels</a>
       <a class="nav-link" href="design-system.html">Design system</a>
       <a class="nav-link" id="repoLink" href="https://github.com/Adam-BH/TheHub" target="_blank" rel="noreferrer">GitHub repo</a>
     </nav>
@@ -30,6 +31,8 @@
       <p class="byline">made by Adam Bhouri</p>
       <a class="resume-link" id="resume" href="#catalogue" hidden></a>
     </header>
+
+    <section class="reels" id="reels" aria-labelledby="reelsTitle" hidden></section>
 
     <main id="catalogue">
       <section class="finder" aria-label="Recherche et filtres">
@@ -54,6 +57,7 @@
 
   <script>window.HUB_REPO = { owner: "Adam-BH", repo: "TheHub" };</script>
   <script src="assets/catalog.js?v=9"></script>
-  <script src="assets/hub.js?v=9"></script>
+  <script src="assets/reels-data.js"></script>
+  <script src="assets/hub.js?v=10"></script>
 </body>
 </html>

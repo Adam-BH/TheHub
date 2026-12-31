@@ -8,6 +8,12 @@
     var s = all.filter(function (x) { return x.docs.some(isHere); })[0];
     if (!s) return;
     var cur = s.docs.filter(isHere)[0];
+    var last = function () {
+      try {
+        localStorage.setItem("hub-last", JSON.stringify({ path: cur.path.split("#")[0], titre: s.nom + ", " + cur.titre }));
+      } catch (e) { /* stockage indisponible */ }
+    };
+    if (document.body.hasAttribute("data-reels")) { last(); return; } // les reels ont leur propre en-tête
     var css = document.createElement("style");
     css.textContent = ".hub-back{display:none!important}" +
       ".hubnav{position:relative;z-index:60;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1180px;margin:0 auto;padding:12px 18px 0;font:400 15.5px/1.35 Newsreader,Georgia,serif;color:#756956;text-align:left}" +
@@ -52,9 +58,7 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstChild.focus(); } });
     }
     document.body.insertBefore(nav, document.body.firstChild);
-    try {
-      localStorage.setItem("hub-last", JSON.stringify({ path: cur.path.split("#")[0], titre: s.nom + ", " + cur.titre }));
-    } catch (e) { /* stockage indisponible */ }
+    last();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 }());

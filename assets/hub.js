@@ -107,6 +107,38 @@
     } catch (e) { /* stockage indisponible */ }
   }
 
+  // Rangée de reels : tous ensemble, puis une vignette par matière.
+  function reels() {
+    const list = window.HUB_REELS || [], box = $("reels");
+    if (!list.length || !box) return;
+    const read = (k) => { try { return JSON.parse(localStorage.getItem("reels-" + k)); } catch (e) { return null; } };
+    const seen = (m) => (read(m.id + "-done") || []).length;
+    const count = (n, done) => n + " vidéos" + (done ? ", " + done + " comprise" + (done > 1 ? "s" : "") : "");
+    const n = list.reduce((t, m) => t + m.reels.length, 0), min = list.reduce((t, m) => t + m.min, 0);
+    const head = el("div", "reels-head"), h = el("h2", "section-title", "Reels"), row = el("div", "reels-row");
+    h.id = "reelsTitle";
+    head.append(h, el("p", "", "Le cours en vidéos d'une minute, en anglais avec les termes en français."));
+    const tile = (cls, href, nom, info) => {
+      const a = el("a", "reel-tile" + cls), s = el("span");
+      a.href = href;
+      s.append(el("strong", "", nom), info);
+      a.appendChild(s);
+      row.appendChild(a);
+      return a;
+    };
+    tile(" reel-all", "reels.html", "Tous les reels", count(n, list.reduce((t, m) => t + seen(m), 0)) + ", " + Math.floor(min / 60) + "\u00a0h\u00a0" + String(min % 60).padStart(2, "0"))
+      .insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M17 13l15 9-15 9z" fill="#fff"/></svg>');
+    list.forEach((m) => {
+      const id = String(read(m.id + "-pos") || "").split("/")[1], r = m.reels.find((x) => x[0] === id) || m.reels[0];
+      const img = el("img");
+      img.src = m.page.replace(/\.html$/, "/") + r[0] + ".jpg";
+      img.alt = "";
+      tile("", m.page, m.nom, count(m.reels.length, seen(m)) + ", " + m.min + " min").prepend(img);
+    });
+    box.append(head, row);
+    box.hidden = false;
+  }
+
   // Une page poussée sur GitHub mais absente du catalogue apparaît quand même, rangée selon son dossier.
   async function discover() {
     const r = window.HUB_REPO;
@@ -139,6 +171,7 @@
   chips($("niveaux"), [["all", "GL2 + GL3"], ["gl3", "GL3"], ["gl2", "GL2"]], "niveau");
   render();
   resume();
+  reels();
   if (location.hash.length > 1) { const t = $(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   discover();
 }());

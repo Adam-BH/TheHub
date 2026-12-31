@@ -69,6 +69,17 @@ for (const f of walk("pages").filter((p) => p.endsWith(".html"))) {
     if (!fs.existsSync(path.posix.join(dir, decodeURIComponent(u.split(/[?#]/)[0])))) err(f + " : lien cassé → " + u);
   }
 }
+// Reels : la liste commune et les fichiers doivent correspondre
+require(path.join(root, "assets/reels-data.js"));
+for (const m of window.HUB_REELS) {
+  if (!ids.has(m.id)) err("reels-data.js : matière inconnue « " + m.id + " »");
+  if (!listed.has(m.page)) err("reels-data.js : page absente du catalogue : " + m.page);
+  for (const r of m.reels) for (const x of [".mp4", ".jpg"]) if (!fs.existsSync(m.page.replace(/\.html$/, "/") + r[0] + x)) err("reel manquant : " + m.id + "/" + r[0] + x);
+}
+for (const f of listed.keys()) if (f.endsWith("/extra/reels.html")) {
+  if (!window.HUB_REELS.some((m) => m.page === f)) err(f + " : absent de assets/reels-data.js, relance tools/reels/feed.py");
+  if (!fs.readFileSync(f, "utf8").includes("assets/reels.js")) err(f + " : ancien lecteur, relance tools/reels/feed.py");
+}
 for (const f of walk("pages")) if (fs.statSync(f).size > 25e6) err(f + " : plus de 25 Mo");
 
 if (errors.length) { console.error(errors.length + " problème(s) :\n- " + errors.join("\n- ")); process.exit(1); }
