@@ -83,3 +83,27 @@ def KB(t,s=None):return('kb',t,s)          # code pour C : le texte tel quel (< 
 def G(rows,s=None,n=99,span=None):         # chronogramme : lignes (début, fin, texte, couleur) ; début == fin → évènement ; n = lignes visibles au départ
     a,b=span or (min(r[0] for r in rows),max(r[1] for r in rows));return('g',dict(rows=rows,n=n,a=a,b=b),s)
 def UG(n,s):return('ug',n,s)               # affiche le chronogramme G de la scène jusqu'à la ligne n, avec la phrase
+def Q(*lignes):return('q',list(lignes),None)   # énoncé ou données gardés à l'écran pendant toute la scène (sans voix, visible dès le début)
+def epingler(R,pin):
+    """pin = {(id, titre de scène): Q(...)} : ajoute l'énoncé en haut de ces scènes. Erreur si une scène n'existe pas."""
+    vu=set();out=[]
+    for id,ch,t,scs in R:
+        n=[]
+        for st,items in scs:
+            q=pin.get((id,st))
+            if q:vu.add((id,st));items=[q]+items
+            n.append((st,items))
+        out.append((id,ch,t,n))
+    assert vu==set(pin),set(pin)-vu
+    return out
+def A_(s,hot=(),h=104):
+    """Formule en allumettes : A_('11+1=111',hot=(0,5)) ; hot = allumettes ajoutées (plus claires)."""
+    x,k,g,o=0,0,h*.27,''
+    for c in s:
+        if c=='1':
+            y=k in hot;o+=f'<g transform="translate({x+g/2:.1f} 0) rotate({[2,-3,1,-1,3][k%5]} 0 {h/2})"><rect x="{-h*.045:.1f}" y="{h*.1:.1f}" width="{h*.09:.1f}" height="{h*.9:.1f}" rx="3" fill="{"#FFC24A" if y else "#C99A5B"}" stroke="#211C15" stroke-width="2.5"/><ellipse cy="{h*.1:.1f}" rx="{h*.085:.1f}" ry="{h*.12:.1f}" fill="{"#D6402B" if y else "#7B4A3A"}" stroke="#211C15" stroke-width="2.5"/></g>';x+=g;k+=1
+        else:
+            w,m,p=h*.42,h*.55,h*.18;x+=p
+            d=f'M{x:.0f} {m:.0f}h{w:.0f}M{x+w/2:.0f} {m-w/2:.0f}v{w:.0f}' if c=='+' else f'M{x:.0f} {m-h*.11:.0f}h{w:.0f}M{x:.0f} {m+h*.11:.0f}h{w:.0f}'
+            o+=f'<path d="{d}" stroke="#211C15" stroke-width="{h*.085:.1f}" stroke-linecap="round"/>';x+=w+p
+    return f'<svg width="{x:.0f}" height="{h*1.05:.0f}" viewBox="0 {-h*.05:.0f} {x:.0f} {h*1.05:.0f}" style="display:inline-block;overflow:visible;vertical-align:middle">{o}</svg>'

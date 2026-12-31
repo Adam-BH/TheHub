@@ -6,16 +6,16 @@ Reference results: `pages/gl3/sem1/logique/extra/reels.html` (`scripts/logique.p
 ## 1. What Adam gets
 
 - One page per matière that scrolls like TikTok: `pages/<niveau>/<semestre>/<matiere>/extra/reels.html`, videos and posters in `extra/reels/`.
-- Vertical videos, 1080×1920, 30 fps, about 60 to 100 s each, one idea per reel.
+- Vertical videos, 1080×1920, 30 fps, about 70 to 120 s each, one idea per reel.
 - Chapters he has already studied: 1 reel per chapter at most, as a quick recap. New chapters: in detail.
-- Every TD exercise on the scope gets solved in a reel. Number of reels follows the content (Logique: 18 for 7 chapters).
+- Every TD exercise on the scope gets solved in a reel. Number of reels follows the content (Logique: 20 for 7 chapters).
 
 ## 2. Connectors and tools
 
 | Need | Use | Note |
 |---|---|---|
 | Course content | 9rayaCTX folder on Adam's PC, then Google Classroom, then Drive | this year's Classroom first |
-| Voice | **Kokoro**, free, runs locally (`pip install kokoro-onnx soundfile`) | voice `af_heart`, speed 1.08 |
+| Voice | **Kokoro**, free, runs locally (`pip install kokoro-onnx soundfile`) | voice `af_heart`, speed 0.96, set at the top of `build.py` |
 | Animation | `engine.html` filmed with Playwright and Chrome | needs the Poppins and DejaVu Sans fonts |
 | Editing | ffmpeg | |
 | Publishing | the bridge, see `AGENTS.md` section 7 | |
@@ -38,6 +38,12 @@ Voice model files (not in the repo), from https://github.com/thewh1teagle/kokoro
 
 ## 4. Shape of a reel
 
+**Two rules Adam asked for (31/12/2026), for every subject:**
+
+- **Never hide what he needs while solving.** The statement, the data, the rules and the earlier lines stay on screen during the whole solution. Put them in a `Q('line 1', 'line 2', …)` brick, the dashed box at the top, or list them in a `PIN` table at the end of the script and call `epingler(R, PIN)`, as in `scripts/logique.py`. All the steps of one solution stay in one scene, never split over two. Before filming, check each solution still with this question: can I follow the last line without going back?
+- **Slow enough to follow.** Keep the pace set in `build.py` (voice 0.96, 0.55 s after a sentence, 0.95 s after a proof line, 0.7 s between scenes). Do not speed it up to save time.
+
+
 1. **Hook** (`H`): a question or a surprising claim, one red word. Never "In this video".
 2. **Real-life picture** before the formal version (coin + machine = modus ponens, "everyone has a mother" = Skolem function).
 3. **The idea**, one brick at a time, each appearing when the voice says it.
@@ -47,6 +53,13 @@ Voice model files (not in the repo), from https://github.com/thewh1teagle/kokoro
 7. **Solution**, line by line, with the source of each line.
 
 Follow the "explain from zero" rule: no symbol before it is explained, say what each name means.
+
+**The last two reels of a subject prepared for an exam:**
+
+1. *Which chapter is this question?* What each chapter covers and what he must know how to do, the words that give the chapter away, the pairs he could mix up side by side, then a drill on real exam questions.
+2. *A past exam, step by step.* The most recent full exam found. Every question, statement always visible. This one may last 4 to 6 minutes.
+
+Look for past exams in the "Past exams" Drive (`_system/drive-map.md` in 9rayaCTX) and check the teacher's name: say it when the exam is by another teacher. Do not name teachers on the public site.
 
 ## 5. Style
 
@@ -67,4 +80,5 @@ Follow the "explain from zero" rule: no symbol before it is explained, say what 
 - Every video replaced stays in the git history, so fix the script and check the stills before filming, not after.
 - `U` prints a warning when two boxes touch. It does not see arrows that share a line: on the stills, check that each child points to the right parent.
 - Code shown on screen must compile: a method that implements an interface is `public`.
-- Reel 04 of Logique (matchsticks) was the pilot, made with an older engine. Do not copy it as a template.
+- Sentences are cached in `work/cache`: after fixing one sentence, `build.py` only redoes that one.
+- `SVG` drawings go in a `('u', svg, sentence)` brick. `A_()` in `dsl.py` draws the matchstick formulas of Logique, reel 04.
