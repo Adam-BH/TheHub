@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="version" content="v1">
+<title>RO · Ch. 3 · Examen janvier 2026 corrigé</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--burgundy)}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.5vw,60px);line-height:1;margin:10px 0 6px;text-wrap:balance}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:760px}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:11px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;padding-block:20px 60px}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0}
+.tab.active{display:block}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:26px 0 4px;text-wrap:balance}
+h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 10px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+code,.m{font-family:var(--mono);font-size:.84em;background:var(--bg-deep);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.kw{font-weight:600;color:var(--burgundy);border-bottom:1px dotted var(--burgundy);cursor:help}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .lab{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .lab{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .lab{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .lab{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:var(--hl)}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a1e;margin-bottom:4px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0;max-width:100%;overflow-x:auto;white-space:nowrap;vertical-align:middle}
+.lp{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre;line-height:1.65;color:var(--ink)}
+.lp .c{color:var(--ink-faint)}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--rule-soft);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.grid2>*{min-width:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{font-family:var(--mono);font-size:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:4px 8px}
+.chain i{color:var(--gold);font-style:normal}
+.divider{text-align:center;color:var(--gold);letter-spacing:.8em;margin:26px 0 6px;font-size:11px}
+/* steps (counter) */
+.steps{list-style:none;padding:0;margin:8px 0 10px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-left:38px;margin-bottom:7px}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11.5px;color:var(--burgundy);background:var(--bg-deep);border-radius:3px;padding:1px 5px}
+/* method cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:14px 0}
+.card .q{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.card .q::before{content:'Q.';font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold);margin-right:8px;vertical-align:middle}
+/* aside glossary */
+aside{min-width:0}
+.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+@media(max-width:1020px){.sheet{position:static;max-height:none}}
+.sheet h2{font-size:26px;margin:0 0 2px}
+.sheet input{width:100%;font-family:var(--mono);font-size:13px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.gcat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 2px}
+.gl{border-top:1px solid var(--rule-soft);padding:6px 0}
+.gl b{font-family:var(--body);color:var(--burgundy)}
+.gl .en{font-family:var(--mono);font-size:10.5px;color:var(--teal);margin-left:4px}
+.gl p{font-size:14.5px;margin:2px 0 0;line-height:1.45}
+.gcount{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+/* widgets */
+.tool{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:12px 0}
+.tool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.tool label{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
+.tool select,.tool input[type=range]{font-family:var(--mono);font-size:13px}
+.tool select{padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:150px;accent-color:var(--burgundy)}
+.btn{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default}
+.vizgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.vizgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{font-size:14.5px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 12px;min-width:0}
+.panel .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:6px}
+.st.ok{background:#DCE8E4;color:var(--teal)}.st.ko{background:#F6E6DF;color:var(--burgundy)}.st.mu{background:var(--hl);color:#7a5a1e}
+svg text{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:6px}
+.legend span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+/* simplex tableau */
+table.sx{font-family:var(--mono);font-size:13px;width:auto;min-width:100%}
+table.sx th,table.sx td{text-align:center;padding:5px 8px;border:1px solid var(--rule-soft)}
+table.sx td.bv{font-weight:600;color:var(--teal);background:var(--bg-deep)}
+table.sx tr.z td{border-top:2px solid var(--ink-soft);background:#F3ECDD}
+table.sx .pc{background:#E5EFEC}
+table.sx .pr{background:#F3E2DB}
+table.sx .pv{background:var(--burgundy)!important;color:#fff;font-weight:700;outline:2px solid var(--gold)}
+table.sx .ratio{color:var(--ink-faint)}
+table.sx .ratio.min{color:var(--burgundy);font-weight:700}
+.sxmsg{font-size:15px;margin:8px 0 0;color:var(--ink)}
+.sxstage{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+/* flow + quiz */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.node{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:5px;padding:10px 12px}
+.node h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin:0 0 6px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--bg-deep);border-radius:10px;padding:2px 8px;margin:2px 2px 0 0;color:var(--ink-soft)}
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tf .ans{display:none;font-size:14.5px;margin-top:6px;width:100%}
+.tf.done .ans{display:block}
+.kv{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:0;border-top:1px solid var(--rule-soft)}
+.kv>div{padding:8px 6px;border-bottom:1px solid var(--rule-soft)}
+.kv>div:nth-child(odd){font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--burgundy)}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:0}}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-block:20px 30px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:980px;margin:0 auto;padding-block:16px 60px}
+:root{--border:var(--rule-soft);--text-primary:var(--ink);--text-secondary:var(--ink-soft);--text-muted:var(--ink-faint)}
+h3{scroll-margin-top:64px}
+.tabs{justify-content:center}.tab-btn{font-size:18px;padding:13px 22px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.toc a{font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px 10px}
+.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.mono{font-family:var(--mono);font-size:13px}.small{font-size:14.5px;font-style:italic}
+.yes{color:#2f6b4f;font-weight:600;white-space:nowrap}.nope{color:var(--burgundy);font-weight:600;white-space:nowrap}
+.msg{font-size:16px;color:var(--ink);min-height:52px;margin:6px 0}
+.tool svg{display:block;width:100%;height:auto;max-width:100%}.scroll{overflow-x:auto}.scroll svg{min-width:520px;max-height:400px}
+#bb-reg{max-width:360px;margin:8px auto 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:34px}.slider label{display:inline}
+.tool .btn{min-height:36px}#ru-b .btn,#gx-algos .btn{font-size:12.5px}
+#gx-algos .btn[aria-pressed=true]{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.gx-t th,.gx-t td,#fl-t th,#fl-t td{text-align:center;font-family:var(--mono);font-size:12.5px;text-transform:none;letter-spacing:0}
+.gx-t .ch,#fl-t .n{background:#F7E8B8;color:#5f4512}.gx-t .fx,#fl-t .y{background:#DCEBDD;color:#1f5a3f;font-weight:600}.gx-t .no{color:var(--ink-faint);text-decoration:line-through}
+#fl-t .u{background:#DCE8F4;color:#1b4f82}#fl-t{table-layout:fixed}#fl-t td,#fl-t th{border:1px solid var(--rule-soft);padding:9px 3px}
+th{text-transform:none!important;letter-spacing:.03em}.gx-t th,.gx-t td{white-space:nowrap}#gx-s{min-width:560px}
+svg .th{font-size:14px;font-weight:600;fill:var(--ink)}svg .ts{font-size:12px;fill:var(--ink-soft)}
+.c-gray circle{fill:#ECE5D5;stroke:#8A7D6B}.c-teal circle{fill:#DCEBDD;stroke:#0F6E56}.c-coral circle{fill:#F8DFD3;stroke:#993C1D}.c-blue circle{fill:#DCE8F4;stroke:#185FA5}
+details{border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.6);padding:0 16px;margin:10px 0}
+details[open]{padding-bottom:12px}summary{cursor:pointer;font-weight:600;color:var(--ink);padding:11px 0}summary:hover{color:var(--burgundy)}
+details .lp{background:var(--bg)}.g-static{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+.tip details{border:0;background:none;padding:0;margin:6px 0 0}
+@media(max-width:560px){.tab-btn{font-size:16px;padding:12px 14px}.lp{font-size:12px}}
+@media print{.tabs,.toc,.tool,.hub-back{display:none}.tab{display:block!important}}
+
+.fig{overflow-x:auto;background:#FFFDF8;border:1px solid var(--rule);border-radius:6px;padding:10px;margin:10px 0 14px}.fig svg{display:block;margin:0 auto;width:100%;max-width:620px;height:auto;min-width:340px}.fig svg text{font-family:Arial,Helvetica,sans-serif!important}.fig figcaption{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:6px}figure{margin:0}details{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--burgundy)}
+</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-back" href="../../../../../index.html">← Hub</a>
+<header>
+  <div class="eyebrow">INSAT · GL3–RT3 · S1 · Recherche Opérationnelle · Ch. 3 · Examen</div>
+  <h1>Examen janvier 2026, <em>corrigé</em></h1>
+  <p class="subtitle">Deux modèles à écrire : où ouvrir des usines et des dépôts, et combien de gardes pour surveiller un musée.</p>
+  <div class="orn">◆ ◆ ◆</div>
+</header>
+<main>
+<p class="small">Session principale du 13 janvier 2026, 1 h 30, sans documents, 10 + 10 points. Pas de corrigé officiel : corrigé rédigé pour cette fiche, optimums vérifiés par programme. Le cours est dans <a href="../cours/plne-graphes.html#p5">PLNE, charge fixe</a>. En vidéo : <a href="../extra/reels.html">reels 30 et 31</a>. Autres examens : <a href="examen-2025-gl-corrige.html">GL 2025</a>, <a href="examen-2025-rt-corrige.html">RT 2025</a>.</p><h2><span class="k">Problème 1 · 10 pts</span>Usines et dépôts de conserves</h2><div class="box rem"><span class="lab">Énoncé en bref</span>Un producteur de conserves de tomate choisit parmi <strong>5 usines</strong> et <strong>3 dépôts</strong> possibles. Chaque usine a une capacité. Les conserves vont de l’usine au dépôt, puis du dépôt à l’un des <strong>4 clients</strong>, qui ont chacun une demande. On connaît le coût de production et de transport usine → dépôt, le coût de transport dépôt → client, et un coût fixe annuel pour chaque usine et chaque dépôt. On demande un modèle mathématique <strong>générique</strong>.</div><div class="box tip">« Générique » veut dire : avec des lettres, pas avec les nombres des tableaux. On annonce d’abord les paramètres.</div><h3>1 · Reconnaître</h3><p>On décide <strong>quoi ouvrir</strong> et <strong>combien envoyer</strong>. Il y a des coûts fixes : c’est une <strong>localisation à charges fixes</strong>, avec du transport à deux étages. Type : <strong>PLNE mixte</strong> (des quantités réelles et des oui/non).</p><h3>2 · Paramètres et variables</h3><div class="tw"><table><tr><th>Lettre</th><th>Sens</th></tr><tr><td>i = 1..5, j = 1..3, k = 1..4</td><td>usines, dépôts, clients</td></tr><tr><td>O<sub>i</sub></td><td>capacité de l’usine i (tableau 1)</td></tr><tr><td>c<sub>ij</sub></td><td>coût de production et transport d’une tonne, usine i → dépôt j (tableau 2)</td></tr><tr><td>t<sub>jk</sub></td><td>coût de transport d’une tonne, dépôt j → client k (tableau 3)</td></tr><tr><td>D<sub>k</sub></td><td>quantité requise par le client k (tableau 4)</td></tr><tr><td>F<sub>i</sub>, G<sub>j</sub></td><td>coût fixe de l’usine i, du dépôt j (tableau 5)</td></tr><tr><td><strong>x<sub>ij</sub> ≥ 0</strong></td><td>tonnes envoyées de l’usine i au dépôt j</td></tr><tr><td><strong>y<sub>jk</sub> ≥ 0</strong></td><td>tonnes envoyées du dépôt j au client k</td></tr><tr><td><strong>u<sub>i</sub>, v<sub>j</sub> ∈ {0,1}</strong></td><td>1 si l’usine i (le dépôt j) est ouverte, 0 sinon</td></tr></table></div><h3>3 · Le modèle</h3><div class="lp">min  Σ<sub>i</sub>Σ<sub>j</sub> c<sub>ij</sub> x<sub>ij</sub> + Σ<sub>j</sub>Σ<sub>k</sub> t<sub>jk</sub> y<sub>jk</sub> + Σ<sub>i</sub> F<sub>i</sub> u<sub>i</sub> + Σ<sub>j</sub> G<sub>j</sub> v<sub>j</sub>
+
+s.c. Σ<sub>j</sub> x<sub>ij</sub> ≤ O<sub>i</sub> u<sub>i</sub>          ∀ i      <span class="c">capacité, et rien si l'usine est fermée</span>
+     Σ<sub>k</sub> y<sub>jk</sub> ≤ M v<sub>j</sub>           ∀ j      <span class="c">rien ne passe dans un dépôt fermé, M = Σ<sub>k</sub> D<sub>k</sub> = 900</span>
+     Σ<sub>i</sub> x<sub>ij</sub> = Σ<sub>k</sub> y<sub>jk</sub>       ∀ j      <span class="c">dépôt : ce qui entre ressort</span>
+     Σ<sub>j</sub> y<sub>jk</sub> ≥ D<sub>k</sub>             ∀ k      <span class="c">demande de chaque client</span>
+     x<sub>ij</sub>, y<sub>jk</sub> ≥ 0 ;  u<sub>i</sub>, v<sub>j</sub> ∈ {0,1}</div><div class="box def"><span class="lab">D’où vient chaque ligne</span><ul><li><strong>x ≤ O·u</strong> fait deux travaux : si u = 1, on respecte la capacité ; si u = 0, le membre de droite vaut 0, donc on ne produit rien. C’est la <a href="../cours/plne-graphes.html#p5">charge fixe</a>.</li><li><strong>M</strong> : l’énoncé ne donne pas de capacité pour les dépôts. On prend un nombre assez grand pour ne rien bloquer : la demande totale, 200 + 300 + 150 + 250 = 900.</li><li><strong>entrées = sorties</strong> relie les deux étages. Sans cette ligne, le solveur livre les clients avec des conserves que personne n’a produites.</li></ul></div><div class="box trap">Les deux lignes que l’on oublie : la conservation au dépôt, et le lien du dépôt (≤ M v<sub>j</sub>). Sans le lien, le modèle met v = 0 et ne paie jamais les coûts fixes des dépôts.</div><details><summary>Pour vérifier : la solution avec les nombres de l’énoncé</summary><p>Résolu par ordinateur (ce n’est pas demandé). On ouvre les <strong>usines 2, 3, 5</strong> et les <strong>dépôts 2 et 3</strong>. Coût total : <strong>700 500</strong>.</p><div class="tw"><table><tr><th>Trajet</th><th>Tonnes</th><th>Coût</th></tr><tr><td>Usine 2 → Dépôt 2</td><td>200</td><td>200 × 500 = 100 000</td></tr><tr><td>Usine 3 → Dépôt 3</td><td>300</td><td>300 × 500 = 150 000</td></tr><tr><td>Usine 5 → Dépôt 3</td><td>400</td><td>400 × 500 = 200 000</td></tr><tr><td>Dépôt 2 → Client 1</td><td>200</td><td>200 × 70 = 14 000</td></tr><tr><td>Dépôt 3 → Clients 2, 3, 4</td><td>300, 150, 250</td><td>9 000 + 7 500 + 15 000 = 31 500</td></tr><tr><td>Coûts fixes</td><td></td><td>45 000 + 40 000 + 40 000 + 20 000 + 60 000 = 205 000</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>700 500</strong></td></tr></table></div></details><h2><span class="k">Problème 2 · 10 pts</span>Les gardes du musée</h2><div class="box rem"><span class="lab">Énoncé en bref</span>Une aile de musée a 10 pièces, A à J. On place les gardes <strong>aux portes</strong> : un garde surveille les deux pièces de sa porte. Formuler un programme mathématique généralisé qui minimise le nombre de gardes.</div><figure class="fig"><svg role="img" aria-label="Plan du musée : 10 pièces et leurs portes" width="900" height="560" viewBox="0 0 900 560" font-family="Poppins"><g fill="#fffdf8" stroke="#211C15" stroke-width="7"><path d="M60 20H840V520H60Z"/><path d="M60 165H320V20M320 165H400M60 335H840M210 165V335M400 335V135H590M590 20V335M590 205H840M260 335V520M640 335V520" fill="none"/></g><rect x="313" y="64" width="14" height="52" fill="#fffdf8"/><circle cx="320" cy="90" r="9" fill="#B8AD98"/><rect x="104" y="158" width="52" height="14" fill="#fffdf8"/><circle cx="130" cy="165" r="9" fill="#B8AD98"/><rect x="236" y="158" width="52" height="14" fill="#fffdf8"/><circle cx="262" cy="165" r="9" fill="#B8AD98"/><rect x="104" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="130" cy="335" r="9" fill="#B8AD98"/><rect x="299" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="325" cy="335" r="9" fill="#B8AD98"/><rect x="469" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="495" cy="335" r="9" fill="#B8AD98"/><rect x="583" y="242" width="14" height="52" fill="#fffdf8"/><circle cx="590" cy="268" r="9" fill="#B8AD98"/><rect x="689" y="198" width="52" height="14" fill="#fffdf8"/><circle cx="715" cy="205" r="9" fill="#B8AD98"/><rect x="719" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="745" cy="335" r="9" fill="#B8AD98"/><rect x="253" y="414" width="14" height="52" fill="#fffdf8"/><circle cx="260" cy="440" r="9" fill="#B8AD98"/><rect x="633" y="414" width="14" height="52" fill="#fffdf8"/><circle cx="640" cy="440" r="9" fill="#B8AD98"/><text x="180" y="121" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">I</text><text x="450" y="106" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">J</text><text x="715" y="141" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">E</text><text x="130" y="281" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">H</text><text x="300" y="281" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">G</text><text x="495" y="266" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">F</text><text x="715" y="301" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">D</text><text x="155" y="456" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">B</text><text x="450" y="456" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">A</text><text x="745" y="456" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#211C15">C</text><path d="M450 555V505M432 522L450 502L468 522" stroke="#211C15" stroke-width="6" fill="none"/></svg><figcaption>Plan redessiné. Les points gris sont les portes : AB, AC, AF, AG, BH, CD, DE, DF, GI, HI, IJ. La flèche est l’entrée.</figcaption></figure><h3>1 · Reconnaître</h3><p>Couvrir <strong>toutes</strong> les pièces avec <strong>le moins possible</strong> de gardes : c’est une <strong>couverture par ensembles</strong> (set covering), un PLNE en 0/1. Même famille que l’exercice des antennes de la série 2.</p><h3>2 · Modèle généralisé</h3><div class="lp">I = les pièces, J = les portes
+a<sub>ij</sub> = 1 si la porte j donne sur la pièce i, 0 sinon      <span class="c">paramètre, lu sur le plan</span>
+x<sub>j</sub> = 1 si on place un garde à la porte j, 0 sinon        <span class="c">variable</span>
+
+min  Σ<sub>j∈J</sub> x<sub>j</sub>
+s.c. Σ<sub>j∈J</sub> a<sub>ij</sub> x<sub>j</sub> ≥ 1     ∀ i ∈ I            <span class="c">chaque pièce est surveillée</span>
+     x<sub>j</sub> ∈ {0,1}         ∀ j ∈ J</div><div class="box trap">Une <strong>variable par porte</strong>, une <strong>contrainte par pièce</strong>. Si tu inverses, tu modélises autre chose.</div><h3>3 · Avec le plan</h3><div class="lp">A : x<sub>AB</sub> + x<sub>AC</sub> + x<sub>AF</sub> + x<sub>AG</sub> ≥ 1      B : x<sub>AB</sub> + x<sub>BH</sub> ≥ 1
+C : x<sub>AC</sub> + x<sub>CD</sub> ≥ 1                  D : x<sub>CD</sub> + x<sub>DE</sub> + x<sub>DF</sub> ≥ 1
+E : x<sub>DE</sub> ≥ 1                        F : x<sub>AF</sub> + x<sub>DF</sub> ≥ 1
+G : x<sub>AG</sub> + x<sub>GI</sub> ≥ 1                  H : x<sub>BH</sub> + x<sub>HI</sub> ≥ 1
+I : x<sub>GI</sub> + x<sub>HI</sub> + x<sub>IJ</sub> ≥ 1            J : x<sub>IJ</sub> ≥ 1</div><p>L’entrée est aussi une porte, mais elle ne donne que sur A. L’ajouter (x<sub>entrée</sub> dans la ligne A) ne change pas l’optimum.</p><details><summary>Combien de gardes ?</summary><figure class="fig"><svg role="img" aria-label="Une solution avec 6 gardes" width="900" height="560" viewBox="0 0 900 560" font-family="Poppins"><g fill="#fffdf8" stroke="#211C15" stroke-width="7"><path d="M60 20H840V520H60Z"/><path d="M60 165H320V20M320 165H400M60 335H840M210 165V335M400 335V135H590M590 20V335M590 205H840M260 335V520M640 335V520" fill="none"/></g><rect x="313" y="64" width="14" height="52" fill="#fffdf8"/><circle cx="320" cy="90" r="21" fill="#C9351F" stroke="#211C15" stroke-width="4"/><rect x="104" y="158" width="52" height="14" fill="#fffdf8"/><circle cx="130" cy="165" r="9" fill="#B8AD98"/><rect x="236" y="158" width="52" height="14" fill="#fffdf8"/><circle cx="262" cy="165" r="21" fill="#C9351F" stroke="#211C15" stroke-width="4"/><rect x="104" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="130" cy="335" r="21" fill="#C9351F" stroke="#211C15" stroke-width="4"/><rect x="299" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="325" cy="335" r="9" fill="#B8AD98"/><rect x="469" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="495" cy="335" r="21" fill="#C9351F" stroke="#211C15" stroke-width="4"/><rect x="583" y="242" width="14" height="52" fill="#fffdf8"/><circle cx="590" cy="268" r="9" fill="#B8AD98"/><rect x="689" y="198" width="52" height="14" fill="#fffdf8"/><circle cx="715" cy="205" r="21" fill="#C9351F" stroke="#211C15" stroke-width="4"/><rect x="719" y="328" width="52" height="14" fill="#fffdf8"/><circle cx="745" cy="335" r="9" fill="#B8AD98"/><rect x="253" y="414" width="14" height="52" fill="#fffdf8"/><circle cx="260" cy="440" r="9" fill="#B8AD98"/><rect x="633" y="414" width="14" height="52" fill="#fffdf8"/><circle cx="640" cy="440" r="21" fill="#C9351F" stroke="#211C15" stroke-width="4"/><text x="180" y="121" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">I</text><text x="450" y="106" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">J</text><text x="715" y="141" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">E</text><text x="130" y="281" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">H</text><text x="300" y="281" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">G</text><text x="495" y="266" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">F</text><text x="715" y="301" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">D</text><text x="155" y="456" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">B</text><text x="450" y="456" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">A</text><text x="745" y="456" text-anchor="middle" style="font-size:46px" font-weight="800" fill="#23704A">C</text><path d="M450 555V505M432 522L450 502L468 522" stroke="#211C15" stroke-width="6" fill="none"/></svg><figcaption>Une solution optimale : 6 gardes</figcaption></figure><p>E et J n’ont qu’une porte : DE et IJ sont <strong>obligatoires</strong>, et couvrent D, E, I, J. Il reste A, B, C, F, G, H. Aucune porte ne relie deux pièces parmi C, F, G : il faut un garde pour chacune. H en demande encore un, que BH partage avec B. Total : 2 + 3 + 1 = <strong>6 gardes</strong>. Toutes les combinaisons ont été testées par ordinateur : 5 ne suffisent jamais, et il y a 7 solutions à 6.</p></details><h2><span class="k">À retenir</span>La recette des deux problèmes</h2><ol class="steps"><li>Nommer le problème et son type.</li><li>Écrire « je choisis… » : ce sont les variables, avec leur unité.</li><li>Oui/non → {0,1}. Quantité → ≥ 0.</li><li>Une contrainte par phrase, avec un commentaire.</li><li>Un coût fixe ? Ajouter le lien x ≤ K·u.</li><li>Finir par les signes et les types.</li></ol></main>
+<footer>The Hub · Recherche Opérationnelle · corrigé non officiel</footer>
+</div>
+</body>
+</html>

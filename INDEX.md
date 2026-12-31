@@ -11,8 +11,10 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Résumé | DS | [Ch. 1–2 · Programmation linéaire](https://adam-bh.github.io/TheHub/pages/gl3/sem1/recherche-operationnelle.html) | `pages/gl3/sem1/recherche-operationnelle.html` |
 | Résumé | Examen | [Ch. 3–4 · PLNE et graphes](https://adam-bh.github.io/TheHub/pages/gl3/sem1/recherche-operationnelle/cours/plne-graphes.html) | `pages/gl3/sem1/recherche-operationnelle/cours/plne-graphes.html` |
 | Corrigé | DS | [Ch. 1–2 · DS 03/11/2025, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/recherche-operationnelle/ds/ds-2025-corrige.html) | `pages/gl3/sem1/recherche-operationnelle/ds/ds-2025-corrige.html` |
+| Corrigé | Examen | [Ch. 3 · Examen janvier 2026, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/recherche-operationnelle/examen/examen-2026-corrige.html) | `pages/gl3/sem1/recherche-operationnelle/examen/examen-2026-corrige.html` |
 | Corrigé | Examen | [Ch. 2–3 · Examen GL3 mai 2025, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-gl-corrige.html) | `pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-gl-corrige.html` |
 | Corrigé | Examen | [Ch. 2 et 4 · Examen RT3 janvier 2025, corrigé](https://adam-bh.github.io/TheHub/pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-rt-corrige.html) | `pages/gl3/sem1/recherche-operationnelle/examen/examen-2025-rt-corrige.html` |
+| Extra | Examen | [Ch. 1–4 · Reels, 32 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/recherche-operationnelle/extra/reels.html) | `pages/gl3/sem1/recherche-operationnelle/extra/reels.html` |
 
 ### Logique formelle
 
