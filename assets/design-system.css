@@ -803,3 +803,10 @@ button {
   .reels-row { grid-template-columns: 1fr 1fr; gap: 10px; }
   .reel-tile span { padding: 8px 10px 10px; }
 }
+/* ---- Matières avec beaucoup de documents : corrigés et extras repliés ---- */
+.doc-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-weight: 500; list-style: none; }
+.doc-fold summary::-webkit-details-marker { display: none; }
+.doc-fold summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 6px; border: solid var(--burgundy); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.doc-fold[open] summary::after { transform: rotate(-135deg); }
+.doc-fold summary:hover { background: var(--paper-warm); color: var(--burgundy); }
+.doc-fold summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }

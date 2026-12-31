@@ -3,6 +3,11 @@
   const TYPES = window.HUB_TYPES, POUR = window.HUB_POUR;
   const subjects = window.HUB_CATALOG.map((s) => Object.assign({}, s, { docs: s.docs.slice() }));
   const state = { q: "", pour: "all", type: "all", niveau: "all" };
+  const opened = new Set();
+  const FOLD = {
+    ds: (l) => { const n = l.filter((d) => d.type === "ds").length, m = l.length - n; return [n && n + " DS", m && m + (m > 1 ? " examens" : " examen")].filter(Boolean).join(" et "); },
+    extra: (l) => l.length + " extras"
+  };
   const $ = (id) => document.getElementById(id);
   const plain = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const semLabel = (s) => s.niveau.toUpperCase() + " · " + s.sem.replace(/^sem/, "Semestre ");
@@ -65,7 +70,15 @@
           const row = el("div", "doc-row type-" + type);
           row.appendChild(el("span", "doc-type", TYPES[type]));
           const box = el("div", "doc-list");
-          items.forEach((d) => box.appendChild(docLink(d)));
+          // Plus de 2 corrigés ou extras : une seule ligne à déplier. Une recherche ou un filtre ouvre tout.
+          if (type !== "resume" && items.length > 2) {
+            const fold = el("details", "doc-fold"), sum = el("summary", "", FOLD[type](items));
+            fold.open = opened.has(s.id + type) || Boolean(state.q) || state.pour !== "all" || state.type !== "all";
+            sum.addEventListener("click", () => { opened[fold.open ? "delete" : "add"](s.id + type); });
+            fold.appendChild(sum);
+            items.forEach((d) => fold.appendChild(docLink(d)));
+            box.appendChild(fold);
+          } else items.forEach((d) => box.appendChild(docLink(d)));
           row.appendChild(box);
           card.appendChild(row);
         });

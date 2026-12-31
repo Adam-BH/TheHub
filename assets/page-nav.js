@@ -27,8 +27,10 @@
       ".hubnav ul{position:absolute;right:0;top:100%;width:min(440px,calc(100vw - 36px));max-height:70vh;overflow-y:auto;margin:4px 0 0;padding:6px;list-style:none;background:#fbf8f0;border:1px solid #c8bfa8;border-radius:8px;box-shadow:0 18px 40px -22px rgba(31,26,20,.5)}" +
       ".hubnav li{margin:0;padding:0;color:inherit}.hubnav li>*{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 11px;border-radius:5px;color:#1f1a14}" +
       ".hubnav li a:hover{background:#efe7d5}.hubnav li a[aria-current]{background:#efe7d5;color:#7b2d26}" +
+      ".hubnav li.grp{padding:10px 11px 3px;font:500 11px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#756956}" +
       ".hubnav li>span{color:#756956;font-style:italic}" +
       ".hubnav small{flex:none;font:500 11px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace;font-style:normal;color:#2c5664}.hubnav small.examen{color:#7b2d26}.hubnav small.avenir{color:#756956}" +
+      ".hub-fold{margin:0;padding:0;border:1px solid #c9bfac;border-radius:8px;background:#fbf8f0}.hub-fold>summary{padding:12px 16px;cursor:pointer;color:#7b2d26;font:500 16px/1.4 Newsreader,Georgia,serif}.hub-fold[open]{padding:0 16px 16px}.hub-fold[open]>summary{margin:0 -16px}.hub-fold>summary:focus-visible{outline:2px solid #2c5664;outline-offset:2px}" +
       "@media(max-width:480px){.hubnav{padding:8px 16px 0;gap:12px}.hubnav i{margin:0 6px}}" +
       "@media print{.hubnav{display:none}}";
     document.head.appendChild(css);
@@ -42,7 +44,10 @@
     if (s.docs.filter(function (d) { return d.path; }).length > 1) {
       var menu = el("details"), list = el("ul");
       menu.appendChild(el("summary", "Documents"));
+      var kind = { resume: "Résumés", ds: "Corrigés", examen: "Corrigés", extra: "Extras" }, vu = "", many = s.docs.length > 4;
       s.docs.slice().sort(function (a, b) { return !!a.avenir - !!b.avenir; }).forEach(function (d) {
+        var g = d.avenir ? "À venir" : kind[d.type];
+        if (many && g !== vu) { var h = el("li", g); h.className = "grp"; list.appendChild(h); vu = g; }
         var li = el("li"), row = d.avenir ? el("span") : link("", d.path);
         row.appendChild(el("b", d.titre)).style.fontWeight = 400;
         var tag = el("small", d.avenir ? "à venir" : P[d.pour] || T[d.type]);
@@ -58,6 +63,16 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstChild.focus(); } });
     }
     document.body.insertBefore(nav, document.body.firstChild);
+    // « Docs additionnelles » : plus de 2 cartes, une seule ligne à déplier, pour que le cours arrive tout de suite.
+    var extra = document.querySelector("section.add-docs"), grid = extra && extra.querySelector(".grid");
+    if (grid && grid.children.length > 2) {
+      var fold = el("details"), n = grid.children.length;
+      fold.className = "hub-fold";
+      fold.appendChild(el("summary", "Autres documents de la matière (" + n + ")"));
+      while (extra.firstChild) fold.appendChild(extra.firstChild);
+      extra.appendChild(fold);
+      if (location.hash === "#additional-docs") fold.open = true;
+    }
     last();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();

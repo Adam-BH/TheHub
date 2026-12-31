@@ -73,6 +73,10 @@ Ask in this order, and stop at the first yes:
 - **The repo is public.** Never commit course PDFs, exam scans, other students' files, personal data, keys or tokens.
 - Publish only what Adam asked to publish. His side projects and drafts stay offline.
 
+### Long lists
+
+On the home page, a matière with more than 2 corrigés or more than 2 extras shows them folded behind one line (`assets/hub.js`). Résumés always stay visible. A search or a filter opens the folds. Do not add a second list by hand. Inside a résumé, a « Docs additionnelles » section with more than 2 cards is folded the same way by `assets/page-nav.js`.
+
 ### Reels
 
 When Adam asks for reels of a matière, read **`tools/reels/README.md`** first and follow it. It holds the method, the style, the voice and the tools, so every matière gets the same kind of reels. Result: one page `pages/<niveau>/<semestre>/<matiere>/extra/reels.html`, type `extra`, with its videos in `extra/reels/`. The page `reels.html` at the root plays the reels of every matière together. It and the reels row on the home page are fed by `assets/reels-data.js`, which `tools/reels/feed.py` writes: never edit it by hand.
