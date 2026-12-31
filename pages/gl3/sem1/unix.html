@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="version" content="v1">
+<title>UNIX · Administration système · Résumé pour l’examen</title>
+<link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--burgundy)}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.5vw,60px);line-height:1;margin:10px 0 6px;text-wrap:balance}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:760px}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:11px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;padding-block:20px 60px}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0}
+.tab.active{display:block}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:26px 0 4px;text-wrap:balance}
+h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 10px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+code,.m{font-family:var(--mono);font-size:.84em;background:var(--bg-deep);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.kw{font-weight:600;color:var(--burgundy);border-bottom:1px dotted var(--burgundy);cursor:help}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .lab{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .lab{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .lab{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .lab{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:var(--hl)}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a1e;margin-bottom:4px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0;max-width:100%;overflow-x:auto;white-space:nowrap;vertical-align:middle}
+.lp{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre;line-height:1.65;color:var(--ink)}
+.lp .c{color:var(--ink-faint)}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--rule-soft);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.grid2>*{min-width:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{font-family:var(--mono);font-size:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:4px 8px}
+.chain i{color:var(--gold);font-style:normal}
+.divider{text-align:center;color:var(--gold);letter-spacing:.8em;margin:26px 0 6px;font-size:11px}
+/* steps (counter) */
+.steps{list-style:none;padding:0;margin:8px 0 10px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-left:38px;margin-bottom:7px}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11.5px;color:var(--burgundy);background:var(--bg-deep);border-radius:3px;padding:1px 5px}
+/* method cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:14px 0}
+.card .q{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.card .q::before{content:'Q.';font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold);margin-right:8px;vertical-align:middle}
+/* aside glossary */
+aside{min-width:0}
+.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+@media(max-width:1020px){.sheet{position:static;max-height:none}}
+.sheet h2{font-size:26px;margin:0 0 2px}
+.sheet input{width:100%;font-family:var(--mono);font-size:13px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.gcat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 2px}
+.gl{border-top:1px solid var(--rule-soft);padding:6px 0}
+.gl b{font-family:var(--body);color:var(--burgundy)}
+.gl .en{font-family:var(--mono);font-size:10.5px;color:var(--teal);margin-left:4px}
+.gl p{font-size:14.5px;margin:2px 0 0;line-height:1.45}
+.gcount{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+/* widgets */
+.tool{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:12px 0}
+.tool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.tool label{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
+.tool select,.tool input[type=range]{font-family:var(--mono);font-size:13px}
+.tool select{padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:150px;accent-color:var(--burgundy)}
+.btn{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default}
+.vizgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.vizgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{font-size:14.5px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 12px;min-width:0}
+.panel .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:6px}
+.st.ok{background:#DCE8E4;color:var(--teal)}.st.ko{background:#F6E6DF;color:var(--burgundy)}.st.mu{background:var(--hl);color:#7a5a1e}
+svg text{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:6px}
+.legend span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+/* simplex tableau */
+table.sx{font-family:var(--mono);font-size:13px;width:auto;min-width:100%}
+table.sx th,table.sx td{text-align:center;padding:5px 8px;border:1px solid var(--rule-soft)}
+table.sx td.bv{font-weight:600;color:var(--teal);background:var(--bg-deep)}
+table.sx tr.z td{border-top:2px solid var(--ink-soft);background:#F3ECDD}
+table.sx .pc{background:#E5EFEC}
+table.sx .pr{background:#F3E2DB}
+table.sx .pv{background:var(--burgundy)!important;color:#fff;font-weight:700;outline:2px solid var(--gold)}
+table.sx .ratio{color:var(--ink-faint)}
+table.sx .ratio.min{color:var(--burgundy);font-weight:700}
+.sxmsg{font-size:15px;margin:8px 0 0;color:var(--ink)}
+.sxstage{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+/* flow + quiz */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.node{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:5px;padding:10px 12px}
+.node h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin:0 0 6px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--bg-deep);border-radius:10px;padding:2px 8px;margin:2px 2px 0 0;color:var(--ink-soft)}
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tf .ans{display:none;font-size:14.5px;margin-top:6px;width:100%}
+.tf.done .ans{display:block}
+.kv{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:0;border-top:1px solid var(--rule-soft)}
+.kv>div{padding:8px 6px;border-bottom:1px solid var(--rule-soft)}
+.kv>div:nth-child(odd){font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--burgundy)}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:0}}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-block:20px 30px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:980px;margin:0 auto;padding-block:16px 60px}
+:root{--border:var(--rule-soft);--text-primary:var(--ink);--text-secondary:var(--ink-soft);--text-muted:var(--ink-faint)}
+h3{scroll-margin-top:64px}
+.tabs{justify-content:center}.tab-btn{font-size:18px;padding:13px 22px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.toc a{font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px 10px}
+.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.mono{font-family:var(--mono);font-size:13px}.small{font-size:14.5px;font-style:italic}
+.yes{color:#2f6b4f;font-weight:600;white-space:nowrap}.nope{color:var(--burgundy);font-weight:600;white-space:nowrap}
+.msg{font-size:16px;color:var(--ink);min-height:52px;margin:6px 0}
+.tool svg{display:block;width:100%;height:auto;max-width:100%}.scroll{overflow-x:auto}.scroll svg{min-width:520px;max-height:400px}
+#bb-reg{max-width:360px;margin:8px auto 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:34px}.slider label{display:inline}
+.tool .btn{min-height:36px}#ru-b .btn,#gx-algos .btn{font-size:12.5px}
+#gx-algos .btn[aria-pressed=true]{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.gx-t th,.gx-t td,#fl-t th,#fl-t td{text-align:center;font-family:var(--mono);font-size:12.5px;text-transform:none;letter-spacing:0}
+.gx-t .ch,#fl-t .n{background:#F7E8B8;color:#5f4512}.gx-t .fx,#fl-t .y{background:#DCEBDD;color:#1f5a3f;font-weight:600}.gx-t .no{color:var(--ink-faint);text-decoration:line-through}
+#fl-t .u{background:#DCE8F4;color:#1b4f82}#fl-t{table-layout:fixed}#fl-t td,#fl-t th{border:1px solid var(--rule-soft);padding:9px 3px}
+th{text-transform:none!important;letter-spacing:.03em}.gx-t th,.gx-t td{white-space:nowrap}#gx-s{min-width:560px}
+svg .th{font-size:14px;font-weight:600;fill:var(--ink)}svg .ts{font-size:12px;fill:var(--ink-soft)}
+.c-gray circle{fill:#ECE5D5;stroke:#8A7D6B}.c-teal circle{fill:#DCEBDD;stroke:#0F6E56}.c-coral circle{fill:#F8DFD3;stroke:#993C1D}.c-blue circle{fill:#DCE8F4;stroke:#185FA5}
+details{border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.6);padding:0 16px;margin:10px 0}
+details[open]{padding-bottom:12px}summary{cursor:pointer;font-weight:600;color:var(--ink);padding:11px 0}summary:hover{color:var(--burgundy)}
+details .lp{background:var(--bg)}.g-static{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+.tip details{border:0;background:none;padding:0;margin:6px 0 0}
+@media(max-width:560px){.tab-btn{font-size:16px;padding:12px 14px}.lp{font-size:12px}}
+@media print{.tabs,.toc,.tool,.hub-back{display:none}.tab{display:block!important}}
+
+.fig{overflow-x:auto;background:#FFFDF8;border:1px solid var(--rule);border-radius:6px;padding:10px;margin:10px 0 14px}.fig svg{display:block;margin:0 auto;width:100%;max-width:620px;height:auto;min-width:340px}.fig svg text{font-family:Arial,Helvetica,sans-serif!important}.fig figcaption{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:6px}figure{margin:0}details{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--burgundy)}
+
+main{max-width:940px;margin:0 auto}
+.tabs{justify-content:safe center!important}
+pre.code{font-family:var(--mono);font-size:13.5px;line-height:1.6;background:#FFFDF8;border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:12px 14px;margin:8px 0 14px;overflow-x:auto;white-space:pre;color:var(--ink);tab-size:2}
+pre.code i{color:#3E6B3A;font-style:normal}pre.code b{color:var(--burgundy);font-weight:600}
+.y{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--burgundy);color:#fff;border-radius:9px;padding:1px 7px;margin:0 2px 2px 0;white-space:nowrap}
+.y.o{background:var(--bg-deep);color:var(--ink-soft)}
+details{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--burgundy)}details>*:last-child{margin-bottom:0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:30px 0 0;border-top:1px solid var(--rule);padding-top:14px}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:14px 0}
+.docs a{display:block;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--ink)}.docs a:hover{border-color:var(--burgundy)}
+.docs a b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;color:var(--burgundy)}.docs a span{font-size:15px;color:var(--ink-soft)}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin:10px 0}
+.flash button{font:inherit;font-size:15.5px;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.flash button span{display:none;font-family:var(--mono);font-size:13px;color:#3E6B3A;margin-top:6px;overflow-wrap:anywhere}.flash button.on span{display:block}.flash button.on{border-color:#3E6B3A}
+.flash button small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:3px}
+.out{font-family:var(--mono);font-size:13px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:4px;padding:10px 12px;min-height:3em;overflow-x:auto}
+.hide .cm{background:var(--rule);color:transparent;border-radius:3px;cursor:pointer}.hide .cm.on{background:none;color:inherit}
+html{scroll-padding-top:60px}
+@media(max-width:600px){pre.code{font-size:12px;padding:10px}h2{font-size:28px}}
+</style>
+<script src="../../../assets/catalog.js"></script>
+<script src="../../../assets/page-nav.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-back" href="../../../index.html">← Hub</a>
+<header>
+  <div class="eyebrow">INSAT · GL3 · S1 · UNIX : administration système · Examen</div>
+  <h1>Administration <em>UNIX</em></h1>
+  <p class="subtitle">Le nécessaire pour l’examen, trié par ce qui revient. Les badges rouges donnent les années.</p>
+  <div class="orn">◆ ◆ ◆</div>
+</header>
+<div class="tabs" role="tablist"><button class="tab-btn active" role="tab" data-t="exam"><span class="n">0</span>L’examen</button><button class="tab-btn" role="tab" data-t="base"><span class="n">I</span>Le script</button><button class="tab-btn" role="tab" data-t="demarrage"><span class="n">II</span>Démarrage</button><button class="tab-btn" role="tab" data-t="mod"><span class="n">III</span>Modules</button><button class="tab-btn" role="tab" data-t="cpt"><span class="n">IV</span>Comptes</button><button class="tab-btn" role="tab" data-t="proc"><span class="n">V</span>Processus</button><button class="tab-btn" role="tab" data-t="sec"><span class="n">VI</span>Sécurité</button><button class="tab-btn" role="tab" data-t="net"><span class="n">VII</span>Réseau</button><button class="tab-btn" role="tab" data-t="save"><span class="n">VIII</span>Fichiers</button><button class="tab-btn" role="tab" data-t="fin"><span class="n">E</span>Entraînement</button></div>
+<main>
+<section class="tab active" id="exam"><h2><span class="k">Avant de commencer</span>À quoi ressemble l’examen</h2><p>1 h 30, sans documents. <strong>Ce n’est pas un QCM</strong> : quelques questions courtes, et surtout des <strong>scripts shell à écrire sur papier</strong>. Le même enseignant pose presque les mêmes exercices chaque année.</p><div class="docs"><a href="unix/examen/scripts-annales.html"><b>Les scripts</b><span>Les 12 scripts demandés, complets, avec un mode « cacher les commandes ». Et l’examen 2026 corrigé.</span></a></div><h3>Ce qui revient</h3><div class="tw"><table><tr><th>Sujet</th><th>Vu en</th></tr><tr><td>Expliquer le démarrage, init, inittab</td><td><span class="y">2020</span><span class="y">2021</span><span class="y">2023</span><span class="y">2024</span><span class="y">2026</span></td></tr><tr><td>Script de démarrage et d’arrêt (adminboot)</td><td><span class="y">2020</span><span class="y">2021</span><span class="y">2023</span><span class="y">2024</span><span class="y">2026</span></td></tr><tr><td>Script des modules</td><td><span class="y">2021</span><span class="y">2023</span><span class="y">2024</span><span class="y">2026</span><span class="y o">DS2019</span></td></tr><tr><td>Script des comptes et groupes</td><td><span class="y">2020</span><span class="y">2021</span><span class="y">2023</span><span class="y">2026</span></td></tr><tr><td>Comptes ayant le pouvoir de root</td><td><span class="y">2023</span><span class="y">2024</span><span class="y">2026</span></td></tr><tr><td>Script de sécurité</td><td><span class="y">2023</span><span class="y">2024</span><span class="y">2026</span></td></tr><tr><td>Les fichiers les plus volumineux</td><td><span class="y">2020</span><span class="y">2024</span><span class="y">2026</span><span class="y o">TP2015</span></td></tr><tr><td>Processus (pstool, adminps, lsfils)</td><td><span class="y">2021</span><span class="y">2023</span><span class="y">2024</span></td></tr><tr><td>Niveau d’exécution : afficher, changer</td><td><span class="y">2020</span><span class="y">2021</span><span class="y">2023</span><span class="y">2026</span><span class="y o">DS2019</span></td></tr><tr><td>Script réseau (ipadmin, netsec)</td><td><span class="y">2020</span><span class="y">2024</span></td></tr><tr><td>Afficher les ports</td><td><span class="y">2020</span><span class="y">2024</span></td></tr><tr><td>Sauvegarde et restauration</td><td><span class="y">2026</span></td></tr><tr><td>Garder une trace à l’arrêt ou au démarrage</td><td><span class="y">2026</span><span class="y o">TP2015</span></td></tr></table></div><div class="box rem"><span class="lab">Sources</span><p>Examens de janvier 2020, 2021, 2023, 2024, 2026, DS 2019, TP 2015. Les sujets de 2022 et 2025 ne sont pas dans les Drives. En 2016 et 2017, un deuxième enseignant ajoutait des services réseau (DHCP, FTP, Telnet) : ces questions ne sont plus revenues depuis.</p></div><div class="box tip"><p>Un seul squelette de script sert à tous les exercices. Apprends-le d’abord, puis 5 ou 6 commandes par sujet.</p></div><div class="pager"><span></span><button class="btn pri" data-go="base">Le script →</button></div></section>
+<section class="tab" id="base"><h2 id="squelette"><span class="k">Base</span>Le squelette de tous les scripts</h2><p>Un <strong>script</strong> est un fichier texte de commandes. Le <strong>shell</strong> (ici bash) les lit et les lance une par une.</p><pre class="code">#!/bin/bash
+while true
+do
+  echo "1- Première action"
+  echo "2- Deuxième action"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) commande ;;
+    2) read -p "Nom : " u          <i># demander une valeur</i>
+       commande "$u" ;;            <i># puis l'utiliser</i>
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+done</pre><div class="tw"><table><tr><th>Morceau</th><th>Rôle</th></tr><tr><td><code>#!/bin/bash</code></td><td>première ligne : quel programme lit ce fichier</td></tr><tr><td><code>while true; do … done</code></td><td>le menu revient toujours</td></tr><tr><td><code>echo "…"</code></td><td>affiche</td></tr><tr><td><code>read -p "Nom : " u</code></td><td>pose la question et range la réponse dans <code>u</code></td></tr><tr><td><code>"$u"</code></td><td>la valeur de <code>u</code> (dollar pour lire, pas pour écrire)</td></tr><tr><td><code>case $choix in … esac</code></td><td>compare le choix ; chaque cas finit par <code>;;</code></td></tr><tr><td><code>*)</code></td><td>tous les autres cas</td></tr></table></div><h3>Lancer</h3><pre class="code">touch adminuser        <i># créer</i>
+vi adminuser           <i># écrire</i>
+chmod +x adminuser     <i># rendre exécutable</i>
+./adminuser            <i># lancer</i></pre><h3>Avec un argument</h3><p><code>./lsfils 1200</code> : <code>$1</code> vaut 1200, <code>$#</code> est le nombre d’arguments, <code>$0</code> le nom du script.</p><pre class="code">if [ $# -ne 1 ]
+then
+  echo "Usage : $0 PID"
+  exit 1
+fi</pre><h3>Les outils que l’on enchaîne</h3><div class="tw"><table><tr><th>Écriture</th><th>Sens</th></tr><tr><td><code>a | b</code></td><td>la sortie de <code>a</code> entre dans <code>b</code></td></tr><tr><td><code>a &gt; f</code> / <code>a &gt;&gt; f</code></td><td>écrit dans le fichier : remplace / ajoute à la fin</td></tr><tr><td><code>2&gt;/dev/null</code></td><td>jette les messages d’erreur</td></tr><tr><td><code>$(date)</code></td><td>le résultat de la commande <code>date</code></td></tr><tr><td><code>a &amp;&amp; b</code></td><td><code>b</code> seulement si <code>a</code> a réussi</td></tr><tr><td><code>grep mot f</code></td><td>les lignes qui contiennent le mot</td></tr><tr><td><code>cut -d: -f1 f</code></td><td>la 1<sup>re</sup> colonne, séparateur <code>:</code></td></tr><tr><td><code>awk -F: '$3==0 {print $1}' f</code></td><td>si la colonne 3 vaut 0, affiche la colonne 1</td></tr><tr><td><code>sort -nr</code> / <code>head -5</code></td><td>tri numérique décroissant / 5 premières lignes</td></tr><tr><td><code>wc -l</code></td><td>compte les lignes</td></tr></table></div><div class="pager"><button class="btn" data-go="exam">← L’examen</button><button class="btn pri" data-go="demarrage">Démarrage →</button></div></section>
+<section class="tab" id="demarrage"><h2 id="boot"><span class="k">Démarrage et arrêt</span>Du bouton à la connexion</h2><div class="box thm"><span class="lab">Réponse à apprendre <span class="y">2020</span><span class="y">2021</span><span class="y">2023</span><span class="y">2024</span><span class="y">2026</span></span><ol class="steps"><li>Le <strong>BIOS</strong> (ou UEFI) teste le matériel et trouve le disque de démarrage.</li><li>Le <strong>chargeur</strong> (GRUB, avant LILO) charge le <strong>noyau</strong> en mémoire.</li><li>Le <strong>noyau</strong> initialise le matériel avec ses modules et monte la racine <code>/</code>.</li><li>Le noyau lance <strong><code>init</code></strong>, le premier processus (<strong>PID 1</strong>), père de tous les autres.</li><li><code>init</code> lit <code>/etc/inittab</code> : il y trouve le <strong>niveau par défaut</strong>.</li><li>Il lance le script <code>/etc/rc</code> pour ce niveau : les liens de <code>/etc/rcN.d</code>, d’abord les <strong>K</strong> (arrêter), puis les <strong>S</strong> (démarrer).</li><li>Il lance les terminaux (<code>getty</code>) : la demande de connexion s’affiche.</li></ol></div><p>Une phrase en plus : beaucoup de systèmes récents remplacent init par <strong>systemd</strong> ; les niveaux deviennent des <em>targets</em> (<code>systemctl get-default</code>).</p><h3>Les niveaux d’exécution</h3><div class="tw"><table><tr><th>Niveau</th><th>État</th><th>Quand</th></tr><tr><td>0</td><td>arrêt</td><td>éteindre</td></tr><tr><td>1 (ou S)</td><td>mono-utilisateur</td><td>réparer, mot de passe root perdu</td></tr><tr><td>2</td><td>multi-utilisateur, sans NFS</td><td>réseau réduit</td></tr><tr><td>3</td><td>multi-utilisateur, texte</td><td>serveur</td></tr><tr><td>4</td><td>libre</td><td>configuration personnelle</td></tr><tr><td>5</td><td>graphique</td><td>poste de travail</td></tr><tr><td>6</td><td>redémarrage</td><td>après une mise à jour</td></tr></table></div><div class="box trap"><p>Jamais 0 ni 6 comme niveau par défaut : la machine s’éteindrait ou redémarrerait sans fin. Et sous Debian et Ubuntu, les niveaux 2 à 5 sont identiques.</p></div><h3>/etc/inittab <span class="y">2020</span><span class="y">2021</span><span class="y">2024</span><span class="y">2026</span></h3><p>Une ligne a quatre champs : <code>identifiant:niveaux:action:commande</code>.</p><pre class="code">id:3:initdefault:                      <i># niveau par défaut : 3</i>
+si::sysinit:/etc/rc.d/rc.sysinit       <i># au tout début</i>
+l3:3:wait:/etc/rc.d/rc 3               <i># services du niveau 3, on attend la fin</i>
+ca::ctrlaltdel:/sbin/shutdown -r now   <i># Ctrl + Alt + Suppr</i>
+1:2345:respawn:/sbin/mingetty tty1     <i># relancé s'il meurt</i></pre><div class="tw"><table><tr><th>Élément</th><th>Rôle</th></tr><tr><td><code>/etc/init.d</code></td><td>les <strong>vrais scripts</strong> des services ; ils acceptent <code>start</code> et <code>stop</code></td></tr><tr><td><code>/etc/rcN.d</code></td><td>des <strong>liens</strong> vers ces scripts, pour le niveau N</td></tr><tr><td><code>/etc/rc</code></td><td>le script qui parcourt ces liens</td></tr><tr><td><code>dmesg</code></td><td>affiche les messages du noyau depuis le démarrage</td></tr><tr><td><code>who -r</code></td><td>affiche le niveau actuel</td></tr><tr><td><code>/etc/inetd.conf</code></td><td>services réseau lancés <strong>à la demande</strong> par le démon inetd ; aujourd’hui xinetd ou systemd</td></tr></table></div><h3>S et K <span class="y">2024</span></h3><p><code>S99apache</code> : <strong>S</strong> = <em>start</em>, <strong>99</strong> = l’ordre, <strong>apache</strong> = le service. <code>K01apache</code> : <strong>K</strong> = <em>kill</em>, on l’arrête en entrant dans ce niveau.</p><pre class="code">cp apache /etc/init.d/ ; chmod +x /etc/init.d/apache   <i># installer</i>
+ln -s /etc/init.d/apache /etc/rc3.d/S99apache          <i># activer au niveau 3</i>
+rm /etc/rc3.d/S99apache                                <i># désactiver :</i>
+ln -s /etc/init.d/apache /etc/rc3.d/K01apache          <i>#   S enlevé, K ajouté</i></pre><p>Raccourcis : <code>update-rc.d apache defaults</code> (Debian), <code>chkconfig apache on</code> (Red Hat).</p><div class="tool"><h3 style="margin-top:0">Essaie : entrer dans un niveau</h3><div class="row"><label>Niveau<select id="rl"><option>0</option><option>1</option><option selected>3</option><option>5</option><option>6</option></select></label><button class="btn pri" id="rlS">Étape suivante</button><button class="btn" id="rlR">Recommencer</button></div><div class="out" id="rlO"></div></div><h3>Arrêter</h3><div class="tw"><table><tr><th>But</th><th>Commande</th></tr><tr><td>arrêter maintenant</td><td><code>shutdown -h now</code> ou <code>init 0</code></td></tr><tr><td>arrêter dans 5 minutes</td><td><code>shutdown -h +5 "message"</code></td></tr><tr><td>redémarrer</td><td><code>shutdown -r now</code> ou <code>init 6</code></td></tr><tr><td>annuler</td><td><code>shutdown -c</code></td></tr></table></div><div class="pager"><button class="btn" data-go="base">← Le script</button><button class="btn pri" data-go="mod">Modules →</button></div></section>
+<section class="tab" id="mod"><h2 id="modules"><span class="k">Modules</span>Le noyau en morceaux</h2><div class="box def"><span class="lab">Réponse à apprendre <span class="y">2021</span><span class="y">2024</span><span class="y o">DS2019</span></span><p>Un <strong>module</strong> est une partie du noyau que l’on peut <strong>charger ou décharger pendant que le système tourne</strong>. C’est souvent un pilote de matériel ou un système de fichiers. Rôle : garder un noyau petit et ajouter une fonction <strong>sans recompiler le noyau ni redémarrer</strong>. Les fichiers finissent par <code>.ko</code> et se trouvent dans <code>/lib/modules/$(uname -r)</code>.</p></div><div class="tw"><table><tr><th>But</th><th>Commande</th></tr><tr><td>lister les modules chargés</td><td><code>lsmod</code></td></tr><tr><td>décrire</td><td><code>modinfo nom</code></td></tr><tr><td>charger, avec les dépendances</td><td><code>modprobe nom</code></td></tr><tr><td>charger un fichier précis</td><td><code>insmod /chemin/fichier.ko</code></td></tr><tr><td>décharger, avec les dépendances inutiles</td><td><code>modprobe -r nom</code></td></tr><tr><td>décharger un seul</td><td><code>rmmod nom</code></td></tr><tr><td>recalculer les dépendances</td><td><code>depmod -a</code></td></tr></table></div><div class="box thm"><span class="lab">modprobe ou insmod ?</span><p><code>modprobe</code> prend un <strong>nom</strong> et charge aussi les modules nécessaires. <code>insmod</code> prend un <strong>chemin</strong>, charge ce seul fichier, et échoue s’il manque une dépendance.</p></div><div class="box rem"><span class="lab">Correction du cours</span><p>La séance de TP dit que <code>rmmod</code> enlève un module « sans vérifier s’il est utilisé ». C’est faux : il refuse si le module est utilisé.</p></div><div class="pager"><button class="btn" data-go="demarrage">← Démarrage</button><button class="btn pri" data-go="cpt">Comptes →</button></div></section>
+<section class="tab" id="cpt"><h2 id="comptes"><span class="k">Comptes et groupes</span>Trois fichiers texte</h2><h3>/etc/passwd <span class="y">2021</span></h3><pre class="code">adam:x:1000:1000:Adam B:/home/adam:/bin/bash</pre><div class="tw"><table><tr><th>N°</th><th>Champ</th><th>Ici</th></tr><tr><td>1</td><td>login</td><td>adam</td></tr><tr><td>2</td><td>mot de passe : <code>x</code> = il est dans <code>/etc/shadow</code></td><td>x</td></tr><tr><td>3</td><td><strong>UID</strong>, numéro de l’utilisateur</td><td>1000</td></tr><tr><td>4</td><td><strong>GID</strong>, groupe principal</td><td>1000</td></tr><tr><td>5</td><td>commentaire (nom complet)</td><td>Adam B</td></tr><tr><td>6</td><td>répertoire d’accueil</td><td>/home/adam</td></tr><tr><td>7</td><td>shell de connexion</td><td>/bin/bash</td></tr></table></div><p><strong>/etc/group</strong> a quatre champs : <code>gl3:x:1005:adam,ines</code> = nom, mot de passe, GID, membres. <strong>/etc/shadow</strong> contient les mots de passe chiffrés, lisible par root seulement.</p><h3>Commandes</h3><div class="tw"><table><tr><th>But</th><th>Commande</th></tr><tr><td>lister les comptes</td><td><code>cut -d: -f1 /etc/passwd</code></td></tr><tr><td>compter</td><td><code>wc -l /etc/passwd</code></td></tr><tr><td>ajouter, avec son dossier</td><td><code>useradd -m nom</code> puis <code>passwd nom</code></td></tr><tr><td>supprimer, avec son dossier</td><td><code>userdel -r nom</code></td></tr><tr><td>changer le shell</td><td><code>usermod -s /bin/bash nom</code></td></tr><tr><td>ajouter / supprimer un groupe</td><td><code>groupadd g</code> / <code>groupdel g</code></td></tr><tr><td>mettre dans un groupe</td><td><code>usermod -aG g nom</code></td></tr><tr><td>retirer d’un groupe</td><td><code>gpasswd -d nom g</code></td></tr><tr><td>bloquer / débloquer</td><td><code>passwd -l nom</code> / <code>passwd -u nom</code></td></tr><tr><td>forcer un nouveau mot de passe</td><td><code>chage -d 0 nom</code> ou <code>passwd -e nom</code></td></tr><tr><td>comptes qui utilisent bash <span class="y">2023</span></td><td><code>awk -F: '$7=="/bin/bash" {print $1}' /etc/passwd</code></td></tr></table></div><div class="box trap"><p><code>usermod -G</code> sans <code>-a</code> <strong>remplace</strong> tous les groupes du compte. Écris toujours <code>-aG</code>.</p></div><h3>Le pouvoir de root <span class="y">2023</span><span class="y">2024</span><span class="y">2026</span></h3><p>C’est l’<strong>UID 0</strong> qui donne le pouvoir, pas le nom. Et les membres du groupe <code>sudo</code> peuvent l’emprunter.</p><pre class="code">awk -F: '$3==0 {print $1}' /etc/passwd     <i># comptes d'UID 0</i>
+grep -E '^(sudo|wheel):' /etc/group        <i># ceux qui ont sudo</i>
+usermod -aG sudo nom                       <i># donner (Red Hat : wheel)</i>
+gpasswd -d nom sudo                        <i># retirer</i></pre><div class="box rem"><span class="lab">Différence avec les séances de TP</span><p>Les séances utilisent le groupe <code>root</code> : <code>usermod -aG root nom</code> et <code>grep root /etc/group</code>. En réalité, ce groupe donne seulement les droits du <strong>groupe</strong> root sur les fichiers, pas le pouvoir complet. Sur la copie : écris <code>sudo</code>, et ajoute en commentaire « dans le TP : groupe root ».</p></div><div class="pager"><button class="btn" data-go="mod">← Modules</button><button class="btn pri" data-go="proc">Processus →</button></div></section>
+<section class="tab" id="proc"><h2 id="processus"><span class="k">Processus</span>Lister, tuer, suspendre</h2><p>Un <strong>processus</strong> est un programme en cours d’exécution. <strong>PID</strong> = son numéro, <strong>PPID</strong> = le numéro de son père.</p><div class="tw"><table><tr><th>But</th><th>Commande</th></tr><tr><td>tous les processus</td><td><code>ps -ef</code></td></tr><tr><td>d’un utilisateur</td><td><code>ps -u nom</code></td></tr><tr><td>fils directs d’un processus <span class="y">2024</span></td><td><code>ps --ppid 1200 -o pid,comm</code></td></tr><tr><td>trouver un PID</td><td><code>pgrep nom</code></td></tr><tr><td>les plus gourmands</td><td><code>ps -eo pid,comm,%cpu --sort=-%cpu | head</code></td></tr><tr><td>l’arbre</td><td><code>pstree</code></td></tr></table></div><h3>kill envoie un signal <span class="y">2021</span><span class="y">2023</span></h3><div class="tw"><table><tr><th>Commande</th><th>Effet</th></tr><tr><td><code>kill pid</code> (15, TERM)</td><td>demande de s’arrêter</td></tr><tr><td><code>kill -9 pid</code> (KILL)</td><td>arrêt immédiat, impossible à refuser</td></tr><tr><td><code>kill -STOP pid</code></td><td>suspendre</td></tr><tr><td><code>kill -CONT pid</code></td><td>continuer</td></tr><tr><td><code>pkill nom</code></td><td>par nom</td></tr><tr><td><code>pkill -KILL -u nom</code></td><td>déconnecter un utilisateur</td></tr></table></div><div class="pager"><button class="btn" data-go="cpt">← Comptes</button><button class="btn pri" data-go="sec">Sécurité →</button></div></section>
+<section class="tab" id="sec"><h2 id="securite"><span class="k">Sécurité</span>Droits spéciaux et pare-feu</h2><div class="tw"><table><tr><th>Bit</th><th>Code</th><th>Effet</th><th>Chercher</th></tr><tr><td><strong>SUID</strong></td><td>4000</td><td>le programme s’exécute avec les droits de son <strong>propriétaire</strong></td><td><code>find / -perm -4000 -type f</code></td></tr><tr><td><strong>SGID</strong></td><td>2000</td><td>… avec les droits de son <strong>groupe</strong></td><td><code>find / -perm -2000 -type f</code></td></tr><tr><td><strong>Sticky bit</strong></td><td>1000</td><td>dans ce dossier, on ne supprime que <strong>ses</strong> fichiers (<code>/tmp</code>)</td><td><code>find / -perm -1000 -type d</code></td></tr></table></div><p>Exemple de SUID utile : <code>/usr/bin/passwd</code>. Un simple utilisateur change son mot de passe dans un fichier de root. Danger : un fichier SUID de root que personne ne connaît.</p><h3>Comptes ayant un fichier SUID chez eux <span class="y">2024</span></h3><pre class="code">find /home -type f -perm -4000 -printf '%u\n' 2&gt;/dev/null | sort -u</pre><h3>Pare-feu</h3><div class="tw"><table><tr><th>But</th><th>Commande</th></tr><tr><td>voir les règles</td><td><code>iptables -L -n</code></td></tr><tr><td>fermer le port 23</td><td><code>iptables -A INPUT -p tcp --dport 23 -j DROP</code></td></tr><tr><td>rouvrir</td><td><code>iptables -D INPUT -p tcp --dport 23 -j DROP</code></td></tr><tr><td>regarder le trafic</td><td><code>tcpdump -i any -c 50</code></td></tr><tr><td>version simple (Ubuntu)</td><td><code>ufw status</code>, <code>ufw deny 23</code></td></tr></table></div><p><code>-A</code> ajoute, <code>-D</code> supprime, <code>DROP</code> jette le paquet.</p><div class="pager"><button class="btn" data-go="proc">← Processus</button><button class="btn pri" data-go="net">Réseau →</button></div></section>
+<section class="tab" id="net"><h2 id="reseau"><span class="k">Réseau</span>Interfaces, ports, tests</h2><div class="tw"><table><tr><th>But</th><th>Commande</th><th>Version récente</th></tr><tr><td>interfaces, IP, MAC</td><td><code>ifconfig -a</code></td><td><code>ip addr</code></td></tr><tr><td>changer l’adresse</td><td><code>ifconfig eth0 10.0.0.5 up</code></td><td><code>ip addr add 10.0.0.5/24 dev eth0</code></td></tr><tr><td>activer / désactiver</td><td><code>ifconfig eth0 up</code> / <code>down</code></td><td><code>ip link set eth0 up</code></td></tr><tr><td>ports ouverts <span class="y">2020</span></td><td><code>netstat -tuln</code></td><td><code>ss -tuln</code></td></tr><tr><td>ports TCP <span class="y">2024</span></td><td><code>netstat -at</code></td><td><code>ss -at</code></td></tr><tr><td>ports connus</td><td><code>cat /etc/services</code></td><td></td></tr><tr><td>tester une machine</td><td><code>ping -c 4 10.0.0.1</code></td><td></td></tr><tr><td>nom → adresse</td><td><code>nslookup insat.rnu.tn</code></td><td><code>dig</code></td></tr><tr><td>un service</td><td><code>service ssh start</code></td><td><code>systemctl start ssh</code></td></tr></table></div><p>Dans <code>netstat -tuln</code> : <strong>t</strong>cp, <strong>u</strong>dp, <strong>l</strong>istening (à l’écoute), <strong>n</strong>umérique.</p><details><summary>Questions courtes de janvier 2017 (autre partie du cours)</summary><div class="tw"><table><tr><th>Question</th><th>Réponse</th></tr><tr><td>IP de www.insat.rnu.tn selon le serveur 8.8.8.8</td><td><code>nslookup www.insat.rnu.tn 8.8.8.8</code></td></tr><tr><td>Activer / désactiver toutes les interfaces automatiques</td><td><code>ifup -a</code> / <code>ifdown -a</code></td></tr><tr><td>Nombre de connexions ftp actives</td><td><code>netstat -ant | grep ":21 " | grep -c ESTABLISHED</code></td></tr><tr><td>Bloquer un utilisateur</td><td><code>passwd -l nom</code></td></tr><tr><td>Nom local et statique pour 41.229.240.1</td><td>ajouter <code>41.229.240.1 ns.insat.rnu.tn</code> dans <code>/etc/hosts</code></td></tr><tr><td>Serveur DNS du résolveur</td><td><code>nameserver adresse_IP</code> dans <code>/etc/resolv.conf</code> (une adresse, pas un nom)</td></tr><tr><td>Message log « test », daemon, info</td><td><code>logger -p daemon.info test</code></td></tr><tr><td>Forcer le changement de mot de passe</td><td><code>chage -d 0 nom</code></td></tr></table></div></details><div class="pager"><button class="btn" data-go="sec">← Sécurité</button><button class="btn pri" data-go="save">Fichiers →</button></div></section>
+<section class="tab" id="save"><h2 id="sauvegarde"><span class="k">Fichiers et sauvegarde</span>Trouver, copier, restaurer</h2><h3>Les 5 fichiers les plus volumineux <span class="y">2020</span><span class="y">2024</span><span class="y">2026</span></h3><pre class="code">find /var -type f -printf '%s %p\n' 2&gt;/dev/null | sort -nr | head -5</pre><div class="tw"><table><tr><th>Morceau</th><th>Rôle</th></tr><tr><td><code>-type f</code></td><td>seulement les fichiers</td></tr><tr><td><code>-printf '%s %p\n'</code></td><td>taille, puis chemin</td></tr><tr><td><code>sort -nr</code></td><td>du plus grand au plus petit</td></tr><tr><td><code>head -5</code></td><td>les cinq premiers</td></tr></table></div><p>Variantes : <code>-user nom</code>, <code>-group g</code> <span class="y o">TP2015</span>. La version courte <code>du -a /var | sort -nr | head -5</code> compte aussi les <strong>dossiers</strong> : <code>/var</code> lui-même sort en premier.</p><h3>Réduire de 10 % <span class="y">2026</span></h3><p>Total, puis but = total ÷ 10, puis on prend les plus gros jusqu’au but.</p><pre class="code">total=$(find "$d" -type f -printf '%s\n' | awk '{s+=$1} END {print s}')
+but=$((total / 10))
+find "$d" -type f -printf '%s %p\n' | sort -nr \
+  | awk -v b=$but 's &lt; b {print; s += $1}'
+<i>#  s = somme déjà prise : tant qu'elle est sous le but, on affiche et on ajoute</i></pre><h3>Espace disque</h3><ul><li><code>df -h</code> : place par système de fichiers, et <strong>où</strong> il est monté (clé USB comprise) <span class="y">2020</span></li><li><code>du -sh dossier</code> : taille d’un dossier.</li></ul><h3>Quatre outils de sauvegarde <span class="y">2026</span></h3><div class="tw"><table><tr><th>Outil</th><th>Sauvegarder</th><th>Restaurer</th><th>Pour</th></tr><tr><td><strong>tar</strong></td><td><code>tar -cvf a.tar dossier</code></td><td><code>tar -xvf a.tar -C /dest</code></td><td>un dossier</td></tr><tr><td><strong>cpio</strong></td><td><code>find d | cpio -o &gt; a.cpio</code></td><td><code>cpio -idu &lt; a.cpio</code></td><td>une liste de fichiers</td></tr><tr><td><strong>dump</strong></td><td><code>dump -0f a.dump /dev/sda1</code></td><td><code>restore -rf a.dump</code></td><td>un système de fichiers</td></tr><tr><td><strong>dd</strong></td><td><code>dd if=/dev/sda1 of=a.img</code></td><td><code>dd if=a.img of=/dev/sda1</code></td><td>copie exacte, bloc par bloc</td></tr></table></div><p>tar : <strong>c</strong> créer, <strong>x</strong> extraire, <strong>v</strong> montrer, <strong>f</strong> fichier, <strong>z</strong> compresser. dd : <code>if</code> = entrée, <code>of</code> = sortie. Les inverser efface le disque.</p><div class="pager"><button class="btn" data-go="net">← Réseau</button><button class="btn pri" data-go="fin">Entraînement →</button></div></section>
+<section class="tab" id="fin"><h2 id="quiz"><span class="k">Entraînement</span>Une question, une commande</h2><p>Réponds à voix haute, puis touche la carte. Les années indiquent les sujets d’où vient la question.</p><h3>Démarrage</h3><div class="flash"><button type="button">Afficher le niveau d’exécution actuel<small>2019 · 2020 · 2023</small><span>runlevel   ou   who -r</span></button><button type="button">Changer de niveau<small>2019 · 2026</small><span>init N   (exemple : init 3)</span></button><button type="button">Afficher les niveaux existants<small>2020</small><span>ls -d /etc/rc*.d</span></button><button type="button">Applications assignables à un niveau<small>2020</small><span>ls /etc/init.d</span></button><button type="button">Messages du noyau au démarrage<small>2021</small><span>dmesg</span></button><button type="button">Activer un service au niveau 3<small>2024</small><span>ln -s /etc/init.d/s /etc/rc3.d/S99s</span></button><button type="button">Le premier processus et son PID<small>2026</small><span>init, PID 1</span></button><button type="button">Redémarrer maintenant<span>shutdown -r now   ou   init 6</span></button></div><h3>Comptes et fichiers</h3><div class="flash"><button type="button">Personnes connectées<small>2020</small><span>who</span></button><button type="button">Comptes ayant le pouvoir de root<small>2023 · 2024 · 2026</small><span>awk -F: '$3==0 {print $1}' /etc/passwd</span></button><button type="button">5 fichiers les plus volumineux de /var<small>2020 · 2024</small><span>find /var -type f -printf '%s %p\n' | sort -nr | head -5</span></button><button type="button">Où est montée la clé USB ?<small>2020</small><span>df -h   ou   mount</span></button><button type="button">Shells disponibles<small>2015</small><span>cat /etc/shells</span></button><button type="button">Comptes ayant un SUID chez eux<small>2024</small><span>find /home -type f -perm -4000 -printf '%u\n' | sort -u</span></button><button type="button">Donner le pouvoir de root<small>2026</small><span>usermod -aG sudo nom</span></button><button type="button">Supprimer un compte et son dossier<small>2026</small><span>userdel -r nom</span></button></div><h3>Modules, processus, réseau</h3><div class="flash"><button type="button">Lister les modules<small>2015 · 2021</small><span>lsmod</span></button><button type="button">Charger un module et ses dépendances<small>2021 · 2024</small><span>modprobe nom</span></button><button type="button">Suspendre, puis continuer un processus<small>2023</small><span>kill -STOP pid ; kill -CONT pid</span></button><button type="button">Fils directs d’un processus<small>2024</small><span>ps --ppid PID</span></button><button type="button">Afficher les ports<small>2020</small><span>netstat -tuln</span></button><button type="button">Afficher les ports TCP<small>2024</small><span>netstat -at</span></button><button type="button">Voir les règles du pare-feu<small>2023</small><span>iptables -L -n</span></button><button type="button">Sauvegarder un dossier<small>2026</small><span>tar -cvf a.tar dossier</span></button></div><div class="docs"><a href="unix/examen/scripts-annales.html"><b>Les scripts</b><span>Les 12 scripts demandés, complets, avec un mode « cacher les commandes ». Et l’examen 2026 corrigé.</span></a></div><div class="pager"><button class="btn" data-go="save">← Fichiers</button></div></section></main>
+<footer>TheHub · UNIX · d’après les séances de TP (Drive, 2025) et les examens 2020 à 2026 · fiche non officielle</footer>
+</div>
+<script>(function(){const B=[...document.querySelectorAll('.tab-btn')],S=[...document.querySelectorAll('.tab')];
+function go(id,top){if(!S.some(s=>s.id===id))return false;S.forEach(s=>s.classList.toggle('active',s.id===id));B.forEach(b=>{const a=b.dataset.t===id;b.classList.toggle('active',a);b.setAttribute('aria-selected',a);if(a)b.parentNode.scrollLeft=b.offsetLeft-60});if(top)window.scrollTo(0,document.querySelector('.tabs').offsetTop);return true}
+B.forEach(b=>b.onclick=()=>{go(b.dataset.t,1);history.replaceState(null,'','#'+b.dataset.t)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,1);history.replaceState(null,'','#'+b.dataset.go)});
+function h(){const id=location.hash.slice(1);if(!id)return;if(go(id))return;const e=document.getElementById(id);if(e){const t=e.closest('.tab');if(t){go(t.id);e.scrollIntoView()}}}
+addEventListener('hashchange',h);h();
+document.querySelectorAll('.flash button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));})();
+(function(){const o=document.getElementById('rlO'),l=document.getElementById('rl');let i=0;
+const D={'0':['K01apache stop','K20ssh stop','K90network stop','S90halt start'],'1':['K01apache stop','K20ssh stop','K90network stop','S99single start'],'3':['K01gdm stop','S10network start','S55ssh start','S99apache start'],'5':['S10network start','S55ssh start','S90gdm start','S99apache start'],'6':['K01apache stop','K20ssh stop','K90network stop','S90reboot start']};
+const E={'0':'La machine est éteinte.','1':'Un seul utilisateur, root, sans réseau.','3':'Demande de connexion en mode texte.','5':'Écran de connexion graphique.','6':'La machine redémarre.'};
+function draw(){const n=l.value,A=['init '+n+' : on demande le niveau '+n,'init lance /etc/rc '+n+', qui ouvre /etc/rc'+n+'.d',...D[n].map(x=>{const[a,b]=x.split(' ');return a+' → /etc/init.d/'+a.slice(3)+' '+b}),E[n]];o.innerHTML=A.slice(0,i+1).map((x,k)=>(k==i?'<strong>':'')+(k+1)+'. '+x+(k==i?'</strong>':'')).join('<br>');document.getElementById('rlS').disabled=i>=A.length-1}
+document.getElementById('rlS').onclick=()=>{i++;draw()};document.getElementById('rlR').onclick=l.onchange=()=>{i=0;draw()};draw()})();
+</script></body>
+</html>

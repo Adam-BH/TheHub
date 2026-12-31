@@ -74,13 +74,16 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
-| Résumé | Examen | *Ch. 1–9 · ASP.NET Core* | à venir |
+| Résumé | Examen | [Ch. 1–9 · Résumé pour l’examen](https://adam-bh.github.io/TheHub/pages/gl3/sem1/dotnet.html) | `pages/gl3/sem1/dotnet.html` |
+| Corrigé | Examen | [Ch. 1–9 · QCM 2023 à 2026](https://adam-bh.github.io/TheHub/pages/gl3/sem1/dotnet/examen/qcm-annales.html) | `pages/gl3/sem1/dotnet/examen/qcm-annales.html` |
+| Corrigé | Examen | [Ch. 3–9 · Problèmes 2024 à 2026, corrigés](https://adam-bh.github.io/TheHub/pages/gl3/sem1/dotnet/examen/problemes-corriges.html) | `pages/gl3/sem1/dotnet/examen/problemes-corriges.html` |
 
 ### Administration UNIX
 
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
-| Résumé | Examen | *Ch. 1–7 · Administration système* | à venir |
+| Résumé | Examen | [Administration système · Résumé pour l’examen](https://adam-bh.github.io/TheHub/pages/gl3/sem1/unix.html) | `pages/gl3/sem1/unix.html` |
+| Corrigé | Examen | [Scripts d’examen 2019 à 2026, corrigés](https://adam-bh.github.io/TheHub/pages/gl3/sem1/unix/examen/scripts-annales.html) | `pages/gl3/sem1/unix/examen/scripts-annales.html` |
 
 ### Sociologie des organisations
 

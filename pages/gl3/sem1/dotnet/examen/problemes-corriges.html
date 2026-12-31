@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="version" content="v1">
+<title>.NET · Ch. 3–9 · Problèmes d’examen 2024 à 2026, corrigés</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--burgundy)}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.5vw,60px);line-height:1;margin:10px 0 6px;text-wrap:balance}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:760px}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:11px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;padding-block:20px 60px}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0}
+.tab.active{display:block}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:26px 0 4px;text-wrap:balance}
+h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 10px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+code,.m{font-family:var(--mono);font-size:.84em;background:var(--bg-deep);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.kw{font-weight:600;color:var(--burgundy);border-bottom:1px dotted var(--burgundy);cursor:help}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .lab{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .lab{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .lab{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .lab{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:var(--hl)}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a1e;margin-bottom:4px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0;max-width:100%;overflow-x:auto;white-space:nowrap;vertical-align:middle}
+.lp{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre;line-height:1.65;color:var(--ink)}
+.lp .c{color:var(--ink-faint)}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--rule-soft);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.grid2>*{min-width:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{font-family:var(--mono);font-size:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:4px 8px}
+.chain i{color:var(--gold);font-style:normal}
+.divider{text-align:center;color:var(--gold);letter-spacing:.8em;margin:26px 0 6px;font-size:11px}
+/* steps (counter) */
+.steps{list-style:none;padding:0;margin:8px 0 10px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-left:38px;margin-bottom:7px}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11.5px;color:var(--burgundy);background:var(--bg-deep);border-radius:3px;padding:1px 5px}
+/* method cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:14px 0}
+.card .q{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.card .q::before{content:'Q.';font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold);margin-right:8px;vertical-align:middle}
+/* aside glossary */
+aside{min-width:0}
+.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+@media(max-width:1020px){.sheet{position:static;max-height:none}}
+.sheet h2{font-size:26px;margin:0 0 2px}
+.sheet input{width:100%;font-family:var(--mono);font-size:13px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.gcat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 2px}
+.gl{border-top:1px solid var(--rule-soft);padding:6px 0}
+.gl b{font-family:var(--body);color:var(--burgundy)}
+.gl .en{font-family:var(--mono);font-size:10.5px;color:var(--teal);margin-left:4px}
+.gl p{font-size:14.5px;margin:2px 0 0;line-height:1.45}
+.gcount{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+/* widgets */
+.tool{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:12px 0}
+.tool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.tool label{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
+.tool select,.tool input[type=range]{font-family:var(--mono);font-size:13px}
+.tool select{padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:150px;accent-color:var(--burgundy)}
+.btn{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default}
+.vizgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.vizgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{font-size:14.5px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 12px;min-width:0}
+.panel .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:6px}
+.st.ok{background:#DCE8E4;color:var(--teal)}.st.ko{background:#F6E6DF;color:var(--burgundy)}.st.mu{background:var(--hl);color:#7a5a1e}
+svg text{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:6px}
+.legend span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+/* simplex tableau */
+table.sx{font-family:var(--mono);font-size:13px;width:auto;min-width:100%}
+table.sx th,table.sx td{text-align:center;padding:5px 8px;border:1px solid var(--rule-soft)}
+table.sx td.bv{font-weight:600;color:var(--teal);background:var(--bg-deep)}
+table.sx tr.z td{border-top:2px solid var(--ink-soft);background:#F3ECDD}
+table.sx .pc{background:#E5EFEC}
+table.sx .pr{background:#F3E2DB}
+table.sx .pv{background:var(--burgundy)!important;color:#fff;font-weight:700;outline:2px solid var(--gold)}
+table.sx .ratio{color:var(--ink-faint)}
+table.sx .ratio.min{color:var(--burgundy);font-weight:700}
+.sxmsg{font-size:15px;margin:8px 0 0;color:var(--ink)}
+.sxstage{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+/* flow + quiz */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.node{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:5px;padding:10px 12px}
+.node h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin:0 0 6px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--bg-deep);border-radius:10px;padding:2px 8px;margin:2px 2px 0 0;color:var(--ink-soft)}
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tf .ans{display:none;font-size:14.5px;margin-top:6px;width:100%}
+.tf.done .ans{display:block}
+.kv{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:0;border-top:1px solid var(--rule-soft)}
+.kv>div{padding:8px 6px;border-bottom:1px solid var(--rule-soft)}
+.kv>div:nth-child(odd){font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--burgundy)}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:0}}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-block:20px 30px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:980px;margin:0 auto;padding-block:16px 60px}
+:root{--border:var(--rule-soft);--text-primary:var(--ink);--text-secondary:var(--ink-soft);--text-muted:var(--ink-faint)}
+h3{scroll-margin-top:64px}
+.tabs{justify-content:center}.tab-btn{font-size:18px;padding:13px 22px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.toc a{font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px 10px}
+.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.mono{font-family:var(--mono);font-size:13px}.small{font-size:14.5px;font-style:italic}
+.yes{color:#2f6b4f;font-weight:600;white-space:nowrap}.nope{color:var(--burgundy);font-weight:600;white-space:nowrap}
+.msg{font-size:16px;color:var(--ink);min-height:52px;margin:6px 0}
+.tool svg{display:block;width:100%;height:auto;max-width:100%}.scroll{overflow-x:auto}.scroll svg{min-width:520px;max-height:400px}
+#bb-reg{max-width:360px;margin:8px auto 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:34px}.slider label{display:inline}
+.tool .btn{min-height:36px}#ru-b .btn,#gx-algos .btn{font-size:12.5px}
+#gx-algos .btn[aria-pressed=true]{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.gx-t th,.gx-t td,#fl-t th,#fl-t td{text-align:center;font-family:var(--mono);font-size:12.5px;text-transform:none;letter-spacing:0}
+.gx-t .ch,#fl-t .n{background:#F7E8B8;color:#5f4512}.gx-t .fx,#fl-t .y{background:#DCEBDD;color:#1f5a3f;font-weight:600}.gx-t .no{color:var(--ink-faint);text-decoration:line-through}
+#fl-t .u{background:#DCE8F4;color:#1b4f82}#fl-t{table-layout:fixed}#fl-t td,#fl-t th{border:1px solid var(--rule-soft);padding:9px 3px}
+th{text-transform:none!important;letter-spacing:.03em}.gx-t th,.gx-t td{white-space:nowrap}#gx-s{min-width:560px}
+svg .th{font-size:14px;font-weight:600;fill:var(--ink)}svg .ts{font-size:12px;fill:var(--ink-soft)}
+.c-gray circle{fill:#ECE5D5;stroke:#8A7D6B}.c-teal circle{fill:#DCEBDD;stroke:#0F6E56}.c-coral circle{fill:#F8DFD3;stroke:#993C1D}.c-blue circle{fill:#DCE8F4;stroke:#185FA5}
+details{border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.6);padding:0 16px;margin:10px 0}
+details[open]{padding-bottom:12px}summary{cursor:pointer;font-weight:600;color:var(--ink);padding:11px 0}summary:hover{color:var(--burgundy)}
+details .lp{background:var(--bg)}.g-static{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+.tip details{border:0;background:none;padding:0;margin:6px 0 0}
+@media(max-width:560px){.tab-btn{font-size:16px;padding:12px 14px}.lp{font-size:12px}}
+@media print{.tabs,.toc,.tool,.hub-back{display:none}.tab{display:block!important}}
+
+.fig{overflow-x:auto;background:#FFFDF8;border:1px solid var(--rule);border-radius:6px;padding:10px;margin:10px 0 14px}.fig svg{display:block;margin:0 auto;width:100%;max-width:620px;height:auto;min-width:340px}.fig svg text{font-family:Arial,Helvetica,sans-serif!important}.fig figcaption{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:6px}figure{margin:0}details{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--burgundy)}
+
+main{max-width:940px;margin:0 auto}
+.tabs{justify-content:safe center!important}
+pre.code{font-family:var(--mono);font-size:13.5px;line-height:1.6;background:#FFFDF8;border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:12px 14px;margin:8px 0 14px;overflow-x:auto;white-space:pre;color:var(--ink);tab-size:2}
+pre.code i{color:#3E6B3A;font-style:normal}pre.code b{color:var(--burgundy);font-weight:600}
+.y{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--burgundy);color:#fff;border-radius:9px;padding:1px 7px;margin:0 2px 2px 0;white-space:nowrap}
+.y.o{background:var(--bg-deep);color:var(--ink-soft)}
+details{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--burgundy)}details>*:last-child{margin-bottom:0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:30px 0 0;border-top:1px solid var(--rule);padding-top:14px}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:14px 0}
+.docs a{display:block;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--ink)}.docs a:hover{border-color:var(--burgundy)}
+.docs a b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;color:var(--burgundy)}.docs a span{font-size:15px;color:var(--ink-soft)}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin:10px 0}
+.flash button{font:inherit;font-size:15.5px;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.flash button span{display:none;font-family:var(--mono);font-size:13px;color:#3E6B3A;margin-top:6px;overflow-wrap:anywhere}.flash button.on span{display:block}.flash button.on{border-color:#3E6B3A}
+.flash button small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:3px}
+.out{font-family:var(--mono);font-size:13px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:4px;padding:10px 12px;min-height:3em;overflow-x:auto}
+.hide .cm{background:var(--rule);color:transparent;border-radius:3px;cursor:pointer}.hide .cm.on{background:none;color:inherit}
+html{scroll-padding-top:60px}
+@media(max-width:600px){pre.code{font-size:12px;padding:10px}h2{font-size:28px}}
+</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-back" href="../../../../../index.html">← Hub</a> <a class="hub-back" href="../../dotnet.html">← Résumé .NET</a>
+<header>
+  <div class="eyebrow">INSAT · GL3 · S1 · Frameworks de développement · Ch. 3–9 · Examen</div>
+  <h1>Les problèmes, <em>corrigés</em></h1>
+  <p class="subtitle">Trois examens, trois applications, et toujours les mêmes questions.</p>
+  <div class="orn">◆ ◆ ◆</div>
+</header>
+<main><p>Trois années, trois fois les mêmes parties : <strong>I · EF Core</strong>, <strong>II · MVC</strong>, <strong>III · services LINQ</strong>. Commence par écrire toi-même sur papier, puis compare. Pas de corrigé officiel : réponses écrites pour cette fiche. Le code C# a été compilé, et les méthodes testées sur des listes en mémoire (sans vraie base).</p><div class="chain"><a class="btn" href="#p26">2026 · Architectes</a><a class="btn" href="#p25">2025 · Produits</a><a class="btn" href="#p24">2024 · Bibliothèque</a></div><h2 id="p26"><span class="k">Examen du 06/01/2026 · 11 points</span>Le bureau d’architecture</h2><div class="box rem"><span class="lab">Énoncé en bref</span><p>Classes <strong>Architecte</strong> (NumeroArchitecte, Nom, Prenom, Telephone, Email, NombreAnneesExperience) et <strong>ParcelleTerre</strong> (NumeroParcelle, Endroit, Num, Rue, Ville, NatureDuSol, Surface), reliées * — *. Entre les deux, la classe d’association <strong>Plan</strong> (DateDebut, DureeRealisation, Etat, ImageName, NombreEtages, NombrePieces). <strong>Etat</strong> : EnCours, Approuvé, Désapprouvé. Contexte : <code>ArchitectDbContext</code>.</p></div><h3 id="26-1"><span class="s">I.1 · Type complexe</span></h3><p><em>Créez le type complexe Endroit composé des trois sous-champs (Num, Rue et Ville).</em></p><pre class="code">[ComplexType]
+public class Endroit
+{
+    public int Num { get; set; }
+    public string Rue { get; set; }
+    public string Ville { get; set; }
+}</pre><p>Pas de clé : il n’a pas d’identité. Avant EF Core 8, on écrivait <code>[Owned]</code>.</p><h3 id="26-2"><span class="s">I.2 · Annotations</span></h3><p><em>a. NombreAnneesExperience : minimum 2, avec message d’erreur. b. Les propriétés qui commencent par « Numero » sont des clés primaires. c. Les DateTime sont stockés en datetime2.</em></p><pre class="code"><i>// a</i>
+[Range(2, int.MaxValue, ErrorMessage = "Au moins 2 années d'expérience")]
+public int NombreAnneesExperience { get; set; }
+<i>// b</i>
+[Key]
+public int NumeroArchitecte { get; set; }
+<i>// c</i>
+[Column(TypeName = "datetime2")]
+public DateTime DateDebut { get; set; }</pre><h3 id="26-3"><span class="s">I.3 · Énumération</span></h3><p><em>Définissez l’énumération Etat.</em></p><pre class="code">public enum Etat { EnCours, Approuve, Desapprouve }</pre><h3 id="26-4"><span class="s">I.4 · Les entités</span></h3><p><em>Écrivez Plan, ParcelleTerre et Architecte, sachant que DateDebut fait partie de la clé primaire de Plan (les relations suffisent).</em></p><pre class="code">public class Architecte
+{
+    [Key]
+    public int NumeroArchitecte { get; set; }
+
+    [Range(2, int.MaxValue, ErrorMessage = "Au moins 2 années d'expérience")]
+    public int NombreAnneesExperience { get; set; }
+
+    public virtual ICollection&lt;Plan&gt; Plans { get; set; }
+}
+
+public class ParcelleTerre
+{
+    [Key]
+    public int NumeroParcelle { get; set; }
+
+    public Endroit Endroit { get; set; }
+
+    public virtual ICollection&lt;Plan&gt; Plans { get; set; }
+}
+
+[PrimaryKey(nameof(ArchitecteFK), nameof(ParcelleFK), nameof(DateDebut))]
+public class Plan
+{
+    public int ArchitecteFK { get; set; }
+    public int ParcelleFK { get; set; }
+
+    [Column(TypeName = "datetime2")]
+    public DateTime DateDebut { get; set; }
+
+    public int DureeRealisation { get; set; }
+    public Etat Etat { get; set; }
+
+    [ForeignKey(nameof(ArchitecteFK))]
+    public virtual Architecte Architecte { get; set; }
+
+    [ForeignKey(nameof(ParcelleFK))]
+    public virtual ParcelleTerre Parcelle { get; set; }
+}</pre><div class="box thm"><span class="lab">La méthode</span><p>Une relation * — * avec une classe au milieu se coupe en <strong>deux relations 1 — *</strong>. Donc : une collection de <code>Plan</code> dans chaque classe, et dans <code>Plan</code> deux clés étrangères et deux objets. La clé a trois colonnes : le même architecte peut refaire un plan sur la même parcelle à une autre date.</p></div><div class="box trap"><p>N’écris pas <code>[Key]</code> trois fois : EF Core le refuse. C’est <code>[PrimaryKey(…)]</code>, sur la classe.</p></div><h3 id="26-5"><span class="s">II.1 · ViewModel</span></h3><p><em>a. Avantages des ViewModels ? b. Que doit contenir PlanParcelleArchitecteVM ? c. Parcelles et architectes sont chargés avec Include : eager ou lazy, et quels avantages ?</em></p><p><strong>a.</strong></p><ul><li>Il contient seulement ce que l’écran montre.</li><li>Il réunit plusieurs sources : le plan, la liste des parcelles, la liste des architectes.</li><li>Il n’expose pas l’entité au formulaire (évite la sur-liaison).</li><li>La vue est fortement typée : erreurs vues à la compilation.</li><li>Il porte la validation propre à l’écran.</li></ul><p><strong>b.</strong> Les champs du formulaire, les deux choix, et de quoi remplir les deux listes déroulantes :</p><pre class="code">public class PlanParcelleArchitecteVM
+{
+    <i>// les champs du formulaire</i>
+    [Required]
+    public DateTime DateDebut { get; set; }
+    public int DureeRealisation { get; set; }
+    public double Surface { get; set; }
+    public int NombreEtages { get; set; }
+    public int NombrePieces { get; set; }
+
+    <i>// le choix de l'utilisateur dans les deux listes</i>
+    public int ParcelleFK { get; set; }
+    public int ArchitecteFK { get; set; }
+
+    <i>// de quoi remplir les deux listes</i>
+    public IEnumerable&lt;SelectListItem&gt; Parcelles { get; set; }
+    public IEnumerable&lt;SelectListItem&gt; Architectes { get; set; }
+}</pre><p><strong>c.</strong> <strong>Eager loading</strong>. Tout arrive en une seule requête SQL (avec JOIN), donc pas de problème N+1, et les données sont là quand la vue en a besoin.</p><h3 id="26-6"><span class="s">II.2 · Layout</span></h3><p><em>Qu’est-ce qu’une page de disposition ? Quelle instruction charge les vues filles ? Quel ordre d’exécution entre ViewStart, View et Layout ?</em></p><div class="box def"><span class="lab">Réponse</span><p>C’est la vue principale : elle contient les parties communes (menu, pied de page) et donne la même apparence à toutes les pages. <code>@RenderBody()</code> y insère le contenu de la vue fille. Ordre : <strong>_ViewStart</strong> (choisit le layout), puis <strong>View</strong> (son contenu est préparé), puis <strong>_Layout</strong> (il l’affiche à l’endroit de <code>RenderBody</code>).</p></div><h3 id="26-7"><span class="s">III · Méthodes LINQ</span></h3><p><em>a. Nombre de projets en cours d’un architecte. b. Nombre de projets approuvés d’un architecte pendant l’année courante. c. Affecter un plan désapprouvé à un autre architecte ayant moins de 5 projets en cours et moins de 10 approuvés cette année.</em></p><pre class="code">public class PlanService
+{
+    private readonly ArchitectDbContext _context;
+    public PlanService(ArchitectDbContext context) { _context = context; }
+
+    <i>// a. projets en cours d'un architecte</i>
+    public int NbEnCours(int numArchi)
+    {
+        return _context.Plans.Count(p =&gt;
+            p.ArchitecteFK == numArchi &amp;&amp; p.Etat == Etat.EnCours);
+    }
+
+    <i>// b. projets approuvés pendant l'année courante</i>
+    public int NbApprouvesCetteAnnee(int numArchi)
+    {
+        return _context.Plans.Count(p =&gt;
+            p.ArchitecteFK == numArchi
+            &amp;&amp; p.Etat == Etat.Approuve
+            &amp;&amp; p.DateDebut.Year == DateTime.Now.Year);
+    }
+
+    <i>// c. donner un plan désapprouvé à un autre architecte</i>
+    public bool Reaffecter(Plan plan)
+    {
+        if (plan == null || plan.Etat != Etat.Desapprouve) return false;
+
+        var candidat = _context.Architectes
+            .Where(a =&gt; a.NumeroArchitecte != plan.ArchitecteFK)
+            .ToList()
+            .FirstOrDefault(a =&gt; NbEnCours(a.NumeroArchitecte) &lt; 5
+                              &amp;&amp; NbApprouvesCetteAnnee(a.NumeroArchitecte) &lt; 10);
+        if (candidat == null) return false;
+
+        <i>// l'architecte fait partie de la clé : on remplace la ligne</i>
+        _context.Plans.Remove(plan);
+        _context.Plans.Add(new Plan
+        {
+            ArchitecteFK = candidat.NumeroArchitecte,
+            ParcelleFK = plan.ParcelleFK,
+            DateDebut = plan.DateDebut,
+            DureeRealisation = plan.DureeRealisation,
+            Etat = Etat.EnCours
+        });
+        _context.SaveChanges();
+        return true;
+    }
+}</pre><div class="box trap"><p>En c, on ne peut pas écrire <code>plan.ArchitecteFK = …</code> : l’architecte fait partie de la <strong>clé primaire</strong>, et EF Core refuse de modifier une clé. Il faut supprimer la ligne et en ajouter une autre.</p></div><div class="box rem"><span class="lab">Ce que l’énoncé ne dit pas</span><p>L’année d’un projet : on prend l’année de <code>DateDebut</code>. L’état après le changement d’architecte : on remet <code>EnCours</code>. Écris ces deux choix sur ta copie.</p></div><h2 id="p25"><span class="k">Examen du 15/01/2025</span>La vente de produits en ligne</h2><div class="box rem"><span class="lab">Énoncé en bref</span><p><strong>Product</strong> * — 0..1 <strong>Category</strong>, Product * — * <strong>Provider</strong>, et deux classes filles de Product : <strong>Chemical</strong> (LabName, City, StreetAddress) et <strong>Biological</strong> (Herbs). Contexte : <code>MyFinanceContext</code>.</p></div><h3 id="25-1"><span class="s">I.1a · Lire les annotations</span></h3><p><em>Décrivez les annotations de la classe Product.</em></p><div class="tw"><table><tr><th>Annotation</th><th>Sens</th></tr><tr><td><code>[DataType(DataType.MultilineText)]</code></td><td>texte sur plusieurs lignes : la vue affiche un <code>&lt;textarea&gt;</code></td></tr><tr><td><code>[Required(ErrorMessage = "Name Required")]</code></td><td>obligatoire, avec ce message d’erreur</td></tr><tr><td><code>[Range(0, double.MaxValue)]</code></td><td>prix positif ou nul</td></tr><tr><td><code>[DataType(DataType.Currency)]</code></td><td>affiché comme une somme d’argent</td></tr><tr><td><code>[DataType(DataType.ImageUrl), Display(Name = "Image")]</code></td><td>adresse d’une image, avec le libellé « Image »</td></tr><tr><td><code>[DataType(DataType.DateTime)]</code></td><td>date et heure</td></tr></table></div><div class="box thm"><span class="lab">Les trois questions</span><ul><li><strong>Des erreurs par rapport au diagramme ?</strong> Oui. La cardinalité est <strong>0..1</strong> : un produit peut n’avoir aucune catégorie. Avec <code>int CategoryId</code> elle devient obligatoire. Il faut <code>public int? CategoryId</code>. De plus, <code>ImageName</code> n’est pas dans le diagramme.</li><li><strong><code>[ForeignKey("CategoryId")]</code> est-elle obligatoire ?</strong> Non : <code>CategoryId</code> suit la convention (nom de la classe + Id), EF Core la reconnaît seul.</li><li><strong>Que signifie <code>virtual</code> ?</strong> La propriété peut être redéfinie par EF Core pour la charger à la demande : c’est le <strong>lazy loading</strong>.</li></ul></div><h3 id="25-2"><span class="s">I.1 et I.1b · Les classes</span></h3><p><em>Écrivez Provider, Category, Biological, Chemical. Password : obligatoire, minimum 8. ConfirmPassword : obligatoire, non mappé, type password, égal à Password. Email : obligatoire, format mail.</em></p><pre class="code">public class Category
+{
+    public int CategoryId { get; set; }
+    public string Name { get; set; }
+    public virtual ICollection&lt;Product&gt; Products { get; set; }
+}
+
+public class Biological : Product
+{
+    public string Herbs { get; set; }
+}
+
+public class Provider
+{
+    public int Id { get; set; }
+    public string UserName { get; set; }
+    public DateTime DateCreated { get; set; }
+    public bool IsApproved { get; set; }
+
+    [Required, MinLength(8)]
+    public string Password { get; set; }
+
+    [Required, NotMapped]
+    [DataType(DataType.Password)]
+    [Compare(nameof(Password))]
+    public string ConfirmPassword { get; set; }
+
+    [Required, EmailAddress]
+    public string Email { get; set; }
+
+    public virtual ICollection&lt;Product&gt; Products { get; set; }
+}</pre><p>Product garde sa collection <code>Providers</code> : une collection de chaque côté, EF crée la table de jointure.</p><h3 id="25-3"><span class="s">I.2 et I.3 · Migrations</span></h3><p><em>Citez les instructions de migration. On ajoute l’attribut Image à Product et une exception est levée : pourquoi ?</em></p><pre class="code">Add-Migration Initial        <i>// ou : dotnet ef migrations add Initial</i>
+Update-Database              <i>// ou : dotnet ef database update</i></pre><p>L’exception dit que le <strong>modèle a changé depuis la création de la base</strong> : la classe a une propriété de plus, la table n’a pas la colonne. On refait une migration : <code>Add-Migration AjoutImage</code>, puis <code>Update-Database</code>.</p><h3 id="25-4"><span class="s">I.4 · Type complexe Address</span></h3><p><em>Ajoutez le type complexe Address et associez-le à Chemical.</em></p><pre class="code">[ComplexType]
+public class Address
+{
+    public string StreetAddress { get; set; }
+    public string City { get; set; }
+}
+
+public class Chemical : Product
+{
+    public string LabName { get; set; }
+    public Address LabAddress { get; set; }   <i>// remplace City et StreetAddress</i>
+}</pre><h3 id="25-5"><span class="s">I.5 · Client et Facture</span></h3><p><em>Nouveau diagramme : Client * — * Product, avec la classe d’association Facture (ClientFK, ProductFK, DateAchat, Prix). Ajoutez Client et Facture.</em></p><pre class="code">public class Client
+{
+    [Key]
+    public int CIN { get; set; }
+    public string Nom { get; set; }
+    public string Prenom { get; set; }
+    public string Mail { get; set; }
+    public DateTime DateNaissance { get; set; }
+    public virtual ICollection&lt;Facture&gt; Factures { get; set; }
+}
+
+[PrimaryKey(nameof(ClientFK), nameof(ProductFK), nameof(DateAchat))]
+public class Facture
+{
+    public int ClientFK { get; set; }
+    public int ProductFK { get; set; }
+    public DateTime DateAchat { get; set; }
+    public double Prix { get; set; }
+
+    [ForeignKey(nameof(ClientFK))]
+    public virtual Client Client { get; set; }
+
+    [ForeignKey(nameof(ProductFK))]
+    public virtual Product Product { get; set; }
+}</pre><p>Ajoute aussi <code>public virtual ICollection&lt;Facture&gt; Factures</code> dans Product. La date est dans la clé pour qu’un client puisse racheter le même produit.</p><h3 id="25-6"><span class="s">II.1 · Vue Razor</span></h3><p><em>Donnez le code de la vue qui liste tous les produits.</em></p><pre class="code">@model <b>IEnumerable&lt;Product&gt;</b>
+@{
+    ViewData["Title"] = "ProductsList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+&lt;table class="table"&gt;
+    &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Prix&lt;/th&gt;&lt;th&gt;Quantité&lt;/th&gt;&lt;/tr&gt;
+    @foreach (var p in Model)
+    {
+        &lt;tr&gt;
+            &lt;td&gt;@p.Name&lt;/td&gt;
+            &lt;td&gt;@p.Price&lt;/td&gt;
+            &lt;td&gt;@p.Quantity&lt;/td&gt;
+        &lt;/tr&gt;
+    }
+&lt;/table&gt;</pre><h3 id="25-7"><span class="s">II.2 et II.3 · Cours</span></h3><p><em>Instruction qui charge une page dans le layout ? Qu’est-ce qu’une vue partielle ?</em></p><p><code>@RenderBody()</code> : obligatoire, une seule fois, dans <code>_Layout.cshtml</code>. Une <strong>vue partielle</strong> est une partie réutilisable d’une page, contenant du HTML, appelée avec <code>&lt;partial name="_Nom" /&gt;</code>.</p><h3 id="25-8"><span class="s">III.1 · RedirectToAction</span></h3><p><em>Que fait return RedirectToAction(nameof(Index)) ?</em></p><p>Elle redirige le navigateur vers l’action <code>Index</code> du <strong>même contrôleur</strong> : une nouvelle requête part. <code>nameof(Index)</code> donne le texte « Index », vérifié par le compilateur. On l’utilise après un ajout ou une suppression.</p><h3 id="25-9"><span class="s">III.2 · Les méthodes</span></h3><p><em>Disponibilité d’un produit ; produits d’une catégorie ; produit au prix le plus bas ; facture d’un client.</em></p><pre class="code">public class ProductService
+{
+    private readonly MyFinanceContext _context;
+    public ProductService(MyFinanceContext context) { _context = context; }
+
+    public bool EstDisponible(int productId)
+        =&gt; _context.Products.Any(p =&gt; p.ProductId == productId &amp;&amp; p.Quantity &gt; 0);
+
+    public List&lt;Product&gt; ParCategorie(int categoryId)
+        =&gt; _context.Products.Where(p =&gt; p.CategoryId == categoryId).ToList();
+
+    public Product LeMoinsCher()
+        =&gt; _context.Products.OrderBy(p =&gt; p.Price).FirstOrDefault();
+
+    public List&lt;Facture&gt; FacturesDuClient(int cin)
+        =&gt; _context.Factures.Where(f =&gt; f.ClientFK == cin).ToList();
+}</pre><p>« Disponible » veut dire ici : il existe et sa quantité est positive. Un client peut avoir plusieurs factures, on renvoie donc une liste.</p><h3 id="25-10"><span class="s">III.3 · Architecture</span></h3><p><em>Quelle architecture montre le schéma (Web, Service, Data, Domain, base de données) ? Ses inconvénients ? Une alternative ?</em></p><div class="box def"><span class="lab">Réponse</span><ul><li>C’est une <strong>architecture en couches</strong> (N-tiers) : présentation (Web), métier (BLL), accès aux données (DAL), avec une couche d’entités partagée.</li><li>Inconvénients : le métier <strong>dépend</strong> de la couche données ; changer de base touche le métier ; couplage qui augmente ; tests plus difficiles sans base ; un seul bloc à déployer.</li><li>Alternative : la <strong>Clean Architecture</strong> (ou Onion). Le domaine est au centre et ne dépend de rien. Les interfaces sont à l’intérieur, les implémentations à l’extérieur.</li></ul></div><figure class="fig"><svg viewBox="0 0 640 400" role="img" aria-label="Clean Architecture en cercles : Domain au centre, Application, puis Infrastructure et Presentation"><circle cx="320" cy="200" r="185" fill="#F6E6DF" stroke="#7B2D26" stroke-width="2"/><circle cx="320" cy="200" r="125" fill="#F7E8B8" stroke="#B8924A" stroke-width="2"/><circle cx="320" cy="200" r="64" fill="#D5E3E6" stroke="#2C5664" stroke-width="2"/><g text-anchor="middle" fill="#1F1A14"><text x="320" y="197" style="font-size:19px;font-weight:600">Domain</text><text x="320" y="218" style="font-size:14px">entités</text><text x="320" y="106" style="font-size:19px;font-weight:600">Application</text><text x="320" y="126" style="font-size:14px">services, interfaces</text><text x="320" y="40" style="font-size:18px;font-weight:600">Presentation</text><text x="320" y="58" style="font-size:14px">contrôleurs, vues</text><text x="320" y="352" style="font-size:18px;font-weight:600">Infrastructure</text><text x="320" y="370" style="font-size:14px">DbContext, repositories</text></g><g stroke="#7B2D26" stroke-width="3" fill="none"><path d="M150 200H188M178 192l12 8-12 8M490 200H452M462 192l-12 8 12 8"/></g></svg><figcaption>À schématiser sur la copie : les flèches de dépendance vont vers le centre.</figcaption></figure><h2 id="p24"><span class="k">Examen du 10/01/2024</span>La bibliothèque en ligne</h2><div class="box rem"><span class="lab">Énoncé en bref</span><p><strong>Categorie</strong> (Id string, Nom) 1 — * <strong>Ouvrage</strong> (NumOuvrage string, Titre, Descriptif, Prix décimal). Contexte <code>AppDbContext</code>, avec les DbSet <code>Categorie</code> et <code>Ouvrage</code>.</p></div><h3 id="24-1"><span class="s">I.1 · Les classes</span></h3><p><em>NumOuvrage : clé, 8 caractères maximum. Titre obligatoire. Nom obligatoire, affiché « Le nom de la catégorie est : ».</em></p><pre class="code">public class Categorie
+{
+    public string Id { get; set; }          <i>// clé par convention</i>
+
+    [Required]
+    [Display(Name = "Le nom de la catégorie est :")]
+    public string Nom { get; set; }
+
+    public virtual ICollection&lt;Ouvrage&gt; Ouvrages { get; set; }
+}
+
+public class Ouvrage
+{
+    [Key, MaxLength(8)]
+    public string NumOuvrage { get; set; }
+
+    [Required]
+    public string Titre { get; set; }
+
+    public string Descriptif { get; set; }
+    public decimal Prix { get; set; }
+
+    public string CategorieId { get; set; } <i>// clé étrangère par convention</i>
+    public virtual Categorie Categorie { get; set; }
+}</pre><h3 id="24-2"><span class="s">I.2 et I.3 · Migrations</span></h3><p><em>Citez les instructions. Puis ajoutez l’attribut BookImageUrl à Ouvrage.</em></p><pre class="code">Add-Migration Initial
+Update-Database
+<i>// 1. ajouter dans Ouvrage :  public string BookImageUrl { get; set; }</i>
+<i>// 2. puis</i>
+Add-Migration AjoutBookImageUrl
+Update-Database</pre><h3 id="24-3"><span class="s">II.1 et II.2 · Layout et barre de navigation</span></h3><p><em>Quelle instruction charge une page dans le layout ? On sort la barre de navigation dans une autre vue : laquelle, et comment y accéder depuis _Layout ?</em></p><p><code>@RenderBody()</code>. La barre va dans une <strong>vue partielle</strong>, <code>Views/Shared/_NavBar.cshtml</code>, appelée dans le layout par <code>&lt;partial name="_NavBar" /&gt;</code>.</p><h3 id="24-4"><span class="s">II.3 · Commenter une vue</span></h3><p><em>Qu’affiche le code de la vue ? Commentez les lignes en gras.</em></p><p>La page Index : un lien « Create New », puis un tableau avec une ligne par ouvrage et trois liens.</p><div class="tw"><table><tr><th>Ligne</th><th>Commentaire</th></tr><tr><td><code>@model IEnumerable&lt;ApplicationName.Models.Ouvrage&gt;</code></td><td>vue fortement typée : elle reçoit une liste d’ouvrages</td></tr><tr><td><code>ViewData["Title"] = "Index";</code></td><td>passe le titre au layout</td></tr><tr><td><code>&lt;a asp-action="Create"&gt;</code></td><td>Tag Helper : lien vers l’action Create</td></tr><tr><td><code>@Html.DisplayNameFor(model =&gt; model.Nom)</code></td><td>HTML Helper : affiche le <strong>libellé</strong> de la propriété (celui de <code>[Display]</code>)</td></tr><tr><td><code>@foreach (var item in Model)</code></td><td>boucle C# sur les ouvrages</td></tr><tr><td><code>@Html.DisplayFor(modelItem =&gt; item.Nom)</code></td><td>HTML Helper : affiche la <strong>valeur</strong></td></tr><tr><td><code>&lt;a asp-action="Edit" asp-route-id="@item.Id"&gt;</code></td><td>lien vers Edit avec l’identifiant de la ligne ; pareil pour Details et Delete</td></tr></table></div><div class="box trap"><p>L’énoncé utilise <code>Nom</code> et <code>Id</code>, mais la classe Ouvrage a <code>Titre</code> et <code>NumOuvrage</code>. Tel quel, ce code ne compile pas : signale-le en une phrase.</p></div><h3 id="24-5"><span class="s">III.1 · RedirectToAction</span></h3><p><em>Que fait return RedirectToAction("Index", "Ouvrage") ?</em></p><p>Elle redirige le navigateur vers l’action <code>Index</code> du contrôleur <code>Ouvrage</code> : adresse <code>/Ouvrage/Index</code>, nouvelle requête.</p><h3 id="24-6"><span class="s">III.2 · Compléter Details</span></h3><p><em>Affichez les détails d’un ouvrage.</em></p><pre class="code">public IActionResult Details(string id)
+{
+    var ouvrage = _context.Ouvrage
+        .Include(o =&gt; o.Categorie)
+        .FirstOrDefault(o =&gt; o.NumOuvrage == id);
+    if (ouvrage == null)
+        return NotFound();
+    return View(ouvrage);
+}</pre><p>L’énoncé écrit <code>HttpNotFound()</code> : c’est l’ancien ASP.NET MVC 5. En ASP.NET Core, c’est <code>NotFound()</code>.</p><h3 id="24-7"><span class="s">III.3 · Interface et service</span></h3><p><em>Tous les ouvrages ; ceux de la catégorie littérature ; les catégories avec les titres de leurs ouvrages ; grouper par prix.</em></p><pre class="code">public interface IOuvrageService
+{
+    List&lt;Ouvrage&gt; GetAll();
+    List&lt;Ouvrage&gt; GetLitterature();
+    List&lt;Categorie&gt; GetCategoriesAvecOuvrages();
+    List&lt;IGrouping&lt;decimal, Ouvrage&gt;&gt; GetParPrix();
+}
+
+public class OuvrageService : IOuvrageService
+{
+    private readonly AppDbContext _context;
+    public OuvrageService(AppDbContext context) { _context = context; }
+
+    public List&lt;Ouvrage&gt; GetAll() =&gt; _context.Ouvrage.ToList();
+
+    public List&lt;Ouvrage&gt; GetLitterature()
+        =&gt; _context.Ouvrage.Where(o =&gt; o.Categorie.Nom == "littérature").ToList();
+
+    public List&lt;Categorie&gt; GetCategoriesAvecOuvrages()
+        =&gt; _context.Categorie.Include(c =&gt; c.Ouvrages).ToList();
+    <i>// à l'affichage : c.Nom, puis o.Titre pour chaque o de c.Ouvrages</i>
+
+    public List&lt;IGrouping&lt;decimal, Ouvrage&gt;&gt; GetParPrix()
+        =&gt; _context.Ouvrage.GroupBy(o =&gt; o.Prix).ToList();
+}</pre><p>Et dans <code>Program.cs</code> : <code>builder.Services.AddScoped&lt;IOuvrageService, OuvrageService&gt;();</code></p></main>
+<footer>TheHub · .NET · corrigé proposé, non officiel</footer>
+</div>
+</body>
+</html>

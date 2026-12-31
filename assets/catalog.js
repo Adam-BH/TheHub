@@ -75,13 +75,16 @@ window.HUB_CATALOG = [
   {
     id: "dotnet", niveau: "gl3", sem: "sem1", nom: "Frameworks de développement (.NET)",
     docs: [
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 1–9 · ASP.NET Core", desc: "MVC, EF Core, LINQ, vues Razor, Identity, Web API, patrons architecturaux. Pas de DS : tout est pour l'examen.", mots: "dotnet C# Entity Framework frameworks" }
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/dotnet.html", titre: "Ch. 1–9 · Résumé pour l’examen", desc: "CLR, MVC, EF Core, LINQ, vues Razor, Identity, Web API, architectures, triés par ce qui tombe.", mots: "dotnet C# ASP.NET Entity Framework frameworks middleware injection" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/dotnet/examen/qcm-annales.html", titre: "Ch. 1–9 · QCM 2023 à 2026", desc: "76 questions des examens 2024, 2025, 2026 et du DS 2023, avec score et explications.", mots: "dotnet QCM annales entrainement" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/dotnet/examen/problemes-corriges.html", titre: "Ch. 3–9 · Problèmes 2024 à 2026, corrigés", desc: "Architectes et parcelles, vente de produits, bibliothèque : classes, vues et LINQ.", mots: "dotnet annotations relations layout RenderBody ViewModel" }
     ]
   },
   {
     id: "unix", niveau: "gl3", sem: "sem1", nom: "Administration UNIX",
     docs: [
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 1–7 · Administration système", desc: "Comptes, modules, niveaux d'exécution, processus, sécurité, réseau, sauvegardes. Pas de DS : tout est pour l'examen.", mots: "linux runlevel shell" }
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/unix.html", titre: "Administration système · Résumé pour l’examen", desc: "Script, démarrage, modules, comptes, processus, sécurité, réseau, sauvegarde, et 24 questions courtes.", mots: "linux runlevel shell init inittab bash" },
+      { type: "examen", pour: "examen", path: "pages/gl3/sem1/unix/examen/scripts-annales.html", titre: "Scripts d’examen 2019 à 2026, corrigés", desc: "Les 12 scripts demandés chaque année, et le sujet de janvier 2026 corrigé.", mots: "adminboot ufstool adminmod pstool admintool secadmin lsfils" }
     ]
   },
   {

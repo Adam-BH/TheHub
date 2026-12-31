@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="version" content="v1">
+<title>UNIX · Scripts d’examen 2019 à 2026, corrigés</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--teal:#2C5664;--gold:#B8924A;--rule:#C9BFAC;--rule-soft:#DDD3BF;--hl:#F7E8B8;
+  --serif:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--burgundy)}
+.hub-back{display:inline-flex;margin-top:14px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.hub-back:hover{border-color:var(--burgundy)}
+header{padding-block:22px 18px;text-align:center;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.5vw,60px);line-height:1;margin:10px 0 6px;text-wrap:balance}
+h1 em{color:var(--burgundy)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 auto;max-width:760px}
+.orn{color:var(--gold);letter-spacing:.6em;font-size:11px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;padding-block:20px 60px}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:var(--body);font-size:15.5px;font-weight:500;padding:11px 13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab-btn .n{font-family:var(--mono);font-size:11px;margin-right:6px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tab{display:none;min-width:0}
+.tab.active{display:block}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:26px 0 4px;text-wrap:balance}
+h2 .k{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.lead{font-style:italic;color:var(--ink-soft);margin:0 0 10px}
+h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:24px 0 8px}
+h3 .s{color:var(--gold);margin-right:6px}
+p{margin:0 0 10px;color:var(--ink-soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-soft)}
+li{margin-bottom:4px}
+code,.m{font-family:var(--mono);font-size:.84em;background:var(--bg-deep);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.kw{font-weight:600;color:var(--burgundy);border-bottom:1px dotted var(--burgundy);cursor:help}
+.box{background:var(--card);border-left:3px solid var(--rule);padding:12px 16px;margin:10px 0;border-radius:0 4px 4px 0}
+.box>*:last-child{margin-bottom:0}
+.box .lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.def{border-left-color:var(--teal)}.def .lab{color:var(--teal)}
+.thm{border-left-color:var(--burgundy)}.thm .lab{color:var(--burgundy)}
+.prop{border-left-color:var(--gold)}.prop .lab{color:var(--gold)}
+.rem{border-left-color:var(--ink-faint)}.rem .lab{color:var(--ink-faint)}
+.trap{border-left-color:var(--burgundy);background:#F6E6DF}
+.trap::before{content:'⚠ Piège';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:4px}
+.tip{border-left-color:var(--gold);background:var(--hl)}
+.tip::before{content:'✦ Astuce';display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a1e;margin-bottom:4px}
+.formula{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--hl);display:inline-block;padding:4px 10px;border-radius:4px;margin:2px 0;max-width:100%;overflow-x:auto;white-space:nowrap;vertical-align:middle}
+.lp{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre;line-height:1.65;color:var(--ink)}
+.lp .c{color:var(--ink-faint)}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border-bottom:1px solid var(--rule-soft);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+td{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.grid2>*{min-width:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{font-family:var(--mono);font-size:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:4px 8px}
+.chain i{color:var(--gold);font-style:normal}
+.divider{text-align:center;color:var(--gold);letter-spacing:.8em;margin:26px 0 6px;font-size:11px}
+/* steps (counter) */
+.steps{list-style:none;padding:0;margin:8px 0 10px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-left:38px;margin-bottom:7px}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11.5px;color:var(--burgundy);background:var(--bg-deep);border-radius:3px;padding:1px 5px}
+/* method cards */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:14px 0}
+.card .q{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.card .q::before{content:'Q.';font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold);margin-right:8px;vertical-align:middle}
+/* aside glossary */
+aside{min-width:0}
+.sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+@media(max-width:1020px){.sheet{position:static;max-height:none}}
+.sheet h2{font-size:26px;margin:0 0 2px}
+.sheet input{width:100%;font-family:var(--mono);font-size:13px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);margin:6px 0 4px}
+.gcat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:12px 0 2px}
+.gl{border-top:1px solid var(--rule-soft);padding:6px 0}
+.gl b{font-family:var(--body);color:var(--burgundy)}
+.gl .en{font-family:var(--mono);font-size:10.5px;color:var(--teal);margin-left:4px}
+.gl p{font-size:14.5px;margin:2px 0 0;line-height:1.45}
+.gcount{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+/* widgets */
+.tool{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:12px 0}
+.tool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.tool label{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;display:flex;flex-direction:column;gap:3px}
+.tool select,.tool input[type=range]{font-family:var(--mono);font-size:13px}
+.tool select{padding:5px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.tool input[type=range]{width:150px;accent-color:var(--burgundy)}
+.btn{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--burgundy)}
+.btn.pri{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default}
+.vizgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.vizgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{font-size:14.5px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:5px;padding:10px 12px;min-width:0}
+.panel .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:6px}
+.st.ok{background:#DCE8E4;color:var(--teal)}.st.ko{background:#F6E6DF;color:var(--burgundy)}.st.mu{background:var(--hl);color:#7a5a1e}
+svg text{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:6px}
+.legend span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+/* simplex tableau */
+table.sx{font-family:var(--mono);font-size:13px;width:auto;min-width:100%}
+table.sx th,table.sx td{text-align:center;padding:5px 8px;border:1px solid var(--rule-soft)}
+table.sx td.bv{font-weight:600;color:var(--teal);background:var(--bg-deep)}
+table.sx tr.z td{border-top:2px solid var(--ink-soft);background:#F3ECDD}
+table.sx .pc{background:#E5EFEC}
+table.sx .pr{background:#F3E2DB}
+table.sx .pv{background:var(--burgundy)!important;color:#fff;font-weight:700;outline:2px solid var(--gold)}
+table.sx .ratio{color:var(--ink-faint)}
+table.sx .ratio.min{color:var(--burgundy);font-weight:700}
+.sxmsg{font-size:15px;margin:8px 0 0;color:var(--ink)}
+.sxstage{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+/* flow + quiz */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.node{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:5px;padding:10px 12px}
+.node h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin:0 0 6px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--bg-deep);border-radius:10px;padding:2px 8px;margin:2px 2px 0 0;color:var(--ink-soft)}
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tf .ans{display:none;font-size:14.5px;margin-top:6px;width:100%}
+.tf.done .ans{display:block}
+.kv{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:0;border-top:1px solid var(--rule-soft)}
+.kv>div{padding:8px 6px;border-bottom:1px solid var(--rule-soft)}
+.kv>div:nth-child(odd){font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--burgundy)}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:0}}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-faint);padding-block:20px 30px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:980px;margin:0 auto;padding-block:16px 60px}
+:root{--border:var(--rule-soft);--text-primary:var(--ink);--text-secondary:var(--ink-soft);--text-muted:var(--ink-faint)}
+h3{scroll-margin-top:64px}
+.tabs{justify-content:center}.tab-btn{font-size:18px;padding:13px 22px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.toc a{font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--ink-soft);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px 10px}
+.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.mono{font-family:var(--mono);font-size:13px}.small{font-size:14.5px;font-style:italic}
+.yes{color:#2f6b4f;font-weight:600;white-space:nowrap}.nope{color:var(--burgundy);font-weight:600;white-space:nowrap}
+.msg{font-size:16px;color:var(--ink);min-height:52px;margin:6px 0}
+.tool svg{display:block;width:100%;height:auto;max-width:100%}.scroll{overflow-x:auto}.scroll svg{min-width:520px;max-height:400px}
+#bb-reg{max-width:360px;margin:8px auto 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:34px}.slider label{display:inline}
+.tool .btn{min-height:36px}#ru-b .btn,#gx-algos .btn{font-size:12.5px}
+#gx-algos .btn[aria-pressed=true]{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.gx-t th,.gx-t td,#fl-t th,#fl-t td{text-align:center;font-family:var(--mono);font-size:12.5px;text-transform:none;letter-spacing:0}
+.gx-t .ch,#fl-t .n{background:#F7E8B8;color:#5f4512}.gx-t .fx,#fl-t .y{background:#DCEBDD;color:#1f5a3f;font-weight:600}.gx-t .no{color:var(--ink-faint);text-decoration:line-through}
+#fl-t .u{background:#DCE8F4;color:#1b4f82}#fl-t{table-layout:fixed}#fl-t td,#fl-t th{border:1px solid var(--rule-soft);padding:9px 3px}
+th{text-transform:none!important;letter-spacing:.03em}.gx-t th,.gx-t td{white-space:nowrap}#gx-s{min-width:560px}
+svg .th{font-size:14px;font-weight:600;fill:var(--ink)}svg .ts{font-size:12px;fill:var(--ink-soft)}
+.c-gray circle{fill:#ECE5D5;stroke:#8A7D6B}.c-teal circle{fill:#DCEBDD;stroke:#0F6E56}.c-coral circle{fill:#F8DFD3;stroke:#993C1D}.c-blue circle{fill:#DCE8F4;stroke:#185FA5}
+details{border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.6);padding:0 16px;margin:10px 0}
+details[open]{padding-bottom:12px}summary{cursor:pointer;font-weight:600;color:var(--ink);padding:11px 0}summary:hover{color:var(--burgundy)}
+details .lp{background:var(--bg)}.g-static{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+.tip details{border:0;background:none;padding:0;margin:6px 0 0}
+@media(max-width:560px){.tab-btn{font-size:16px;padding:12px 14px}.lp{font-size:12px}}
+@media print{.tabs,.toc,.tool,.hub-back{display:none}.tab{display:block!important}}
+
+.fig{overflow-x:auto;background:#FFFDF8;border:1px solid var(--rule);border-radius:6px;padding:10px;margin:10px 0 14px}.fig svg{display:block;margin:0 auto;width:100%;max-width:620px;height:auto;min-width:340px}.fig svg text{font-family:Arial,Helvetica,sans-serif!important}.fig figcaption{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:6px}figure{margin:0}details{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--burgundy)}
+
+main{max-width:940px;margin:0 auto}
+.tabs{justify-content:safe center!important}
+pre.code{font-family:var(--mono);font-size:13.5px;line-height:1.6;background:#FFFDF8;border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:12px 14px;margin:8px 0 14px;overflow-x:auto;white-space:pre;color:var(--ink);tab-size:2}
+pre.code i{color:#3E6B3A;font-style:normal}pre.code b{color:var(--burgundy);font-weight:600}
+.y{display:inline-block;font-family:var(--mono);font-size:10.5px;background:var(--burgundy);color:#fff;border-radius:9px;padding:1px 7px;margin:0 2px 2px 0;white-space:nowrap}
+.y.o{background:var(--bg-deep);color:var(--ink-soft)}
+details{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--burgundy)}details>*:last-child{margin-bottom:0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:30px 0 0;border-top:1px solid var(--rule);padding-top:14px}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:14px 0}
+.docs a{display:block;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--ink)}.docs a:hover{border-color:var(--burgundy)}
+.docs a b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;color:var(--burgundy)}.docs a span{font-size:15px;color:var(--ink-soft)}
+.flash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin:10px 0}
+.flash button{font:inherit;font-size:15.5px;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.flash button span{display:none;font-family:var(--mono);font-size:13px;color:#3E6B3A;margin-top:6px;overflow-wrap:anywhere}.flash button.on span{display:block}.flash button.on{border-color:#3E6B3A}
+.flash button small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:3px}
+.out{font-family:var(--mono);font-size:13px;background:var(--bg);border:1px solid var(--rule-soft);border-radius:4px;padding:10px 12px;min-height:3em;overflow-x:auto}
+.hide .cm{background:var(--rule);color:transparent;border-radius:3px;cursor:pointer}.hide .cm.on{background:none;color:inherit}
+html{scroll-padding-top:60px}
+@media(max-width:600px){pre.code{font-size:12px;padding:10px}h2{font-size:28px}}
+</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-back" href="../../../../../index.html">← Hub</a> <a class="hub-back" href="../../unix.html">← Résumé UNIX</a>
+<header>
+  <div class="eyebrow">INSAT · GL3 · S1 · UNIX : administration système · Examen</div>
+  <h1>Les <em>scripts</em> de l’examen</h1>
+  <p class="subtitle">Douze scripts couvrent tous les sujets depuis 2019. Et le sujet de janvier 2026, corrigé.</p>
+  <div class="orn">◆ ◆ ◆</div>
+</header>
+<main><p>Presque tous les exercices demandent les mêmes scripts, sous des noms différents. Chaque script ci-dessous a été vérifié (<code>bash -n</code>), et ceux des comptes, du démarrage, des processus et des sauvegardes tar et cpio ont été <strong>exécutés</strong>. Ils se lancent en <strong>root</strong>. Pas de corrigé officiel.</p><div class="tw"><table><tr><th>Demandé sous le nom</th><th>Script</th></tr><tr><td>bootadmin (2020), admininit (2021), appboot (2023), adminboot (2024, 2026), adminrc (2026)</td><td><a href="#adminboot">adminboot</a></td></tr><tr><td>runlevels (2023)</td><td><a href="#runlevels">runlevels</a></td></tr><tr><td>trace /tmp/boot.log (2026), /tmp/df.log (2015)</td><td><a href="#bootlog">bootlog</a></td></tr><tr><td>accountadmin (2020), admintool (2021), accounttool (2023), ufstool (2026)</td><td><a href="#ufstool">ufstool</a></td></tr><tr><td>DS 2019, adminmod (2021), gestion des modules (2023, 2024, 2026)</td><td><a href="#adminmod">adminmod</a></td></tr><tr><td>adminps (2021), pstool (2023)</td><td><a href="#pstool">pstool</a></td></tr><tr><td>lsfils (2024)</td><td><a href="#lsfils">lsfils</a></td></tr><tr><td>gestion de la sécurité (2023, 2026), netsec (2024)</td><td><a href="#secadmin">secadmin</a></td></tr><tr><td>ipadmin (2020), netsec (2024)</td><td><a href="#ipadmin">ipadmin</a></td></tr><tr><td>sauvegarde et restauration (2026)</td><td><a href="#saveadmin">saveadmin</a></td></tr><tr><td>admintool (2023, 2026)</td><td><a href="#admintool">admintool</a></td></tr><tr><td>adminview (TP 2015)</td><td><a href="#adminview">adminview</a></td></tr></table></div><div class="tabs" style="gap:8px;padding:8px 0;flex-wrap:wrap;overflow:visible"><button class="btn pri" id="hid">Cacher les commandes</button><span class="score" style="font-family:var(--mono);font-size:12px;align-self:center;color:var(--ink-soft)" id="hidT">Pour t’entraîner : cache, écris, puis touche une ligne pour vérifier.</span></div><h2 id="adminboot"><span class="k">2020 · 2021 · 2023 · 2024 · 2026</span>adminboot : démarrage et arrêt</h2><p>Afficher et changer le niveau, gérer les services, poser les liens S et K, arrêter la machine.</p><pre class="code">#!/bin/bash
+<i># adminboot : arrêt, démarrage et niveaux d'exécution</i>
+while true
+do
+  echo "=== ADMINBOOT ==="
+  echo "1- Niveau actuel"
+  echo "2- Lister les niveaux"
+  echo "3- Changer de niveau"
+  echo "4- Lister les services"
+  echo "5- Services d'un niveau (S et K)"
+  echo "6- Démarrer / arrêter un service"
+  echo "7- Installer un service"
+  echo "8- Activer un service au démarrage"
+  echo "9- Désactiver un service"
+  echo "10- Redémarrer"
+  echo "11- Arrêter dans 5 minutes"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) <span class="cm">runlevel</span> ;;<i>                        # ou : who -r</i>
+    2) <span class="cm">ls -d /etc/rc*.d</span> ;;
+    3) read -p "Niveau (0-6) : " n
+       <span class="cm">init "$n"</span> ;;
+    4) <span class="cm">ls /etc/init.d</span> ;;
+    5) read -p "Niveau : " n
+       <span class="cm">ls -l "/etc/rc$n.d"</span> ;;
+    6) read -p "Service : " s
+       read -p "Action (start/stop/status) : " a
+       <span class="cm">service "$s" "$a"</span> ;;
+    7) read -p "Chemin du script : " f
+       <span class="cm">cp "$f" /etc/init.d/</span>
+       <span class="cm">chmod +x "/etc/init.d/$(basename "$f")"</span> ;;
+    8) read -p "Service : " s
+       read -p "Niveau : " n
+       <span class="cm">ln -s "/etc/init.d/$s" "/etc/rc$n.d/S99$s"</span> ;;
+    9) read -p "Service : " s
+       read -p "Niveau : " n
+       <span class="cm">rm -f "/etc/rc$n.d/"S??"$s"</span>
+       <span class="cm">ln -s "/etc/init.d/$s" "/etc/rc$n.d/K01$s"</span> ;;
+    10) <span class="cm">shutdown -r now</span> ;;
+    11) <span class="cm">shutdown -h +5 "Arrêt dans 5 minutes"</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+  read -p "Entrée pour continuer..." x
+done</pre><div class="box tip"><p>Pour <strong>adminrc</strong> (2026) garde les choix 1, 2, 3, 5 et ajoute <code>vi /etc/inittab</code> pour changer le niveau par défaut. Pour <strong>appboot</strong> (2023) garde 4 à 9.</p></div><p>Sur Debian, <code>update-rc.d service defaults</code> remplace les liens faits à la main.</p><h2 id="runlevels"><span class="k">2023</span>runlevels : afficher les niveaux</h2><p>Un script sans menu : il affiche la liste et le niveau actuel.</p><pre class="code">#!/bin/bash
+<i># runlevels : affiche les niveaux d'exécution</i>
+echo "0 : arrêt"
+echo "1 : mono-utilisateur (maintenance)"
+echo "2 : multi-utilisateur, sans NFS"
+echo "3 : multi-utilisateur complet, mode texte"
+echo "4 : libre"
+echo "5 : mode graphique"
+echo "6 : redémarrage"
+echo "Niveau actuel :"
+who -r</pre><h2 id="bootlog"><span class="k">2026 · TP 2015</span>bootlog : trace des démarrages et arrêts</h2><p>Un petit service. Il reçoit <code>start</code> au démarrage et <code>stop</code> à l’arrêt.</p><pre class="code">#!/bin/bash
+<i># /etc/init.d/bootlog : trace des démarrages et des arrêts</i>
+case $1 in
+  start) <span class="cm">echo "Démarrage : $(date)" &gt;&gt; /tmp/boot.log</span> ;;
+  stop)  <span class="cm">echo "Arrêt : $(date)" &gt;&gt; /tmp/boot.log</span> ;;
+  *)     <span class="cm">echo "Usage : $0 start|stop"</span> ;;
+esac</pre><h3>Puis on pose les liens</h3><pre class="code">cp bootlog /etc/init.d/
+chmod +x /etc/init.d/bootlog
+ln -s /etc/init.d/bootlog /etc/rc3.d/S99bootlog    <i># démarrage (niveau 3)</i>
+ln -s /etc/init.d/bootlog /etc/rc0.d/K01bootlog    <i># arrêt</i>
+ln -s /etc/init.d/bootlog /etc/rc6.d/K01bootlog    <i># redémarrage</i></pre><div class="box trap"><p>Deux oublis fréquents : <code>&gt;&gt;</code> et pas <code>&gt;</code> (qui efface l’ancien contenu), et le lien du niveau <strong>6</strong>. Remarque à écrire : sur certains systèmes <code>/tmp</code> est vidé au démarrage ; <code>/var/log</code> serait plus sûr, mais l’énoncé impose <code>/tmp</code>.</p></div><p>Version 2015 : dans <code>stop)</code>, écrire <code>df -h &gt; /tmp/df.log</code>.</p><h2 id="ufstool"><span class="k">2020 · 2021 · 2023 · 2026</span>ufstool : comptes, root, gros fichiers</h2><p>Dans l’ordre de l’énoncé 2026 : a (1 à 6), b (7), c (8 et 9), d (10), e (11).</p><pre class="code">#!/bin/bash
+<i># ufstool : comptes, groupes, pouvoir de root, gros fichiers</i>
+while true
+do
+  echo "=== UFSTOOL ==="
+  echo "1- Lister les comptes"
+  echo "2- Ajouter un compte"
+  echo "3- Supprimer un compte"
+  echo "4- Ajouter un groupe"
+  echo "5- Supprimer un groupe"
+  echo "6- Mettre un compte dans un groupe"
+  echo "7- Comptes ayant le pouvoir de root"
+  echo "8- Donner le pouvoir de root"
+  echo "9- Retirer le pouvoir de root"
+  echo "10- 5 plus gros fichiers d'un répertoire"
+  echo "11- Fichiers à supprimer pour gagner 10 %"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) <span class="cm">cut -d: -f1 /etc/passwd</span> ;;
+    2) read -p "Nom : " u
+       <span class="cm">useradd -m -s /bin/bash "$u" &amp;&amp; passwd "$u"</span> ;;
+    3) read -p "Nom : " u
+       <span class="cm">userdel -r "$u"</span> ;;
+    4) read -p "Groupe : " g
+       <span class="cm">groupadd "$g"</span> ;;
+    5) read -p "Groupe : " g
+       <span class="cm">groupdel "$g"</span> ;;
+    6) read -p "Compte : " u
+       read -p "Groupe : " g
+       <span class="cm">usermod -aG "$g" "$u"</span> ;;
+    7) <span class="cm">awk -F: '$3==0 {print $1}' /etc/passwd</span>
+       <span class="cm">grep -E '^(root|sudo|wheel):' /etc/group</span> ;;
+    8) read -p "Compte : " u
+       <span class="cm">usermod -aG sudo "$u"</span> ;;<i>           # Red Hat : wheel</i>
+    9) read -p "Compte : " u
+       <span class="cm">gpasswd -d "$u" sudo</span> ;;
+    10) read -p "Répertoire : " d
+       <span class="cm">find "$d" -type f -printf '%s %p\n' 2&gt;/dev/null \</span>
+         <span class="cm">| sort -nr | head -5</span> ;;
+    11) read -p "Répertoire : " d
+       <span class="cm">total=$(find "$d" -type f -printf '%s\n' 2&gt;/dev/null \</span>
+         <span class="cm">| awk '{s+=$1} END {print s+0}')</span>
+       <span class="cm">but=$((total / 10))</span>
+       <span class="cm">find "$d" -type f -printf '%s %p\n' 2&gt;/dev/null | sort -nr \</span>
+         <span class="cm">| awk -v b="$but" 's &lt; b {print; s += $1}'</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+  read -p "Entrée pour continuer..." x
+done</pre><div class="box rem"><span class="lab">Ligne 7</span><p>D’abord les comptes d’UID 0, puis les membres des groupes qui donnent sudo. Le TP utilise le groupe <code>root</code> : dis-le en commentaire, voir <a href="../../unix.html#cpt">Comptes</a>.</p></div><p>Pour <strong>accounttool</strong> (2023), ajoute : comptes utilisant un shell donné.</p><pre class="code">read -p "Shell : " sh
+awk -F: -v s="$sh" '$7==s {print $1}' /etc/passwd ;;</pre><h2 id="adminmod"><span class="k">DS 2019 · 2021 · 2023 · 2024 · 2026</span>adminmod : modules du noyau</h2><p>Le plus court à apprendre.</p><pre class="code">#!/bin/bash
+<i># adminmod : modules du noyau</i>
+while true
+do
+  echo "=== ADMINMOD ==="
+  echo "1- Lister les modules chargés"
+  echo "2- Informations sur un module"
+  echo "3- Charger un module (avec dépendances)"
+  echo "4- Charger un fichier .ko"
+  echo "5- Décharger un module (avec dépendances)"
+  echo "6- Décharger un seul module"
+  echo "7- Recalculer les dépendances"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) <span class="cm">lsmod</span> ;;
+    2) read -p "Module : " m
+       <span class="cm">modinfo "$m"</span> ;;
+    3) read -p "Module : " m
+       <span class="cm">modprobe "$m"</span> ;;
+    4) read -p "Chemin du .ko : " f
+       <span class="cm">insmod "$f"</span> ;;
+    5) read -p "Module : " m
+       <span class="cm">modprobe -r "$m"</span> ;;
+    6) read -p "Module : " m
+       <span class="cm">rmmod "$m"</span> ;;
+    7) <span class="cm">depmod -a</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+  read -p "Entrée pour continuer..." x
+done</pre><h2 id="pstool"><span class="k">2021 · 2023</span>pstool : processus</h2><p>Lister, tuer, suspendre, continuer.</p><pre class="code">#!/bin/bash
+<i># pstool : processus</i>
+while true
+do
+  echo "=== PSTOOL ==="
+  echo "1- Lister les processus"
+  echo "2- Processus d'un utilisateur"
+  echo "3- Fils d'un processus"
+  echo "4- Tuer un processus"
+  echo "5- Suspendre un processus"
+  echo "6- Continuer un processus"
+  echo "7- Les plus gourmands (CPU)"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) <span class="cm">ps -ef</span> ;;
+    2) read -p "Utilisateur : " u
+       <span class="cm">ps -u "$u"</span> ;;
+    3) read -p "PID : " p
+       <span class="cm">ps --ppid "$p" -o pid,comm</span> ;;
+    4) read -p "PID : " p
+       <span class="cm">kill -9 "$p"</span> ;;
+    5) read -p "PID : " p
+       <span class="cm">kill -STOP "$p"</span> ;;
+    6) read -p "PID : " p
+       <span class="cm">kill -CONT "$p"</span> ;;
+    7) <span class="cm">ps -eo pid,comm,%cpu --sort=-%cpu | head -6</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+  read -p "Entrée pour continuer..." x
+done</pre><h2 id="lsfils"><span class="k">2024</span>lsfils : fils d’un processus</h2><p>Avec un argument, et un message d’erreur si le PID n’existe pas.</p><pre class="code">#!/bin/bash
+<i># lsfils : fils directs du processus donné en argument</i>
+if [ $# -ne 1 ]
+then
+  echo "Usage : $0 PID"
+  exit 1
+fi
+if ! ps -p "$1" &gt; /dev/null 2&gt;&amp;1
+then
+  echo "Erreur : le PID $1 n'existe pas"
+  exit 2
+fi
+ps --ppid "$1" -o pid,comm</pre><h2 id="secadmin"><span class="k">2023 · 2024 · 2026</span>secadmin : sécurité</h2><p>Droits spéciaux, comptes bloqués, pare-feu, capture du trafic.</p><pre class="code">#!/bin/bash
+<i># secadmin : sécurité</i>
+while true
+do
+  echo "=== SECADMIN ==="
+  echo "1- Fichiers SUID"
+  echo "2- Fichiers SGID"
+  echo "3- Répertoires avec sticky bit"
+  echo "4- Bloquer un compte"
+  echo "5- Débloquer un compte"
+  echo "6- Règles du pare-feu"
+  echo "7- Fermer un port"
+  echo "8- Rouvrir un port"
+  echo "9- Capturer 50 paquets"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) <span class="cm">find / -type f -perm -4000 2&gt;/dev/null</span> ;;
+    2) <span class="cm">find / -type f -perm -2000 2&gt;/dev/null</span> ;;
+    3) <span class="cm">find / -type d -perm -1000 2&gt;/dev/null</span> ;;
+    4) read -p "Compte : " u
+       <span class="cm">passwd -l "$u"</span> ;;
+    5) read -p "Compte : " u
+       <span class="cm">passwd -u "$u"</span> ;;
+    6) <span class="cm">iptables -L -n</span> ;;
+    7) read -p "Port : " p
+       <span class="cm">iptables -A INPUT -p tcp --dport "$p" -j DROP</span> ;;
+    8) read -p "Port : " p
+       <span class="cm">iptables -D INPUT -p tcp --dport "$p" -j DROP</span> ;;
+    9) <span class="cm">tcpdump -i any -c 50</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+  read -p "Entrée pour continuer..." x
+done</pre><h2 id="ipadmin"><span class="k">2020 · 2024</span>ipadmin : réseau</h2><p>Interfaces, ports, tests, services. Pour <strong>netsec</strong> (2024), prends 1, 5, 6, 7 ici et 1, 6, 7, 8 dans secadmin.</p><pre class="code">#!/bin/bash
+<i># ipadmin : interfaces réseau et services</i>
+while true
+do
+  echo "=== IPADMIN ==="
+  echo "1- Lister les interfaces"
+  echo "2- Changer une adresse IP"
+  echo "3- Activer une interface"
+  echo "4- Désactiver une interface"
+  echo "5- Lister les ports ouverts"
+  echo "6- Tester une machine (ping)"
+  echo "7- Adresse IP d'un nom (DNS)"
+  echo "8- Démarrer / arrêter un service"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) <span class="cm">ifconfig -a</span> ;;
+    2) read -p "Interface : " i
+       read -p "Nouvelle adresse : " ip
+       <span class="cm">ifconfig "$i" "$ip" up</span> ;;
+    3) read -p "Interface : " i
+       <span class="cm">ifconfig "$i" up</span> ;;
+    4) read -p "Interface : " i
+       <span class="cm">ifconfig "$i" down</span> ;;
+    5) <span class="cm">netstat -tuln</span> ;;
+    6) read -p "Adresse : " ip
+       <span class="cm">ping -c 4 "$ip"</span> ;;
+    7) read -p "Nom : " url
+       <span class="cm">nslookup "$url"</span> ;;
+    8) read -p "Service : " s
+       read -p "Action (start/stop) : " a
+       <span class="cm">service "$s" "$a"</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+  read -p "Entrée pour continuer..." x
+done</pre><h2 id="saveadmin"><span class="k">2026</span>saveadmin : sauvegarde</h2><p>tar, cpio, dd, dump et restore.</p><pre class="code">#!/bin/bash
+<i># saveadmin : sauvegarde et restauration</i>
+while true
+do
+  echo "=== SAVEADMIN ==="
+  echo "1- Sauvegarder un dossier (tar)"
+  echo "2- Restaurer (tar)"
+  echo "3- Sauvegarder un dossier (cpio)"
+  echo "4- Restaurer (cpio)"
+  echo "5- Copier une partition (dd)"
+  echo "6- Sauvegarder un système de fichiers (dump)"
+  echo "7- Restaurer (restore)"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) read -p "Dossier : " d
+       read -p "Archive : " a
+       <span class="cm">tar -cvf "$a" "$d"</span> ;;
+    2) read -p "Archive : " a
+       read -p "Destination : " d
+       <span class="cm">tar -xvf "$a" -C "$d"</span> ;;
+    3) read -p "Dossier : " d
+       read -p "Archive : " a
+       <span class="cm">find "$d" | cpio -o &gt; "$a"</span> ;;
+    4) read -p "Archive : " a
+       <span class="cm">cpio -idu &lt; "$a"</span> ;;
+    5) read -p "Partition (/dev/sda1) : " p
+       read -p "Image : " i
+       <span class="cm">dd if="$p" of="$i"</span> ;;
+    6) read -p "Partition : " p
+       read -p "Fichier : " f
+       <span class="cm">dump -0f "$f" "$p"</span> ;;
+    7) read -p "Fichier : " f
+       <span class="cm">restore -rf "$f"</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+  read -p "Entrée pour continuer..." x
+done</pre><h2 id="admintool"><span class="k">2023 · 2026</span>admintool : tout assembler</h2><p>Un menu principal qui appelle les autres scripts. Sur la copie, écris-le, puis les trois scripts.</p><pre class="code">#!/bin/bash
+<i># admintool : une application, plusieurs scripts</i>
+while true
+do
+  echo "=== ADMINTOOL ==="
+  echo "1- Gestion des modules"
+  echo "2- Gestion de la sécurité"
+  echo "3- Sauvegarde et restauration"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) <span class="cm">./adminmod</span> ;;
+    2) <span class="cm">./secadmin</span> ;;
+    3) <span class="cm">./saveadmin</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+done</pre><h2 id="adminview"><span class="k">TP 2015</span>adminview : visualiser et garder une trace</h2><p>La fonction <code>lancer</code> écrit la commande dans le log, l’exécute, et écrit le résultat.</p><pre class="code">#!/bin/bash
+<i># adminview : visualisation seulement, avec trace dans adminview.log</i>
+LOG=adminview.log
+lancer() {
+  echo "\$ $1" &gt;&gt; $LOG            # la commande
+  eval "$1" 2&gt;&amp;1 | tee -a $LOG    # le résultat, à l'écran et dans le log
+}
+while true
+do
+  echo "=== ADMINVIEW ==="
+  echo "1- Processus d'un utilisateur"
+  echo "2- Modules installés"
+  echo "3- Shells disponibles"
+  echo "4- Applications activables au démarrage"
+  echo "5- Ports et services"
+  echo "6- 5 plus gros fichiers d'un utilisateur"
+  echo "7- 5 plus gros fichiers d'un groupe"
+  echo "0- Quitter"
+  read -p "Choix : " choix
+  case $choix in
+    1) read -p "Utilisateur : " u
+       <span class="cm">lancer "ps -u $u"</span> ;;
+    2) <span class="cm">lancer "lsmod"</span> ;;
+    3) <span class="cm">lancer "cat /etc/shells"</span> ;;
+    4) <span class="cm">lancer "ls /etc/init.d"</span> ;;
+    5) <span class="cm">lancer "cat /etc/services"</span> ;;
+    6) read -p "Utilisateur : " u
+       <span class="cm">lancer "find / -user $u -type f -printf '%s %p\n' 2&gt;/dev/null | sort -nr | head -5"</span> ;;
+    7) read -p "Groupe : " g
+       <span class="cm">lancer "find / -group $g -type f -printf '%s %p\n' 2&gt;/dev/null | sort -nr | head -5"</span> ;;
+    0) exit 0 ;;
+    *) echo "Choix invalide" ;;
+  esac
+done</pre><h2 id="e26"><span class="k">Examen du 06/01/2026 · 7 + 7 + 6</span>Le sujet de l’an dernier, corrigé</h2><h3>Exercice 1</h3><div class="tw"><table><tr><th>Question</th><th>Réponse</th></tr><tr><td>1. Mécanismes de démarrage, rôle de init, fichiers associés</td><td><a href="../../unix.html#boot">la réponse en 7 étapes</a> ; fichiers : <code>/etc/inittab</code>, <code>/etc/rc</code>, <code>/etc/rcN.d</code>, <code>/etc/init.d</code></td></tr><tr><td>2. Commande qui change le niveau</td><td><code>init N</code> (ou <code>telinit N</code>)</td></tr><tr><td>3. Script adminrc</td><td><a href="#adminboot">adminboot</a>, choix 1, 2, 3, 5 + <code>vi /etc/inittab</code></td></tr><tr><td>4. Script adminboot</td><td><a href="#adminboot">adminboot</a>, choix 4 à 11</td></tr><tr><td>5. Trace dans /tmp/boot.log</td><td><a href="#bootlog">bootlog</a> et ses trois liens</td></tr></table></div><h3>Exercice 2</h3><p><a href="#ufstool">ufstool</a>, en entier.</p><h3>Exercice 3</h3><p><a href="#admintool">admintool</a>, avec <a href="#adminmod">adminmod</a>, <a href="#secadmin">secadmin</a> et <a href="#saveadmin">saveadmin</a>.</p><div class="box tip"><p>1 h 30 pour trois exercices : 30 minutes chacun. Écris le squelette complet une fois, puis va vite. Mets un commentaire par choix : une commande incomplète avec un commentaire clair montre que tu as compris.</p></div></main>
+<footer>TheHub · UNIX · corrigé proposé, non officiel</footer>
+</div>
+<script>(function(){const m=document.querySelector('main'),b=document.getElementById('hid');b.onclick=()=>{const h=m.classList.toggle('hide');b.textContent=h?'Montrer les commandes':'Cacher les commandes';m.querySelectorAll('.cm.on').forEach(x=>x.classList.remove('on'))};m.addEventListener('click',e=>{const c=e.target.closest('.cm');if(c&&m.classList.contains('hide'))c.classList.toggle('on')})})();</script></body>
+</html>
