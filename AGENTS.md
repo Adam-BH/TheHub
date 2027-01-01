@@ -75,7 +75,7 @@ Ask in this order, and stop at the first yes:
 
 ### Long lists
 
-On the home page, a matière with more than 2 corrigés or more than 2 extras shows them folded behind one line (`assets/hub.js`). Résumés always stay visible. A search or a filter opens the folds. Do not add a second list by hand. Inside a résumé, a « Docs additionnelles » section with more than 2 cards is folded the same way by `assets/page-nav.js`.
+On the home page every matière looks the same: only the résumés are visible, and the corrigés and extras sit behind one line, « Corrigés et extras », that opens on click (`assets/hub.js`). A search or a filter opens it. Inside a page, the « Docs additionnelles » section is folded the same way by `assets/page-nav.js`, whatever the number of cards. Do not add a second list by hand.
 
 ### Reels
 

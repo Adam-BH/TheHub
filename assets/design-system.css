@@ -810,3 +810,8 @@ button {
 .doc-fold[open] summary::after { transform: rotate(-135deg); }
 .doc-fold summary:hover { background: var(--paper-warm); color: var(--burgundy); }
 .doc-fold summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Corrigés et extras : une ligne à déplier, la même dans chaque matière. */
+.matiere > .doc-fold { border-top: 1px solid var(--paper-deep); padding-top: 4px; }
+.fold-count { margin-left: auto; color: var(--ink-muted); font-weight: 400; font-size: 0.92rem; text-align: right; }
+.doc-fold .doc-row:first-of-type { border-top: 0; }

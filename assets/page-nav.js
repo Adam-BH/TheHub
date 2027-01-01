@@ -63,9 +63,9 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstChild.focus(); } });
     }
     document.body.insertBefore(nav, document.body.firstChild);
-    // « Docs additionnelles » : plus de 2 cartes, une seule ligne à déplier, pour que le cours arrive tout de suite.
+    // « Docs additionnelles » : une seule ligne à déplier sur toutes les pages, pour que le cours arrive tout de suite.
     var extra = document.querySelector("section.add-docs"), grid = extra && extra.querySelector(".grid");
-    if (grid && grid.children.length > 2) {
+    if (grid && grid.children.length) {
       var fold = el("details"), n = grid.children.length;
       fold.className = "hub-fold";
       fold.appendChild(el("summary", "Autres documents de la matière (" + n + ")"));

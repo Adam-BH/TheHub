@@ -4,9 +4,10 @@
   const subjects = window.HUB_CATALOG.map((s) => Object.assign({}, s, { docs: s.docs.slice() }));
   const state = { q: "", pour: "all", type: "all", niveau: "all" };
   const opened = new Set();
-  const FOLD = {
-    ds: (l) => { const n = l.filter((d) => d.type === "ds").length, m = l.length - n; return [n && n + " DS", m && m + (m > 1 ? " examens" : " examen")].filter(Boolean).join(" et "); },
-    extra: (l) => l.length + " extras"
+  // « 1 DS · 3 examens · 2 extras » : ce qui se cache derrière la ligne à déplier.
+  const count = (l) => {
+    const n = (t) => l.filter((d) => d.type === t).length, many = (x, w) => x && x + " " + w + (x > 1 ? "s" : "");
+    return [n("ds") && n("ds") + " DS", many(n("examen"), "examen"), many(n("extra"), "extra")].filter(Boolean).join(" · ");
   };
   const $ = (id) => document.getElementById(id);
   const plain = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -64,24 +65,28 @@
         const card = el("article", "matiere");
         card.id = s.id;
         card.appendChild(el("h3", "matiere-name", s.nom));
-        [["resume"], ["ds", "examen"], ["extra"]].forEach((group) => {
+        const rows = (groups, into) => groups.forEach((group) => {
           const type = group[0], items = docs.filter((d) => group.includes(d.type));
           if (!items.length) return;
-          const row = el("div", "doc-row type-" + type);
+          const row = el("div", "doc-row type-" + type), box = el("div", "doc-list");
           row.appendChild(el("span", "doc-type", TYPES[type]));
-          const box = el("div", "doc-list");
-          // Plus de 2 corrigés ou extras : une seule ligne à déplier. Une recherche ou un filtre ouvre tout.
-          if (type !== "resume" && items.length > 2) {
-            const fold = el("details", "doc-fold"), sum = el("summary", "", FOLD[type](items));
-            fold.open = opened.has(s.id + type) || Boolean(state.q) || state.pour !== "all" || state.type !== "all";
-            sum.addEventListener("click", () => { opened[fold.open ? "delete" : "add"](s.id + type); });
-            fold.appendChild(sum);
-            items.forEach((d) => fold.appendChild(docLink(d)));
-            box.appendChild(fold);
-          } else items.forEach((d) => box.appendChild(docLink(d)));
+          items.forEach((d) => box.appendChild(docLink(d)));
           row.appendChild(box);
-          card.appendChild(row);
+          into.appendChild(row);
         });
+        rows([["resume"]], card);
+        // Même règle pour toutes les matières : les résumés restent visibles, le reste s'ouvre au clic.
+        // Une recherche ou un filtre ouvre tout.
+        const rest = docs.filter((d) => d.type !== "resume");
+        if (rest.length) {
+          const fold = el("details", "doc-fold"), sum = el("summary", "", "Corrigés et extras ");
+          sum.appendChild(el("span", "fold-count", count(rest)));
+          fold.open = opened.has(s.id) || Boolean(state.q) || state.pour !== "all" || state.type !== "all";
+          sum.addEventListener("click", () => { opened[fold.open ? "delete" : "add"](s.id); });
+          fold.appendChild(sum);
+          rows([["ds", "examen"], ["extra"]], fold);
+          card.appendChild(fold);
+        }
         grid.appendChild(card);
         const link = el("a", "rail-link", s.nom);
         link.href = "#" + s.id;
