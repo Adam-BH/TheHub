@@ -67,7 +67,7 @@ window.HUB_CATALOG = [
     id: "bas-niveau", niveau: "gl3", sem: "sem1", nom: "Programmation bas niveau",
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/bas-niveau.html", titre: "Ch. 1–5 · L'essentiel (jusqu'à la diapo 52)", desc: "Interfaçage mémoire, GPIO, masquage, HAL, UART/I2C, interruptions et NVIC.", mots: "STM32 architecture matérielle" },
-      { type: "resume", pour: "examen", avenir: true, titre: "Ch. 5 (suite) et 6 · Interruptions HAL, DMA", desc: "Exceptions, SysTick, EXTI et UART en interruption, DMA, conception d'applications embarquées.", mots: "NVIC callback FSM polling" },
+      { type: "resume", pour: "examen", path: "pages/gl3/sem1/bas-niveau/cours/interruptions-dma.html", titre: "Ch. 5 (suite) et 6 · Interruptions HAL, DMA", desc: "Chronogrammes avec simulateur, SysTick, EXTI, UART, handlers sans blocage, DMA et FSM, triés par ce qui tombe.", mots: "NVIC callback polling PUSH POP tail chaining anti-rebond SPI CCR HT TC volatile section critique RTOS examen" },
       { type: "extra", pour: "ds", path: "pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html", titre: "Ch. 3 · Carte HAL GPIO + simulateur", desc: "De GPIO_TypeDef au main, registres RCC/CRH/ODR ligne par ligne." },
       { type: "extra", pour: "examen", path: "pages/gl3/sem1/bas-niveau/extra/reels.html", titre: "Ch. 1–6 et conception d'applications · Reels, 33 vidéos à faire défiler", desc: "44 min en anglais, termes en français : rappel des ch. 1–4, puis interruptions, DMA et FSM en détail, avec les TD et le DS 2026 résolus.", mots: "video tiktok NVIC EXTI SysTick DMA chronogramme FSM RTOS exercice" }
     ]

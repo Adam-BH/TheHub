@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmation bas niveau · Ch. 5 (suite) et 6 · Interruptions HAL, DMA · Examen</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE4;--bg-deep:#ECE5D5;--bg-card:#FBF8F0;--ink:#1F1A14;--ink-soft:#4A3F32;--ink-faint:#8A7D6B;
+  --burgundy:#7B2D26;--burgundy-light:#A04438;--teal:#2C5664;--teal-light:#4A7A88;--gold:#B8924A;--gold-light:#E8C77B;
+  --rule:#C9BFAC;--rule-soft:#DDD3BF;--highlight:#F7E8B8;--shadow:rgba(80,60,30,.08);
+  --math:'Newsreader','Cambria Math','STIX Two Math',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgba(184,146,74,.04) 0%,transparent 50%),radial-gradient(circle at 80% 90%,rgba(123,45,38,.04) 0%,transparent 50%);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.65;min-height:100vh;padding:0 0 80px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+
+/* hub back */
+.hub-back{position:absolute;top:16px;left:16px;z-index:80;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 12px;border:1px solid var(--rule);border-radius:6px;background:rgba(251,248,240,.88);color:var(--ink);box-shadow:0 10px 28px -22px rgba(31,26,20,.42);font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;line-height:1;text-decoration:none;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(8px);transition:transform .15s,border-color .15s}
+.hub-back:hover{transform:translateY(-1px);border-color:var(--burgundy)}
+@media(max-width:560px){.hub-back{top:10px;left:10px;min-height:34px;padding:6px 10px;font-size:.66rem}}
+
+header{padding:64px 32px 24px;max-width:1200px;margin:0 auto;text-align:center;border-bottom:1px solid var(--rule)}
+header::after{content:'◆ ◆ ◆';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 14px;font-size:10px;color:var(--gold);letter-spacing:8px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--burgundy);margin-bottom:12px;font-weight:500}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.01em;margin-bottom:8px}
+h1 em{font-style:italic;color:var(--burgundy)}
+.subtitle{font-style:italic;font-size:19px;color:var(--ink-soft);font-weight:300;margin-top:8px}
+.ds-strip{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+.tabs-wrapper{max-width:1200px;margin:32px auto 0;padding:0 32px;position:sticky;top:0;z-index:50;background:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:32px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{font-family:'Newsreader',serif;font-size:16px;font-weight:500;padding:14px 20px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--ink-faint);cursor:pointer;transition:all .25s;margin-bottom:-1px;white-space:nowrap}
+.tab-btn .tab-num{font-family:'JetBrains Mono',monospace;font-size:11px;margin-right:8px;opacity:.6}
+.tab-btn:hover{color:var(--ink);background:rgba(184,146,74,.08)}
+.tab-btn.active{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+.tab-btn.active .tab-num{opacity:1}
+
+.tab-content{display:none;max-width:1200px;margin:0 auto;padding:0 32px;animation:fadeIn .4s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){header{padding:64px 16px 24px}.tabs-wrapper,.tab-content{padding:0 16px}.tab-btn{padding:12px 12px;font-size:15px}}
+
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;margin:48px 0 8px;letter-spacing:-.01em;line-height:1.1}
+h2 .h-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:.15em;display:block;margin-bottom:6px;text-transform:uppercase}
+h2::after{content:'';display:block;width:60px;height:1px;background:var(--burgundy);margin-top:12px}
+h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;color:var(--burgundy);margin:32px 0 12px;font-style:italic}
+h4{font-weight:600;font-size:18px;color:var(--teal);margin:20px 0 8px}
+p{margin-bottom:14px;color:var(--ink-soft)}
+p strong,li strong,td strong{color:var(--ink);font-weight:600}
+ul,ol{padding-left:24px;margin-bottom:14px;color:var(--ink-soft)}
+li{margin-bottom:6px}
+
+.box{background:var(--bg-card);border-left:3px solid var(--rule);padding:18px 22px;margin:16px 0;border-radius:0 4px 4px 0;box-shadow:0 1px 2px var(--shadow)}
+.box>*:last-child{margin-bottom:0}
+.box-def{border-left-color:var(--teal)}.box-thm{border-left-color:var(--burgundy)}.box-prop{border-left-color:var(--gold)}
+.box-remark{border-left-color:var(--ink-faint);background:rgba(138,125,107,.05)}
+.box-method{border-left-color:var(--burgundy);background:linear-gradient(180deg,rgba(123,45,38,.04),transparent)}
+.box-ex{border-left-color:var(--teal-light);background:linear-gradient(180deg,rgba(44,86,100,.04),transparent)}
+.box-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;display:inline-block;margin-bottom:8px;font-weight:500;padding:2px 8px;border-radius:2px}
+.box-def .box-label{background:var(--teal);color:var(--bg-card)}.box-thm .box-label{background:var(--burgundy);color:var(--bg-card)}
+.box-prop .box-label{background:var(--gold);color:var(--ink)}.box-remark .box-label{background:var(--ink-faint);color:var(--bg-card)}
+.box-method .box-label{background:var(--burgundy);color:var(--bg-card)}.box-ex .box-label{background:var(--teal-light);color:var(--bg-card)}
+.src{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-faint);float:right;margin-left:12px}
+
+/* formulas */
+.fx{font-family:var(--math);font-style:italic;color:var(--ink);white-space:nowrap}
+.formula{font-family:var(--math);font-size:20px;text-align:center;margin:14px 0;color:var(--ink);overflow-x:auto;padding:4px 0}
+.formula .c{font-style:normal;color:var(--burgundy)}
+.steps-eq{font-family:var(--math);font-size:17px;margin:10px 0 14px;overflow-x:auto}
+.steps-eq div{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px dashed var(--rule-soft);align-items:baseline}
+.steps-eq div:last-child{border-bottom:none}
+.steps-eq .eq{color:var(--gold);font-weight:600}
+.steps-eq .why{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em;white-space:nowrap}
+@media(max-width:600px){.steps-eq div{grid-template-columns:20px 1fr}.steps-eq .why{grid-column:2}}
+
+/* tables */
+.tt-wrap{overflow-x:auto;margin:14px 0}
+table.tt{border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-card);margin:0 auto;min-width:240px}
+table.tt th,table.tt td{border:1px solid var(--rule-soft);padding:6px 12px;text-align:center}
+table.tt th{background:var(--bg-deep);color:var(--ink);font-weight:600;font-family:var(--math);font-size:15px;font-style:italic;white-space:nowrap}
+table.tt td.T{color:var(--teal);font-weight:600}table.tt td.F{color:var(--burgundy-light)}
+table.tt tr.hit td{background:rgba(247,232,184,.55)}
+table.tt th.res,table.tt td.res{border-left:2px solid var(--burgundy)}
+.recap-wrap{overflow-x:auto;margin:14px 0 28px;border:1px solid var(--rule);border-radius:6px;background:var(--bg-card)}
+table.recap{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+table.recap th{background:var(--bg-deep);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+table.recap td{padding:9px 12px;border-bottom:1px dashed var(--rule-soft);vertical-align:top;line-height:1.5}
+table.recap td:first-child{width:170px;color:var(--burgundy)}
+table.recap td:first-child b{font-weight:600}
+table.recap td small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-faint);letter-spacing:.04em}
+table.recap tr.grp td{background:rgba(184,146,74,.10);color:var(--ink);font-style:italic;padding:7px 12px;border-bottom:1px solid var(--rule)}
+table.recap tbody tr:not(.grp):hover td{background:rgba(247,232,184,.35)}
+table.recap.diff td:first-child{width:190px}table.recap.diff td:last-child{font-style:italic;color:var(--ink-soft)}
+table.recap .fx{white-space:normal}
+table.law{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg-card)}
+table.law td{border-bottom:1px dashed var(--rule-soft);padding:8px 10px;vertical-align:top}
+table.law td:first-child{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);width:150px}
+table.law td.fx{white-space:normal}
+
+.kv{display:grid;grid-template-columns:minmax(180px,auto) 1fr;gap:10px 24px;margin:16px 0;padding:16px 0;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.kv dt{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;padding-top:2px}
+.kv dd{color:var(--ink)}
+@media(max-width:700px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:10px}}
+
+/* viz */
+.viz-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:24px;margin:28px 0;box-shadow:0 2px 8px var(--shadow)}
+.viz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--rule-soft);gap:16px;flex-wrap:wrap}
+.viz-title{font-family:'Instrument Serif',serif;font-size:24px;color:var(--burgundy);font-style:italic}
+.viz-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);background:rgba(184,146,74,.12);padding:4px 10px;border-radius:2px}
+.viz-body{display:grid;grid-template-columns:1fr 290px;gap:24px;align-items:start}
+@media(max-width:860px){.viz-body{grid-template-columns:1fr}.viz-card{padding:16px}}
+.viz-controls{background:var(--bg-deep);padding:16px;border-radius:4px;font-size:14px}
+.viz-controls h5{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px;font-weight:500}
+.viz-controls h5:not(:first-child){margin-top:16px}
+.viz-stat{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--rule-soft);font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.viz-stat:last-child{border-bottom:none}.viz-stat-key{color:var(--ink-soft)}.viz-stat-val{color:var(--burgundy);font-weight:600;text-align:right}
+.viz-svg{width:100%;height:auto;background:#FCFAF3;border:1px solid var(--rule-soft);border-radius:4px;display:block}
+.viz-svg text:not([font-family]){font-family:'JetBrains Mono',monospace}.viz-svg text:not([font-size]){font-size:12px}.viz-svg text:not([fill]){fill:var(--ink-soft)}
+.fx-input{width:100%;font-family:var(--math);font-size:20px;padding:10px 12px;border:1px solid var(--rule);background:#FCFAF3;color:var(--ink);border-radius:4px;outline:none}
+.fx-input:focus{border-color:var(--burgundy)}
+.fx-err{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--burgundy-light);min-height:18px;margin-top:6px}
+.btn-group{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.btn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;padding:7px 12px;border:1px solid var(--rule);background:var(--bg-card);color:var(--ink-soft);cursor:pointer;border-radius:3px;transition:all .15s;font-weight:500}
+.btn:hover,.btn-active{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.btn:disabled{opacity:.4;cursor:default;background:var(--bg-card);color:var(--ink-soft);border-color:var(--rule)}
+.btn-sym{font-family:var(--math);font-size:16px;min-width:38px;text-transform:none}
+.verdict{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;margin:2px 0 6px}
+.verdict.v-valid{color:var(--teal)}.verdict.v-sat{color:var(--gold)}.verdict.v-unsat{color:var(--burgundy)}
+.canon{font-family:var(--math);font-size:15px;color:var(--ink);word-break:break-word;background:var(--bg-card);border:1px solid var(--rule-soft);border-radius:3px;padding:8px 10px;margin-top:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:10px}
+.legend-item{display:flex;align-items:center;gap:6px}.legend-swatch{width:14px;height:14px;border-radius:3px;border:1px solid var(--rule)}
+
+/* grid toggles (LP1 lab) */
+.pgrid{border-collapse:separate;border-spacing:6px;margin:6px auto}
+.pgrid th{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-faint);font-weight:500;padding:2px 6px}
+.pgrid td button{width:54px;height:44px;border-radius:5px;border:1px solid var(--rule);font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.pgrid td button.on{background:var(--teal);color:var(--bg-card);border-color:var(--teal)}
+.pgrid td button.off{background:#FCFAF3;color:var(--burgundy-light)}
+.pgrid td button.wit{box-shadow:0 0 0 3px var(--gold-light)}
+.q-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin:6px 0;background:var(--bg-card);border:1px solid var(--rule-soft);border-radius:4px;cursor:pointer;transition:border-color .15s}
+.q-row:hover,.q-row.sel{border-color:var(--burgundy)}
+.q-row .fx{font-size:16px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.badge.T{background:var(--teal);color:var(--bg-card)}.badge.F{background:var(--burgundy);color:var(--bg-card)}
+.explain{font-size:14.5px;color:var(--ink-soft);margin-top:10px;padding:10px 12px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(247,232,184,.5),transparent)}
+
+/* stepper */
+.stepper .st-step{background:var(--bg-card);border-left:3px solid var(--rule);padding:10px 16px;margin:8px 0;border-radius:0 4px 4px 0;transition:all .3s;opacity:.35}
+.stepper .st-step.active{border-left-color:var(--burgundy);opacity:1;background:linear-gradient(90deg,rgba(123,45,38,.06),transparent)}
+.stepper .st-step.done{opacity:.8;border-left-color:var(--teal)}
+.st-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-faint);text-transform:uppercase}
+.st-f{font-family:var(--math);font-size:18px;color:var(--ink);overflow-x:auto;white-space:nowrap;padding:2px 0}
+.st-why{font-size:14px;color:var(--ink-soft);font-style:italic}
+
+/* method cards */
+.method-card{background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:24px;margin:20px 0;box-shadow:0 2px 6px var(--shadow);position:relative;overflow:hidden}
+.method-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--burgundy),var(--gold))}
+.method-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.method-question{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;color:var(--ink);margin-bottom:16px;line-height:1.3}
+.method-question::before{content:'Q.';font-family:'JetBrains Mono',monospace;font-size:12px;font-style:normal;color:var(--burgundy);margin-right:10px;letter-spacing:.1em;vertical-align:super}
+.method-steps{counter-reset:step;list-style:none;padding:0;margin-bottom:0}
+.method-steps>li{counter-increment:step;padding:10px 0 10px 44px;border-bottom:1px dashed var(--rule-soft);position:relative;color:var(--ink-soft)}
+.method-steps>li:last-child{border-bottom:none}
+.method-steps>li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);font-weight:600;width:32px;text-align:right;padding-right:8px;border-right:1px solid var(--rule-soft)}
+.method-tip{background:linear-gradient(90deg,var(--highlight),transparent);padding:10px 14px;margin-top:14px;border-radius:3px;font-size:14.5px;font-style:italic;color:var(--ink-soft);border-left:2px solid var(--gold)}
+.method-tip::before{content:'✦ Astuce  ';font-family:'JetBrains Mono',monospace;font-style:normal;font-size:10px;letter-spacing:.15em;color:var(--gold);font-weight:600}
+details.sol{margin-top:12px;border:1px solid var(--rule-soft);border-radius:4px;background:#FCFAF3}
+details.sol summary{cursor:pointer;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);list-style:none}
+details.sol summary::before{content:'▸ ';}
+details.sol[open] summary::before{content:'▾ ';}
+details.sol>div{padding:4px 14px 12px}
+.method-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:20px 0 8px}
+.method-index a{display:block;padding:10px 12px;border:1px solid var(--rule-soft);border-radius:4px;background:var(--bg-card);color:var(--ink-soft);text-decoration:none;font-size:14.5px;transition:border-color .15s}
+.method-index a:hover{border-color:var(--burgundy);color:var(--ink)}
+.method-index a span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);margin-right:6px}
+
+/* flow / synth */
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.flow-node{background:var(--bg-card);border:1px solid var(--rule);padding:18px;border-radius:4px}
+.flow-node.future{border-style:dashed;opacity:.75}
+.flow-node-title{font-family:'Instrument Serif',serif;font-size:20px;color:var(--burgundy);margin-bottom:8px;font-style:italic}
+.flow-node-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--bg-deep);color:var(--ink-soft);margin:2px 4px 2px 0;letter-spacing:.04em;border:1px solid var(--rule-soft)}
+.pill-burgundy{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.pill-teal{background:var(--teal);color:var(--bg-card);border-color:var(--teal)}
+.pill-gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.pattern-card{background:linear-gradient(135deg,var(--bg-card),var(--bg-deep));border:1px solid var(--rule);border-radius:6px;padding:22px;margin:16px 0}
+.pattern-card-title{font-family:'Instrument Serif',serif;font-size:24px;margin-bottom:4px}
+.pattern-card-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--burgundy);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px}
+.chain span.k{background:var(--bg-card);border:1px solid var(--rule-soft);padding:4px 10px;border-radius:3px}
+.chain span.ar{color:var(--gold)}
+.intro{font-size:19px;font-style:italic;color:var(--ink-soft);max-width:760px;margin:0 auto 32px;text-align:center;line-height:1.5}
+.hl{background:linear-gradient(180deg,transparent 60%,var(--highlight) 60%);padding:0 2px}
+.warn{background:rgba(184,146,74,.12);border-left:3px solid var(--gold);padding:12px 16px;margin:14px 0;border-radius:0 3px 3px 0;font-size:15.5px;color:var(--ink-soft)}
+.warn::before{content:'⚠ Piège  ';color:var(--gold);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em}
+.warn.amb::before{content:'⚑ Ambiguïté du cours  ';color:var(--burgundy)}
+.warn.amb{border-left-color:var(--burgundy);background:rgba(123,45,38,.06)}
+code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--bg-deep);padding:1px 6px;border-radius:3px;color:var(--burgundy)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.timeline div{border-top:2px solid var(--gold);padding-top:10px}
+.timeline b{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.1em;display:block}
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0}
+.flash{perspective:900px;height:150px;cursor:pointer}
+.flash-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.flash-f,.flash-b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule);border-radius:6px;padding:14px 16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15.5px}
+.flash-f{background:var(--bg-card);font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:var(--ink)}
+.flash-b{background:var(--bg-deep);transform:rotateY(180deg);color:var(--ink-soft)}
+footer{max-width:1200px;margin:64px auto 0;padding:32px;text-align:center;color:var(--ink-faint);font-size:13px;border-top:1px solid var(--rule);font-style:italic}
+footer .footer-ornament{color:var(--gold);font-size:10px;letter-spacing:.5em;margin-bottom:12px}
+@media print{.hub-back,.tabs-wrapper,.viz-card{display:none}.tab-content{display:block!important}body::before{display:none}}
+</style>
+<style>
+pre.code{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;background:#1F1A14;color:#ECE5D5;padding:14px 16px;border-radius:5px;overflow-x:auto;margin:12px 0}
+pre.code .k{color:#E8C77B}pre.code .c{color:#8A7D6B;font-style:italic}pre.code .n{color:#9FC4CF}pre.code .s{color:#E9A79C}
+.pat{background:var(--bg-card);border:1px solid var(--rule);border-radius:6px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 6px var(--shadow);position:relative;overflow:hidden}
+.pat::before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:var(--teal)}
+.pat.str::before{background:var(--gold)}
+.pat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pat-name{font-family:'Instrument Serif',serif;font-size:30px;font-style:italic;color:var(--ink)}
+.pat-name small{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;margin-left:10px}
+.pat-grid{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;font-size:15.5px}
+.pat-grid dt{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);padding-top:4px}
+.pat-grid dd{color:var(--ink-soft);margin:0}
+@media(max-width:700px){.pat-grid{grid-template-columns:1fr}.pat-grid dd{margin-bottom:8px}}
+.uml text{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#1F1A14}
+.uml .bx{fill:#FBF8F0;stroke:#4A3F32;stroke-width:1.3}
+.uml .bx.if{fill:#EEF3F4;stroke:#2C5664}
+.uml .bx.ab{fill:#F6EFE3;stroke:#B8924A}
+.uml .hd{font-weight:600;font-size:12px}
+.uml .st{font-size:10px;fill:#2C5664}
+.uml .ln{stroke:#4A3F32;stroke-width:1.2;fill:none}
+.uml .ln.d{stroke-dasharray:5 4}
+.uml .lbl{font-size:10px;fill:#8A7D6B}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:6px 10px;border:1px solid var(--rule);border-radius:99px;background:var(--bg-card);cursor:pointer;margin:3px;transition:all .15s;user-select:none}
+.chip.on{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.nest{font-family:'JetBrains Mono',monospace;font-size:13px;margin:8px 0}
+.nest .lyr{border:1px solid var(--rule);border-radius:6px;padding:6px 8px 6px 10px;margin:4px 0 0;background:rgba(184,146,74,.06)}
+.nest .lyr .lyr{background:rgba(123,45,38,.05)}
+.nest b{color:var(--burgundy)}
+.scn{border:1px solid var(--rule-soft);border-radius:6px;background:var(--bg-card);padding:14px 16px;margin:10px 0}
+.scn p{margin-bottom:8px}
+.scn .opts{display:flex;flex-wrap:wrap;gap:6px}
+.scn .fb{font-size:14.5px;margin-top:8px;min-height:20px}
+.scn .fb.ok{color:var(--teal)}.scn .fb.ko{color:var(--burgundy)}
+</style>
+<style>
+.add-docs{max-width:1200px;margin:28px auto 0;padding:0 32px;position:relative;z-index:1}
+@media(max-width:600px){.add-docs{padding:0 16px}}
+.add-docs h2{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px;color:var(--ink)}
+.add-docs h2::after{display:none}
+.add-docs h2 .k{display:block;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.add-docs p.lead{font-style:italic;color:var(--ink-soft);margin:0 0 14px}
+.add-docs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.add-doc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:10px;background:var(--bg-card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.add-doc:hover{transform:translateY(-2px);border-color:var(--burgundy)}
+.add-doc .t{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.add-doc strong{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.15}
+.add-doc span.d{font-size:15px;color:var(--ink-soft);line-height:1.45}
+.add-doc span.o{margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--burgundy)}
+
+.pat.cpt::before{background:var(--burgundy)}
+.pat.cpt{margin:28px 0;scroll-margin-top:80px}
+.pat.cpt h2.pat-name{margin:0;font-size:32px}.pat.cpt h2.pat-name::after{display:none}
+.quest{font-family:'Instrument Serif',serif;font-style:italic;font-size:23px;line-height:1.3;color:var(--burgundy);margin:4px 0 14px}
+.mini{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);margin:16px 0 0}
+pre.code{color:#ECE5D5}pre.code.bad{border-left:4px solid var(--burgundy-light)}pre.code.use{margin-top:-6px;background:#2b241c}pre.code .c{color:#a99c88}
+.out{margin:-6px 0 18px;padding:10px 16px;background:var(--bg-deep);border-radius:5px;overflow-x:auto}.out b{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}.out pre{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;margin:2px 0 0}
+table.recap.roles{min-width:560px}.pm{margin:0}.pm h4{margin-top:8px}
+.indice{padding:12px 16px;background:rgba(44,86,100,.07);border-radius:4px}.indice b{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+details.sol summary{font-family:'Newsreader',serif;font-size:16.5px;letter-spacing:0;text-transform:none;padding:12px 14px;line-height:1.45}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.toc a{padding:8px 13px;border:1px solid var(--rule);border-radius:99px;background:var(--bg-card);color:var(--ink-soft);text-decoration:none;font-size:15px}.toc a:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.uscroll,.tscroll{overflow-x:auto}.uscroll .viz-svg{min-width:680px}
+.uml .lbl{font-size:11px;fill:#6d6151}
+.eyebrow{letter-spacing:.14em}
+#eta-ch .k.on{background:var(--burgundy);color:var(--bg-card);border-color:var(--burgundy)}
+.viz-card pre.code{min-height:112px}
+.chip:focus-visible,.btn:focus-visible,.tab-btn:focus-visible,.toc a:focus-visible,summary:focus-visible,.flash:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.chip{color:inherit}button.chip.on{color:var(--bg-card)}
+table.law td:first-child{width:220px;color:#6d6151;letter-spacing:.02em;text-transform:none;font-size:12.5px}
+.check{list-style:none;padding:0}.check label{display:flex;gap:10px;padding:7px 0;cursor:pointer}.check input{width:18px;height:18px;margin:5px 0 0;flex:none;accent-color:var(--teal)}
+main .box a{color:var(--teal)}
+@media(max-width:600px){.recap-wrap{overflow:visible}table.recap,table.recap.roles{min-width:0;display:block}table.recap thead{display:none}table.recap tbody,table.recap tr,table.recap td,table.recap td:first-child,table.recap.diff td:first-child{display:block;width:auto}table.recap td{border:0;padding:0 14px 4px}table.recap tr{padding:10px 0 8px;border-bottom:1px solid var(--rule-soft)}table.recap tr:last-child{border:0}.pat{padding:18px 16px}h2{font-size:32px}.uscroll::before{content:'glisse pour voir tout le diagramme →';font-family:'JetBrains Mono',monospace;font-size:11px;color:#6d6151}table.law td:first-child{width:130px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+<style>
+.chr{overflow-x:auto;border:1px solid var(--rule-soft);border-radius:5px;background:#FCFAF3}.chr svg{display:block;min-width:820px;width:100%;height:auto}
+.chr text{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#1F1A14}
+.irqs{width:100%;border-collapse:collapse;font-size:15px}.irqs th{font-weight:500;text-align:left;font-size:13.5px;color:var(--ink-soft);padding:4px 6px}.irqs td{padding:3px 6px}
+.irqs input,.irqs select,.dm input,.dm select{width:100%;min-width:52px;font-family:'JetBrains Mono',monospace;font-size:14px;padding:8px;border:1px solid var(--rule);border-radius:4px;background:#FCFAF3;color:var(--ink)}
+.irqs input:focus-visible,.irqs select:focus-visible,.dm select:focus-visible,.dm input:focus-visible,.bits button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.bits{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}.bits button{min-height:56px;padding:4px 1px;border:1px solid var(--rule);border-radius:4px;background:#FCFAF3;color:var(--ink);cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:16px}.bits button small{display:block;font-size:10px;color:#6d6151}.bits button.on{background:var(--teal);color:#fff}.bits button.on small{color:#fff}
+@media(max-width:700px){.bits{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.big{font-family:'JetBrains Mono',monospace;font-size:26px;color:var(--burgundy);margin:12px 0 4px}
+.dm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;font-size:15px}
+.dst{font-family:'JetBrains Mono',monospace;font-size:14px;overflow-x:auto;white-space:nowrap;padding:10px;background:#FCFAF3;border:1px solid var(--rule-soft);border-radius:4px;margin-top:10px}
+.scroll{overflow-x:auto}main a{color:var(--teal)}.tab-content>h2:first-child{margin-top:0}
+pre.code{white-space:pre}p code,td code,li code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">INSAT · GL3 · Semestre 1 · Ch. 5 (suite) et 6 · programme de l'examen</div>
+  <h1>Interruptions et <em>DMA</em></h1>
+  <p class="subtitle">Ce qui vient après le DS, trié par ce qui tombe : chronogrammes, handlers sans blocage, DMA.</p>
+</header>
+<main>
+<div class="tabs-wrapper"><nav class="tabs" role="tablist" aria-label="Parties">
+  <button class="tab-btn active" data-tab="plan"><span class="tab-num">!</span>Ce qui tombe</button>
+  <button class="tab-btn" data-tab="chrono"><span class="tab-num">1</span>Chronogrammes</button>
+  <button class="tab-btn" data-tab="hal"><span class="tab-num">2</span>SysTick, EXTI, UART</button>
+  <button class="tab-btn" data-tab="bloc"><span class="tab-num">3</span>Sans blocage</button>
+  <button class="tab-btn" data-tab="dma"><span class="tab-num">4</span>DMA</button>
+  <button class="tab-btn" data-tab="nvic"><span class="tab-num">5</span>NVIC</button>
+  <button class="tab-btn" data-tab="fsm"><span class="tab-num">6</span>FSM</button>
+  <button class="tab-btn" data-tab="quiz"><span class="tab-num">?</span>Quiz</button>
+</nav></div>
+<section class="tab-content active" id="plan">
+<h2><span class="h-num">À lire en premier</span>Ce qui tombe à l’examen</h2><p>Les sujets GL3 de janvier 2022, 2024 et 2026 (E. Damergi) ont la même forme. Deux exercices reviennent à chaque fois : <strong>un chronogramme</strong> et <strong>une application à écrire dans les handlers, sans code bloquant</strong>.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Sujet</th><th>Chronogramme</th><th>Application sans blocage</th><th>Le reste</th></tr></thead><tbody><tr><td><b>Janvier 2026</b></td><td>SysTick et EXTI0, même priorité · 4 pts</td><td>Maître SPI logiciel, anti-rebond, puis les deux ensemble · 11,5 pts</td><td>Ex. 1 sur la feuille réponses, absente du scan · 4,5 pts</td></tr><tr><td><b>Janvier 2024</b></td><td>SysTick et EXTI0 · 7,5 pts</td><td>Capteur de particules : EXTI, UART et SysTick · 7,5 pts</td><td>DMA : retrouver la configuration à partir du résultat · 5 pts</td></tr><tr><td><b>Janvier 2022</b></td><td>4 sources : USART1, EXTI2, EXTI4, SysTick · 7 pts</td><td>Réception série logicielle · 7 pts</td><td>Questions : SysTick, démarrage, NVIC ou DMA · 6 pts</td></tr></tbody></table></div><div class="box box-remark"><span class="box-label">Sources</span><p>Cours 2026-2027 sur Classroom : Ch. 5 à partir de la diapo 54, Ch. 6, conception d’applications, exercices 05 à 10. Le sujet 2023 n’est pas dans le Drive. Celui de 2025 est le sujet RT3 « Smart Devices », surtout des registres GPIO, donc il n’est pas compté ici. Document non officiel.</p></div><h3>Dans quel ordre réviser</h3><ol><li><strong>Chronogrammes</strong> : présents chaque année, et les règles tiennent en trois nombres.</li><li><strong>SysTick, EXTI, UART</strong> : les briques de l’application.</li><li><strong>Sans blocage</strong> : la recette, puis les trois exercices corrigés.</li><li><strong>DMA</strong> : 5 points en 2024, une question en 2022.</li><li><strong>NVIC</strong> et <strong>FSM</strong> : pour les questions de cours et pour structurer le code.</li></ol><div class="box box-def"><span class="box-label">Avant de commencer</span><p>Il faut connaître le début du Ch. 5 : IRQ, handler, vecteur, calcul du registre et du bit dans le NVIC. C’est dans le <a href="../../bas-niveau.html">résumé Ch. 1–5</a>, onglet V. En vidéo : <a href="../extra/reels.html">les reels</a>, à partir du numéro 9.</p></div><div class="warn">Les sujets 2022, 2024 et 2026 indiquaient « documents autorisés ». Vérifie la consigne de cette année avant de compter dessus.</div>
+</section>
+<section class="tab-content" id="chrono">
+<h2><span class="h-num">Chapitre 5</span>Le chronogramme, avec trois nombres</h2><p><strong>La question :</strong> plusieurs interruptions arrivent, qui s’exécute, et de quel cycle à quel cycle ?</p><p><strong>Dans la vraie vie.</strong> Tu lis un livre. On sonne : tu poses un marque-page, tu ouvres, tu reviens à ta page. Si quelqu’un d’autre attend déjà derrière la porte, tu ne retournes pas lire entre les deux.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Phase</th><th>Durée</th><th>D’où vient le nom</th><th>Ce qui se passe</th></tr></thead><tbody><tr><td><b>PUSH</b></td><td>12 cycles</td><td>« pousser » sur la pile</td><td>Le processeur sauvegarde son contexte avant le handler : le marque-page.</td></tr><tr><td><b>TC</b></td><td>6 cycles</td><td>Tail Chaining, « enchaîner par la queue »</td><td>Passage direct d’un handler au suivant, sans POP ni PUSH.</td></tr><tr><td><b>POP</b></td><td>12 cycles</td><td>« retirer » de la pile</td><td>Il restaure le contexte et reprend là où il était.</td></tr></tbody></table></div><h3>Les règles</h3><div class="recap-wrap"><table class="recap"><thead><tr><th>Ce qui arrive</th><th>Ce que fait le processeur</th></tr></thead><tbody><tr><td>Un handler finit, un autre attend</td><td><strong>TC</strong>, puis le suivant.</td></tr><tr><td>Une IRQ de préemption plus forte arrive <strong>pendant un handler</strong></td><td>Nouveau <strong>PUSH</strong>, elle passe, puis POP et le premier reprend ses cycles restants.</td></tr><tr><td>Une IRQ plus forte arrive <strong>pendant le PUSH</strong></td><td>Le PUSH n’est pas refait. À la fin, c’est la plus forte qui démarre. L’autre suivra par un TC.</td></tr><tr><td>Une IRQ arrive <strong>pendant le POP</strong></td><td>Si elle est plus forte que ce vers quoi on retourne, le POP est abandonné : <strong>TC</strong>. Sinon il se termine.</td></tr><tr><td>Une IRQ plus forte arrive <strong>pendant un TC</strong></td><td>Le TC repart de zéro vers elle : encore 6 cycles.</td></tr><tr><td>Même préemption</td><td>Elle <strong>attend</strong>. La sous-priorité décide seulement qui passe d’abord parmi celles qui attendent. Égalité complète : le plus petit numéro d’IRQ.</td></tr></tbody></table></div><h3>Le pending bit : combien d’exécutions ?</h3><p>« Pending » veut dire en attente. C’est <strong>un seul bit</strong> : il dit « on a sonné », pas combien de fois.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Situation</th><th>Résultat</th></tr></thead><tbody><tr><td>L’événement arrive, le bit est à 0</td><td>Il passe à 1 : une exécution est demandée.</td></tr><tr><td>L’événement arrive, le bit est <strong>déjà à 1</strong></td><td>Rien. L’événement est <strong>perdu</strong>.</td></tr><tr><td>Le handler efface le bit dans sa <strong>première</strong> ligne</td><td>Un événement pendant le reste du handler compte : une autre exécution suivra.</td></tr><tr><td>Le handler efface le bit dans sa <strong>dernière</strong> ligne</td><td>Tout ce qui arrive avant est perdu.</td></tr><tr><td>Le handler n’efface <strong>jamais</strong> le bit</td><td>Il recommence sans fin.</td></tr><tr><td>SysTick</td><td>Le matériel efface le bit tout seul. Ne le touche pas.</td></tr></tbody></table></div><div class="warn amb">Deux modèles existent. Les diapos du NVIC disent que le bit tombe quand le handler <strong>démarre</strong>. Les exercices 06 et 08 le gardent à 1 jusqu’à l’instruction <code>ClearPendingBit</code>. Pour un périphérique, son flag reste levé jusqu’à cette instruction : dans un chronogramme, suis donc le modèle des exercices.</div><div class="viz-card" id="sim"><div class="viz-header"><div class="viz-title">Simulateur de chronogramme</div><div class="viz-tag">Cortex-M3</div></div>
+<p>Choisis un exercice et dessine-le sur papier. Ensuite, affiche la réponse. Tu peux aussi changer les valeurs pour t’inventer des sujets.</p>
+<div class="btn-group" id="sim-pre" style="margin-bottom:14px"></div>
+<div class="scroll"><table class="irqs" style="min-width:640px"><thead><tr><th>Source</th><th>Préemption</th><th>Sous-prio.</th><th>Durée (cycles)</th><th>Bit effacé au cycle</th><th style="width:34%">Événements (cycles)</th></tr></thead><tbody id="sim-in"></tbody></table></div>
+<p style="font-size:15px;margin-top:8px">« Bit effacé au cycle » se compte depuis le début du handler. 0 : au démarrage, comme SysTick. −1 : jamais.</p>
+<div class="btn-group"><button class="btn" id="sim-go">Afficher la réponse</button></div>
+<div id="sim-out" aria-live="polite" style="margin-top:14px"></div></div><div class="method-card"><div class="method-question">Comment dessiner un chronogramme sans se perdre ?</div><ol class="method-steps"><li>Classe les sources par préemption, puis sous-priorité, puis numéro d’IRQ.</li><li>Note pour chaque handler sa durée et le cycle où il efface son bit.</li><li>Trace une ligne par source avec ses événements. Calcule ceux de SysTick : période, 2 × période, 3 × période…</li><li>Avance de phase en phase. À chaque fin de phase : « qui attend, et qui est le plus fort ? »</li><li>À chaque événement : « le bit est-il déjà à 1 ? » Si oui, barre-le.</li><li>Quand un handler est coupé, écris tout de suite les cycles qui lui restent.</li><li>Termine par le tableau : nombre d’exécutions, début et fin de chaque partie.</li></ol><div class="method-tip">Un handler coupé en deux compte pour une seule exécution.</div></div><h3>Le piège SysTick + EXTI de même priorité</h3><pre class="code" tabindex="0"><span class="k">volatile</span> <span class="k">uint32_t</span> Ticks;
+<span class="k">void</span> SysTick_Handler(<span class="k">void</span>) { Ticks++; }
+
+<span class="k">void</span> attendre(<span class="k">uint32_t</span> n) {
+  Ticks = 0;
+  <span class="k">while</span> (Ticks &lt; n);          <span class="c">// qui va incrémenter Ticks ?</span>
+}
+<span class="k">void</span> EXTI0_IRQHandler(<span class="k">void</span>) {
+  allumer();
+  attendre(2);                <span class="c">// blocage</span>
+  eteindre();
+  EXTI-&gt;PR = 1u &lt;&lt; 0;
+}</pre><p>Même préemption : SysTick ne peut pas interrompre EXTI0. <code>Ticks</code> ne bouge plus, et la boucle ne finit jamais.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Correction</th><th>Pourquoi ça marche</th></tr></thead><tbody><tr><td>Donner à SysTick une préemption <strong>plus forte</strong> (nombre plus petit)</td><td>Il peut couper EXTI0 et compter.</td></tr><tr><td>Mieux : ne jamais attendre dans un handler</td><td>EXTI0 allume et note le départ. SysTick compte et éteint.</td></tr></tbody></table></div><div class="box box-ex"><span class="box-label">À toi</span><p>A : préemption 1, sous-priorité 3, durée 20, arrive à 5. B : préemption 1, sous-priorité 0, durée 20, arrive à 20. Quand B s’exécute-t-elle ?</p><details class="sol"><summary>Indice</summary><div><p>B a la même préemption que A. Peut-elle l’interrompre ?</p></div></details><details class="sol"><summary>Réponse</summary><div><p>Non. PUSH 5 → 17, A de 17 à 37, TC 37 → 43, <strong>B de 43 à 63</strong>, POP 63 → 75.</p></div></details></div>
+</section>
+<section class="tab-content" id="hal">
+<h2><span class="h-num">Chapitre 5 · partie 3</span>SysTick, EXTI et UART</h2><h3>Le modèle commun de la HAL</h3><p>Tu écris une seule fonction, le <strong>callback</strong> : « rappelle-moi quand c’est fini ».</p><pre class="code" tabindex="0">PPP_IRQHandler()              <span class="c">// stm32f4xx_it.c, le nom du fichier startup</span>
+  └ HAL_PPP_IRQHandler(...)   <span class="c">// la HAL : trouve l’événement, efface le flag</span>
+      └ HAL_PPP_…Callback()   <span class="c">// toi</span></pre><p><code>__weak</code> (« faible ») devant un callback signifie : version vide par défaut. Si tu écris la tienne, elle la remplace.</p><h3>SysTick, le battement de cœur</h3><p>Un compteur de <strong>24 bits</strong> dans le cœur. Il descend de la valeur de rechargement jusqu’à 0, déclenche une interruption, et recommence.</p><div class="formula">T = valeur / fréquence d’horloge</div><div class="recap-wrap"><table class="recap"><thead><tr><th>On veut</th><th>Calcul, HCLK = 20 MHz</th><th>Possible ?</th></tr></thead><tbody><tr><td>1 µs</td><td>20 000 000 / 1 000 000 = 20 cycles</td><td>✅</td></tr><tr><td>1 ms</td><td>20 000 000 / 1 000 = 20 000 cycles</td><td>✅</td></tr><tr><td>1 s</td><td>20 000 000 cycles</td><td>❌ maximum 2²⁴ − 1 = 16 777 215. On compte 1000 fois 1 ms.</td></tr></tbody></table></div><ul><li><code>HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq() / N)</code> : N interruptions par seconde.</li><li>Le compte démarre <strong>tout de suite</strong>. La première interruption arrive après une période.</li><li>Son numéro d’IRQ est −1 : ICER ne peut pas l’arrêter. Le cours l’arrête en écrivant 0 dans le registre de rechargement.</li><li><code>HAL_Delay</code> attend que SysTick compte. Dans un handler qui bloque SysTick, elle ne finit jamais.</li></ul><h3>EXTI, du pin au NVIC</h3><p>EXTernal Interrupt : un <strong>front</strong> sur un pin. Il traverse trois portes.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Porte</th><th>Ce qu’on y règle</th></tr></thead><tbody><tr><td><b>1. Sélecteur</b>, SYSCFG (F4) ou AFIO (F1)</td><td>Quel port ? PA3, PB3 et PC3 partagent la ligne EXTI3 : un seul à la fois.</td></tr><tr><td><b>2. EXTI</b></td><td>IMR : ligne active. RTSR : front montant. FTSR : front descendant. PR : pending.</td></tr><tr><td><b>3. NVIC</b></td><td>Priorité et activation de l’IRQ.</td></tr></tbody></table></div><div class="recap-wrap"><table class="recap"><thead><tr><th>Pins</th><th>Handler</th></tr></thead><tbody><tr><td>0, 1, 2, 3, 4</td><td><code>EXTI0_IRQHandler</code> … <code>EXTI4_IRQHandler</code></td></tr><tr><td>5 à 9</td><td><code>EXTI9_5_IRQHandler</code></td></tr><tr><td>10 à 15</td><td><code>EXTI15_10_IRQHandler</code></td></tr></tbody></table></div><p>Quand plusieurs lignes partagent un handler, il faut tester laquelle a sonné. PA6 et PA8, par exemple :</p><pre class="code" tabindex="0"><span class="k">void</span> EXTI9_5_IRQHandler(<span class="k">void</span>) {
+  <span class="k">if</span> (EXTI-&gt;PR &amp; (1u &lt;&lt; 6)) { EXTI-&gt;PR = 1u &lt;&lt; 6; /* bouton PA6 */ }
+  <span class="k">if</span> (EXTI-&gt;PR &amp; (1u &lt;&lt; 8)) { EXTI-&gt;PR = 1u &lt;&lt; 8; /* bouton PA8 */ }
+}</pre><div class="warn">PR s’efface en écrivant <strong>1</strong>. <code>EXTI-&gt;PR &amp;= ~(1u &lt;&lt; 4)</code> fait le contraire : il efface les autres lignes et laisse la ligne 4. <code>EXTI-&gt;PR |= 1u &lt;&lt; 4</code> efface toutes les lignes en attente.</div><div class="warn amb">La diapo de la carte mémoire EXTI donne 0x10 pour PR. C’est l’adresse de SWIER. PR est à <strong>0x14</strong>.</div><h3>UART en interruption</h3><p>En polling, envoyer un message bloque tout. Ici, tu lances, et tu continues.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Étape</th><th>Ce qui se passe</th></tr></thead><tbody><tr><td><code>HAL_UART_Transmit_IT(&amp;huart2, data, N)</code></td><td>Elle n’envoie rien. Elle note le pointeur et N, active l’interruption TXE, puis rend la main.</td></tr><tr><td>À chaque interruption TXE</td><td>TX Empty : le registre est vide. On y met l’octet suivant, et N diminue.</td></tr><tr><td>N = 0</td><td>On désactive TXE, puis <code>HAL_UART_TxCpltCallback</code>.</td></tr></tbody></table></div><p>Pourquoi désactiver TXE ? Le registre reste vide après le dernier octet. Le flag reste à 1, et l’interruption reviendrait sans fin.</p><pre class="code" tabindex="0"><span class="k">uint8_t</span> msg[7];
+HAL_UART_Receive_IT(&amp;huart2, msg, 7);          <span class="c">// un lancement = un message</span>
+
+<span class="k">void</span> HAL_UART_RxCpltCallback(UART_HandleTypeDef *h) {
+  <span class="k">int</span> ok = strncmp((char *)msg, "Bonjour", 7) == 0;
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, ok);
+  HAL_UART_Transmit_IT(h, (<span class="k">uint8_t</span> *)(ok ? "OK" : "KO"), 2);
+  HAL_UART_Receive_IT(h, msg, 7);              <span class="c">// on relance pour le suivant</span>
+}</pre><p><strong>Interruption globale :</strong> tous les événements d’un UART partagent une seule IRQ, par un OU. Cela économise les entrées du NVIC, mais le handler doit tester les flags.</p>
+</section>
+<section class="tab-content" id="bloc">
+<h2><span class="h-num">L’exercice à gros points</span>Une application sans code bloquant</h2><p><strong>La question :</strong> comment faire plusieurs choses à des rythmes différents, sans jamais attendre ?</p><p><strong>Dans la vraie vie.</strong> Un cuisinier ne fixe pas les pâtes dix minutes. Il met un minuteur et s’occupe d’autre chose. Ici, le minuteur est SysTick.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Bloquant ❌</th><th>Non bloquant ✅</th></tr></thead><tbody><tr><td><code>HAL_Delay(10)</code> ou <code>while (!flag);</code> dans un handler</td><td>Un compteur qui avance à chaque tick</td></tr><tr><td>« J’attends, puis je fais »</td><td>« Est-ce le moment ? Non : je sors. Oui : je fais, et je note l’étape suivante »</td></tr></tbody></table></div><div class="method-card"><div class="method-question">La recette, pour n’importe quel énoncé</div><ol class="method-steps"><li><strong>Liste les événements.</strong> Un front : EXTI. Un caractère reçu : UART. Le temps qui passe : SysTick.</li><li><strong>Choisis le tick</strong> : la plus petite durée demandée, souvent 1 µs.</li><li><strong>Dessine le signal</strong> et numérote ses phases : 0, 1, 2…</li><li><strong>Liste les variables globales</strong> : compteur de temps, numéro de phase, indice de bit, indice d’octet, drapeau « occupé ». Toutes <code>volatile</code>.</li><li><strong>Écris le handler du départ</strong> : il remet les variables à zéro et lance SysTick.</li><li><strong>Écris SysTick</strong> : j’incrémente. Pas encore l’heure : <code>return</code>. Sinon : l’action de la phase, puis la phase suivante.</li><li><strong>Traite la fin</strong> : arrêter SysTick, réautoriser l’EXTI, baisser le drapeau.</li><li><strong>Relis</strong> : chaque flag est-il effacé ? Chaque variable repart-elle à zéro ?</li></ol><div class="method-tip">Même si ton code n’est pas complet, le tableau des interruptions et la liste des variables sont des questions à part dans le sujet 2024 : 3 points.</div></div><h3>1. Recevoir un octet série, sans UART (exercice 10)</h3><p>La ligne PC13 est à 0 au repos. Trame : start à 1, 8 bits de données, parité, stop à 1. Le débit est N kbit/s, donc un bit dure <code>1000 / N</code> µs. Mauvaise parité : on stocke <code>'P'</code>. Mauvais stop : <code>'S'</code>.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Interruption</th><th>Réglage</th><th>Rôle</th></tr></thead><tbody><tr><td><b>EXTI15_10</b></td><td>front montant sur PC13</td><td>Détecte le bit de start et lance l’horloge.</td></tr><tr><td><b>SysTick</b></td><td>toutes les 1 µs</td><td>Donne le rythme : un bit lu par période.</td></tr></tbody></table></div><pre class="code" tabindex="0">#<span class="k">define</span> T (1000 / N)                       <span class="c">// durée d'un bit, en µs</span>
+<span class="k">volatile</span> <span class="k">uint32_t</span> us, attente;
+<span class="k">volatile</span> <span class="k">uint8_t</span>  car, parite, nbBits, nbCar, Recu[20];
+
+<span class="k">void</span> EXTI15_10_IRQHandler(<span class="k">void</span>) {          <span class="c">// front montant = bit de start</span>
+  EXTI-&gt;IMR &amp;= ~(1u &lt;&lt; 13);                <span class="c">// les données ont aussi des fronts : on coupe</span>
+  EXTI-&gt;PR = 1u &lt;&lt; 13;                     <span class="c">// on efface le flag (écrire 1)</span>
+  car = 0; parite = 0; nbBits = 0; us = 0;
+  attente = T + T / 2;                     <span class="c">// 1,5 bit : on lira au milieu du bit 0</span>
+  SysTick_Config(SystemCoreClock / 1000000);   <span class="c">// une interruption par µs</span>
+}
+
+<span class="k">void</span> SysTick_Handler(<span class="k">void</span>) {
+  <span class="k">if</span> (++us &lt; attente) <span class="k">return</span>;              <span class="c">// pas encore : on sort tout de suite</span>
+  us = 0; attente = T;
+  <span class="k">uint8_t</span> bit = (GPIOC-&gt;IDR &gt;&gt; 13) &amp; 1;
+  <span class="k">if</span> (nbBits &lt; 8) {                        <span class="c">// 8 bits de données, poids faible d'abord</span>
+    car |= bit &lt;&lt; nbBits;
+    parite ^= bit;
+  } <span class="k">else</span> <span class="k">if</span> (nbBits == 8) {                <span class="c">// parité</span>
+    <span class="k">if</span> (bit != parite) car = 'P';
+  } <span class="k">else</span> {                                 <span class="c">// stop</span>
+    <span class="k">if</span> (bit != 1) car = 'S';
+    SysTick-&gt;CTRL = 0;                     <span class="c">// fin du caractère : on arrête l'horloge</span>
+    Recu[nbCar++] = car;
+    <span class="k">if</span> (nbCar &lt; 20) {                      <span class="c">// on attend le prochain start</span>
+      EXTI-&gt;PR  = 1u &lt;&lt; 13;                <span class="c">// oublie les fronts vus pendant la trame</span>
+      EXTI-&gt;IMR |= 1u &lt;&lt; 13;
+    }
+    <span class="k">return</span>;
+  }
+  nbBits++;
+}</pre><div class="warn amb">La correction du TD a quatre points à reprendre : HCLK / 10 000 000 donne 0,1 µs et non 1 µs ; <code>Parity = ~Parity</code> donne 255 et non 1 ; <code>character</code> et <code>Parity</code> ne sont pas remis à 0 entre deux caractères ; la lecture tombe sur le front entre deux bits. Attendre 1,5 bit au départ place la lecture au milieu.</div><h3>2. Envoyer, sans UART</h3><div class="box box-ex"><span class="box-label">Exercice de la page</span><p>Émets <code>len</code> octets sur PB6. Repos à 1, start à 0, 8 bits poids faible d’abord, stop à 1, pas de parité, T µs par bit. <code>main</code> appelle <code>Envoyer()</code> et ne doit pas attendre.</p><details class="sol"><summary>Indice</summary><div><p>Une phase par bit : 0 pour le start, 1 à 8 pour les données, 9 pour le stop. À quel moment changes-tu le niveau du pin ?</p></div></details><details class="sol"><summary>Corrigé</summary><div><pre class="code" tabindex="0"><span class="k">volatile</span> <span class="k">uint8_t</span>  *buf;
+<span class="k">volatile</span> <span class="k">uint32_t</span> len, iCar, us;
+<span class="k">volatile</span> <span class="k">uint8_t</span>  phase, occupe;           <span class="c">// phase : 0 = start, 1 à 8 = données, 9 = stop</span>
+
+<span class="k">void</span> Envoyer(<span class="k">uint8_t</span> *data, <span class="k">uint32_t</span> n) {  <span class="c">// appelée par main : elle lance, puis rend la main</span>
+  buf = data; len = n; iCar = 0; phase = 0; us = 0; occupe = 1;
+  SysTick_Config(SystemCoreClock / 1000000);
+}
+
+<span class="k">void</span> SysTick_Handler(<span class="k">void</span>) {
+  <span class="k">if</span> (us == 0) {                           <span class="c">// début d'un bit : on pose son niveau</span>
+    <span class="k">uint8_t</span> niveau;
+    <span class="k">if</span> (phase == 0)      niveau = 0;                             <span class="c">// start</span>
+    <span class="k">else</span> <span class="k">if</span> (phase &lt;= 8) niveau = (buf[iCar] &gt;&gt; (phase - 1)) &amp; 1;
+    <span class="k">else</span>                 niveau = 1;                             <span class="c">// stop</span>
+    GPIOB-&gt;BSRR = niveau ? (1u &lt;&lt; 6) : (1u &lt;&lt; 22);               <span class="c">// PB6 à 1 ou à 0</span>
+  }
+  <span class="k">if</span> (++us &lt; T) <span class="k">return</span>;                    <span class="c">// le bit n'est pas fini</span>
+  us = 0;
+  <span class="k">if</span> (++phase &gt; 9) {                       <span class="c">// caractère terminé</span>
+    phase = 0;
+    <span class="k">if</span> (++iCar == len) { SysTick-&gt;CTRL = 0; occupe = 0; }
+  }
+}</pre></div></details></div><p>Le maître SPI du sujet 2026 a la même charpente : des phases, un compteur de µs, un indice de bit et un indice d’octet. Il ajoute une horloge SCLK à basculer toutes les demi-périodes, une ligne /SS à tenir à 0, et il envoie le poids <strong>fort</strong> d’abord.</p><h3>3. L’anti-rebond</h3><p>Un bouton est une lame de métal : elle rebondit. Un seul appui donne plusieurs fronts pendant quelques millisecondes. L’idée : réagir au premier front, puis <strong>ne plus écouter</strong> jusqu’à la fin des rebonds.</p><pre class="code" tabindex="0"><span class="k">volatile</span> <span class="k">uint32_t</span> rebond;                  <span class="c">// µs restantes, 0 = bouton libre</span>
+
+<span class="k">void</span> EXTI4_IRQHandler(<span class="k">void</span>) {
+  <span class="k">if</span> (EXTI-&gt;PR &amp; (1u &lt;&lt; 4)) {
+    action();                              <span class="c">// le premier front compte</span>
+    EXTI-&gt;IMR &amp;= ~(1u &lt;&lt; 4);               <span class="c">// on n'écoute plus la ligne 4</span>
+    EXTI-&gt;PR = 1u &lt;&lt; 4;
+    rebond = 40000;                        <span class="c">// 40 ms avec un SysTick à 1 µs</span>
+  }
+}
+
+<span class="k">void</span> SysTick_Handler(<span class="k">void</span>) {
+  <span class="k">if</span> (rebond != 0 &amp;&amp; --rebond == 0) {
+    EXTI-&gt;PR = 1u &lt;&lt; 4;                    <span class="c">// jette les fronts arrivés entre-temps</span>
+    EXTI-&gt;IMR |= 1u &lt;&lt; 4;                  <span class="c">// on écoute à nouveau</span>
+  }
+}</pre><p>Pourquoi effacer PR juste avant de réécouter ? Les rebonds ont levé ce bit pendant le silence. Sans cette ligne, le handler repartirait aussitôt.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Pour couper une interruption EXTI4</th><th>Verdict</th></tr></thead><tbody><tr><td><code>EXTI-&gt;IMR &amp;= ~(1u &lt;&lt; 4)</code></td><td>✅ IMR est un registre ordinaire : 0 coupe la ligne.</td></tr><tr><td><code>NVIC-&gt;ICER[0] = 1u &lt;&lt; 10</code></td><td>✅ EXTI4 a le numéro 10. Écrire 1 désactive.</td></tr><tr><td><code>NVIC-&gt;ISER[0] &amp;= ~(1u &lt;&lt; 10)</code></td><td>❌ Écrire 0 dans ISER ne fait rien.</td></tr><tr><td><code>EXTI-&gt;PR &amp;= ~(1u &lt;&lt; 4)</code></td><td>❌ N’efface pas la ligne 4, et efface les autres.</td></tr></tbody></table></div><div class="box box-ex"><span class="box-label">À toi</span><p>Deux boutons avec rebonds, PA6 et PA8, changent la vitesse d’un signal déjà généré par SysTick. Combien de handlers ? Peux-tu utiliser un seul SysTick pour tout ?</p><details class="sol"><summary>Indice</summary><div><p>Regarde le tableau des handlers EXTI. Et rien n’interdit plusieurs compteurs dans SysTick.</p></div></details><details class="sol"><summary>Réponse</summary><div><p><strong>Deux handlers</strong> : EXTI9_5, avec un test de PR pour chaque ligne, et SysTick. Il n’y a qu’un SysTick, donc il porte plusieurs compteurs indépendants : un pour le signal, un par bouton. S’il s’arrête à la fin de l’envoi, les rebonds ne sont plus comptés : laisse-le tourner et utilise un drapeau <code>occupe</code>.</p></div></details></div>
+</section>
+<section class="tab-content" id="dma">
+<h2><span class="h-num">Chapitre 6</span>DMA, le déménageur</h2><p><strong>La question :</strong> comment déplacer beaucoup de données sans occuper le processeur ?</p><p>Direct Memory Access : un circuit qui ne sait faire qu’une chose, <strong>copier</strong>. Sans lui, chaque donnée coûte au processeur une lecture et une écriture sur le bus.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Registre</th><th>Le nom</th><th>Ce qu’on y écrit</th></tr></thead><tbody><tr><td><b>CPAR</b></td><td>Channel Peripheral Address</td><td>l’adresse côté périphérique</td></tr><tr><td><b>CMAR</b></td><td>Channel Memory Address</td><td>l’adresse côté mémoire</td></tr><tr><td><b>CNDTR</b></td><td>Channel Number of Data</td><td>combien de données, pas combien d’octets</td></tr><tr><td><b>CCR</b></td><td>Channel Configuration</td><td>comment : sens, tailles, mode, démarrage</td></tr></tbody></table></div><div class="formula">adresse = base + 0x08 + (x − 1) × 0x14 + offset</div><p>Base DMA1 : 0x40020000. Base DMA2 : 0x40020400. Offsets : CCR 0x00, CNDTR 0x04, CPAR 0x08, CMAR 0x0C. <strong>Exemple</strong>, CPAR du canal 5 de DMA2 : 0x40020400 + 0x58 + 0x08 = <strong>0x40020460</strong>.</p><div class="viz-card"><div class="viz-header"><div class="viz-title">Le registre CCR, bit par bit</div><div class="viz-tag">STM32F1</div></div><div class="bits" id="ccr"></div><div class="big" id="ccr-v"></div><p id="ccr-t" style="margin:0"></p><div class="btn-group"><button class="btn" data-c="167">UART → tableau, circulaire (ex. 09)</button><button class="btn" data-c="18118">Examen 2019 (ex. 08)</button><button class="btn" data-c="0">Tout à 0</button></div></div><ul><li><strong>MINC / PINC</strong> : l’adresse avance-t-elle ? Un tableau : oui. Le registre DR d’un UART : non.</li><li><strong>DIR</strong> : 0, de CPAR vers CMAR. 1, de CMAR vers CPAR. En mémoire à mémoire aussi.</li><li><strong>CIRC</strong> : 1, on recommence sans fin.</li><li><strong>EN</strong> s’écrit en dernier, quand tout est prêt.</li><li>Même niveau PL : le canal de plus petit numéro passe d’abord.</li></ul><h3>Quand les tailles sont différentes</h3><p>CNDTR compte des <strong>transferts</strong>. Chaque transfert lit PSIZE et écrit MSIZE. Si la destination est plus petite, seuls les octets de <strong>poids faible</strong> passent. Si elle est plus grande, on complète par des zéros. Et chaque adresse avance de <strong>sa propre</strong> taille.</p><div class="viz-card"><div class="viz-header"><div class="viz-title">Lire une taille, en écrire une autre</div><div class="viz-tag">CPAR → CMAR</div></div><p>Source, octet par octet en mémoire : <code>A B C D E F G H I J K L M N O P</code>. La destination contient des points au départ.</p><div class="dm"><label>PSIZE (lecture)<select id="d-p"><option value="1">8 bits</option><option value="2">16 bits</option><option value="4" selected>32 bits</option></select></label><label>MSIZE (écriture)<select id="d-m"><option value="1">8 bits</option><option value="2" selected>16 bits</option><option value="4">32 bits</option></select></label><label>CNDTR<input id="d-n" type="number" min="0" max="16" value="3"></label><label>PINC<select id="d-pi"><option>1</option><option>0</option></select></label><label>MINC<select id="d-mi"><option>1</option><option>0</option></select></label></div><div class="dst" id="d-o" aria-live="polite"></div><p id="d-t" style="margin:10px 0 0"></p></div><div class="method-card"><div class="method-question">Retrouver CCR à partir du résultat (type 2024)</div><ol class="method-steps"><li><strong>Qui a changé ?</strong> C’est la destination. Elle est dans CMAR : DIR = 0. Dans CPAR : DIR = 1.</li><li><strong>Deux tableaux en mémoire</strong> : MEM2MEM = 1. Les deux adresses avancent : PINC = MINC = 1.</li><li><strong>Combien d’octets copiés, puis combien sautés ?</strong> Copiés d’affilée : la plus petite taille. L’écart entre deux départs dans la source : la taille de lecture.</li><li><strong>Côté destination</strong>, l’écart entre deux départs donne la taille d’écriture.</li><li><strong>Compte les transferts</strong> : c’est CNDTR, le <code>Size</code> du code.</li><li><strong>Adresses finales</strong> : l’énoncé demande CMAR et CPAR à la fin. Le cours écrit qu’ils sont incrémentés à chaque transfert : départ + Size × taille.</li><li>Assemble les 15 bits, groupe par 4, et mets à 0 ce qui n’a pas d’effet.</li></ol><div class="method-tip">Le processeur est little endian : 0x1011 est rangé 0x11 puis 0x10. Écris toujours les octets un par un.</div></div><div class="warn amb">Le manuel de ST dit que, sur STM32F1, le logiciel ne peut pas lire l’adresse courante : CPAR et CMAR gardent la valeur écrite. La diapo dit « CMAR is incremented ». À l’examen, réponds avec la règle du cours, et cite-la.</div><h3>HT, TC et le double buffer</h3><div class="recap-wrap"><table class="recap"><thead><tr><th>Interruption</th><th>Quand</th></tr></thead><tbody><tr><td><b>HT</b>, Half Transfer</td><td>la moitié est copiée</td></tr><tr><td><b>TC</b>, Transfer Complete</td><td>tout est copié</td></tr><tr><td><b>TE</b>, Transfer Error</td><td>mauvaise adresse, le canal s’arrête</td></tr></tbody></table></div><p><strong>Le problème :</strong> les données arrivent sans pause, par paquets de N. Si tu attends TC pour traiter, les suivantes écrasent le tableau. <strong>La solution :</strong> un tableau de <strong>2 × N</strong>, en circulaire, avec HT et TC.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Moment</th><th>Le DMA remplit</th><th>Le processeur traite</th></tr></thead><tbody><tr><td>Départ</td><td>moitié 1</td><td>rien</td></tr><tr><td>HT</td><td>moitié 2</td><td>moitié 1</td></tr><tr><td>TC</td><td>moitié 1</td><td>moitié 2</td></tr></tbody></table></div><p>Seule condition : traiter une moitié plus vite que le DMA ne remplit l’autre.</p><pre class="code" tabindex="0"><span class="k">void</span> DMA1_Channel5_IRQHandler(<span class="k">void</span>) {           <span class="c">// USART1_RX = DMA1, canal 5</span>
+  <span class="k">if</span> (DMA_GetITStatus(DMA1_IT_HT5)) {
+    traiter(&amp;buf[0], N);                        <span class="c">// moitié 1</span>
+    DMA_ClearITPendingBit(DMA1_IT_HT5);
+  }
+  <span class="k">if</span> (DMA_GetITStatus(DMA1_IT_TC5)) {
+    traiter(&amp;buf[N], N);                        <span class="c">// moitié 2</span>
+    DMA_ClearITPendingBit(DMA1_IT_TC5);
+  }
+}</pre><h3>Avec la HAL</h3><div class="recap-wrap"><table class="recap"><thead><tr><th>Transfert</th><th>Lancer</th><th>Savoir que c’est fini</th></tr></thead><tbody><tr><td><b>Périphérique ↔ mémoire</b></td><td><code>HAL_UART_Receive_DMA(&amp;huart2, buf, 50)</code></td><td><code>HAL_UART_RxCpltCallback</code> (TC), <code>HAL_UART_RxHalfCpltCallback</code> (HT)</td></tr><tr><td><b>Mémoire → mémoire</b></td><td><code>HAL_DMA_Start_IT(&amp;hdma, src, dst, n)</code></td><td>Une fonction à toi, enregistrée avec <code>HAL_DMA_RegisterCallback</code></td></tr></tbody></table></div><p>Sur STM32F4, les canaux deviennent des <strong>streams</strong>, et DMA1 <strong>ne fait pas</strong> de mémoire à mémoire : il faut DMA2.</p><h3>Interruption ou DMA ?</h3><p>Question posée en 2022.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Choisis</th><th>Quand</th></tr></thead><tbody><tr><td><b>L’interruption</b></td><td>Peu de données, ou une réaction à chaque donnée : une commande d’un caractère, par exemple.</td></tr><tr><td><b>Le DMA</b></td><td>Beaucoup de données ou un débit élevé, à traiter par blocs : Ethernet, USB, ADC.</td></tr></tbody></table></div>
+</section>
+<section class="tab-content" id="nvic">
+<h2><span class="h-num">Chapitre 5 · diapos 54 à 78 du PDF</span>NVIC, silence et privilèges</h2><h3>La vie d’une interruption</h3><p>Deux bits suffisent à décrire chaque IRQ. <strong>Pending</strong> (registre ISPR) : elle a sonné. <strong>Active</strong> (registre IABR) : son handler a commencé et n’est pas fini.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Pending</th><th>Active</th><th>État</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Inactive</td></tr><tr><td>1</td><td>0</td><td>En attente</td></tr><tr><td>0</td><td>1</td><td>En cours</td></tr><tr><td>1</td><td>1</td><td>En cours, et redemandée</td></tr></tbody></table></div><ul><li>L’IRQ monte alors que l’interruption n’est pas active : pending = 1.</li><li>Le handler démarre : active = 1 et pending = 0.</li><li>Il se termine : active = 0. Si l’IRQ est encore à 1, pending repasse à 1. C’est pour ça qu’il faut effacer le flag du périphérique.</li><li>Une IRQ désactivée peut quand même être pending. Si tu l’actives plus tard, son handler part <strong>tout de suite</strong>.</li></ul><div class="recap-wrap"><table class="recap"><thead><tr><th>Registre</th><th>Écrire 1 dans le bit n</th><th>En HAL</th></tr></thead><tbody><tr><td><b>ISER</b></td><td>active l’IRQ n</td><td><code>HAL_NVIC_EnableIRQ</code></td></tr><tr><td><b>ICER</b></td><td>désactive l’IRQ n</td><td><code>HAL_NVIC_DisableIRQ</code></td></tr><tr><td><b>ISPR</b></td><td>force pending à 1</td><td><code>HAL_NVIC_SetPendingIRQ</code></td></tr><tr><td><b>ICPR</b></td><td>remet pending à 0</td><td><code>HAL_NVIC_ClearPendingIRQ</code></td></tr><tr><td><b>IABR</b></td><td>lecture seule : handler en cours ?</td><td><code>HAL_NVIC_GetActive</code></td></tr></tbody></table></div><p>Chaque registre a 32 bits. Pour l’IRQ n : registre <code>n / 32</code>, bit <code>n % 32</code>. EXTI15_10 a le numéro 40 : registre 1, bit 8.</p><div class="warn">Dans ces registres, <strong>écrire 0 ne fait rien</strong>. Donc <code>ISER[0] &amp;= ~(1u &lt;&lt; 10)</code> ne désactive pas l’IRQ 10. Il faut <code>ICER[0] = 1u &lt;&lt; 10</code>. Ce genre de ligne est à juger dans le sujet 2026, partie anti-rebond.</div><h3>« Ne pas déranger »</h3><p>Ces registres sont dans le cœur. Ils n’ont pas d’adresse : on y accède par des instructions spéciales (MRS, MSR) ou par les fonctions CMSIS.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Registre</th><th>Ce qu’il bloque</th><th>Fonction</th></tr></thead><tbody><tr><td><b>PRIMASK</b> = 1</td><td>tout, sauf NMI et HardFault</td><td><code>__disable_irq()</code> / <code>__enable_irq()</code></td></tr><tr><td><b>FAULTMASK</b> = 1</td><td>tout, sauf NMI</td><td><code>__set_FAULTMASK(1)</code></td></tr><tr><td><b>BASEPRI</b> = x</td><td>les priorités de valeur ≥ x. 0 : aucun blocage</td><td><code>__set_BASEPRI(x)</code></td></tr><tr><td><b>IPSR</b></td><td>rien : il donne le numéro de l’exception en cours, 0 hors handler</td><td><code>__get_IPSR()</code></td></tr></tbody></table></div><p><strong>Exemple.</strong> I = 0xA0, J = 0xB0, K = 0xD0, avec <code>__set_BASEPRI(0xB0)</code>. ✅ I passe, car 0xA0 &lt; 0xB0. ❌ J et K sont bloquées : l’égalité bloque aussi.</p><h3>Modes et privilèges</h3><p>Le but : une tâche utilisateur ne doit pas pouvoir casser tout le système.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Code</th><th>Mode</th><th>PRIV</th><th>SPSEL (pile)</th></tr></thead><tbody><tr><td><b>Tâche utilisateur</b></td><td>Thread</td><td>1 : non privilégié</td><td>1 : PSP</td></tr><tr><td><b>Tâche de l’OS</b></td><td>Thread</td><td>0 : privilégié</td><td>1 : PSP</td></tr><tr><td><b>Noyau</b></td><td>Thread</td><td>0</td><td>0 : MSP</td></tr><tr><td><b>Handler</b></td><td>Handler</td><td>toujours privilégié</td><td>toujours MSP</td></tr></tbody></table></div><p>Descendre de privilégié à non privilégié : il suffit d’écrire PRIV = 1. Remonter seul est <strong>impossible</strong>, il faut passer par une exception.</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Exception</th><th>Quand</th><th>Pour quoi</th></tr></thead><tbody><tr><td><b>SVC</b>, SuperVisor Call</td><td>Synchrone : tout de suite</td><td>Une tâche demande un service au noyau.</td></tr><tr><td><b>PendSV</b>, Pendable Service</td><td>Asynchrone : quand plus rien ne presse, avec la plus faible priorité</td><td>Le changement de tâche dans un RTOS.</td></tr></tbody></table></div><div class="warn amb">PDF du Ch. 5, page 77 : le sens du bit PRIV est inversé. <strong>PRIV = 0 est le niveau privilégié</strong>, comme le disent les autres pages.</div>
+</section>
+<section class="tab-content" id="fsm">
+<h2><span class="h-num">Conception d’applications embarquées</span>Structurer le code : FSM et sections critiques</h2><h3>Du dessin au tableau</h3><p>Finite State Machine : on est toujours dans <strong>un seul</strong> état. Un état dit ce que je fais maintenant. Une transition dit où aller selon l’entrée. Le moteur ne change jamais, seul le tableau change.</p><pre class="code" tabindex="0"><span class="k">typedef</span> <span class="k">struct</span> {
+  <span class="k">uint32_t</span> ouest, sud;        <span class="c">// feux : 1 = vert, 2 = jaune, 4 = rouge</span>
+  <span class="k">uint32_t</span> attente;           <span class="c">// secondes</span>
+  <span class="k">uint8_t</span>  suivant[4];        <span class="c">// indice = entrée, de 0 à 3</span>
+} Etat;
+
+#<span class="k">define</span> GoW 0
+#<span class="k">define</span> SlowW 1
+#<span class="k">define</span> GoS 2
+#<span class="k">define</span> SlowS 3
+Etat FSM[4] = {               <span class="c">// entrée = PC9 PC8 : 00, 01 ouest, 10 sud, 11</span>
+  { 1, 4, 30, { GoW, GoW, SlowW, SlowW } },
+  { 2, 4,  5, { GoS, GoS, GoS,   GoS   } },
+  { 4, 1, 30, { GoS, SlowS, GoS, SlowS } },
+  { 4, 2,  5, { GoW, GoW, GoW,   GoW   } } };</pre><div class="warn amb">Dans le tableau et le code des diapos, GoS va directement à GoW quand personne n’attend à l’ouest. Cela passerait du vert au rouge sans jaune. La règle de l’énoncé et le dessin disent de <strong>rester en GoS</strong>.</div><h3>Cinq problèmes, cinq réponses</h3><div class="recap-wrap"><table class="recap"><thead><tr><th>Problème</th><th>Réponse</th><th>En une phrase</th></tr></thead><tbody><tr><td><b>Handler trop long</b></td><td>top half / bottom half</td><td>L’urgent dans le handler, le reste dans <code>main</code>.</td></tr><tr><td><b>main ne voit pas la variable changer</b></td><td><code>volatile</code></td><td>Le compilateur doit la relire à chaque fois.</td></tr><tr><td><b>Data race</b></td><td>section critique</td><td>Entre le test et l’action, un handler a changé la variable.</td></tr><tr><td><b>Interruptions coupées trop longtemps</b></td><td>traitement différé</td><td>Ne protège que lire, tester, remettre à zéro.</td></tr><tr><td><b>La valeur change entre-temps</b></td><td>snapshot</td><td>Copie-la pendant la section critique, utilise la copie après.</td></tr></tbody></table></div><p>La version finale, à savoir écrire :</p><pre class="code" tabindex="0"><span class="k">volatile</span> <span class="k">uint32_t</span> TimeCnt, InputVal;
+<span class="k">void</span> SysTick_Handler(<span class="k">void</span>) { TimeCnt++; }        <span class="c">// top half : une ligne</span>
+
+<span class="k">while</span> (1) {                                      <span class="c">// bottom half, dans main</span>
+  <span class="k">uint32_t</span> limite = FSM[s].attente * 1000, copie;
+  __disable_irq();
+  copie = TimeCnt;                               <span class="c">// snapshot</span>
+  <span class="k">if</span> (copie &gt;= limite) TimeCnt = 0;
+  __enable_irq();
+
+  <span class="k">if</span> (copie &gt;= limite) {
+    s = FSM[s].suivant[InputVal];
+    afficher(s);
+  }
+  __WFI();                                       <span class="c">// dort jusqu’à la prochaine interruption</span>
+}</pre><div class="warn amb">PC8 et PC9 sont sur les lignes 8 et 9 : leur handler est <code>EXTI9_5</code>, pas <code>EXTI15_10</code> comme sur une diapo.</div><h3>Superloop, interruptions ou RTOS</h3><div class="recap-wrap"><table class="recap"><thead><tr><th>Architecture</th><th>Pour</th><th>Contre</th></tr></thead><tbody><tr><td><b>Superloop</b></td><td>Simple : chaque tâche à son tour.</td><td>Une tâche lente bloque les autres, et le processeur ne dort jamais.</td></tr><tr><td><b>Tout en interruptions</b></td><td>Rapide, économe.</td><td>Data races, échéances manquées, petites priorités jamais servies.</td></tr><tr><td><b>RTOS</b></td><td>Temps de réponse prévisible, une pile par tâche.</td><td>Plus complexe.</td></tr></tbody></table></div><p><strong>Pourquoi le changement de tâche est-il dans PendSV et pas dans SysTick ?</strong> On peut le demander de plusieurs endroits, pas seulement au tick. Et il n’est pas urgent : les vraies interruptions doivent finir d’abord. Il faut donc une exception logicielle, avec la plus faible priorité.</p>
+</section>
+<section class="tab-content" id="quiz">
+<h2><span class="h-num">Avant l’examen</span>Vérifie-toi</h2><p>Score : <strong id="score">0 / 12</strong>. Seul ton premier choix compte.</p><div id="quiz"></div><h3>Check-list</h3><ul class="check" id="check"><li><label><input type="checkbox">Je refais les exercices 05 et 06 sur papier, sans regarder.</label></li><li><label><input type="checkbox">Je refais l’exercice 08 : chronogramme avec DMA.</label></li><li><label><input type="checkbox">Je calcule une période SysTick et je connais sa limite de 24 bits.</label></li><li><label><input type="checkbox">Je donne le bon handler pour n’importe quel pin.</label></li><li><label><input type="checkbox">Je sais quels registres s’effacent en écrivant 1.</label></li><li><label><input type="checkbox">J’écris la réception série logicielle avec deux handlers.</label></li><li><label><input type="checkbox">J’écris un anti-rebond sans HAL_Delay.</label></li><li><label><input type="checkbox">Je lis et j’écris un CCR bit par bit.</label></li><li><label><input type="checkbox">J’explique le double buffer avec HT et TC.</label></li><li><label><input type="checkbox">J’écris la boucle avec snapshot et section critique.</label></li><li><label><input type="checkbox">Je fais le sujet 2024 en 1 h 30.</label></li></ul><div class="box box-prop"><span class="box-label">Le reste du programme</span><p><a href="../../bas-niveau.html">Résumé Ch. 1–5</a> · <a href="../extra/reels.html">Reels</a>, 9 à 33 pour cette page · <a href="../extra/hal-mindmap.html">Carte HAL GPIO</a></p></div>
+</section>
+</main>
+<footer><div class="footer-ornament">◆ ◆ ◆</div>Programmation bas niveau · Ch. 5 (suite) et 6 · réception, émission et anti-rebond compilés et testés en simulation, chronogrammes recalculés · document non officiel</footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* onglets */
+const btns=document.querySelectorAll('.tab-btn'),tabs=document.querySelectorAll('.tab-content');
+function show(id,scroll){btns.forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);if(on){const n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-40}});tabs.forEach(t=>t.classList.toggle('active',t.id===id));
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(scroll)window.scrollTo({top:document.querySelector('.tabs-wrapper').offsetTop-4,behavior:'smooth'})}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab,true)));
+const h=(location.hash||'').slice(1);if(h&&$(h)&&$(h).classList.contains('tab-content'))show(h);
+
+/* moteur NVIC : PUSH 12, TC 6, POP 12. irq = {nom,pre,sub,dur,clr,ev:[...]}  clr = cycle du handler où le bit retombe (0 = au début, -1 = jamais) */
+function nvic(irqs,fin){
+  const P=irqs.map(()=>0),seg=[],lost=[],stack=[];let cur=null,ph='main',t0=0,end=0,cible=null;
+  const better=(a,b)=>{const A=irqs[a],B=irqs[b];return A.pre-B.pre||A.sub-B.sub||a-b};
+  const actif=i=>(cur&&cur.i===i)||stack.some(s=>s.i===i);
+  const top=()=>{let b=-1;P.forEach((p,i)=>{if(p&&!actif(i)&&(b<0||better(i,b)<0))b=i});return b};
+  const passe=(j,i)=>j>=0&&irqs[j].pre<irqs[i].pre;
+  const add=(k,a,b,i,cut)=>{if(b>a)seg.push({k,a,b,i,cut})};
+  const go=(k,t,n)=>{ph=k;t0=t;end=t+n};
+  for(let t=0;t<=fin;t++){
+    irqs.forEach((q,i)=>q.ev.forEach(e=>{if(e===t){if(P[i])lost.push([i,t]);else P[i]=1}}));
+    for(let again=true;again;){again=false;
+      const h=top();
+      if(ph==='main'){if(h>=0)go('PUSH',t,12)}
+      else if(ph==='isr'){const q=irqs[cur.i];
+        if(cur.done>=q.dur){add('ISR',t0,t,cur.i);cur=null;const g=top(),s=stack[stack.length-1];
+          if(g>=0&&(!s||passe(g,s.i))){cible=g;go('TC',t,6)}else go('POP',t,12);}
+        else if(passe(h,cur.i)){add('ISR',t0,t,cur.i,true);stack.push(cur);cur=null;go('PUSH',t,12)}}
+      else if(ph==='PUSH'){if(t>=end){add('PUSH',t0,t);cur={i:top(),done:0};if(irqs[cur.i].clr===0)P[cur.i]=0;ph='isr';t0=t;again=true}}
+      else if(ph==='TC'){if(t>=end){add('TC',t0,t);cur={i:top(),done:0};if(irqs[cur.i].clr===0)P[cur.i]=0;ph='isr';t0=t;again=true}
+        else if(h!==cible){add('TC',t0,t,null,true);cible=h;go('TC',t,6)}}
+      else if(ph==='POP'){const s=stack[stack.length-1];
+        if(t>=end){add('POP',t0,t);if(s){cur=stack.pop();ph='isr';t0=t}else ph='main';again=true}
+        else if(h>=0&&(!s||passe(h,s.i))){add('POP',t0,t,null,true);cible=h;go('TC',t,6)}}
+    }
+    if(ph==='isr'&&cur){cur.done++;if(cur.done===irqs[cur.i].clr)P[cur.i]=0}
+  }
+  if(ph!=='main')add(ph==='isr'?'ISR':ph,t0,fin,cur?cur.i:null);
+  return{seg,lost};
+}
+
+/* simulateur */
+const X=(nom,pre,sub,dur,clr,ev)=>({nom,pre,sub,dur,clr,ev});
+const PRE={
+ 'Ex. 05, T = 10':[X('IRQ1',1,0,20,20,[20]),X('IRQ2',2,0,20,20,[10]),X('IRQ3',3,0,20,20,[0]),X('IRQ4',4,0,20,20,[80])],
+ 'Ex. 05, T = 20':[X('IRQ1',1,0,20,20,[30]),X('IRQ2',2,0,20,20,[20]),X('IRQ3',3,0,20,20,[0]),X('IRQ4',4,0,20,20,[80])],
+ 'Ex. 06':[X('Int2',1,0,20,20,[20,30,40,90]),X('Int1',2,0,20,-1,[85]),X('Int0',3,0,20,20,[0,50,60])],
+ 'Ex. 08 (2019)':[X('EXTI1',1,0,18,17,[10,20]),X('EXTI0',2,0,14,1,[0,20,30,70,80]),X('DMA',3,0,12,12,[60,90])],
+ 'SysTick + EXTI':[X('SysTick',0,0,8,0,[50,100,150]),X('EXTI0',1,0,30,30,[10,60,95])]};
+const COL=['#7B2D26','#2C5664','#B8924A','#5d6b3a'];let irqs=[];
+function form(){$('sim-in').innerHTML=irqs.map((q,i)=>`<tr>${[['nom',q.nom,'text'],['pre',q.pre],['sub',q.sub],['dur',q.dur],['clr',q.clr],['ev',q.ev.join(', '),'text']].map(([k,v,t])=>`<td><input id="s-${i}-${k}" aria-label="${k} ligne ${i+1}" data-i="${i}" data-k="${k}" type="${t||'number'}" value="${esc(v)}"></td>`).join('')}</tr>`).join('')}
+function read(){document.querySelectorAll('#sim-in input').forEach(e=>{const q=irqs[+e.dataset.i],k=e.dataset.k,n=parseInt(e.value,10);
+  if(k==='nom')q.nom=e.value.slice(0,10)||'IRQ';else if(k==='ev')q.ev=(e.value.match(/\d+/g)||[]).map(Number).filter(x=>x<=400).slice(0,20);else q[k]=isNaN(n)?0:k==='dur'?Math.min(200,Math.max(1,n)):k==='clr'?Math.max(-1,n):Math.max(0,n)})}
+function load(k){irqs=PRE[k].map(q=>Object.assign({},q,{ev:q.ev.slice()}));form();$('sim-out').innerHTML='';document.querySelectorAll('#sim-pre .btn').forEach(b=>b.classList.toggle('btn-active',b.textContent===k))}
+$('sim-pre').innerHTML=Object.keys(PRE).map(k=>`<button class="btn">${k}</button>`).join('');
+$('sim-pre').querySelectorAll('button').forEach(b=>b.onclick=()=>load(b.textContent));
+$('sim-go').onclick=()=>{read();
+  const last=Math.max(0,...irqs.flatMap(q=>q.ev)),inf=irqs.some(q=>q.clr<0||q.clr>q.dur),fin=Math.min(900,last+(inf?95:irqs.reduce((a,q)=>a+q.dur*(q.ev.length+1)+30,40)));
+  const r=nvic(irqs,fin),end=Math.max(20,...r.seg.map(s=>s.b)),W=1000,L=86,px=(W-L-14)/end,x=t=>L+t*px,n=irqs.length,lh=34,yc=20+n*lh,Hh=yc+74;
+  const st=end>400?50:end>180?20:10;let s='';
+  for(let t=0;t<=end;t+=st)s+=`<line x1="${x(t)}" y1="10" x2="${x(t)}" y2="${yc+44}" stroke="#DDD3BF"/><text x="${x(t)}" y="${yc+62}" text-anchor="middle">${t}</text>`;
+  irqs.forEach((q,i)=>{const y=14+i*lh;s+=`<text x="6" y="${y+18}" style="font-weight:600">${esc(q.nom)}</text><line x1="${L}" y1="${y+26}" x2="${W-14}" y2="${y+26}" stroke="#C9BFAC"/>`;
+    q.ev.forEach(e=>{if(e>end)return;const p=r.lost.some(l=>l[0]===i&&l[1]===e);s+=`<path d="M${x(e)} ${y+26}V${y+8}M${x(e)-4} ${y+13}L${x(e)} ${y+7}L${x(e)+4} ${y+13}" fill="none" stroke="${p?'#a99c88':COL[i%4]}" stroke-width="2"${p?' stroke-dasharray="3 2"':''}/>`})});
+  s+=`<text x="6" y="${yc+28}" style="font-weight:600">CPU</text>`;
+  r.seg.forEach(g=>{const isr=g.k==='ISR',w=(g.b-g.a)*px,c=isr?COL[g.i%4]:g.k==='TC'?'#CFE0D2':g.k==='PUSH'?'#DDD3BF':'#C9BFAC',lab=isr?irqs[g.i].nom:g.k;
+    s+=`<rect x="${x(g.a)}" y="${yc+8}" width="${Math.max(1,w)}" height="32" fill="${c}" stroke="#FCFAF3"><title>${esc(lab)} : ${g.a} → ${g.b}</title></rect>`;
+    if(w>lab.length*6.8+2)s+=`<text x="${x(g.a)+w/2}" y="${yc+28}" text-anchor="middle" style="fill:${isr?'#fff':'#1F1A14'}">${esc(lab)}</text>`});
+  const suite=r.seg.map(g=>(g.k==='ISR'?'<strong>'+esc(irqs[g.i].nom)+'</strong>':g.k)+' '+g.a+'→'+g.b+(g.cut?' (coupé)':'')).join(' · ');
+  const tab=irqs.map((q,i)=>{const p=r.seg.filter(g=>g.k==='ISR'&&g.i===i);let k=p.filter(g=>!g.cut).length;return`<tr><td><b>${esc(q.nom)}</b></td><td>${q.clr<0||q.clr>q.dur?'sans fin':k}</td><td>${p.map(g=>g.a+' → '+g.b).join(', ')||'aucune'}</td><td>${r.lost.filter(l=>l[0]===i).map(l=>l[1]).join(', ')||'aucun'}</td></tr>`}).join('');
+  $('sim-out').innerHTML=`<div class="chr" tabindex="0"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Chronogramme">${s}</svg></div><p style="margin:12px 0">${suite}</p><div class="recap-wrap"><table class="recap"><thead><tr><th>Handler</th><th>Exécutions</th><th>Début → fin</th><th>Événements perdus</th></tr></thead><tbody>${tab}</tbody></table></div>${inf?'<p>Un bit n’est jamais effacé : le handler recommence sans fin. Le dessin s’arrête arbitrairement.</p>':''}`};
+load('Ex. 05, T = 10');
+
+/* CCR */
+const B=['EN','TCIE','HTIE','TEIE','DIR','CIRC','PINC','MINC','PSIZE','PSIZE','MSIZE','MSIZE','PL','PL','MEM2MEM'],SH=Object.assign(B.slice(),{14:'M2M'});let ccr=167;
+function rc(){$('ccr').innerHTML=[...Array(15)].map((_,k)=>{const i=14-k,o=ccr>>i&1;return`<button class="${o?'on':''}" data-b="${i}" aria-pressed="${!!o}" aria-label="bit ${i} ${B[i]}"><small>${i}</small>${o}<small>${SH[i]}</small></button>`}).join('');
+  $('ccr').querySelectorAll('button').forEach(b=>b.onclick=()=>{ccr^=1<<b.dataset.b;rc();$('ccr').querySelector('[data-b="'+b.dataset.b+'"]').focus()});
+  const g=(s)=>ccr>>s&3,z=v=>['8 bits','16 bits','32 bits','réservé'][v],on=i=>ccr>>i&1;
+  $('ccr-v').textContent='0x'+ccr.toString(16).toUpperCase().padStart(4,'0');
+  const it=[on(2)&&'HT',on(1)&&'TC',on(3)&&'TE'].filter(Boolean);
+  $('ccr-t').textContent=(on(14)?'Mémoire à mémoire. ':'Avec un périphérique. ')+(on(4)?'De CMAR vers CPAR. ':'De CPAR vers CMAR. ')+'CPAR : '+z(g(8))+', '+(on(6)?'avance':'fixe')+'. CMAR : '+z(g(10))+', '+(on(7)?'avance':'fixe')+'. '+(on(5)?'Circulaire. ':'Une seule fois. ')+'Priorité '+['basse','moyenne','haute','très haute'][g(12)]+'. Interruptions : '+(it.join(', ')||'aucune')+'. '+(on(0)?'Démarré.':'Pas encore démarré (EN = 0).')}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ccr=+b.dataset.c;rc()});rc();
+
+/* tailles */
+function rd(){const p=+$('d-p').value,m=+$('d-m').value,n=Math.max(0,Math.min(16,parseInt($('d-n').value,10)||0)),pi=+$('d-pi').value,mi=+$('d-mi').value,src='ABCDEFGHIJKLMNOP',len=Math.max(16,mi?n*m:m),d=Array(len).fill('·');let over=false;
+  for(let k=0;k<n;k++)for(let j=0;j<m;j++){const a=(pi?k*p:0)+j;if(j<p&&a>=16)over=true;d[(mi?k*m:0)+j]=j<p?(src[a]||'?'):'0'}
+  $('d-o').textContent=d.join(' ');
+  $('d-t').textContent='Chaque transfert lit '+p+' octet'+(p>1?'s':'')+' et en écrit '+m+'. À la fin, avec la règle du cours : CPAR + '+(pi?n*p:0)+', CMAR + '+(mi?n*m:0)+'.'+(m>p?' Les 0 sont des octets nuls ajoutés.':'')+(over?' Les « ? » sont lus après la fin de la source.':'')}
+['d-p','d-m','d-n','d-pi','d-mi'].forEach(i=>$(i).addEventListener('input',rd));rd();
+
+/* quiz */
+const Q=[["Un handler finit, un autre attend déjà. Combien de cycles avant qu’il démarre ?", ["12", "6", "24"], 1, "Tail chaining : ni POP ni PUSH, seulement 6 cycles."], ["Un handler (préemption 1, sous-prio 3) tourne. Arrive une IRQ (préemption 1, sous-prio 0).", ["Elle l’interrompt", "Elle attend"], 1, "Même préemption : la sous-priorité n’interrompt jamais."], ["Trois fronts arrivent avant que le handler démarre. Combien d’exécutions ?", ["3", "1", "0"], 1, "Le pending est un seul bit."], ["Une IRQ plus forte arrive pendant un PUSH.", ["Nouveau PUSH", "Même PUSH, elle passe d’abord"], 1, "Arrivée tardive : le PUSH sert pour elle."], ["Comment effacer la ligne 4 dans EXTI->PR, et elle seule ?", ["PR &= ~(1u<<4)", "PR |= 1u<<4", "PR = 1u<<4"], 2, "On écrit 1 dans ce bit seulement. Avec |=, on efface aussi les autres lignes en attente."], ["Quel handler pour PC8 ?", ["EXTI8", "EXTI9_5", "EXTI15_10"], 1, "Lignes 5 à 9 : EXTI9_5."], ["HCLK = 20 MHz. SysTick_Config(20) donne une interruption toutes les…", ["1 µs", "20 µs", "1 ms"], 0, "20 cycles / 20 MHz = 1 µs."], ["HAL_Delay dans un handler de même priorité que SysTick :", ["fonctionne", "ne finit jamais"], 1, "SysTick ne peut plus incrémenter le compteur."], ["Réception UART par DMA vers un tableau :", ["PINC = 1, MINC = 0", "PINC = 0, MINC = 1", "PINC = MINC = 1"], 1, "DR ne bouge pas, le tableau avance."], ["On traite des paquets de 50 échantillons sans pause. Taille du tableau ?", ["50", "100", "200"], 1, "2 × N, circulaire, avec HT et TC."], ["PSIZE = 32 bits, MSIZE = 16 bits. Qu’écrit chaque transfert ?", ["les 16 bits de poids faible", "les 16 bits de poids fort"], 0, "Le reste est perdu, et la source avance de 4."], ["__set_BASEPRI(0xB0). Une IRQ de priorité 0xB0 :", ["passe", "est bloquée"], 1, "L’égalité bloque."]];let good=0;
+$('quiz').innerHTML=Q.map((q,i)=>`<div class="scn"><p><strong>${i+1}.</strong> ${esc(q[0])}</p><div class="opts">${q[1].map((o,k)=>`<button class="chip" data-o="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+$('quiz').querySelectorAll('.scn').forEach((s,i)=>{let tried=false;s.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const ok=+c.dataset.o===Q[i][2],fb=s.querySelector('.fb');if(!tried&&ok)good++;tried=true;$('score').textContent=good+' / '+Q.length;s.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',ok&&x===c));fb.className='fb '+(ok?'ok':'ko');fb.textContent=ok?'✓ '+Q[i][3]:'✗ Non. Relis la question, puis réessaie.'})});
+/* check-list mémorisée */
+(function(){const K='bas-niveau-examen-check',L=[...document.querySelectorAll('#check input')];let v=[];try{v=JSON.parse(localStorage.getItem(K))||[]}catch(e){}L.forEach((b,i)=>{b.checked=!!v[i];b.onchange=()=>{try{localStorage.setItem(K,JSON.stringify(L.map(x=>x.checked)))}catch(e){}}})})();
+})();
+</script>
+</body>
+</html>

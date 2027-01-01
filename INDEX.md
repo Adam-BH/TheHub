@@ -66,7 +66,7 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Type | Pour | Document | Fichier |
 |---|---|---|---|
 | Résumé | DS | [Ch. 1–5 · L'essentiel (jusqu'à la diapo 52)](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau.html) | `pages/gl3/sem1/bas-niveau.html` |
-| Résumé | Examen | *Ch. 5 (suite) et 6 · Interruptions HAL, DMA* | à venir |
+| Résumé | Examen | [Ch. 5 (suite) et 6 · Interruptions HAL, DMA](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/cours/interruptions-dma.html) | `pages/gl3/sem1/bas-niveau/cours/interruptions-dma.html` |
 | Extra | DS | [Ch. 3 · Carte HAL GPIO + simulateur](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html) | `pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html` |
 | Extra | Examen | [Ch. 1–6 et conception d'applications · Reels, 33 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/extra/reels.html) | `pages/gl3/sem1/bas-niveau/extra/reels.html` |
 
