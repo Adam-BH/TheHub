@@ -44,7 +44,7 @@ Ask in this order, and stop at the first yes:
    - `pour`: `ds` | `examen`, the test this page prepares for. It is shown as a badge. Chapters taught before the DS are `ds`, later ones are `examen`
    - `titre`: starts with the chapters, `Ch. 1–3 · Propositions et prédicats`, without the matière name. If the chapter numbers are unknown, name the theme; never invent a number
    - `desc`: one sentence. `mots`: extra search words
-   - `doc: true`: a printable document to bring to an exam where documents are allowed (type `examen`). It gets a DOC badge and an « Imprimer » button, which opens the page with `#imprimer`; the page must then call `window.print()`. A4 pages, and a PDF of the same name next to it, made from the page with Chrome: rebuild it after every change. Model: `bas-niveau/examen/document-examen.html`
+   - `doc: true`: a printable document to bring to an exam where documents are allowed (type `examen`). It gets a DOC badge and an « Imprimer » button, which opens the page with `#imprimer`; the page must then call `window.print()`. A4 pages, and a PDF of the same name next to it, made from the page with Chrome: rebuild it after every change. Model and generator: `tools/doc-examen/` (`make.py` builds the page and the PDF)
    - No "Nouveau" mark on anything
    - The page's `<title>` and header line carry the same chapters and DS or Examen
    - **Placeholder:** material that exists in the course but is not published yet gets `avenir: true` and **no `path`**. It shows greyed out as "À venir". When you publish it, replace the placeholder with the real entry. If the scope is not certain, say "à confirmer" in `desc`

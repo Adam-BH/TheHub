@@ -69,7 +69,7 @@ Tous les documents, par matière. Site : https://adam-bh.github.io/TheHub/
 | Résumé | Examen | [Ch. 5 (suite) et 6 · Interruptions HAL, DMA](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/cours/interruptions-dma.html) | `pages/gl3/sem1/bas-niveau/cours/interruptions-dma.html` |
 | Corrigé | Examen | [Ch. 1–6 · Le document à apporter à l'examen](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/examen/document-examen.html) | `pages/gl3/sem1/bas-niveau/examen/document-examen.html` |
 | Extra | DS | [Ch. 3 · Carte HAL GPIO + simulateur](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html) | `pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html` |
-| Extra | Examen | [Ch. 1–6 et conception d'applications · Reels, 33 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/extra/reels.html) | `pages/gl3/sem1/bas-niveau/extra/reels.html` |
+| Extra | Examen | [Ch. 1–6 et conception d'applications · Reels, 34 vidéos à faire défiler](https://adam-bh.github.io/TheHub/pages/gl3/sem1/bas-niveau/extra/reels.html) | `pages/gl3/sem1/bas-niveau/extra/reels.html` |
 
 ### Frameworks de développement (.NET)
 
