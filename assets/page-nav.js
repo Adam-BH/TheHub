@@ -45,12 +45,12 @@
       var menu = el("details"), list = el("ul");
       menu.appendChild(el("summary", "Documents"));
       var kind = { resume: "Résumés", ds: "Corrigés", examen: "Corrigés", extra: "Extras" }, vu = "", many = s.docs.length > 4;
-      s.docs.slice().sort(function (a, b) { return !!a.avenir - !!b.avenir; }).forEach(function (d) {
-        var g = d.avenir ? "À venir" : kind[d.type];
+      s.docs.slice().sort(function (a, b) { return (!!a.avenir - !!b.avenir) || (!!b.doc - !!a.doc); }).forEach(function (d) {
+        var g = d.avenir ? "À venir" : d.doc ? "À imprimer" : kind[d.type];
         if (many && g !== vu) { var h = el("li", g); h.className = "grp"; list.appendChild(h); vu = g; }
         var li = el("li"), row = d.avenir ? el("span") : link("", d.path);
         row.appendChild(el("b", d.titre)).style.fontWeight = 400;
-        var tag = el("small", d.avenir ? "à venir" : P[d.pour] || T[d.type]);
+        var tag = el("small", d.avenir ? "à venir" : d.doc ? "DOC" : P[d.pour] || T[d.type]);
         tag.className = d.avenir ? "avenir" : d.pour || "";
         row.appendChild(tag);
         if (d === cur) row.setAttribute("aria-current", "page");

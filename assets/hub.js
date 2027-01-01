@@ -6,8 +6,8 @@
   const opened = new Set();
   // « 1 DS · 3 examens · 2 extras » : ce qui se cache derrière la ligne à déplier.
   const count = (l) => {
-    const n = (t) => l.filter((d) => d.type === t).length, many = (x, w) => x && x + " " + w + (x > 1 ? "s" : "");
-    return [n("ds") && n("ds") + " DS", many(n("examen"), "examen"), many(n("extra"), "extra")].filter(Boolean).join(" · ");
+    const n = (t) => l.filter((d) => t === "doc" ? d.doc : d.type === t && !d.doc).length, many = (x, w) => x && x + " " + w + (x > 1 ? "s" : "");
+    return [n("doc") && n("doc") + " doc à imprimer", n("ds") && n("ds") + " DS", many(n("examen"), "examen"), many(n("extra"), "extra")].filter(Boolean).join(" · ");
   };
   const $ = (id) => document.getElementById(id);
   const plain = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -24,19 +24,26 @@
     if (state.pour !== "all" && d.pour !== state.pour) return false;
     if (state.type !== "all" && (state.type === "corrige" ? d.type !== "ds" && d.type !== "examen" : d.type !== state.type)) return false;
     if (state.niveau !== "all" && s.niveau !== state.niveau) return false;
-    const hay = plain([s.nom, TYPES[d.type], POUR[d.pour], d.avenir ? "à venir" : "", d.titre, d.desc, d.mots, s.niveau, s.sem].join(" "));
+    const hay = plain([s.nom, TYPES[d.type], POUR[d.pour], d.avenir ? "à venir" : "", d.doc ? "doc document imprimer" : "", d.titre, d.desc, d.mots, s.niveau, s.sem].join(" "));
     return plain(state.q).split(/\s+/).every((w) => hay.includes(w));
   }
 
   function docLink(d) {
     const a = el(d.avenir ? "div" : "a", d.avenir ? "doc doc-avenir" : "doc");
     if (!d.avenir) a.href = d.path;
-    const t = el("span", "doc-title", d.titre + (d.pour ? " " : ""));
+    const t = el("span", "doc-title", d.titre + (d.pour || d.doc ? " " : ""));
+    if (d.doc) t.append(el("span", "badge badge-doc", "DOC"), " ");
     if (d.pour) t.appendChild(el("span", "badge badge-" + d.pour, POUR[d.pour]));
     if (d.avenir) t.appendChild(el("span", "badge badge-avenir", "À venir"));
     a.appendChild(t);
     if (d.desc) a.appendChild(el("span", "doc-desc", d.desc));
-    return a;
+    if (!d.doc) return a;
+    // Document à apporter à l'examen : un bouton qui l'ouvre et lance l'impression.
+    const box = el("div", "doc-wrap"), print = el("a", "doc-print", "Imprimer");
+    print.href = d.path + "#imprimer";
+    print.setAttribute("aria-label", "Imprimer : " + d.titre);
+    box.append(a, print);
+    return box;
   }
 
   function render() {
@@ -66,10 +73,10 @@
         card.id = s.id;
         card.appendChild(el("h3", "matiere-name", s.nom));
         const rows = (groups, into) => groups.forEach((group) => {
-          const type = group[0], items = docs.filter((d) => group.includes(d.type));
+          const type = group[0], items = docs.filter((d) => type === "doc" ? d.doc : !d.doc && group.includes(d.type));
           if (!items.length) return;
           const row = el("div", "doc-row type-" + type), box = el("div", "doc-list");
-          row.appendChild(el("span", "doc-type", TYPES[type]));
+          row.appendChild(el("span", "doc-type", type === "doc" ? "À imprimer" : TYPES[type]));
           items.forEach((d) => box.appendChild(docLink(d)));
           row.appendChild(box);
           into.appendChild(row);
@@ -84,7 +91,7 @@
           fold.open = opened.has(s.id) || Boolean(state.q) || state.pour !== "all" || state.type !== "all";
           sum.addEventListener("click", () => { opened[fold.open ? "delete" : "add"](s.id); });
           fold.appendChild(sum);
-          rows([["ds", "examen"], ["extra"]], fold);
+          rows([["doc"], ["ds", "examen"], ["extra"]], fold);
           card.appendChild(fold);
         }
         grid.appendChild(card);

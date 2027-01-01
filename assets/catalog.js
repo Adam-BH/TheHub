@@ -2,6 +2,7 @@
    Chaque matière a ses docs, rangés par type : resume | ds | examen | extra.
    pour   : "ds" | "examen" = le contrôle pour lequel ce doc sert. S'affiche en badge.
    titre  : commence par les chapitres couverts, ex. "Ch. 1–3 · Propositions et prédicats".
+   doc    : true = document à imprimer et à apporter. Badge DOC et bouton « Imprimer » ; la page lance l'impression avec #imprimer.
    avenir : true = pas encore publié. Pas de path : la carte est grisée et ne s'ouvre pas.
    Dossiers : pages/<niveau>/<semestre>/<matiere>.html (résumé principal)
               pages/<niveau>/<semestre>/<matiere>/{cours,ds,examen,extra}/*.html */
@@ -68,6 +69,7 @@ window.HUB_CATALOG = [
     docs: [
       { type: "resume", pour: "ds", path: "pages/gl3/sem1/bas-niveau.html", titre: "Ch. 1–5 · L'essentiel (jusqu'à la diapo 52)", desc: "Interfaçage mémoire, GPIO, masquage, HAL, UART/I2C, interruptions et NVIC.", mots: "STM32 architecture matérielle" },
       { type: "resume", pour: "examen", path: "pages/gl3/sem1/bas-niveau/cours/interruptions-dma.html", titre: "Ch. 5 (suite) et 6 · Interruptions HAL, DMA", desc: "Chronogrammes avec simulateur, SysTick, EXTI, UART, handlers sans blocage, DMA et FSM, triés par ce qui tombe.", mots: "NVIC callback polling PUSH POP tail chaining anti-rebond SPI CCR HT TC volatile section critique RTOS examen" },
+      { type: "examen", pour: "examen", doc: true, path: "pages/gl3/sem1/bas-niveau/examen/document-examen.html", titre: "Ch. 1–6 · Le document à apporter à l'examen", desc: "39 pages A4 : quelle page ouvrir selon la question, règles et méthodes, modèles de code à recopier, sujets 2019 à 2026 résolus, index.", mots: "documents autorisés pdf A4 fiche chronogramme SPI anti-rebond capteur DMA CCR NVIC FSM GPIO corrigé 2024 2022 2021" },
       { type: "extra", pour: "ds", path: "pages/gl3/sem1/bas-niveau/extra/hal-mindmap.html", titre: "Ch. 3 · Carte HAL GPIO + simulateur", desc: "De GPIO_TypeDef au main, registres RCC/CRH/ODR ligne par ligne." },
       { type: "extra", pour: "examen", path: "pages/gl3/sem1/bas-niveau/extra/reels.html", titre: "Ch. 1–6 et conception d'applications · Reels, 33 vidéos à faire défiler", desc: "44 min en anglais, termes en français : rappel des ch. 1–4, puis interruptions, DMA et FSM en détail, avec les TD et le DS 2026 résolus.", mots: "video tiktok NVIC EXTI SysTick DMA chronogramme FSM RTOS exercice" }
     ]

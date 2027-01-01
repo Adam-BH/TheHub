@@ -768,6 +768,7 @@ button {
 .badge { display: inline-block; margin: 0 5px 0 0; padding: 1px 8px; border: 1px solid; border-radius: 9px; font-family: var(--mono); font-size: 0.66rem; font-weight: 500; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
 .badge-ds { border-color: #9db9c1; background: #e3ecee; color: #234653; }
 .badge-examen { border-color: #d3a49d; background: #f6e2de; color: #6b241e; }
+.badge-doc { border-color: #1f1a14; background: #1f1a14; color: #fff; }
 .badge-avenir { border-style: dashed; border-color: var(--rule-strong); color: #625744; }
 .doc-avenir, .doc-avenir:hover { background: none; cursor: default; }
 .doc-avenir .doc-title, .doc-avenir:hover .doc-title { color: var(--ink-muted); font-style: italic; }
@@ -815,3 +816,7 @@ button {
 .matiere > .doc-fold { border-top: 1px solid var(--paper-deep); padding-top: 4px; }
 .fold-count { margin-left: auto; color: var(--ink-muted); font-weight: 400; font-size: 0.92rem; text-align: right; }
 .doc-fold .doc-row:first-of-type { border-top: 0; }
+.type-doc .doc-type { color: #1f1a14; }
+.doc-print { display: inline-block; margin: 2px 0 6px 8px; padding: 10px 16px; border: 1px solid var(--burgundy); border-radius: 6px; color: var(--burgundy); font-size: 0.92rem; font-weight: 500; line-height: 1.2; text-decoration: none; }
+.doc-print:hover { background: var(--burgundy); color: #fff; }
+.doc-print:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
