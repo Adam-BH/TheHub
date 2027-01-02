@@ -84,4 +84,6 @@ Look for past exams in `_system/past-exams.md` of 9rayaCTX (all the Drives, per 
 - `U` prints a warning when two boxes touch. It does not see arrows that share a line: on the stills, check that each child points to the right parent.
 - Code shown on screen must compile: a method that implements an interface is `public`.
 - Sentences are cached in `work/cache`: after fixing one sentence, `build.py` only redoes that one.
+- One `FR` figure per scene: with two, `FF` clears the first one.
+- If the course draws it (FSM, graph, network), the reel must draw it too, with `GV`. A table alone is not enough (Adam, 2027-01-02).
 - `SVG` drawings go in a `('u', svg, sentence)` brick. `A_()` in `dsl.py` draws the matchstick formulas of Logique, reel 04.
