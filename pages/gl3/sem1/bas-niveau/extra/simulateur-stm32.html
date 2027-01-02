@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STM32 simulator</title>
+<meta name="claude:search" content="An interactive STM32F103 microcontroller simulator. It runs real C code on a drawn chip with GPIO, EXTI, NVIC, SysTick, USART and DMA, explains every register bit by bit, and plays exercises on interrupts and DMA event by event with a chronogram. Blue circuit board look. Also: Blue Pill emulator, Cortex-M3 lab, interrupt timing visualizer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pcb:#0f55ad;--pcb2:#0b4590;--silk:#fff;--led:#ff5a3c;--gold:#e9c766;--bg:light-dark(#fff,#101317);--ink:light-dark(#14171c,#eceef1);--soft:light-dark(#515966,#a9b1bd);--line:light-dark(#d4d8de,#333a44);--fill:light-dark(#f1f3f5,#1b2027);--hit:light-dark(#ffe3dc,#5a2318);--hot:light-dark(#c9341a,#ff8a70);--link:light-dark(#0f55ad,#8fbcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--pcb);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,select,.cn{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}h1,h2,h3,p{margin:0}
+code,pre,textarea,.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}code{font-size:.92em;overflow-wrap:anywhere}
+button,select,input{font-size:16px;color:inherit;min-height:44px;border-radius:6px}button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--led);outline-offset:2px}[hidden]{display:none!important}
+.w{max-width:1320px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body .hubnav{color:#fff;max-width:1320px}body .hubnav p a,body .hubnav summary,body .hubnav i{color:#fff}body .hubnav p a:hover{color:#fff}
+</style>
+<script src="../../../../../assets/catalog.js"></script>
+<script src="../../../../../assets/page-nav.js"></script>
+</head>
+<body>
+<style>
+.top{background:var(--pcb);color:var(--silk);padding-block:18px 14px}
+.top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 32px;align-items:start}
+.top h1{font-size:clamp(30px,3.6vw,42px);line-height:1.05;font-weight:700}
+.top label{display:block;font-weight:600;margin-top:10px}
+.top select{width:100%;background:#fff;color:#14171c;border:0;padding:0 12px;font-weight:600;font-size:17px;margin-top:4px}
+.top option,.top optgroup{background:#fff;color:#14171c}
+#story{font-size:17px;max-width:68ch}#src{font-weight:600;margin-bottom:2px}
+.top details{margin-top:8px;border-top:1px solid #ffffff55;padding-top:6px;max-width:68ch}
+.top summary{cursor:pointer;font-weight:600;min-height:32px}.top details p{padding:4px 0 4px 18px}
+.top code{background:#00000033;padding:1px 4px;border-radius:3px}
+@media(max-width:800px){.top .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="w">
+  <div><h1>STM32 on the bench</h1><label for="scen">Scenario</label><select id="scen"></select></div>
+  <div><p id="src"></p><p id="story"></p><details id="ask"><summary id="q"></summary><p id="a"></p></details></div>
+</div></header>
+
+<style>
+.bench{background:var(--pcb);padding-bottom:18px}
+.bench>.w{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:16px;align-items:start}
+.left{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.board{background:var(--pcb2);border-radius:10px;color:#fff;padding:8px}
+.cs{overflow-x:auto}#chip{display:block;width:100%;min-width:660px;height:auto}
+#chip text{font-family:"Barlow Semi Condensed",sans-serif;fill:#e9edf3;font-size:15px}
+#chip .mo{font-family:"JetBrains Mono",monospace;font-size:13px;font-variant-ligatures:none}
+#chip .ti{font-weight:700;font-size:17px;fill:#fff}#chip .dim{fill:#a6afbd}
+#chip .die{fill:#14161a;stroke:#2b3038;stroke-width:2}#chip .core{fill:#1c2027;stroke:#3a424e}
+#chip .b rect.bx{fill:#262c35;stroke:#4a5462;stroke-width:1.5;transition:fill .2s,stroke .2s}
+#chip .b{cursor:pointer}#chip .b:hover rect.bx{stroke:#fff}#chip .b.hot rect.bx{stroke:var(--led);stroke-width:3;fill:#3a241f}#chip .b.sel rect.bx{fill:#123e78}#chip .b.hot.sel rect.bx{fill:#3a241f}
+#chip .b.off{opacity:.5}#chip .b:focus-visible{outline:none}#chip .b:focus-visible rect.bx{stroke:#fff;stroke-width:4}
+#chip .wi{fill:none;stroke:#66758a;stroke-width:3}#chip .wg{fill:none;stroke:var(--led);stroke-width:6;stroke-linecap:round;opacity:0}#chip .wi.hot{stroke:var(--led)}
+#chip .pn{cursor:pointer}#chip .pad{fill:var(--gold)}#chip .pn.hi .lv{fill:var(--led)}#chip .lv{fill:#434c59}#chip .pn:hover .pad{fill:#fff}#chip .pn.out text{fill:#8fe0ff}
+#chip .pn:focus-visible{outline:none}#chip .pn:focus-visible .pad{fill:#fff;stroke:var(--led);stroke-width:3}
+.comps{display:flex;flex-wrap:wrap;gap:10px;padding:8px 4px 2px;align-items:center}
+.comps:empty{display:none}.co{display:flex;gap:10px;align-items:center;min-height:48px;background:#00000030;border-radius:8px;padding:4px 12px;font-weight:600}
+.push{border:0;background:#dfe5ee;color:#14171c;padding:0 16px;box-shadow:0 4px 0 #7d8ca3}.push.on{transform:translateY(3px);box-shadow:0 1px 0 #7d8ca3;background:var(--gold)}
+.led{width:24px;height:24px;border-radius:50%;background:#5b1f14;border:2px solid #ffffff90}.led.on{background:#ff4b2b;box-shadow:0 0 16px 5px #ff6a4b}
+.led.y{background:#54440c}.led.g{background:#0f4722}.led.y.on{background:#ffd23c;box-shadow:0 0 16px 4px #ffd23c}.led.g.on{background:#3ddc6c;box-shadow:0 0 16px 4px #3ddc6c}
+.term{flex:1 1 320px;flex-wrap:wrap}.term form{display:flex;gap:6px;flex:1 1 200px}.term input{flex:1;background:#fff;color:#14171c;border:0;padding:0 10px;width:60px}.term .push{box-shadow:none}.term output{background:#000;color:#fff;padding:6px 10px;border-radius:5px;min-width:80px;white-space:pre-wrap}
+</style>
+<section class="bench"><div class="w">
+ <div class="left">
+  <div class="board"><div class="cs" tabindex="0" role="group" aria-label="The chip, scrolls sideways on a small screen"><svg id="chip" viewBox="0 0 840 470"></svg></div><div class="comps" id="comps"></div></div>
+<style>
+.dock{background:var(--bg);border-radius:10px;overflow:clip}
+.tabs{display:flex;background:var(--fill);border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:0 18px;border-radius:0;color:var(--soft)}.tabs [aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px var(--led)}
+.pane{padding:12px 14px 16px;min-height:330px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips button{flex:none;border:1px solid var(--line);background:none;padding:0 12px}.chips [aria-pressed=true]{background:var(--pcb);color:#fff;border-color:var(--pcb)}.chips .chg:not([aria-pressed=true]){background:var(--hit);border-color:var(--hot)}
+.rl{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px 12px}.rl button{border:1px solid var(--line);background:var(--fill);padding:3px 10px;text-align:left;line-height:1.25}.rl .m{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.rl [aria-pressed=true]{outline:2px solid var(--link);outline-offset:-1px}.rl .chg{background:var(--hit)}.rl .chg .m{color:var(--hot);font-weight:700}
+#rd h3{font-size:22px;line-height:1.2}.ad{font-size:14px;color:var(--soft)}
+.bits{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));margin-block:10px 8px}
+.bits button{border:1px solid var(--line);border-left-width:0;border-radius:0;padding:0;min-height:46px;background:var(--bg);font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;line-height:1.1}
+.bits button small{display:block;font-size:13px;font-weight:400;color:var(--soft);font-family:"Barlow Semi Condensed",sans-serif}
+.bits .f1{background:var(--fill)}.bits .rs{color:var(--soft);opacity:.45}.bits .on{background:var(--pcb);color:#fff}.bits .on small{color:#fff}.bits .chg{background:var(--led);color:#14171c}.bits .chg small{color:#14171c}.bits .sel{box-shadow:inset 0 0 0 3px var(--ink);z-index:1}
+.bits button:nth-child(32n+1){border-left-width:1px}
+.fl{width:100%;border-collapse:collapse}.fl td{border-top:1px solid var(--line);padding:6px 10px 6px 0;vertical-align:top}.fl tr{cursor:pointer}.fl tr.sel td{background:var(--fill)}.fl td:first-child{white-space:nowrap;color:var(--soft);padding-left:6px;width:1%}.fl td:nth-child(2){font-weight:700;width:1%;white-space:nowrap}.fl td:nth-child(3){width:1%}
+.ed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--fill);border-radius:8px;padding:8px 12px;margin-bottom:10px}.ed>div{flex:1 1 260px}.ed button,.ed select,.ed input{border:1px solid var(--line);background:var(--bg);padding:0 12px;max-width:100%}.ed button{background:var(--pcb);color:#fff;border:0}.ed code{display:block}
+@media(max-width:800px){.bits{grid-template-columns:repeat(16,minmax(0,1fr))}.bits button:nth-child(16n+1){border-left-width:1px}.pane{padding-inline:12px}.tabs button{flex:1;padding:0 6px}}
+.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.ck input{width:20px;height:20px;min-height:0;accent-color:var(--pcb)}
+.tl{overflow-x:auto;position:relative;border:1px solid var(--line);border-radius:6px}#tsp{height:1px}#tsvg{position:sticky;left:0;display:block}
+#tsvg text{font:600 14px "Barlow Semi Condensed",sans-serif;fill:var(--ink)}#tsvg .n{font:400 13px "JetBrains Mono",monospace;fill:var(--soft)}
+.tb{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:8px}.tb button{border:1px solid var(--line);background:none;width:48px;font-size:20px}
+.sh{display:flex;height:30px;border-radius:5px;overflow:hidden;margin-top:6px}.sh i{display:block}
+.va{width:100%;border-collapse:collapse}.va td{border-top:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}.va td:first-child{white-space:nowrap}.va .m{font-size:14px}
+.by{display:flex;flex-wrap:wrap;gap:3px}.by span{border:1px solid var(--line);border-radius:4px;padding:2px 6px;min-width:34px;text-align:center;font-family:"JetBrains Mono",monospace;font-size:14px}.by .chg,.va b.chg{background:var(--led);color:#14171c}.va b{font-size:17px;padding:1px 5px;border-radius:4px}
+</style>
+  <div class="dock"><div class="tabs" role="tablist"><button role="tab" id="t-reg" aria-controls="p-reg">Registers</button><button role="tab" id="t-tim" aria-controls="p-tim">Timeline</button><button role="tab" id="t-mem" aria-controls="p-mem">Variables</button></div>
+   <div class="pane" id="p-reg" role="tabpanel" aria-labelledby="t-reg"><div class="chips" id="per"></div><p id="bd"></p><label class="ck"><input type="checkbox" id="fol" checked>Show the register of each event</label><div class="rl" id="rl"></div><div id="rd"></div></div>
+   <div class="pane" id="p-tim" role="tabpanel" aria-labelledby="t-tim"><div class="tb"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><label class="ck"><input type="checkbox" id="foc" checked>Follow the time</label></div><div class="tl" id="tl" tabindex="0" role="group" aria-label="Timeline"><svg id="tsvg" role="img" aria-label="Chronogram of the sources, the processor and the pins"></svg><div id="tsp"></div></div><div id="share"></div></div>
+   <div class="pane" id="p-mem" role="tabpanel" aria-labelledby="t-mem"><p>Your variables are in SRAM, one byte per address. Orange: just changed.</p><table class="va" id="va"></table></div>
+  </div>
+ </div>
+<style>
+.right{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1001px){.right{position:sticky;top:10px;height:min(1000px,calc(100vh - 20px));grid-template-rows:auto minmax(150px,33%) minmax(0,1fr)}}
+.ctl{background:#fff;color:#14171c;border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{border:1px solid #c3c9d2;background:#fff;padding:0 12px;flex:1 1 auto}.ctl #next{background:#c9341a;color:#fff;border-color:#c9341a;flex:2 1 140px}.ctl button:disabled{opacity:.45;cursor:default}
+.ctl #cy{flex:1 1 130px;font-weight:700;font-size:20px;font-family:"Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}.ctl select{border:1px solid #c3c9d2;background:#fff;padding:0 8px;flex:1 1 120px}.ctl option{background:#fff;color:#14171c}
+.ex{background:var(--bg);border-radius:10px;padding:10px 14px;overflow-y:auto}.ex h2{font-size:17px;color:var(--soft)}
+.ex h3{font-size:18px;line-height:1.25}.ex li{margin-top:8px}.ex ol{list-style:none;margin:0;padding:0}.ex .old{opacity:.68}.ex .tm{color:var(--soft);font-weight:600;border-top:1px solid var(--line);padding-top:6px;margin-top:10px}.ex .now.tm{color:var(--hot);border:0;margin-top:4px;padding:0}
+.src{background:var(--bg);border-radius:10px;display:flex;flex-direction:column;overflow-x:clip;overflow-y:auto}
+.sb{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}.sb h2{font-size:18px;flex:1}.sb button{border:1px solid var(--line);background:none;padding:0 12px}
+#code{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;white-space:pre;margin:0;overflow:auto;flex:1 0 190px;padding-block:6px;font-size:14px;line-height:1.6}#code div{display:flex;width:max-content;min-width:100%;padding-right:12px}#code i{font-style:normal;color:var(--soft);width:3.2em;text-align:right;padding-right:10px;flex:none}
+#code .at{background:var(--hit);box-shadow:inset 5px 0 var(--led)}#code .wait{background:var(--fill);box-shadow:inset 5px 0 var(--link)}#code .bad{background:var(--led);color:#14171c}#code .wt{font-family:Barlow,sans-serif;color:var(--link);font-weight:600;padding-left:14px}
+#code s{text-decoration:none;color:var(--soft)}#code u{text-decoration:none;color:var(--link);font-weight:600}#code a{color:inherit;text-decoration:underline dotted var(--soft);text-underline-offset:4px;cursor:pointer}
+#ta{flex:1;border:0;padding:10px 12px;font-size:16px;line-height:1.5;background:var(--bg);color:var(--ink);resize:vertical;min-height:340px;width:100%;white-space:pre;overflow:auto}
+#err{background:var(--hit);padding:8px 12px;font-weight:600}
+.try{border-top:1px solid var(--line);padding:8px 12px 12px}.try h3{font-size:17px}.try button{border:1px solid var(--line);background:var(--fill);padding:6px 12px;margin:6px 6px 0 0;text-align:left;line-height:1.25}.try [aria-pressed=true]{background:var(--pcb);color:#fff}.try p{margin-top:8px}
+@media(max-width:1000px){.bench>.w{grid-template-columns:minmax(0,1fr)}.left,.right{display:contents}.ex{order:1;max-height:300px}.board{order:0}.dock{order:2}.src{order:3}#code{max-height:60vh}.ctl{position:fixed;inset:auto 0 0 0;z-index:5;border-radius:0;box-shadow:0 -2px 14px #0005;padding:8px;gap:6px}.ctl button{padding:0 6px;flex:1 1 0!important;white-space:nowrap}.ctl #next{flex:1.4 1 0!important}.ctl #cy{order:0;flex:1.1 1 0;font-size:18px}.ctl #next,.ctl #play{order:1}.ctl::after{content:"";order:2;flex:0 0 100%;height:0;margin-top:-6px}.ctl #line,.ctl #one,.ctl #rst{order:3}.ctl select{order:3;flex:1.3 1 0;padding:0 2px}}
+.foot{background:var(--bg);padding-block:22px 40px}.foot h2{font-size:26px;line-height:1.1;margin-bottom:8px}.foot .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 36px}.foot h3{font-size:19px}
+@media(max-width:1000px){.foot{padding-bottom:150px}}
+</style>
+ <div class="right">
+  <div class="ctl"><div id="cy" aria-live="off">t = 0</div><select id="spd" aria-label="Speed"><option value="5">5 cycles/s</option><option value="20">20 cycles/s</option><option value="80">80 cycles/s</option><option value="400">400 cycles/s</option><option value="2000">2000 cycles/s</option></select><button id="next">Next event</button><button id="play">Play</button><button id="line">Next line</button><button id="one">+1 cycle</button><button id="rst">Restart</button></div>
+  <div class="ex"><h2>What just happened</h2><ol id="ex" aria-live="polite"></ol></div>
+  <div class="src"><div class="sb"><h2>C code</h2><button id="setup">From line 1</button><button id="edit">Edit</button></div><p id="err" hidden></p><div id="code" tabindex="0" role="group" aria-label="C code"></div><textarea id="ta" spellcheck="false" aria-label="Edit the C code" hidden></textarea><div class="try" id="try"></div></div>
+ </div>
+</div></section>
+
+<section class="foot"><div class="w"><h2>How to read it</h2><div class="g">
+ <div><h3>Follow one interrupt</h3><p>Choose “Interruption: the button calls” and press <b>Next event</b>. The signal moves from block to block, and each step is explained. Then press the button on the board yourself.</p></div>
+ <div><h3>Open a register</h3><p>Click a block of the chip, or an underlined name in the code. Each bit has its name and what its 0 or 1 means. You can write in it, with the C line that does the same.</p></div>
+ <div><h3>Keys</h3><p><b>N</b> next event, <b>L</b> next line, <b>C</b> one cycle, <b>space</b> play or pause, <b>R</b> restart.</p></div>
+ <div><h3>What is simplified</h3><p>A C line costs 1 cycle unless its comment says otherwise. PUSH 12, TC 6, POP 12, one DMA transfer 6, as in the TD. Timers, ADC, and the SPI and I2C circuits are not here.</p></div>
+</div></div></section>
+<script>
+/* ═══ Petit interpréteur C : assez pour le cours (registres, pointeurs, tableaux, struct, switch, handlers). Chaque instruction rend la main avec son coût en cycles. ═══ */
+const CC = (() => {
+  const I = (s, u) => ({ k: 'i', s, u }), VOID = { k: 'v', s: 1 }, FL = { k: 'f', s: 4 }, INT = I(4, 0), U32 = I(4, 1);
+  const TY = { uint8_t: I(1, 1), int8_t: I(1, 0), char: I(1, 0), uint16_t: I(2, 1), int16_t: I(2, 0), short: I(2, 0), uint32_t: U32, int32_t: INT, int: INT, long: INT, unsigned: U32, float: FL, double: FL, void: VOID, bool: I(1, 1) };
+  const size = t => t.k === 'a' ? t.n * size(t.of) : t.k === 'p' ? 4 : t.s;
+  const align = t => t.k === 'a' ? align(t.of) : t.k === 's' ? t.al : Math.min(4, size(t));
+  class Err extends Error { constructor(m, line) { super(m); this.line = line } }
+
+  function lex(src) {
+    const cost = {}, out = [], def = {}; let t0 = 0;
+    src = src.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
+    src.split('\n').forEach((l, i) => {
+      const n = i + 1, c = l.match(/\/\/(.*)$/); let code = l;
+      if (c) { code = l.slice(0, c.index); const k = c[1].match(/(\d+)\s*cycles?/i); if (k) cost[n] = +k[1]; if (/\bt\s*=\s*0\b/.test(c[1])) t0 = n }
+      const d = code.match(/^\s*#\s*define\s+(\w+)(\(?)\s*(.*)$/);
+      if (d) { if (d[2] && !/^\s*#\s*define\s+\w+\s+\(/.test(code)) throw new Err('#define with parameters is not supported here', n); def[d[1]] = toks((d[2] || '') + d[3], n); return }
+      if (/^\s*#/.test(code)) return;
+      out.push(...toks(code, n));
+    });
+    const exp = (L, seen) => L.flatMap(t => t.t === 'id' && def[t.v] && !seen.includes(t.v) ? exp(def[t.v].map(x => ({ ...x, line: t.line })), [...seen, t.v]) : [t]);
+    if (t0 && !out.some(t => t.line === t0)) t0 = out.reduce((k, t) => t.line < t0 ? Math.max(k, t.line) : k, 0);
+    return { T: [...exp(out, []), { t: 'eof', v: '', line: src.split('\n').length }], cost, t0 };
+  }
+  const RX = /\s*(?:(0[xX][0-9a-fA-F]+|0b[01]+|\d+\.\d*|\d+)([uUlLfF]*)|([A-Za-z_]\w*)|'(\\.|[^'\\])'|"((?:\\.|[^"\\])*)"|(<<=|>>=|\.\.\.|->|\+\+|--|<<|>>|<=|>=|==|!=|&&|\|\||[-+*\/%&|^]=|[-+*\/%&|^~!<>=?:;,.(){}\[\]]))/y;
+  const ESC = { n: 10, r: 13, t: 9, 0: 0, '\\': 92, "'": 39, '"': 34 };
+  function toks(s, line) {
+    const o = []; RX.lastIndex = 0; s = s.trimEnd();
+    while (RX.lastIndex < s.length) {
+      const at = RX.lastIndex, m = RX.exec(s); if (!m) throw new Err('Unexpected character: ' + s.slice(at).trim()[0], line);
+      if (m[1] != null) o.push({ t: 'num', v: Number(m[1]), f: /\./.test(m[1]) || (/f/i.test(m[2]) && !/x/i.test(m[1])), u: /u/i.test(m[2]) || /x/i.test(m[1]), line });
+      else if (m[3]) o.push({ t: 'id', v: m[3], line });
+      else if (m[4] != null) o.push({ t: 'num', v: m[4][0] === '\\' ? ESC[m[4][1]] : m[4].charCodeAt(0), line });
+      else if (m[5] != null) o.push({ t: 'str', v: m[5].replace(/\\(.)/g, (_, c) => String.fromCharCode(ESC[c] ?? c.charCodeAt(0))), line });
+      else o.push({ t: 'p', v: m[6], line });
+    }
+    return o;
+  }
+
+  function parse(src) {
+    const { T, cost, t0 } = lex(src); let i = 0;
+    const types = { ...TY }, consts = {}, fns = {}, globals = [];
+    const P = () => T[i], is = v => T[i].t !== 'str' && T[i].t !== 'num' && T[i].v === v, eat = v => is(v) && (i++, true);
+    const need = v => { if (!eat(v)) throw new Err(`Expected “${v}” but found “${P().v || 'end of file'}”`, (v === ';' && T[i - 1] || P()).line) };
+    const QUAL = ['volatile', 'const', 'static', 'extern', 'register', '__IO', 'inline'];
+    const isType = (o = 0) => { const t = T[i + o]; return t.t === 'id' && (types[t.v] || QUAL.includes(t.v) || ['struct', 'enum', 'typedef', 'signed'].includes(t.v)) };
+    function base() {
+      let st = false, t = null;
+      for (; ;) {
+        if (P().t !== 'id') break;
+        if (QUAL.includes(P().v)) { if (is('static')) st = true; i++ }
+        else if (eat('struct')) { const tag = P().t === 'id' ? T[i++].v : ''; if (is('{')) t = structBody(tag); else t = types['struct ' + tag] }
+        else if (eat('enum')) { if (P().t === 'id') i++; enumBody(); t = INT }
+        else if (!t && types[P().v]) { const a = T[i++].v; t = types[a]; while (P().t === 'id' && ['int', 'char', 'long', 'short'].includes(P().v) && ['unsigned', 'long', 'short'].includes(a)) { const b = T[i++].v; if (b === 'char') t = I(1, 1) } }
+        else if (eat('signed')) t = INT; else break;
+      }
+      if (!t) throw new Err('Unknown type: ' + P().v, P().line);
+      return { t, st };
+    }
+    function structBody(tag) {
+      need('{'); const f = {}, t = { k: 's', f, s: 0, al: 1, tag };
+      while (!eat('}')) { const b = base().t; do { const d = declr(b), a = align(d.t); t.s = Math.ceil(t.s / a) * a; f[d.n] = { o: t.s, t: d.t }; t.s += size(d.t); t.al = Math.max(t.al, a) } while (eat(',')); need(';') }
+      t.s = Math.ceil(t.s / t.al) * t.al; if (tag) types['struct ' + tag] = t; return t;
+    }
+    function enumBody() { need('{'); let v = 0; while (!eat('}')) { const n = T[i++].v; if (eat('=')) v = constEx(cond()); consts[n] = v++; eat(',') } }
+    function declr(t) {
+      while (eat('*')) { t = { k: 'p', to: t }; while (P().t === 'id' && QUAL.includes(P().v)) i++ }
+      const n = P().t === 'id' ? T[i++].v : '', line = T[i - 1].line, dims = [];
+      while (eat('[')) { dims.push(is(']') ? -1 : constEx(cond())); need(']') }
+      for (const d of dims.reverse()) t = { k: 'a', of: t, n: d };
+      return { n, t, line };
+    }
+    const constEx = e => { const v = (function f(e) { switch (e.k) { case 'num': return e.v; case 'id': if (e.n in consts) return consts[e.n]; if (e.n in M) return M[e.n]; break; case 'bin': { const a = f(e.a), b = f(e.b); return bin(e.op, a, b, !isF(e)) } case 'un': return e.op === '-' ? -f(e.a) : e.op === '~' ? ~f(e.a) >>> 0 : +!f(e.a); case 'cast': return f(e.a); case 'sizeof': return e.v } throw new Err('A constant value is needed here', e.line) })(e); return v };
+    /* expressions */
+    const B = { '||': 1, '&&': 2, '|': 3, '^': 4, '&': 5, '==': 6, '!=': 6, '<': 7, '>': 7, '<=': 7, '>=': 7, '<<': 8, '>>': 8, '+': 9, '-': 9, '*': 10, '/': 10, '%': 10 };
+    const expr = () => { let e = asg(); while (eat(',')) e = { k: 'seq', a: e, b: asg(), line: e.line }; return e };
+    const asg = () => { const l = cond(), t = P(); if (t.t === 'p' && /^(=|[-+*\/%&|^]=|<<=|>>=)$/.test(t.v)) { i++; return { k: 'set', op: t.v.slice(0, -1), a: l, b: asg(), line: t.line } } return l };
+    const cond = () => { const c = binx(1); if (eat('?')) { const a = expr(); need(':'); return { k: 'if', c, a, b: cond(), line: c.line } } return c };
+    const binx = p => { let l = unary(); for (; ;) { const t = P(), q = t.t === 'p' && B[t.v]; if (!q || q < p) return l; i++; l = { k: 'bin', op: t.v, a: l, b: (function r() { return binx(q + 1) })(), line: t.line } } };
+    function unary() {
+      const t = P();
+      if (t.t === 'p') {
+        if (['-', '+', '~', '!'].includes(t.v)) { i++; const a = unary(); return t.v === '+' ? a : { k: 'un', op: t.v, a, line: t.line } }
+        if (t.v === '*') { i++; return { k: 'deref', a: unary(), line: t.line } }
+        if (t.v === '&') { i++; return { k: 'addr', a: unary(), line: t.line } }
+        if (t.v === '++' || t.v === '--') { i++; return { k: 'inc', d: t.v === '++' ? 1 : -1, pre: 1, a: unary(), line: t.line } }
+        if (t.v === '(' && isType(1)) { i++; let b = base().t; while (eat('*')) { b = { k: 'p', to: b }; while (P().t === 'id' && QUAL.includes(P().v)) i++ } need(')'); return { k: 'cast', t: b, a: unary(), line: t.line } }
+      }
+      if (t.t === 'id' && t.v === 'sizeof') { i++; need('('); let s; if (isType()) { let b = base().t; while (eat('*')) b = { k: 'p', to: b }; s = { k: 'sizeof', v: size(b), line: t.line } } else s = { k: 'sizeof', e: expr(), line: t.line }; need(')'); return s }
+      return post();
+    }
+    function post() {
+      const t = T[i++]; let e;
+      if (t.t === 'num') e = { k: 'num', v: t.v, f: t.f, u: t.u, line: t.line };
+      else if (t.t === 'str') e = { k: 'str', v: t.v, line: t.line };
+      else if (t.v === '(') { e = expr(); need(')') }
+      else if (t.t === 'id') e = { k: 'id', n: t.v, line: t.line };
+      else throw new Err(`Unexpected “${t.v || 'end of file'}”`, t.line);
+      for (; ;) {
+        const q = P();
+        if (eat('(')) { const a = []; while (!eat(')')) { a.push(asg()); if (!is(')')) need(',') } e = { k: 'call', f: e, a, line: q.line } }
+        else if (eat('[')) { const x = expr(); need(']'); e = { k: 'idx', a: e, b: x, line: q.line } }
+        else if (is('.') || is('->')) { i++; e = { k: 'mem', a: e, ptr: q.v === '->', n: T[i++].v, line: q.line } }
+        else if (is('++') || is('--')) { i++; e = { k: 'inc', d: q.v === '++' ? 1 : -1, a: e, line: q.line } }
+        else return e;
+      }
+    }
+    const init = () => { if (eat('{')) { const L = []; while (!eat('}')) { L.push(init()); if (!is('}')) need(',') } return { k: 'list', L } } return asg() };
+    /* instructions */
+    function stmt() {
+      const t = P(), line = t.line;
+      if (eat('{')) { const b = []; while (!eat('}')) { if (P().t === 'eof') throw new Err('A “}” is missing', P().line); b.push(stmt()) } return { k: 'blk', b, line } }
+      if (eat(';')) return { k: 'nop', line };
+      if (t.t === 'id') {
+        if (eat('if')) { need('('); const c = expr(); need(')'); const a = stmt(), b = eat('else') ? stmt() : null; return { k: 'if', c, a, b, line } }
+        if (eat('while')) { need('('); const c = expr(); need(')'); const b = stmt(), empty = b.k === 'nop' || b.k === 'blk' && !b.b.length; return { k: 'while', c, b, line, idle: empty && c.k === 'num' && c.v } }
+        if (eat('do')) { const b = stmt(); need('while'); need('('); const c = expr(); need(')'); need(';'); return { k: 'do', c, b, line } }
+        if (eat('for')) { need('('); const a = is(';') ? (i++, null) : isType() ? decl() : (() => { const e = expr(); need(';'); return { k: 'ex', e, line } })(); const c = is(';') ? null : expr(); need(';'); const n = is(')') ? null : expr(); need(')'); return { k: 'for', a, c, n, b: stmt(), line } }
+        if (eat('switch')) { need('('); const c = expr(); need(')'); need('{'); const b = [], cs = []; let d = -1; while (!eat('}')) { if (eat('case')) { cs.push([constEx(cond()), b.length]); need(':') } else if (eat('default')) { need(':'); d = b.length } else b.push(stmt()) } return { k: 'switch', c, b, cs, d, line } }
+        if (eat('return')) { const e = is(';') ? null : expr(); need(';'); return { k: 'ret', e, line } }
+        if (eat('break')) { need(';'); return { k: 'brk', line } }
+        if (eat('continue')) { need(';'); return { k: 'cnt', line } }
+        if (isType()) return decl();
+      }
+      const e = expr(); need(';'); return { k: 'ex', e, line, end: T[i - 1].line };
+    }
+    function decl() { const line = P().line, b = base(), L = []; do { const d = declr(b.t); if (eat('=')) d.init = init(); fix(d); if (b.st) { d.stat = '\u00b7' + globals.length; globals.push({ ...d, n: d.n, hid: d.stat }) } L.push(d) } while (eat(',')); need(';'); return { k: 'decl', L, line } }
+    const fix = d => { if (d.t.k === 'a' && d.t.n < 0) d.t = { ...d.t, n: d.init ? d.init.k === 'str' ? d.init.v.length + 1 : d.init.L.length : 1 } };
+    while (P().t !== 'eof') {
+      if (eat(';')) continue;
+      if (eat('typedef')) { const b = base(), d = declr(b.t); types[d.n] = d.t; need(';'); continue }
+      if (!isType()) throw new Err(`Unexpected “${P().v}” outside a function`, P().line);
+      const b = base(); if (eat(';')) continue;
+      const d = declr(b.t);
+      if (eat('(')) {
+        const a = []; while (!eat(')')) { if (is('void') && T[i + 1].v === ')') { i++; continue } const q = declr(base().t); if (q.t.k === 'a') q.t = { k: 'p', to: q.t.of }; a.push(q); eat(',') }
+        if (eat(';')) continue;
+        fns[d.n] = { n: d.n, a, t: d.t, line: d.line, b: stmt() }; fns[d.n].end = T[i - 1].line; continue;
+      }
+      for (let q = d; ;) { if (eat('=')) q.init = init(); fix(q); globals.push(q); if (!eat(',')) break; q = declr(b.t) }
+      need(';');
+    }
+    if (!fns.main) throw new Err('There is no main()', 1);
+    return { fns, globals, consts, cost, t0 };
+  }
+
+  const isF = e => e.k === 'num' ? e.f : e.k === 'bin' ? isF(e.a) || isF(e.b) : e.k === 'un' ? isF(e.a) : false;
+  function bin(op, a, b, int) {
+    switch (op) {
+      case '+': return a + b; case '-': return a - b; case '*': return int ? (Math.abs(a * b) < 2 ** 53 ? a * b : Math.imul(a, b) >>> 0) : a * b;
+      case '/': return int ? (b ? Math.trunc(a / b) : 0) : a / b; case '%': return b ? a % b : 0;
+      case '<<': return b > 31 ? 0 : (a << b) >>> 0; case '>>': return a < 0 ? a >> b : b > 31 ? 0 : a >>> b;
+      case '&': return (a & b) >>> 0; case '|': return (a | b) >>> 0; case '^': return (a ^ b) >>> 0;
+      case '==': return +(a === b || (a >>> 0) === (b >>> 0) && int); case '!=': return +!(a === b || (a >>> 0) === (b >>> 0) && int);
+      case '<': return +(a < b); case '>': return +(a > b); case '<=': return +(a <= b); case '>=': return +(a >= b);
+    }
+  }
+  const wrap = (v, t) => t.k === 'f' ? Math.fround(v) : t.k === 'p' ? v >>> 0 : t.s === 4 ? (t.u ? v >>> 0 : v | 0) : t.s === 2 ? (t.u ? v & 65535 : v << 16 >> 16) : (t.u ? v & 255 : v << 24 >> 24);
+  let M = {}; // constantes machine (adresses, IRQn, GPIO_Pin_x…)
+
+  /* exécution : hw = {rd(addr,size), wr(addr,size,v), built:{nom:fn}, per:{NOM:{base,reg:{NOM:{o,s,n}}}}} */
+  function program(src, hw) {
+    M = hw.K; const A = parse(src); let heap = 0x20000000, sp = 0x20000000 + 2048; const G = {}, syms = [], strs = {};
+    const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
+    const alloc = (t, n) => { const a = align(t); heap = Math.ceil(heap / a) * a; const r = heap; heap += size(t); if (heap > 0x20000000 + 1600) throw new Err('Too many variables for this small SRAM', n); return r };
+    for (const g of A.globals) { const ad = alloc(g.t, g.line), v = { ad, t: g.t, n: g.n }; G[g.hid || g.n] = v; syms.push(v) }
+    const load = (ad, t) => { if (t.k === 'a' || t.k === 's') return ad; let v = hw.rd(ad >>> 0, size(t)); if (t.k === 'f') { u32[0] = v; return f32[0] } return wrap(v, t) };
+    const store = (ad, t, v) => { if (t.k === 'f') { f32[0] = v; v = u32[0] } else v = wrap(v, t) >>> 0; hw.wr(ad >>> 0, size(t), size(t) === 4 ? v : v & (2 ** (8 * size(t)) - 1)) };
+    const line = e => e.line, arr = t => t.k === 'a' ? { k: 'p', to: t.of } : t;
+    const IRQT = { k: 'i', s: 4, u: 0 };
+    function typeOf(e, env) {
+      switch (e.k) {
+        case 'num': return e.f ? FL : e.u ? U32 : INT; case 'str': return { k: 'p', to: TY.char };
+        case 'id': { const v = env && env.get(e.n) || G[e.n]; if (v) return v.t; if (e.n in A.consts) return INT; if (hw.per[e.n]) return { k: 'per', p: hw.per[e.n] }; if (e.n in hw.K) return U32; if (hw.VR && e.n in hw.VR) return U32; if (A.fns[e.n]) return { k: 'fn' }; throw new Err(`“${e.n}” is not declared`, e.line) }
+        case 'bin': { if (/^(==|!=|<|>|<=|>=|&&|\|\|)$/.test(e.op)) return INT; const a = arr(typeOf(e.a, env)), b = arr(typeOf(e.b, env)); return a.k === 'p' ? a : b.k === 'p' ? b : a.k === 'f' || b.k === 'f' ? FL : a.u && a.s === 4 || b.u && b.s === 4 ? U32 : INT }
+        case 'un': return e.op === '!' ? INT : typeOf(e.a, env).k === 'f' ? FL : typeOf(e.a, env).u && typeOf(e.a, env).s === 4 ? U32 : INT;
+        case 'cast': return e.t; case 'sizeof': return U32; case 'set': case 'inc': return typeOf(e.a, env); case 'seq': return typeOf(e.b, env); case 'if': return typeOf(e.a, env);
+        case 'addr': { const t = typeOf(e.a, env); return { k: 'p', to: t } }
+        case 'deref': { const t = arr(typeOf(e.a, env)); if (t.k !== 'p') throw new Err('“*” needs a pointer', e.line); return t.to }
+        case 'idx': { const t = arr(typeOf(e.a, env)); if (t.k !== 'p') throw new Err('“[ ]” needs an array or a pointer', e.line); return t.to }
+        case 'mem': { let t = typeOf(e.a, env); if (t.k === 'per') { const r = t.p.reg[e.n]; if (!r) throw new Err(`${t.p.n} has no register called ${e.n}`, e.line); const b = I(r.s || 4, 1); return r.n ? { k: 'a', of: b, n: r.n } : b } if (e.ptr) t = arr(t).to; if (!t || t.k !== 's' || !t.f[e.n]) throw new Err(`No field called ${e.n}`, e.line); return t.f[e.n].t }
+        case 'call': return e.f.k === 'id' && A.fns[e.f.n] ? A.fns[e.f.n].t : U32;
+      } return INT;
+    }
+    function* lv(e, env) { // adresse, ou variable locale
+      switch (e.k) {
+        case 'id': { const v = env.get(e.n) || G[e.n]; if (v) return v; if (hw.per[e.n]) return { ad: hw.per[e.n].base, t: { k: 'per', p: hw.per[e.n] } }; if (hw.VR && e.n in hw.VR) return { ad: hw.VR[e.n], t: U32 }; throw new Err(`“${e.n}” is not declared`, e.line) }
+        case 'deref': return { ad: (yield* ev(e.a, env)) >>> 0, t: typeOf(e, env) };
+        case 'idx': { const t = typeOf(e, env), b = yield* ev(e.a, env), x = yield* ev(e.b, env); return { ad: (b + x * size(t)) >>> 0, t } }
+        case 'mem': { const at = typeOf(e.a, env); if (at.k === 'per') return { ad: at.p.base + (typeOf(e, env), at.p.reg[e.n].o), t: typeOf(e, env) }; const b = e.ptr ? yield* ev(e.a, env) : (yield* lv(e.a, env)).ad, st = e.ptr ? arr(at).to : at, t = typeOf(e, env); return { ad: b + st.f[e.n].o, t } }
+        case 'cast': return yield* lv(e.a, env);
+      } throw new Err('This cannot be assigned', e.line);
+    }
+    const get = v => 'v' in v ? v.v : load(v.ad, v.t), put = (v, x) => { if ('v' in v) v.v = wrap(x, v.t); else store(v.ad, v.t, x) };
+    function* ev(e, env) {
+      switch (e.k) {
+        case 'num': return e.v;
+        case 'str': { if (!strs[e.v]) { const a = strs[e.v] = alloc({ k: 'a', of: TY.char, n: e.v.length + 1 }, e.line); [...e.v].forEach((c, i) => hw.poke(a + i, c.charCodeAt(0))) } return strs[e.v] }
+        case 'id': if (!env.has(e.n) && !G[e.n]) { if (e.n in A.consts) return A.consts[e.n]; if (hw.VR && e.n in hw.VR) return hw.rd(hw.VR[e.n], 4); if (hw.per[e.n]) return hw.per[e.n].base; if (e.n in hw.K) return hw.K[e.n]; if (A.fns[e.n]) return { fn: e.n }; throw new Err(`“${e.n}” is not declared`, e.line) } return get(env.get(e.n) || G[e.n]);
+        case 'deref': case 'idx': case 'mem': return get(yield* lv(e, env));
+        case 'addr': { const v = yield* lv(e.a, env); if ('v' in v) throw new Err('Use a global variable if you need its address here', e.line); return v.ad }
+        case 'sizeof': return e.v ?? size(typeOf(e.e, env));
+        case 'cast': { const v = yield* ev(e.a, env); return e.t.k === 'v' ? 0 : typeof v === 'object' ? v : wrap(e.t.k === 'i' ? Math.trunc(v) : v, e.t) }
+        case 'un': { const v = yield* ev(e.a, env); return e.op === '!' ? +!v : e.op === '-' ? (typeOf(e.a, env) === U32 ? -v >>> 0 : -v) : ~v >>> 0 }
+        case 'seq': yield* ev(e.a, env); return yield* ev(e.b, env);
+        case 'if': return (yield* ev(e.c, env)) ? yield* ev(e.a, env) : yield* ev(e.b, env);
+        case 'bin': {
+          const a = yield* ev(e.a, env); if (e.op === '&&') return a ? +!!(yield* ev(e.b, env)) : 0; if (e.op === '||') return a ? 1 : +!!(yield* ev(e.b, env));
+          const b = yield* ev(e.b, env), ta = arr(typeOf(e.a, env)), tb = arr(typeOf(e.b, env));
+          if (ta.k === 'p' && /[+-]/.test(e.op)) return tb.k === 'p' ? (a - b) / size(ta.to) : a + (e.op === '+' ? b : -b) * size(ta.to);
+          const r = bin(e.op, a, b, ta.k !== 'f' && tb.k !== 'f'); return typeOf(e, env) === U32 ? (Math.trunc(r)) >>> 0 : r;
+        }
+        case 'set': { const v = yield* lv(e.a, env), b = yield* ev(e.b, env); if (!e.op) { put(v, b); return b } const a = get(v), t = arr(v.t), r = t.k === 'p' ? a + (e.op === '+' ? b : -b) * size(t.to) : bin(e.op, a, b, t.k !== 'f' && arr(typeOf(e.b, env)).k !== 'f'); put(v, r); return r }
+        case 'inc': { const v = yield* lv(e.a, env), a = get(v), t = arr(v.t); put(v, a + e.d * (t.k === 'p' ? size(t.to) : 1)); return e.pre ? wrap(a + e.d, t) : a }
+        case 'call': {
+          const a = []; for (const x of e.a) a.push(yield* ev(x, env));
+          const n = e.f.k === 'id' && !env.has(e.f.n) && !G[e.f.n] ? e.f.n : (yield* ev(e.f.k === 'deref' ? e.f.a : e.f, env)).fn;
+          if (A.fns[n]) return yield* call(n, a);
+          const b = hw.built[n]; if (!b) throw new Err(`The function ${n}() does not exist here`, e.line);
+          if (a.length < b.length) throw new Err(`${n}() needs ${b.length} value${b.length > 1 ? 's' : ''}`, e.line);
+          const r = b(...a); if (r && r.wait) { yield { line: e.line, cost: r.wait, wfi: r.wfi } } return typeof r === 'number' ? r : 0;
+        }
+      } throw new Err('Not supported here', e.line);
+    }
+    function* setInit(ad, t, x, env) {
+      if (x.k === 'list') { if (t.k === 'a') for (let j = 0; j < x.L.length; j++)yield* setInit(ad + j * size(t.of), t.of, x.L[j], env); else if (t.k === 's') { const f = Object.values(t.f); for (let j = 0; j < x.L.length; j++)yield* setInit(ad + f[j].o, f[j].t, x.L[j], env) } else if (x.L[0]) yield* setInit(ad, t, x.L[0], env) }
+      else if (x.k === 'str' && t.k === 'a') for (let j = 0; j <= x.v.length && j < t.n; j++)store(ad + j, t.of, j < x.v.length ? x.v.charCodeAt(j) : 0);
+      else store(ad, t, yield* ev(x, env));
+    }
+    const BR = { b: 1 }, CN = { c: 1 }, K1 = s => A.cost[s.line] ?? 1;
+    const userCall = e => e.k === 'call' && e.f.k === 'id' && A.fns[e.f.n];
+    function* st(s, env) {
+      let r;
+      switch (s.k) {
+        case 'nop': return;
+        case 'blk': for (const q of s.b) if (r = yield* st(q, env)) return r; return;
+        case 'ex': { const e = s.e; if (e.k === 'call' && e.f.n === 'code') { yield { line: s.line, cost: yield* ev(e.a[0], env) }; return } yield { line: s.line, cost: A.cost[s.line] ?? (userCall(e) ? 0 : 1) }; yield* ev(e, env); if (A.t0 === s.line || A.t0 === s.end) hw.t0(); return }
+        case 'decl': for (const d of s.L) { if (d.stat) { env.set(d.n, G[d.stat]); continue } const big = d.t.k === 'a' || d.t.k === 's'; let v; if (big) { sp -= Math.ceil(size(d.t) / 4) * 4; v = { ad: sp, t: d.t } } else v = { v: 0, t: d.t }; if (d.init) { yield { line: s.line, cost: K1(s) }; if (big) yield* setInit(v.ad, d.t, d.init, env); else put(v, yield* ev(d.init.k === 'list' ? d.init.L[0] : d.init, env)) } env.set(d.n, v) } return;
+        case 'if': yield { line: s.line, cost: s.a.line === s.line && s.a.k !== 'blk' ? 1 : K1(s) }; if (yield* ev(s.c, env)) return yield* st(s.a, env); return s.b ? yield* st(s.b, env) : undefined;
+        case 'while': for (; ;) { yield { line: s.line, cost: s.idle ? Infinity : 1, idle: s.idle }; if (!(yield* ev(s.c, env))) return; if (r = yield* st(s.b, env)) { if (r === BR) return; if (r !== CN) return r } }
+        case 'do': do { if (r = yield* st(s.b, env)) { if (r === BR) return; if (r !== CN) return r } yield { line: s.line, cost: 1 } } while (yield* ev(s.c, env)); return;
+        case 'for': if (s.a) yield* st(s.a, env); for (; ;) { yield { line: s.line, cost: 1 }; if (s.c && !(yield* ev(s.c, env))) return; if (r = yield* st(s.b, env)) { if (r === BR) return; if (r !== CN) return r } if (s.n) yield* ev(s.n, env) }
+        case 'switch': { yield { line: s.line, cost: 1 }; const v = yield* ev(s.c, env), c = s.cs.find(c => c[0] === v), from = c ? c[1] : s.d; if (from >= 0) for (const q of s.b.slice(from)) if (r = yield* st(q, env)) { if (r === BR) return; return r } return }
+        case 'ret': { if (s.e) { yield { line: s.line, cost: A.cost[s.line] ?? 1 }; return { r: yield* ev(s.e, env) } } return { r: 0 } }
+        case 'brk': return BR; case 'cnt': return CN;
+      }
+    }
+    function* call(n, a = []) { const f = A.fns[n], env = new Map, sp0 = sp; f.a.forEach((p, i) => env.set(p.n, { v: wrap(a[i] ?? 0, p.t), t: p.t })); const r = yield* st(f.b, env); sp = sp0; return r && 'r' in r ? r.r : 0 }
+    for (const g of A.globals) if (g.init) { const it = setInit(G[g.hid || g.n].ad, g.t, g.init, new Map); while (!it.next().done); }
+    return { call, fns: A.fns, syms, t0: A.t0, load, size, used: () => heap - 0x20000000 };
+  }
+  return { program, Err, lex };
+})();
+if (typeof module !== 'undefined') module.exports = CC;
+
+</script>
+<script>
+/* ═══ STM32F103 simplifié : bus, RCC, GPIO, AFIO, EXTI, SysTick, NVIC, USART, DMA, CPU. PUSH 12, TC 6, POP 12. ═══ */
+const MCU = (() => {
+  const CCx = typeof CC !== 'undefined' ? CC : require('./cc.js');
+  const R = (o, s, n) => ({ o, s: s || 4, n });
+  const GP = { CRL: R(0), CRH: R(4), IDR: R(8), ODR: R(12), BSRR: R(16), BRR: R(20), LCKR: R(24) }, US = { SR: R(0), DR: R(4), BRR: R(8), CR1: R(12), CR2: R(16), CR3: R(20) };
+  const CH = { CCR: R(0), CNDTR: R(4), CPAR: R(8), CMAR: R(12) };
+  const PER = {
+    RCC: { base: 0x40021000, reg: { CR: R(0), CFGR: R(4), APB2RSTR: R(12), APB1RSTR: R(16), AHBENR: R(20), APB2ENR: R(24), APB1ENR: R(28) } },
+    GPIOA: { base: 0x40010800, reg: GP, ck: ['APB2ENR', 2] }, GPIOB: { base: 0x40010C00, reg: GP, ck: ['APB2ENR', 3] }, GPIOC: { base: 0x40011000, reg: GP, ck: ['APB2ENR', 4] },
+    AFIO: { base: 0x40010000, reg: { EVCR: R(0), MAPR: R(4), EXTICR: R(8, 4, 4) }, ck: ['APB2ENR', 0] },
+    EXTI: { base: 0x40010400, reg: { IMR: R(0), EMR: R(4), RTSR: R(8), FTSR: R(12), SWIER: R(16), PR: R(20) } },
+    USART1: { base: 0x40013800, reg: US, ck: ['APB2ENR', 14] }, USART2: { base: 0x40004400, reg: US, ck: ['APB1ENR', 17] },
+    DMA1: { base: 0x40020000, reg: { ISR: R(0), IFCR: R(4) }, ck: ['AHBENR', 0] }, DMA2: { base: 0x40020400, reg: { ISR: R(0), IFCR: R(4) }, ck: ['AHBENR', 1] },
+    SysTick: { base: 0xE000E010, reg: { CTRL: R(0), LOAD: R(4), VAL: R(8), CALIB: R(12) } },
+    NVIC: { base: 0xE000E100, reg: { ISER: R(0, 4, 3), ICER: R(0x80, 4, 3), ISPR: R(0x100, 4, 3), ICPR: R(0x180, 4, 3), IABR: R(0x200, 4, 3), IP: R(0x300, 1, 60), STIR: R(0xE00) } },
+    SCB: { base: 0xE000ED00, reg: { CPUID: R(0), ICSR: R(4), VTOR: R(8), AIRCR: R(12), SCR: R(16), CCR: R(20), SHP: R(24, 1, 12) } },
+  };
+  for (const [d, n] of [[1, 7], [2, 5]]) for (let c = 1; c <= n; c++)PER[`DMA${d}_Channel${c}`] = { base: PER['DMA' + d].base + 8 + (c - 1) * 20, reg: CH, ck: ['AHBENR', d - 1], dma: [d, c] };
+  for (const k in PER) PER[k].n = k;
+  const IRQ = { EXTI0: 6, EXTI1: 7, EXTI2: 8, EXTI3: 9, EXTI4: 10, DMA1_Channel1: 11, DMA1_Channel2: 12, DMA1_Channel3: 13, DMA1_Channel4: 14, DMA1_Channel5: 15, DMA1_Channel6: 16, DMA1_Channel7: 17, EXTI9_5: 23, TIM2: 28, USART1: 37, USART2: 38, EXTI15_10: 40, DMA2_Channel1: 56, DMA2_Channel2: 57, DMA2_Channel3: 58 };
+  const EXC = { 2: 'NMI', 3: 'HardFault', 11: 'SVC', 14: 'PendSV', 15: 'SysTick' }; for (const k in IRQ) EXC[IRQ[k] + 16] = k;
+  const K = { SystemCoreClock: 72e6, SysTick_IRQn: -1, PendSV_IRQn: -2, SVCall_IRQn: -5, ENABLE: 1, DISABLE: 0, SET: 1, RESET: 0, GPIO_PIN_SET: 1, GPIO_PIN_RESET: 0, NULL: 0 };
+  for (const k in IRQ) K[k + '_IRQn'] = IRQ[k];
+  for (let i = 0; i < 16; i++) { K['GPIO_Pin_' + i] = K['GPIO_PIN_' + i] = 1 << i; K['EXTI_Line' + i] = 1 << i } for (let i = 0; i < 5; i++)K['NVIC_PRIORITYGROUP_' + i] = 7 - i;
+  const PORT = 'ABC', INF = Infinity, hex = (v, n = 8) => '0x' + (v >>> 0).toString(16).toUpperCase().padStart(n, '0');
+
+  class Machine {
+    constructor(src, opt = {}) {
+      this.opt = opt; this.ram = new Uint8Array(2048); this.r = {}; this.t = 0; this.live = false; this.log = []; this.segs = []; this.marks = []; this.pins = {}; this.evi = 0; this.rxq = []; this.waveT = {};
+      for (const k in PER) { this.r[k] = {}; for (const q in PER[k].reg) if (!PER[k].reg[q].n) this.r[k][q] = 0; else this.r[k][q] = new Array(PER[k].reg[q].n).fill(0) }
+      for (const p of 'ABC') { const g = this.r['GPIO' + p]; g.CRL = g.CRH = 0x44444444 } for (const u of ['USART1', 'USART2']) this.r[u].SR = 0xC0;
+      this.r.RCC.AHBENR = 0x14; this.r.RCC.CR = 0x83; this.r.SCB.CPUID = 0x411FC231;
+      this.ext = { A: new Array(16), B: new Array(16), C: new Array(16) }; this.lev = { A: 0, B: 0, C: 0 };
+      this.pend = new Uint8Array(76); this.act = new Uint8Array(76); this.line = new Uint8Array(76); this.primask = 0; this.basepri = 0; this.faultmask = 0; this.ctl = 0;
+      this.stn = INF; this.us = { USART1: { sh: INF, tx: null, out: '' }, USART2: { sh: INF, tx: null, out: '' } }; this.dma = {}; this.bus = null; this.nbIsr = {};
+      for (const k in PER) if (PER[k].dma) this.dma[k] = { on: false, tot: 0, p: 0, m: 0, left: 0 };
+      for (const [p, v] of Object.entries(opt.ext || {})) this.ext[p[1]][+p.slice(2)] = v;
+      this.recalc(true);
+      const self = this;
+      this.prog = CCx.program(src, { K: { ...K, ...(opt.K || {}) }, per: PER, rd: (a, s) => self.rd(a, s), wr: (a, s, v) => self.wr(a, s, v), poke: (a, v) => self.ram[a - 0x20000000] = v, t0: () => self.zero(), built: self.builtins() });
+      this.hasT0 = !!this.prog.t0; this.frames = [{ exc: 0, gen: this.prog.call('main'), rem: 0, ln: this.prog.fns.main.line, name: 'main', pr: 256 }];
+      this.ph = 'run'; this.seg0 = 0; this.end = INF; this.tgt = 0; this.fetch(); if (!this.hasT0) this.zero(true);
+    }
+    get cur() { return this.frames[this.frames.length - 1] }
+    emit(k, o = {}) { const e = { t: this.t, k, pre: !this.live, ...o }; this.log.push(e); if (this.log.length > 3000) this.log.splice(0, 1000); this.fresh.push(e); return e }
+    fresh = [];
+    zero(q) { const dt = this.t; this.t = 0; for (const e of this.log) e.pre = true; if (this.stn < INF) this.stn -= dt; for (const u in this.us) if (this.us[u].sh < INF) this.us[u].sh -= dt; if (this.bus) { this.bus.end -= dt } this.live = true; this.segs = []; this.marks = []; this.seg0 = 0; this.pinT = []; this.snapPins(); if (!q) this.emit('zero') }
+    /* ── bus ── */
+    find(a) { for (const k in PER) { const p = PER[k], o = a - p.base; if (o < 0 || o > 0xE10) continue; for (const q in p.reg) { const r = p.reg[q], n = r.n || 1; if (o >= r.o && o < r.o + n * r.s) return { p: k, q, i: r.n ? Math.floor((o - r.o) / r.s) : -1, sh: (o - r.o) % r.s } } } return null }
+    rd(a, s, who = 'cpu') {
+      if (a >= 0x20000000 && a < 0x20000800) { let v = 0; for (let i = s - 1; i >= 0; i--)v = v * 256 + this.ram[a - 0x20000000 + i]; return v }
+      const f = this.find(a); if (!f) { this.emit('fault', { a }); return 0 }
+      const v = this.peek(f.p, f.q, f.i); if (f.p.startsWith('USART') && f.q === 'DR') { const sr = this.r[f.p].SR; if (sr & 32) { this.r[f.p].SR &= ~0x28; this.emit('flagclr', { p: f.p, bit: 'RXNE', who, v }); } }
+      if (f.p === 'SysTick' && f.q === 'CTRL') this.r.SysTick.CTRL &= ~(1 << 16);
+      return s < 4 ? (v >>> (8 * f.sh)) & (2 ** (8 * s) - 1) : v >>> 0;
+    }
+    peek(p, q, i = -1) {
+      const r = this.r[p];
+      if (p === 'NVIC') { if (q === 'IP') return r.IP[i]; if (q === 'STIR') return 0; let v = 0; const src = q === 'ISPR' || q === 'ICPR' ? this.pend : q === 'IABR' ? this.act : null; if (!src) return r.ISER[i] >>> 0; for (let b = 0; b < 32; b++)if (src[i * 32 + b + 16]) v |= 1 << b; return v >>> 0 }
+      if (q === 'IDR') return this.lev[p[4]]; if (q === 'BSRR' || q === 'BRR' || q === 'IFCR' || q === 'SWIER') return 0;
+      if (p === 'SysTick' && q === 'VAL') return this.stn < INF ? Math.max(0, this.stn - this.t - 1) : r.VAL;
+      if (p === 'SCB' && q === 'ICSR') return ((this.pend[14] << 28) | (this.pend[15] << 26) | (this.cur ? this.cur.exc : 0)) >>> 0;
+      if (p === 'SCB' && q === 'AIRCR') return ((0xFA05 << 16) | r.AIRCR) >>> 0;
+      return (i >= 0 ? r[q][i] : r[q]) >>> 0;
+    }
+    wr(a, s, v, who = 'cpu') {
+      if (a >= 0x20000000 && a < 0x20000800) { for (let i = 0; i < s; i++) { this.ram[a - 0x20000000 + i] = v & 255; v = Math.floor(v / 256) } this.ramT = a; return }
+      const f = this.find(a); if (!f) { this.emit('fault', { a }); return }
+      if (s < 4 && PER[f.p].reg[f.q].s === 4 && !/^(DR|BRR|BSRR|PR|IFCR|CNDTR)$/.test(f.q)) { const o = this.peek(f.p, f.q, f.i), m = (2 ** (8 * s) - 1) * 2 ** (8 * f.sh); v = ((o & ~m) | (v << (8 * f.sh))) >>> 0 }
+      this.w(f.p, f.q, v >>> 0, f.i, who);
+    }
+    w(p, q, v, i = -1, who = 'cpu') {
+      const P = PER[p], r = this.r[p];
+      if (P.ck && !(this.r.RCC[P.ck[0]] >>> P.ck[1] & 1)) { this.emit('noclk', { p, q, v }); return }
+      const old = this.peek(p, q, i), ev = this.emit('wr', { p, q, i, v, old, who });
+      if (p.startsWith('GPIO')) {
+        if (q === 'BSRR') r.ODR = ((r.ODR & ~(v >>> 16)) | (v & 0xFFFF)) & 0xFFFF; else if (q === 'BRR') r.ODR &= ~(v & 0xFFFF); else if (q !== 'IDR') r[q] = q === 'ODR' ? v & 0xFFFF : v; this.recalc();
+      } else if (p === 'EXTI') {
+        if (q === 'PR') { const c = r.PR & v; r.PR &= ~v; if (c) this.emit('flagclr', { p, bit: 'PR', v: c, who }); else if (v) ev.nop = true } else if (q === 'SWIER') { const n = v & ~r.PR; r.PR |= v; if (n) for (let b = 0; b < 19; b++)if (n >>> b & 1) this.emit('edge', { l: b, sw: true }) } else r[q] = v & 0x7FFFF;
+      } else if (p === 'NVIC') {
+        for (let b = 0; b < 32 && q !== 'IP' && q !== 'STIR'; b++)if (v >>> b & 1) { const n = i * 32 + b + 16; if (n > 75) continue; if (q === 'ISER') r.ISER[i] |= 1 << b; if (q === 'ICER') r.ISER[i] &= ~(1 << b); if (q === 'ISPR' && !this.pend[n]) { this.pend[n] = 1; this.emit('pend', { n, sw: true }) } if (q === 'ICPR') this.pend[n] = 0 }
+        if (q === 'IP') r.IP[i] = v & 0xF0; if (q === 'STIR' && !this.pend[v + 16]) { this.pend[v + 16] = 1; this.emit('pend', { n: v + 16, sw: true }) }
+      } else if (p === 'SCB') {
+        if (q === 'AIRCR') { if (v >>> 16 === 0x05FA) r.AIRCR = v & 0x700; else ev.nop = true } else if (q === 'ICSR') { if (v >>> 28 & 1) { this.pend[14] = 1; this.emit('pend', { n: 14, sw: true }) } if (v >>> 27 & 1) this.pend[14] = 0; if (v >>> 26 & 1) this.pend[15] = 1 } else if (q === 'SHP') r.SHP[i] = v & 0xF0; else r[q] = v;
+      } else if (p === 'SysTick') {
+        if (q === 'LOAD') r.LOAD = v & 0xFFFFFF; if (q === 'VAL') { r.VAL = 0; r.CTRL &= ~(1 << 16); if (r.CTRL & 1) this.stn = this.t + r.LOAD + 1 }
+        if (q === 'CTRL') { const on = v & 1; if (on && this.stn === INF) this.stn = this.t + (r.VAL || r.LOAD) + 1; if (!on) { if (this.stn < INF) r.VAL = this.peek('SysTick', 'VAL'); this.stn = INF } r.CTRL = v & 7 }
+      } else if (p.startsWith('USART')) {
+        const u = this.us[p];
+        if (q === 'DR') { if (u.sh < INF) { u.tx = v & 255; r.SR &= ~0xC0 } else { u.cur = v & 255; u.sh = this.t + 10 * (r.BRR || 10); r.SR = (r.SR | 128) & ~64 } this.emit('txd', { p, v: v & 255, who }) }
+        else if (q === 'SR') r.SR &= v | ~0x60; else r[q] = v;
+      } else if (P.dma) {
+        const d = this.dma[p]; if (q === 'CCR') { const on = v & 1, was = r.CCR & 1; r.CCR = v & 0x7FFF; if (on && !was) { Object.assign(d, { on: true, tot: r.CNDTR, left: r.CNDTR, p: r.CPAR, m: r.CMAR }); this.emit('dmaon', { p }) } if (!on) d.on = false } else if (r.CCR & 1) { ev.nop = true } else r[q] = q === 'CNDTR' ? v & 0xFFFF : v;
+      } else if (q === 'IFCR') { const c = r.ISR & v; let m = v; for (let c = 0; c < 7; c++)if (v >>> (4 * c) & 1) m |= 15 << (4 * c); r.ISR &= ~m; if (c) this.emit('flagclr', { p, bit: 'DMA', v: c, who }) }
+      else if (i >= 0) r[q][i] = v; else if (p !== 'RCC' || q !== 'CR') r[q] = v;
+      this.chg = { p, q, i, t: this.t };
+    }
+    /* ── pins ── */
+    mode(P, n) { return (this.r['GPIO' + P][n < 8 ? 'CRL' : 'CRH'] >>> (4 * (n % 8))) & 15 }
+    levelOf(P, n) { const m = this.mode(P, n), g = this.r['GPIO' + P], x = this.ext[P][n], o = g.ODR >>> n & 1; if (!(m & 3)) return m === 0 ? 0 : x ?? (m === 8 ? o : 0); if (m & 8) return 1; return m & 4 ? (o ? x ?? 1 : 0) : o }
+    recalc(quiet) {
+      for (const P of PORT) {
+        let v = 0; for (let n = 0; n < 16; n++)v |= this.levelOf(P, n) << n; const d = v ^ this.lev[P]; this.lev[P] = v; if (!d || quiet) continue;
+        for (let n = 0; n < 16; n++)if (d >>> n & 1) {
+          const up = v >>> n & 1; this.emit('pin', { P, n, v: up }); this.pinT.push([this.t, P + n, up]);
+          const e = this.r.EXTI, c = this.r.AFIO.EXTICR[n >> 2] >>> (4 * (n % 4)) & 15;
+          if (PORT[c] === P && (up ? e.RTSR : e.FTSR) >>> n & 1) this.extiHit(n, P, up);
+        }
+      }
+    }
+    pinT = []; snapPins() { this.pin0 = { ...this.lev } }
+    extiHit(n, P, up) { const e = this.r.EXTI, was = e.PR >>> n & 1, x = this.exOfLine(n); this.marks.push({ t: this.t, n: x, lost: !!was && !!(e.IMR >>> n & 1) }); e.PR |= 1 << n; this.emit(was ? 'lost' : 'edge', { l: n, P, up, masked: !(e.IMR >>> n & 1) }) }
+    exOfLine(n) { return 16 + (n < 5 ? 6 + n : n < 10 ? 23 : 40) }
+    setPin(P, n, v) { this.ext[P][n] = v; this.recalc(); this.levels() }
+    /* ── demandes d'interruption ── */
+    level(n) {
+      const e = this.r.EXTI.PR & this.r.EXTI.IMR, q = n - 16; if (q >= 6 && q <= 10) return e >>> (q - 6) & 1; if (q === 23) return +!!(e & 0x3E0); if (q === 40) return +!!(e & 0xFC00);
+      if (q === 37 || q === 38) { const u = this.r[q === 37 ? 'USART1' : 'USART2']; return +!!((u.SR & u.CR1 & 0xE0) || (u.SR & 8 && u.CR1 & 32)) }
+      const c = q >= 11 && q <= 17 ? [1, q - 10] : q >= 56 && q <= 58 ? [2, q - 55] : 0; if (c) { const s = this.r['DMA' + c[0]].ISR >>> (4 * (c[1] - 1)), k = this.r[`DMA${c[0]}_Channel${c[1]}`].CCR; return +!!(s & k & 0xE) } return 0;
+    }
+    levels() { for (const k in IRQ) { const n = IRQ[k] + 16, l = this.level(n); if (l && !this.line[n]) { if (!this.pend[n]) { this.pend[n] = 1; this.emit('pend', { n, en: this.enabled(n) }) } } this.line[n] = l } }
+    enabled(n) { return n < 16 ? true : !!(this.r.NVIC.ISER[(n - 16) >> 5] >>> ((n - 16) & 31) & 1) }
+    ip(n) { return n < 16 ? this.r.SCB.SHP[n - 4] : this.r.NVIC.IP[n - 16] }
+    prio(n) { const g = (this.r.SCB.AIRCR >> 8) & 7, v = this.ip(n); const s = g < 3 ? 4 : g + 1; return { pre: v >> s, sub: g < 3 ? 0 : (v & ((1 << s) - 1)) >> 4 } }
+    better(a, b) { const A = this.prio(a), B = this.prio(b); return A.pre - B.pre || A.sub - B.sub || a - b }
+    top() { let b = 0; for (let n = 2; n < 76; n++)if (this.pend[n] && !this.act[n] && this.enabled(n) && !(this.primask && n > 3) && !(this.basepri && this.ip(n) >= this.basepri) && (!b || this.better(n, b) < 0)) b = n; return b }
+    passes(h, f) { return h && (f.exc === 0 || this.prio(h).pre < this.prio(f.exc).pre) }
+    /* ── cœur ── */
+    fetch() { const f = this.cur; for (let g = 0; ; g++) { if (g > 5000) throw new CCx.Err('This code loops without using any cycle', f.ln); const n = f.gen.next(); if (n.done) { f.done = true; if (!f.exc) { f.done = false; f.rem = INF; f.idle = true } this.levels(); return } f.ln = n.value.line; f.idle = n.value.idle; f.wfi = n.value.wfi; f.rem = n.value.cost; if (this.t === 0 && this.segs.length === 0) this.seg0 = 0; if (f.rem > 0) { this.levels(); return } } }
+    tot = { ISR: 0, PUSH: 0, TC: 0, POP: 0 };
+    add(k, cut) { if (this.live && this.t > this.seg0) this.tot[k] += this.t - this.seg0; if (this.t > this.seg0) this.segs.push({ k, a: this.seg0, b: this.t, n: k === 'ISR' ? this.segN : 0, cut }); if (this.segs.length > 1500) this.segs.splice(0, 500) }
+    go(ph, n) { this.ph = ph; this.seg0 = this.t; this.end = this.t + n }
+    enter(n) { this.pend[n] = 0; this.act[n] = 1; this.nbIsr[n] = (this.nbIsr[n] || 0) + 1; const nm = EXC[n] + (n === 15 ? '_Handler' : n < 16 ? '_Handler' : '_IRQHandler'), nm2 = n === 15 && !this.prog.fns[nm] ? 'SysTick_IRQHandler' : nm; this.emit('enter', { n, late: this.ph === 'PUSH' && this.pushT !== n ? this.pushT : 0, h: nm2, miss: !this.prog.fns[nm2] }); this.ph = 'run'; this.seg0 = this.t; this.segN = n; this.end = INF; if (n === 15) this.emit('flagclr', { p: 'SysTick', bit: 'auto' }); this.frames.push({ exc: n, gen: this.prog.fns[nm2] ? this.prog.call(nm2) : (function* () { yield { line: 0, cost: INF, idle: true } })(), rem: 0, ln: 0, name: nm2 }); this.fetch() }
+    decide() {
+      for (let again = true; again;) {
+        again = false; const f = this.cur, h = this.top();
+        if (this.ph === 'run') {
+          if (f.exc && f.done) { this.add('ISR'); this.frames.pop(); this.act[f.exc] = 0; if (this.level(f.exc) && !this.pend[f.exc]) { this.pend[f.exc] = 1; this.emit('again', { n: f.exc }) } const u = this.cur, g = this.top(); this.emit('leave', { n: f.exc }); if (this.passes(g, u)) { this.tgt = g; this.go('TC', 6); this.emit('tc', { n: g, from: f.exc, left: u.exc }) } else { this.go('POP', 12); this.emit('pop', { to: u.exc, wait: g }) } }
+          else if (this.passes(h, f)) { if (f.exc) this.add('ISR', true); f.left = f.rem; this.pushT = h; this.go('PUSH', 12); this.emit('push', { n: h, from: f.exc }) ; }
+        } else if (this.ph === 'PUSH') { if (this.t >= this.end) { this.add('PUSH'); const n = this.top(); if (n) { this.enter(n); again = true } else { this.go('POP', 12); this.emit('pop', { to: this.cur.exc }) } } }
+        else if (this.ph === 'TC') { if (this.t >= this.end) { this.add('TC'); const n = this.top(); if (n) { this.enter(n); again = true } else { this.go('POP', 12) } } else if (h && h !== this.tgt) { this.add('TC', true); this.emit('tc2', { n: h, old: this.tgt }); this.tgt = h; this.go('TC', 6) } }
+        else if (this.ph === 'POP') {
+          if (this.t >= this.end) { this.add('POP'); this.ph = 'run'; this.seg0 = this.t; this.segN = f.exc; this.end = INF; if (f.wfi) f.rem = 0; this.emit('resume', { n: f.exc }); again = true; if (f.rem === 0) this.fetch() }
+          else if (this.passes(h, f)) { this.add('POP', true); this.emit('popcut', { n: h }); this.tgt = h; this.go('TC', 6) }
+        }
+      }
+    }
+    /* ── avancer ── */
+    next() { const f = this.cur; let n = this.ph === 'run' ? this.t + f.rem : this.end; if (this.stn < n) n = this.stn; for (const u in this.us) n = Math.min(n, this.us[u].sh); if (this.bus) n = Math.min(n, this.bus.end); const e = this.opt.ev; if (this.live && e && e[this.evi]) n = Math.min(n, Math.max(this.t + 1, e[this.evi][0])); if (this.rxq[0]) n = Math.min(n, Math.max(this.t + 1, this.rxq[0][0])); return n }
+    step(max = INF) {
+      let n = Math.min(this.next(), max); if (n === INF) n = this.t + 1; const dt = n - this.t; this.fresh = []; this.t = n;
+      if (this.ph === 'run') { const f = this.cur; f.rem -= dt; if (f.rem <= 0) this.fetch() }
+      if (this.bus && this.t >= this.bus.end) this.dmaDo();
+      while (this.stn <= this.t) { const s = this.r.SysTick; s.CTRL |= 1 << 16; this.stn += s.LOAD + 1; if (s.CTRL & 2) { const l = !!this.pend[15]; this.marks.push({ t: this.t, n: 15, lost: l }); if (l) this.emit('lost', { st: true }); else { this.pend[15] = 1; this.emit('tick'); } } if (s.LOAD < 1) break }
+      for (const k in this.us) { const u = this.us[k]; if (this.t >= u.sh) { u.out += String.fromCharCode(u.cur); this.emit('sent', { p: k, v: u.cur }); if (u.tx != null) { u.cur = u.tx; u.tx = null; u.sh = this.t + 10 * (this.r[k].BRR || 10); this.r[k].SR |= 128 } else { u.sh = INF; this.r[k].SR |= 192 } } }
+      const e = this.opt.ev; if (this.live) while (e && e[this.evi] && e[this.evi][0] <= this.t) { const x = e[this.evi++]; this.ext1(x[1], x[2]) }
+      while (this.rxq[0] && this.rxq[0][0] <= this.t) { const x = this.rxq.shift(); this.rx(x[1], x[2]) }
+      this.levels(); this.dmaReq(); this.levels(); this.decide(); this.dmaReq(); return this.fresh;
+    }
+    ext1(w, v) { if (/^P[ABC]\d+$/.test(w)) { const P = w[1], n = +w.slice(2); if (v === 'pulse') { this.ext[P][n] = 0; this.recalc(); this.ext[P][n] = 1; this.recalc(); this.ext[P][n] = 0; this.recalc() } else { this.ext[P][n] = v; this.recalc() } } else if (/^RX/.test(w)) this.rx('USART' + (w[2] || 1), typeof v === 'string' ? v.charCodeAt(0) : v) }
+    rx(p, v) { const r = this.r[p]; if (!(r.CR1 & 4) || !(r.CR1 & 0x2000)) { this.emit('rxoff', { p, v }); return } const ore = r.SR & 32; this.marks.push({ t: this.t, n: p === 'USART1' ? 53 : 54, lost: !!ore }); if (ore) { r.SR |= 8; this.emit('lost', { p, v }) } else { r.DR = v; r.SR |= 32; this.emit('rx', { p, v }) } this.levels() }
+    type(p, s) { let t = Math.max(this.t, this.rxq.length ? this.rxq[this.rxq.length - 1][0] : 0); for (const c of s) { t += 10 * (this.r[p].BRR || 10); this.rxq.push([t, p, c.charCodeAt(0)]) } }
+    /* ── DMA : une donnée = 6 cycles ── */
+    wants(k) { const r = this.r[k], [d, c] = PER[k].dma; if (!this.dma[k].on || !this.dma[k].left) return false; if (r.CCR & 0x4000) return true; if (d !== 1) return false; const u = c === 4 || c === 5 ? 'USART1' : c === 6 || c === 7 ? 'USART2' : 0; if (!u) return false; const q = this.r[u]; return c === 5 || c === 6 ? !!(q.SR & 32 && q.CR3 & 64) : !!(q.SR & 128 && q.CR3 & 128) }
+    dmaReq() { if (this.bus) return; let b = null; for (const k in this.dma) if (this.wants(k) && (!b || (this.r[k].CCR >> 12 & 3) > (this.r[b].CCR >> 12 & 3))) b = k; if (b) this.bus = { k: b, end: this.t + 6 } }
+    dmaDo() {
+      const k = this.bus.k, r = this.r[k], d = this.dma[k], [D, c] = PER[k].dma; this.bus = null; if (!d.on) return; const ps = 1 << (r.CCR >> 8 & 3), ms = 1 << (r.CCR >> 10 & 3), dir = r.CCR >> 4 & 1, s = dir ? d.m : d.p, e = dir ? d.p : d.m, v = this.rd(s, dir ? ms : ps, 'dma'); this.wr(e, dir ? ps : ms, v, 'dma');
+      if (r.CCR & 64) d.p += ps; if (r.CCR & 128) d.m += ms; d.left--; r.CNDTR = d.left; this.emit('dma', { p: k, v, s, e, left: d.left, tot: d.tot }); const S = this.r['DMA' + D], sh = 4 * (c - 1), hit = (b, n) => { this.marks.push({ t: this.t, n: this.dmaN(k), lost: !!(S.ISR >>> (sh + b) & 1), txt: n }); S.ISR |= (1 | 1 << b) << sh; this.emit(n.toLowerCase() + 'dma', { p: k }) };
+      if (d.left === d.tot - Math.floor(d.tot / 2) && d.tot > 1) hit(2, 'HT'); if (d.left === 0) { hit(1, 'TC'); if (r.CCR & 32) { d.left = d.tot; d.p = r.CPAR; d.m = r.CMAR; r.CNDTR = d.tot; this.emit('circ', { p: k }) } else d.on = true } this.levels();
+    }
+    dmaN(k) { const [d, c] = PER[k].dma; return 16 + (d === 1 ? 10 + c : 55 + c) }
+    /* ── fonctions toutes prêtes ── */
+    builtins() {
+      const m = this, w = (p, q, v, i) => m.w(p, q, v >>> 0, i), port = a => Object.keys(PER).find(k => PER[k].base === a), setp = (q, pre, sub = 0) => { const g = (m.r.SCB.AIRCR >> 8) & 7, s = Math.max(0, g - 3), v = ((pre << s) | (sub & ((1 << s) - 1))) << 4 & 0xF0; q < 0 ? w('SCB', 'SHP', v, q + 12) : w('NVIC', 'IP', v, q) };
+      const en = q => { if (q >= 0) w('NVIC', 'ISER', 1 << (q & 31), q >> 5) }, dis = q => { if (q >= 0) w('NVIC', 'ICER', 1 << (q & 31), q >> 5) }, st = n => { w('SysTick', 'LOAD', n - 1); w('SysTick', 'VAL', 0); w('SysTick', 'CTRL', n ? 7 : 0); return 0 };
+      const b = {
+        code: n => 0, SysTick_Config: n => st(n), HAL_SYSTICK_Config: n => st(n), __disable_irq: () => { m.primask = 1; m.emit('primask', { v: 1 }) }, __enable_irq: () => { m.primask = 0; m.emit('primask', { v: 0 }) }, __set_BASEPRI: v => { m.basepri = v & 0xF0; m.emit('basepri', { v: v & 0xF0 }) }, __get_IPSR: () => m.cur.exc, __WFI: () => { if (m.top()) return 0; m.emit('wfi'); return { wait: INF, wfi: true } },
+        HAL_NVIC_SetPriority: (q, p, s) => setp(q, p, s), NVIC_SetPriority: (q, p) => { q < 0 ? w('SCB', 'SHP', p << 4 & 0xF0, q + 12) : w('NVIC', 'IP', p << 4 & 0xF0, q) }, HAL_NVIC_EnableIRQ: en, NVIC_EnableIRQ: q => en(q), HAL_NVIC_DisableIRQ: dis, NVIC_DisableIRQ: q => dis(q), NVIC_ClearPendingIRQ: q => w('NVIC', 'ICPR', 1 << (q & 31), q >> 5), HAL_NVIC_SetPriorityGrouping: g => w('SCB', 'AIRCR', 0x05FA0000 | g << 8), NVIC_SetPriorityGrouping: g => w('SCB', 'AIRCR', 0x05FA0000 | g << 8),
+        EXTI_ClearITPendingBit: l => w('EXTI', 'PR', l), __HAL_GPIO_EXTI_CLEAR_IT: l => w('EXTI', 'PR', l), EXTI_GetITStatus: l => +!!(m.r.EXTI.PR & l), GPIO_SetBits: (g, p) => w(port(g), 'BSRR', p), GPIO_ResetBits: (g, p) => w(port(g), 'BRR', p), GPIO_ReadInputDataBit: (g, p) => +!!(m.lev[port(g)[4]] & p), HAL_GPIO_ReadPin: (g, p) => +!!(m.lev[port(g)[4]] & p), HAL_GPIO_WritePin: (g, p, v) => w(port(g), 'BSRR', v ? p : p * 65536), HAL_GPIO_TogglePin: (g, p) => w(port(g), 'ODR', m.r[port(g)].ODR ^ p), __SVC: () => { m.pend[11] = 1; m.emit('pend', { n: 11, sw: true }) },
+      }; b.code = function (n) { }; return b;
+    }
+  }
+  return { Machine, PER, IRQ, EXC, K, hex };
+})();
+if (typeof module !== 'undefined') module.exports = MCU;
+
+</script>
+<script>
+/* ═══ Explications : services de la puce, registres, champs, évènements ═══ */
+const DOC = (() => {
+  const { PER, EXC, hex } = MCU, n01 = (a, b) => v => v ? b : a, bin = (v, k) => v.toString(2).padStart(k, '0');
+  const MODES = { 0: 'analog input', 4: 'floating input', 8: 'input with pull-up or pull-down', 1: 'output push-pull, 10 MHz', 2: 'output push-pull, 2 MHz', 3: 'output push-pull, 50 MHz', 5: 'output open-drain, 10 MHz', 6: 'output open-drain, 2 MHz', 7: 'output open-drain, 50 MHz', 9: 'alternate push-pull, 10 MHz', 10: 'alternate push-pull, 2 MHz', 11: 'alternate push-pull, 50 MHz', 13: 'alternate open-drain, 10 MHz', 14: 'alternate open-drain, 2 MHz', 15: 'alternate open-drain, 50 MHz', 12: 'reserved' };
+  const B = {
+    CPU: ['Processor', 'The cook', 'Runs your code, one instruction at a time. It also has a few registers of its own, without any address.'],
+    NVIC: ['NVIC', 'The reception desk', 'Nested Vectored Interrupt Controller. Every request arrives here. It checks: is it allowed (ISER)? is it stronger than what is running (IP)? If yes, it calls the processor.'],
+    SysTick: ['SysTick', 'The clock on the wall', 'System Tick timer. A 24-bit counter inside the core. It goes down from LOAD to 0, rings, and starts again.'],
+    SCB: ['SCB', 'The rules of the house', 'System Control Block. Groups of priorities, priorities of the core exceptions, and the button that asks for PendSV.'],
+    RCC: ['RCC', 'The electricity', 'Reset and Clock Control. At reset everything is off, to save energy. Without its clock, a department ignores every write.'],
+    AFIO: ['AFIO', 'The switchboard', 'Alternate Function I/O. PA0, PB0 and PC0 all want line 0 of EXTI. AFIO says which port is connected.'],
+    EXTI: ['EXTI', 'The doorbells', 'External Interrupt. It watches the pins. When it sees the edge you asked for, it raises a flag (PR) and warns the NVIC.'],
+    USART: ['USART', 'The mail office', 'Universal Synchronous Asynchronous Receiver Transmitter. Sends and receives characters, bit by bit, on two wires.'],
+    DMA: ['DMA', 'The mover', 'Direct Memory Access. Copies data without the processor. You say from where, to where, how many, and how.'],
+    SRAM: ['SRAM', 'The shelves', 'Static RAM, from 0x20000000. All your global variables live here, one byte per box.'],
+    GPIO: ['GPIO', 'The doors', 'General Purpose Input/Output. 16 pins per port. Each one is an input (you read its level) or an output (you choose its level).'],
+  };
+  const per16 = (f, d) => Array.from({ length: 16 }, (_, i) => [15 - i, 15 - i, f(15 - i), d(15 - i)]);
+  const pinq = (o, P) => Array.from({ length: 8 }, (_, i) => { const n = 7 - i; return [4 * n + 3, 4 * n, 'P' + P + (n + o), v => `Pin P${P}${n + o}. CNF = ${bin(v >> 2, 2)}, MODE = ${bin(v & 3, 2)}: <b>${MODES[v]}</b>. Shift = 4 × (${n + o} % 8) = ${4 * n}.`] });
+  const lines = (nm, f) => Array.from({ length: 16 }, (_, i) => { const n = 15 - i; return [n, n, nm + n, v => f(n, v)] });
+  const irqbits = (k, f) => Array.from({ length: 32 }, (_, i) => { const b = 31 - i, n = k * 32 + b, nm = EXC[n + 16]; return [b, b, nm || 'IRQ ' + n, v => `IRQ ${n}${nm ? ' = <b>' + nm + '</b>' : ''}. ${n} / 32 = ${k}, ${n} % 32 = ${b}. ` + f(v)] });
+  function reg(p, q, i = 0) {
+    const P = p[4];
+    if (p.startsWith('GPIO')) return {
+      CRL: ['Configuration Register Low', 'Mode of pins 0 to 7. 4 bits per pin: CNF (2 bits), then MODE (2 bits).', pinq(0, P)], CRH: ['Configuration Register High', 'Mode of pins 8 to 15. 4 bits per pin.', pinq(8, P)],
+      IDR: ['Input Data Register', 'The real level of each pin. Read only.', per16(n => 'P' + P + n, n => v => `P${P}${n} is at ${v}. Test it with <code>GPIO${P}->IDR & (1u << ${n})</code>.`), 'ro'],
+      ODR: ['Output Data Register', 'The level you want on the output pins. For a pull input, it chooses pull-up (1) or pull-down (0).', per16(n => 'P' + P + n, n => v => `You ask for ${v} on P${P}${n}. Change one bit without touching the others with BSRR.`)],
+      BSRR: ['Bit Set/Reset Register', 'Write 1 in bits 0 to 15: the pin goes to 1. Write 1 in bits 16 to 31: the pin goes to 0. Writing 0 does nothing, so use “=”, never “|=”.', [...Array.from({ length: 16 }, (_, i) => [31 - i, 31 - i, 'BR' + (15 - i), () => `Write 1 here: P${P}${15 - i} goes to <b>0</b>.`]), ...per16(n => 'BS' + n, n => () => `Write 1 here: P${P}${n} goes to <b>1</b>.`)], 'w1'],
+      BRR: ['Bit Reset Register', 'Write 1 in bit n: pin n goes to 0.', per16(n => 'BR' + n, n => () => `Write 1 here: P${P}${n} goes to <b>0</b>.`), 'w1'], LCKR: ['Lock Register', 'Freezes the configuration. Not used in the course.', []],
+    }[q];
+    if (p === 'EXTI') return {
+      IMR: ['Interrupt Mask Register', '1 = this line may ask for an interrupt. A flag in PR with IMR = 0 goes nowhere.', lines('MR', (n, v) => `Line ${n}: ${v ? '<b>listened to</b>' : 'ignored'}.`)], EMR: ['Event Mask Register', 'Wakes the processor without any handler. Not used in the course.', lines('MR', (n, v) => `Line ${n}: event ${v ? 'on' : 'off'}.`)],
+      RTSR: ['Rising Trigger Selection Register', '1 = react when the pin goes from 0 to 1 (front montant).', lines('TR', (n, v) => `Line ${n}: rising edge ${v ? '<b>detected</b>' : 'ignored'}.`)], FTSR: ['Falling Trigger Selection Register', '1 = react when the pin goes from 1 to 0 (front descendant).', lines('TR', (n, v) => `Line ${n}: falling edge ${v ? '<b>detected</b>' : 'ignored'}.`)],
+      SWIER: ['Software Interrupt Event Register', 'Write 1 to pretend that an edge arrived.', lines('SW', n => `Write 1: as if line ${n} had seen an edge.`), 'w1'],
+      PR: ['Pending Register', 'The flag: an edge arrived. It stays at 1 until <b>you write 1</b> in it. Strange but true: writing 1 puts it back to 0.', lines('PR', (n, v) => `Line ${n}: ${v ? '<b>an edge is waiting</b>. Clear it with <code>EXTI->PR = 1u << ' + n + ';</code>' : 'nothing waiting'}.`), 'w1'],
+    }[q];
+    if (p === 'AFIO') return q === 'EXTICR' ? ['External Interrupt Configuration Register ' + (i + 1), `Lines ${4 * i} to ${4 * i + 3}. 4 bits per line: 0 = port A, 1 = port B, 2 = port C.`, [3, 2, 1, 0].map(k => [4 * k + 3, 4 * k, 'EXTI' + (4 * i + k), v => `Line ${4 * i + k} is connected to <b>P${'ABCDEFG'[v] || '?'}${4 * i + k}</b>.`])] : [q, 'Not used in the course.', []];
+    if (p === 'NVIC') return {
+      ISER: ['Interrupt Set-Enable Register', 'Write 1 = this IRQ is allowed. Writing 0 does nothing.', irqbits(i, v => v ? '<b>Allowed.</b>' : 'Not allowed: it would only wait.'), 'w1s'], ICER: ['Interrupt Clear-Enable Register', 'Write 1 = this IRQ is forbidden. Reading gives the same bits as ISER.', irqbits(i, v => v ? 'Allowed now. Write 1 to forbid it.' : 'Already forbidden.'), 'w1'],
+      ISPR: ['Interrupt Set-Pending Register', '1 = this IRQ is waiting for the processor. The hardware sets it, and clears it when the handler starts.', irqbits(i, v => v ? '<b>Waiting.</b>' : 'Not waiting.'), 'w1s'], ICPR: ['Interrupt Clear-Pending Register', 'Write 1 = forget this request.', irqbits(i, v => v ? 'Waiting. Write 1 to forget it.' : 'Nothing to forget.'), 'w1'],
+      IABR: ['Interrupt Active Bit Register', '1 = its handler has started and is not finished, even if it is interrupted. Read only.', irqbits(i, v => v ? '<b>Its handler has started.</b>' : 'Not running.'), 'ro'],
+      IP: ['Interrupt Priority', `8 bits for IRQ ${i} (${EXC[i + 16] || '?'}), only bits 7 to 4 exist. Smaller number = stronger.`, [[7, 4, 'PRI', (v, m) => { const r = m.prio(i + 16); return `Value ${v}. With the current group: préemption <b>${r.pre}</b>, sous-priorité <b>${r.sub}</b>.` }], [3, 0, '–', () => 'These 4 bits do not exist on the STM32F1.']]], STIR: ['Software Trigger Interrupt Register', 'Write the number of an IRQ to start it by software.', [], 'w1'],
+    }[q];
+    if (p === 'SysTick') return {
+      CTRL: ['Control and Status', 'Starts the counter and its interrupt.', [[16, 16, 'COUNTFLAG', v => v ? 'It reached 0 since the last reading.' : 'Not at 0 since the last reading.'], [2, 2, 'CLKSOURCE', n01('Counts HCLK / 8 on the real chip (this simulator always counts HCLK).', 'Counts HCLK.')], [1, 1, 'TICKINT', n01('Reaches 0 in silence.', '<b>Calls SysTick_Handler</b> at 0.')], [0, 0, 'ENABLE', n01('Stopped.', '<b>Running.</b>')]]],
+      LOAD: ['Reload value', 'The counter restarts from here. Period = LOAD + 1 cycles, so SysTick_Config(n) writes n − 1.', [[23, 0, 'RELOAD', v => `Period = ${v + 1} cycles.`]]], VAL: ['Current value', 'The counter itself. Writing anything puts it back to 0.', [[23, 0, 'CURRENT', v => `${v} cycles before the next ring.`]]], CALIB: ['Calibration', 'Not used in the course.', [], 'ro']
+    }[q];
+    if (p === 'SCB') return {
+      AIRCR: ['Application Interrupt and Reset Control', 'Cuts the 4 priority bits in two: préemption and sous-priorité. Needs the key 0x05FA in the high half.', [[31, 16, 'VECTKEY', () => 'Write 0x05FA here, or the write is ignored. Reading gives 0xFA05.'], [10, 8, 'PRIGROUP', v => `${v}: ${v < 4 ? 4 : 7 - v} bit(s) of préemption, ${v < 4 ? 0 : v - 3} of sous-priorité.`]]],
+      ICSR: ['Interrupt Control and State', 'Asks for PendSV, and says which exception is running.', [[28, 28, 'PENDSVSET', v => v ? '<b>PendSV is waiting.</b>' : 'Write 1 to ask for PendSV.'], [26, 26, 'PENDSTSET', v => v ? 'SysTick is waiting.' : 'SysTick is not waiting.'], [8, 0, 'VECTACTIVE', v => v ? `Exception ${v}: ${EXC[v]}.` : '0: main is running.']]], VTOR: ['Vector Table Offset', 'Address of the table of handlers. Vector of IRQ n = VTOR + 4 × (n + 16).', [[31, 0, 'TBLOFF', v => hex(v)]]],
+      SHP: ['System Handler Priority', `Priority of exception ${i + 4}${EXC[i + 4] ? ' = ' + EXC[i + 4] : ''}.`, [[7, 4, 'PRI', v => `Value ${v}. Smaller = stronger.`]]], CPUID: ['CPU identity', 'Cortex-M3.', [], 'ro'], SCR: ['System Control', 'Sleep options.', []], CCR: ['Configuration and Control', 'Not used in the course.', []]
+    }[q];
+    if (p === 'RCC') { const nm = { APB2ENR: { 0: 'AFIO', 2: 'GPIOA', 3: 'GPIOB', 4: 'GPIOC', 5: 'GPIOD', 9: 'ADC1', 11: 'TIM1', 12: 'SPI1', 14: 'USART1' }, APB1ENR: { 0: 'TIM2', 1: 'TIM3', 14: 'SPI2', 17: 'USART2', 18: 'USART3', 21: 'I2C1' }, AHBENR: { 0: 'DMA1', 1: 'DMA2', 2: 'SRAM', 4: 'FLITF' } }[q]; return nm ? [{ APB2ENR: 'APB2 peripheral clock Enable', APB1ENR: 'APB1 peripheral clock Enable', AHBENR: 'AHB peripheral clock Enable' }[q], '1 = this department has electricity.', Object.entries(nm).reverse().map(([b, n]) => [+b, +b, n, v => `${n}: clock ${v ? '<b>on</b>' : 'off, it ignores every write'}.`])] : [q, 'Not used in the course.', []] }
+    if (p.startsWith('USART')) return {
+      SR: ['Status Register', 'What happened. The hardware writes these flags.', [[7, 7, 'TXE', n01('DR still holds a character to send.', '<b>Transmit data register Empty</b>: you can write the next character. Writing DR clears it.')], [6, 6, 'TC', n01('A character is still leaving.', 'Transmission Complete: everything is gone.')], [5, 5, 'RXNE', n01('Nothing received.', '<b>Receive data register Not Empty</b>: a character is in DR. Reading DR clears it.')], [3, 3, 'ORE', n01('No character lost.', '<b>Overrun Error</b>: a character arrived before you read the previous one. It is lost.')], [0, 0, 'PE', n01('Parity correct.', 'Parity Error.')]], 'ro'],
+      DR: ['Data Register', 'Read: the character received. Write: the character to send.', [[7, 0, 'DR', v => `0x${v.toString(16)}${v > 32 && v < 127 ? ' = “' + String.fromCharCode(v) + '”' : ''}`]]], BRR: ['Baud Rate Register', 'Duration of one bit, in clock cycles. A character = 10 bits.', [[15, 0, 'DIV', v => `One bit = ${v || 10} cycles, one character = ${10 * (v || 10)} cycles.`]]],
+      CR1: ['Control Register 1', 'Switches: on, send, receive, and which flags call the NVIC.', [[13, 13, 'UE', n01('Off.', 'USART Enable: <b>on</b>.')], [10, 10, 'PCE', n01('No parity.', 'Parity Control Enable.')], [7, 7, 'TXEIE', n01('TXE does not call.', '<b>TXE Interrupt Enable</b>: TXE = 1 calls the handler.')], [6, 6, 'TCIE', n01('TC does not call.', 'TC Interrupt Enable.')], [5, 5, 'RXNEIE', n01('RXNE does not call.', '<b>RXNE Interrupt Enable</b>: a received character calls the handler.')], [3, 3, 'TE', n01('Cannot send.', 'Transmitter Enable.')], [2, 2, 'RE', n01('Cannot receive.', 'Receiver Enable.')]]],
+      CR2: ['Control Register 2', 'Stop bits. Not used here.', []], CR3: ['Control Register 3', 'Connection to the DMA.', [[7, 7, 'DMAT', n01('TXE does not ask the DMA.', '<b>DMA for Transmission</b>.')], [6, 6, 'DMAR', n01('RXNE does not ask the DMA.', '<b>DMA for Reception</b>: RXNE asks the DMA, not the processor.')]]]
+    }[q];
+    if (PER[p].dma) { const sz = v => ['8 bits', '16 bits', '32 bits', 'reserved'][v]; return {
+      CCR: ['Channel Configuration Register', '“How?” Written last, with EN.', [[14, 14, 'MEM2MEM', n01('A peripheral asks for each data.', '<b>Memory to memory</b>: starts as soon as EN = 1.')], [13, 12, 'PL', v => 'Priority Level: ' + ['low', 'medium', 'high', 'very high'][v] + '.'], [11, 10, 'MSIZE', v => `Memory size: ${sz(v)} at a time on the CMAR side.`], [9, 8, 'PSIZE', v => `Peripheral size: ${sz(v)} at a time on the CPAR side.`], [7, 7, 'MINC', n01('CMAR address does not move.', 'Memory Increment: the <b>CMAR address moves</b> after each data.')], [6, 6, 'PINC', n01('CPAR address does not move (a register).', 'Peripheral Increment: the <b>CPAR address moves</b>.')], [5, 5, 'CIRC', n01('Stops at the end.', '<b>Circular</b>: starts again at the end.')], [4, 4, 'DIR', n01('Direction: CPAR → CMAR.', 'Direction: <b>CMAR → CPAR</b>.')], [3, 3, 'TEIE', n01('No interrupt on error.', 'Interrupt on error.')], [2, 2, 'HTIE', n01('No interrupt at the half.', '<b>Half Transfer</b> interrupt.')], [1, 1, 'TCIE', n01('No interrupt at the end.', '<b>Transfer Complete</b> interrupt.')], [0, 0, 'EN', n01('Off.', '<b>Enabled.</b>')]]],
+      CNDTR: ['Channel Number of Data to Transfer', '“How many?” Counts down. It counts data, not bytes.', [[15, 0, 'NDT', v => `${v} data left.`]]], CPAR: ['Channel Peripheral Address Register', '“From where?” (when DIR = 0). The address of a DR register, or of an array.', [[31, 0, 'PA', v => hex(v)]]], CMAR: ['Channel Memory Address Register', '“To where?” (when DIR = 0). The address of the array.', [[31, 0, 'MA', v => hex(v)]]]
+    }[q] }
+    if (p.startsWith('DMA')) { const f = []; for (let c = p === 'DMA1' ? 7 : 5; c; c--)f.push(...[['TE', 3, 'error'], ['HT', 2, 'half done'], ['TC', 1, 'finished'], ['G', 0, 'something happened']].map(([a, b, t]) => [4 * (c - 1) + b, 4 * (c - 1) + b, a + c, q === 'ISR' ? v => `Channel ${c}: ${t}${v ? ' — <b>yes</b>' : ' — no'}.` : () => `Write 1 to clear ${a}IF of channel ${c}.`])); return q === 'ISR' ? ['Interrupt Status Register', '4 flags per channel. Channel x starts at bit 4 × (x − 1).', f, 'ro'] : ['Interrupt Flag Clear Register', 'Write 1 to clear a flag of ISR.', f, 'w1'] }
+    return [q, '', []];
+  }
+  const nm = n => n === 0 ? 'main' : EXC[n] || 'IRQ ' + (n - 16), pr = (m, n) => { const r = m.prio(n); return `${r.pre} / ${r.sub}` }, opt = { num: false }, ch = v => opt.num ? v : v === 10 ? '“\\n”' : v > 32 && v < 127 ? '“' + String.fromCharCode(v) + '”' : v;
+  const own = p => p.startsWith('USART') ? p : p.startsWith('DMA') ? p.slice(0, 4) : p;
+  /* évènement → [titre, texte, blocs allumés, trajet] */
+  function say(e, m) {
+    const bits = v => { const o = []; for (let i = 0; i < 32; i++)if (v >>> i & 1) o.push(i); return o.length > 4 ? o.slice(0, 4).join(', ') + '…' : o.join(', ') };
+    switch (e.k) {
+      case 'zero': return ['Ready: t = 0', 'The configuration is finished. From now on, the cycles count.', ['CPU']];
+      case 'edge': return [e.sw ? `Line ${e.l} triggered by software` : `${e.up ? 'Rising' : 'Falling'} edge on P${e.P}${e.l}`, e.masked ? `EXTI writes 1 in PR, bit ${e.l}. But IMR bit ${e.l} = 0: nobody is warned.` : `EXTI writes 1 in <b>PR</b>, bit ${e.l}, and warns the NVIC.`, ['GPIO' + (e.P || 'A'), 'AFIO', 'EXTI'], e.sw ? [] : ['GPIO' + e.P + '-AFIO', 'AFIO-EXTI']];
+      case 'lost': return e.st ? ['A SysTick ring is lost', 'SysTick was already waiting. One pending bit cannot count two rings.', ['SysTick', 'NVIC']] : e.p ? [`${ch(e.v)} is lost`, `The previous character is still in DR (RXNE = 1). ORE goes to 1.`, [e.p]] : e.masked ? [`Edge on P${e.P}${e.l}, ignored`, `IMR bit ${e.l} = 0, and PR was already at 1.`, ['EXTI']] : [`Edge on P${e.P}${e.l}: lost`, `PR bit ${e.l} is <b>already at 1</b>. One bit cannot remember two edges.`, ['EXTI'], ['GPIO' + e.P + '-AFIO']];
+      case 'tick': return ['SysTick rings', `The counter reached 0. It asks for its handler and restarts from ${m.r.SysTick.LOAD}.`, ['SysTick', 'NVIC'], ['SysTick-NVIC']];
+      case 'pend': { const s = e.n - 16; return [`${nm(e.n)} is waiting`, e.n < 16 || e.en !== false ? `Its pending bit goes to 1 in the NVIC${e.n > 15 ? ` (ISPR[${s >> 5}], bit ${s & 31})` : ''}. Priority ${pr(m, e.n)}.` : `Its pending bit goes to 1, but ISER[${s >> 5}] bit ${s & 31} = 0: it is <b>not allowed</b>. It waits.`, ['NVIC'], e.sw ? [] : [own(s === 37 ? 'USART1' : s === 38 ? 'USART2' : s >= 11 && s <= 17 || s > 50 ? 'DMA1' : 'EXTI') + '-NVIC']] }
+      case 'push': return [`PUSH: 12 cycles`, e.from ? `${nm(e.n)} has a smaller préemption (${m.prio(e.n).pre}) than ${nm(e.from)} (${m.prio(e.from).pre}): it interrupts it. The processor saves 8 registers on the stack.` : `The processor leaves main. It saves 8 registers on the stack, to find its place again.`, ['CPU', 'NVIC'], ['NVIC-CPU']];
+      case 'enter': return [`${e.h} starts`, e.miss ? `There is no function called ${e.h}: the real chip would stay blocked in the default handler.` : `The processor read its address in the vector table: VTOR + 4 × ${e.n}. The pending bit in the NVIC goes back to 0, the active bit to 1.${e.late ? ` It was not the one that started this PUSH: it arrived during the 12 cycles, and it is stronger than ${nm(e.late)}. This is <b>late arrival</b>.` : ''}`, ['CPU', 'NVIC']];
+      case 'flagclr': return e.bit === 'auto' ? null : e.bit === 'PR' ? ['Flag cleared', `Writing 1 in PR, bit ${bits(e.v)}, puts it back to 0. The line to the NVIC is calm.`, ['EXTI']] : e.bit === 'RXNE' ? [`DR is read: ${ch(e.v)}`, `${e.who === 'dma' ? 'The DMA' : 'The handler'} reads the character. RXNE goes back to 0 by itself.`, [e.p]] : ['DMA flag cleared', `Writing 1 in IFCR clears the flags, bits ${bits(e.v)}.`, [e.p]];
+      case 'again': return [`${nm(e.n)} asks again`, `Its handler is ending, but its flag is still at 1. So the NVIC puts it back in the waiting list.`, ['NVIC']];
+      case 'tc': return ['TC: 6 cycles', `${nm(e.from)} is finished and ${nm(e.n)} is waiting. Going back to ${nm(e.left)} with a POP and saving again would be useless: the processor goes straight to the next handler (tail chaining).`, ['CPU', 'NVIC']];
+      case 'tc2': return ['The TC starts again', `${nm(e.n)} is stronger than ${nm(e.old)} and arrived during the TC. 6 new cycles, toward ${nm(e.n)}.`, ['CPU', 'NVIC']];
+      case 'pop': return ['POP: 12 cycles', `${e.wait ? `${nm(e.wait)} is waiting, but it is not stronger than ${nm(e.to)}. ` : 'Nobody else may run. '}The processor takes its 8 registers back from the stack and returns to ${e.to ? 'the handler of ' + nm(e.to) + ', which was interrupted' : 'main'}.`, ['CPU']];
+      case 'popcut': return ['The POP is abandoned', `${nm(e.n)} arrives during the POP. The stack is still full, so 6 cycles (TC) are enough.`, ['CPU', 'NVIC']];
+      case 'resume': return [e.n ? `${nm(e.n)} continues` : 'Back to main', e.n ? 'The interrupted handler finishes its remaining cycles.' : 'It continues exactly where it stopped. It does not even know it was interrupted.', ['CPU']];
+      case 'pin': return m.mode(e.P, e.n) & 3 ? [`P${e.P}${e.n} goes to ${e.v}`, `The output changes.`, ['GPIO' + e.P]] : [`P${e.P}${e.n} goes to ${e.v}`, `The outside world changed this input.`, ['GPIO' + e.P]];
+      case 'rx': return [`${ch(e.v)} arrives on ${e.p}`, `The character is in DR, and <b>RXNE</b> = 1.${m.r[e.p].CR3 & 64 ? ' DMAR = 1: the DMA is asked to take it.' : ''}`, [e.p], m.r[e.p].CR3 & 64 ? [e.p + '-DMA1'] : []];
+      case 'rxoff': return ['Nobody receives', `${e.p} is off: UE and RE must be at 1 in CR1.`, [e.p]];
+      case 'txd': return [`${ch(e.v)} is written in DR`, `It leaves bit by bit. TXE says when DR can take the next one.`, [e.p]];
+      case 'sent': return [`${ch(e.v)} is sent`, `The terminal received it.`, [e.p]];
+      case 'dmaon': return ['The DMA is switched on', `EN = 1 on ${e.p.replace('_', ', ')}. ${m.r[e.p].CCR & 0x4000 ? 'MEM2MEM = 1: it starts at once.' : 'It waits for a request from the peripheral.'}`, [own(e.p)]];
+      case 'dma': return [`The DMA copies data ${e.tot - e.left} of ${e.tot}`, `${hex(e.v, e.v > 65535 ? 8 : e.v > 255 ? 4 : 2)} from ${hex(e.s)} to ${hex(e.e)}. The processor did nothing. CNDTR = ${e.left}.`, [own(e.p), 'SRAM'], ['DMA1-SRAM']];
+      case 'htdma': return ['HT: half of the transfer', `The first half is ready. The DMA continues with the second.`, [own(e.p)]];
+      case 'tcdma': return ['TC: transfer complete', `CNDTR reached 0. (Same letters as tail chaining, different thing.)`, [own(e.p)]];
+      case 'circ': return ['Back to the first box', `CIRC = 1: CNDTR takes its first value again, and the addresses too.`, [own(e.p)]];
+      case 'primask': return e.v ? ['PRIMASK = 1', 'Silence: no handler can start. Requests wait, they are not lost.', ['CPU', 'NVIC']] : ['PRIMASK = 0', 'The handlers may run again. Those who waited start now.', ['CPU', 'NVIC']];
+      case 'basepri': return [`BASEPRI = ${hex(e.v, 2)}`, e.v ? `Priorities of value ${hex(e.v, 2)} or more are blocked.` : 'Nothing is blocked.', ['CPU', 'NVIC']];
+      case 'wfi': return ['The processor sleeps', '__WFI: Wait For Interrupt. The next interrupt wakes it.', ['CPU']];
+      case 'noclk': return [`${e.p} has no electricity`, `The write in ${e.q} is ignored. Enable its clock first: RCC->${PER[e.p].ck[0]} |= 1u << ${PER[e.p].ck[1]};`, ['RCC', own(e.p)]];
+      case 'fault': return ['Nothing at this address', `${hex(e.a)} is not simulated here. A real chip could stop in HardFault.`, ['CPU']];
+      case 'wr': { const P = e.p.startsWith('GPIO') ? e.p[4] : ''; let t = `${e.who === 'dma' ? 'The DMA writes' : 'Written'}: ${hex(e.v)}, it was ${hex(e.old)}.`; if (e.nop) t = e.p === 'EXTI' ? 'Written, but this flag was already at 0.' : 'This write is ignored.'; else if (e.q === 'BSRR') t = [e.v & 0xFFFF ? `Pin ${bits(e.v & 0xFFFF)} → 1.` : '', e.v >>> 16 ? `Pin ${bits(e.v >>> 16)} → 0.` : ''].join(' '); else if (e.q === 'BRR' && P) t = `Pin ${bits(e.v)} → 0.`; else if (e.q === 'ISER') t = `IRQ ${bits(e.v).split(', ').map(b => +b + 32 * e.i).join(', ')} allowed.`; else if (e.q === 'IP') t = `Priority of ${nm(e.i + 16)}: ${pr(m, e.i + 16)} (préemption / sous-priorité).`; else if (/ENR$/.test(e.q)) t = `Clocks on: ${(reg('RCC', e.q)[2] || []).filter(f => e.v >>> f[0] & 1).map(f => f[2]).join(', ')}.`; return [`${e.p}->${e.q}${e.i >= 0 ? `[${e.i}]` : ''} = ${hex(e.v, e.q === 'IP' ? 2 : 8)}`, t, [own(e.p), 'BUS']] }
+    }
+  }
+  const minor = (e, m) => e.k === 'wr' ? e.p.startsWith('GPIO') || e.p === 'SysTick' || e.q === 'PR' || e.q === 'IFCR' || e.q === 'DR' || e.who === 'dma' || e.v === e.old && e.q !== 'ISER' : e.k === 'flagclr' ? e.bit === 'auto' : e.k === 'leave' || e.k === 'again' && false;
+  return { opt, B, reg, say, minor, MODES, nm, own, blk: p => B[p.startsWith('GPIO') ? 'GPIO' : p.startsWith('USART') ? 'USART' : p.startsWith('DMA') ? 'DMA' : p] };
+})();
+
+</script>
+<script>
+/* ═══ Scénarios : du cours, des TD et des examens. ev = [cycle, broche ou RX1, niveau | 'pulse' | caractère] ═══ */
+const PINS = `  RCC->APB2ENR |= (1u << 0) | (1u << 2) | (1u << 3);   // clocks: AFIO, GPIOA, GPIOB`;
+const E4 = (d, n = '', pr = [1, 2, 3, 4]) => `void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2);   // clocks: AFIO, GPIOA
+  EXTI->RTSR |= 0x1E;                      // lines 1 to 4: rising edge
+  EXTI->IMR  |= 0x1E;                      // lines 1 to 4: allowed
+  HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
+  HAL_NVIC_SetPriority(EXTI1_IRQn, 1, 0);  // IRQ1 is the strongest
+  HAL_NVIC_SetPriority(EXTI2_IRQn, 2, 0);
+  HAL_NVIC_SetPriority(EXTI3_IRQn, 3, 0);
+  HAL_NVIC_SetPriority(EXTI4_IRQn, 4, 0);
+  HAL_NVIC_EnableIRQ(EXTI1_IRQn);
+  HAL_NVIC_EnableIRQ(EXTI2_IRQn);
+  HAL_NVIC_EnableIRQ(EXTI3_IRQn);
+  HAL_NVIC_EnableIRQ(EXTI4_IRQn);          // t = 0
+  while (1) { }
+}
+${[1, 2, 3, 4].map(i => `void EXTI${i}_IRQHandler(void) {
+  code(19);                 // 19 cycles of work
+  EXTI->PR = 1u << ${i};       // 1 cycle
+}`).join('\n')}`;
+const SCEN = [
+  {
+    id: 'polling', g: 'Start here', t: 'Polling: the processor keeps asking', s: 'Ch. 2', watch: ['GPIOA', 'RCC'], pins: ['PA0', 'PA5'], comps: [['btn', 'PA0', 'Button'], ['led', 'PA5', 'LED']],
+    d: 'No interrupt yet. <b>main</b> reads the button again and again, and copies it to the LED. Press “Next line” a few times and watch the two registers it touches: <b>IDR</b> (read the pin) and <b>BSRR</b> (set the pin).',
+    ask: ['The second press lasts only 12 cycles. Will the LED see it? And if the loop also had 60 cycles of other work?', 'Here yes: the loop comes back every 2 or 3 cycles. With 60 cycles of work in the loop, the button goes down and up while the processor looks elsewhere, and the press is lost. That is the problem interrupts solve.'],
+    tries: [['Add 60 cycles of other work', '  while (1) {\n', '  while (1) {\n    code(60);                          // other work\n', 'The short press at cycle 200 is never seen.'], ['Forget the clock of GPIOA', '  RCC->APB2ENR |= 1u << 2;', '  // RCC->APB2ENR |= 1u << 2;', 'Every write to GPIOA is ignored: the department has no electricity.']],
+    ev: [[40, 'PA0', 1], [90, 'PA0', 0], [200, 'PA0', 1], [212, 'PA0', 0]], code: `void main(void) {
+  RCC->APB2ENR |= 1u << 2;             // clock of GPIOA
+  GPIOA->CRL &= ~(0xFu << 0);          // PA0: erase its 4 bits
+  GPIOA->CRL |=  (0x4u << 0);          // PA0: floating input
+  GPIOA->CRL &= ~(0xFu << 20);         // PA5: erase its 4 bits
+  GPIOA->CRL |=  (0x2u << 20);         // PA5: output push-pull, t = 0
+  while (1) {
+    if (GPIOA->IDR & (1u << 0))        // is PA0 at 1?
+      GPIOA->BSRR = 1u << 5;           // PA5 = 1
+    else
+      GPIOA->BRR = 1u << 5;            // PA5 = 0
+  }
+}` },
+  {
+    id: 'exti', g: 'Start here', t: 'Interruption: the button calls', s: 'Ch. 5', watch: ['EXTI', 'NVIC', 'CPU'], pins: ['PA0', 'PA5'], comps: [['btn', 'PA0', 'Button'], ['led', 'PA5', 'LED']],
+    d: 'Same button, same LED. Now <b>main</b> only counts, and never looks at the button. Press “Next event” and follow the signal across the chip: pin → AFIO → EXTI → NVIC → CPU.',
+    ask: ['What happens if the handler forgets to clear the flag PR?', 'The line from EXTI to the NVIC stays at 1. As soon as the handler ends, the NVIC starts it again, forever, and main never comes back. Try it with the button below.'],
+    tries: [['Forget to clear PR', '  EXTI->PR = 1u << 0;', '  // EXTI->PR = 1u << 0;', 'The handler restarts without end: TC, handler, TC, handler… and “work” stops moving.'], ['React when the button is released', 'EXTI->RTSR |= 1u << 0;    // rising edge', 'EXTI->FTSR |= 1u << 0;    // falling edge', 'FTSR instead of RTSR: same handler, but it starts when PA0 goes down.'], ['Forget to enable it in the NVIC', '  NVIC->ISER[0] = 1u << 6;', '  // NVIC->ISER[0] = 1u << 6;', 'PR and the pending bit go to 1, and nothing else happens: the NVIC is not allowed to call the processor.']],
+    ev: [[40, 'PA0', 1], [100, 'PA0', 0], [200, 'PA0', 1], [212, 'PA0', 0]], code: `volatile uint32_t work = 0;
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2);   // clocks: AFIO, GPIOA
+  GPIOA->CRL = 0x44244444;      // PA5 output, the others inputs
+  AFIO->EXTICR[0] = 0;          // EXTI line 0 listens to port A
+  EXTI->RTSR |= 1u << 0;    // rising edge
+  EXTI->IMR  |= 1u << 0;        // line 0 may ask
+  NVIC->IP[6] = 1u << 4;        // EXTI0 = IRQ 6, priority 1
+  NVIC->ISER[0] = 1u << 6;      // IRQ 6 allowed, t = 0
+  while (1) {
+    work++;                     // main works
+  }
+}
+
+void EXTI0_IRQHandler(void) {
+  GPIOA->ODR ^= 1u << 5;        // the LED changes
+  EXTI->PR = 1u << 0;           // clear the flag: write 1
+}` },
+  {
+    id: 'systick', g: 'Start here', t: 'SysTick: the heartbeat', s: 'Ch. 5', watch: ['SysTick', 'NVIC'], pins: ['PA5'], comps: [['led', 'PA5', 'LED']],
+    d: '<b>SysTick</b> is a counter inside the processor. It goes down from LOAD to 0, calls its handler, and starts again. Here it rings every 100 cycles, and the LED changes every 3 rings.',
+    ask: ['On the real board, HCLK = 72 MHz. What do you give to SysTick_Config for one ring every 1 µs? And every 1 ms?', 'Period in cycles = time × frequency. 1 µs: 72 000 000 / 1 000 000 = 72. 1 ms: 72 000. The maximum is 2²⁴, because the counter has 24 bits.'],
+    tries: [['Ring every 40 cycles', 'SysTick_Config(100)', 'SysTick_Config(40)', 'The LED is faster, and main gets a smaller share of the time.'], ['Ring every 20 cycles', 'SysTick_Config(100)', 'SysTick_Config(20)', 'PUSH 12 + handler + POP 12 no longer fits in 20 cycles: main gets almost nothing.']],
+    code: `volatile uint32_t n = 0;
+
+void main(void) {
+  RCC->APB2ENR |= 1u << 2;      // clock of GPIOA
+  GPIOA->CRL = 0x44244444;      // PA5: output
+  SysTick_Config(100);          // one ring every 100 cycles, t = 0
+  while (1) { }
+}
+
+void SysTick_Handler(void) {
+  if (++n == 3) {
+    n = 0;
+    GPIOA->ODR ^= 1u << 5;      // the LED changes
+  }
+}` },
+  {
+    id: 'ex05', g: 'Who goes first? (chronogrammes)', t: 'Four interrupts, 12 / 6 / 12', s: 'TD Ex. 05', watch: ['NVIC', 'CPU'], lanes: [17, 18, 19, 20].map(x => x + 6),
+    d: 'IRQ1 is the strongest, then IRQ2, IRQ3, IRQ4. Each handler lasts 20 cycles. IRQ3 arrives at 0, IRQ2 at 20, IRQ1 at 30, IRQ4 at 80. Draw it on paper first, then press “Next event”.',
+    ask: ['At 20, IRQ3 is running and IRQ2 arrives. At 30, IRQ1 arrives during the PUSH. Who runs at 32?', 'IRQ1. A PUSH is never stopped, but the NVIC chooses at its <b>end</b>, and takes the strongest one waiting. This is late arrival. Everything ends at 140.'],
+    tries: [['IRQ2 at 10 instead of 20', null, null, 'IRQ2 arrives during the first PUSH and takes the place of IRQ3. IRQ3 starts only at 82.', [[0, 'PA3', 'pulse'], [10, 'PA2', 'pulse'], [20, 'PA1', 'pulse'], [80, 'PA4', 'pulse']]]],
+    ev: [[0, 'PA3', 'pulse'], [20, 'PA2', 'pulse'], [30, 'PA1', 'pulse'], [80, 'PA4', 'pulse']], code: E4() },
+  {
+    id: 'ex06', g: 'Who goes first? (chronogrammes)', t: 'The handler that never clears', s: 'TD Ex. 06', watch: ['EXTI', 'NVIC'], lanes: [24, 23, 22],
+    d: 'Int2 > Int1 > Int0, 20 cycles each. Int0 and Int2 clear their flag at their last cycle. <b>Int1 never clears it.</b> Crossed arrows are lost: the flag was already at 1.',
+    ask: ['Int2 is asked at 20, 30, 40 and 90. How many times does it run?', 'Twice. At 30 and 40 its flag is still at 1 from cycle 20, so these two change nothing. After that, Int1 starts at 122 and restarts forever: 122, 148, 174…'],
+    tries: [['Repair Int1', '  code(20);                  // never clears its flag', '  code(19);\n  EXTI->PR = 1u << 1;', 'Int1 runs once, from 122 to 142, and main comes back.']],
+    ev: [[0, 'PA0', 'pulse'], [20, 'PA2', 'pulse'], [30, 'PA2', 'pulse'], [40, 'PA2', 'pulse'], [50, 'PA0', 'pulse'], [60, 'PA0', 'pulse'], [85, 'PA1', 'pulse'], [90, 'PA2', 'pulse']], code: `void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2);
+  EXTI->RTSR |= 0x7;                       // lines 0, 1, 2: rising edge
+  EXTI->IMR  |= 0x7;
+  HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
+  HAL_NVIC_SetPriority(EXTI2_IRQn, 1, 0);  // Int2 is the strongest
+  HAL_NVIC_SetPriority(EXTI1_IRQn, 2, 0);
+  HAL_NVIC_SetPriority(EXTI0_IRQn, 3, 0);
+  NVIC->ISER[0] = (1u << 6) | (1u << 7) | (1u << 8);   // t = 0
+  while (1) { }
+}
+void EXTI0_IRQHandler(void) {
+  code(19);
+  EXTI->PR = 1u << 0;
+}
+void EXTI1_IRQHandler(void) {
+  code(20);                  // never clears its flag
+}
+void EXTI2_IRQHandler(void) {
+  code(19);
+  EXTI->PR = 1u << 2;
+}` },
+  {
+    id: 'ex2022', g: 'Who goes first? (chronogrammes)', t: 'Exam 2022: four sources and SysTick', s: 'Examen janvier 2022, ex. 2', watch: ['NVIC', 'CPU'], lanes: [15, 53, 24, 26],
+    d: 'The real exam. SysTick can interrupt everyone. USART1, EXTI2 and EXTI4 have the <b>same préemption</b>, so none of them can interrupt the others. The sous-priorité only decides who goes first among those waiting.',
+    ask: ['Find the start and the end of each handler of EXTI2 between 0 and 210.', 'Twice. First: 30 → 38. Second: 146 → 150, cut by SysTick, then 182 → 186. Check: 4 + 4 = 8 cycles.'],
+    tries: [['EXTI4 gets a better sous-priorité (0)', 'HAL_NVIC_SetPriority(EXTI4_IRQn, 3, 3)', 'HAL_NVIC_SetPriority(EXTI4_IRQn, 3, 0)', 'EXTI4 now wins the first choice, at cycle 12, and everything moves.']],
+    ev: [[0, 'PB4', 'pulse'], [10, 'RX1', 'A'], [20, 'PA2', 'pulse'], [40, 'RX1', 'B'], [110, 'PA2', 'pulse'], [190, 'RX1', 'C']], code: `uint8_t rcvchar;
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2) | (1u << 3) | (1u << 14);
+  AFIO->EXTICR[1] = 1;                     // line 4: port B
+  EXTI->RTSR = (1u << 2) | (1u << 4);
+  EXTI->IMR  = (1u << 2) | (1u << 4);
+  USART1->CR1 = (1u << 13) | (1u << 5) | (1u << 2);   // on, RXNEIE, receive
+  HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_2);
+  HAL_NVIC_SetPriority(EXTI2_IRQn, 3, 3);  HAL_NVIC_EnableIRQ(EXTI2_IRQn);
+  HAL_NVIC_SetPriority(EXTI4_IRQn, 3, 3);  HAL_NVIC_EnableIRQ(EXTI4_IRQn);
+  HAL_NVIC_SetPriority(USART1_IRQn, 3, 1); HAL_NVIC_EnableIRQ(USART1_IRQn);
+  HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
+  SysTick_Config(50);                      // t = 0
+  while (1) { }
+}
+void EXTI2_IRQHandler(void) {
+  code(7);
+  EXTI_ClearITPendingBit(EXTI_Line2);      // 1 cycle
+}
+void EXTI4_IRQHandler(void) {
+  EXTI_ClearITPendingBit(EXTI_Line4);      // 1 cycle
+  code(11);
+}
+void USART1_IRQHandler(void) {
+  rcvchar = USART1->DR;                    // 1 cycle: reading DR clears RXNE
+  code(11);
+}
+void SysTick_Handler(void) {
+  code(8);
+}` },
+  {
+    id: 'ex2024', g: 'Who goes first? (chronogrammes)', t: 'Exam 2024: the trap of the same priority', s: 'Examen janvier 2024, ex. 2', watch: ['NVIC', 'SysTick', 'CPU'], lanes: [15, 22], pins: ['PA0', 'PB5'], comps: [['btn', 'PA0', 'PA0'], ['led', 'PB5', 'LED']],
+    d: 'The goal: on each rising edge of PA0, the LED is on for 2 ticks, then off. The handler waits with <b>myfunc(2)</b>, and SysTick counts the ticks. Both have the same priority.',
+    ask: ['Does it work? Run it, and watch the variable Ticks.', 'No. SysTick has the same préemption as EXTI0, so it cannot interrupt it. Ticks stays at 0, “while (Ticks &lt; n)” never ends, and the LED stays on. Correction: give SysTick a smaller préemption number.'],
+    tries: [['Give EXTI0 the préemption 1', 'HAL_NVIC_SetPriority(EXTI0_IRQn, 0, 0)', 'HAL_NVIC_SetPriority(EXTI0_IRQn, 1, 0)', 'SysTick can interrupt. But at 20 cycles per tick it takes the whole processor: EXTI0 still never advances.'], ['… and a period of 100 cycles', 'SysTick_Config(20);', 'SysTick_Config(100);', 'With the préemption 1 too, it finally works: the LED turns on, then off.']],
+    ev: [[10, 'PA0', 0], [30, 'PA0', 1], [40, 'PA0', 0], [60, 'PA0', 1], [90, 'PA0', 0], [110, 'PA0', 1], [120, 'PA0', 0], [130, 'PA0', 1], [140, 'PA0', 0], [160, 'PA0', 1], [188, 'PA0', 0], [190, 'PA0', 1]], ext: { PA0: 1 }, code: `volatile uint32_t Ticks;
+
+void myfunc(uint32_t n) {
+  Ticks = 0;                               // 1 cycle
+  while (Ticks < n) { }
+}
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2) | (1u << 3);
+  GPIOB->CRL = 0x44244444;                 // PB5: output
+  EXTI->RTSR = 1u << 0;
+  EXTI->IMR  = 1u << 0;
+  HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
+  HAL_NVIC_SetPriority(EXTI0_IRQn, 0, 0);
+  HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+  SysTick_Config(20);                      // HCLK 20 MHz / 1 000 000, t = 0
+  while (1) { }
+}
+void SysTick_Handler(void) {
+  Ticks++;                                 // 6 cycles
+}
+void EXTI0_IRQHandler(void) {
+  GPIOB->BSRR = 1u << 5;                   // 2 cycles: LED on
+  myfunc(2);
+  GPIOB->BSRR = 1u << 21;                  // 2 cycles: LED off
+  EXTI->PR = 1u << 0;                      // 1 cycle
+}` },
+  {
+    id: 'primask', g: 'Who goes first? (chronogrammes)', t: 'PRIMASK: do not disturb', s: 'Ch. 5 and conception', watch: ['CPU', 'NVIC'], lanes: [15], vars: true,
+    d: 'main waits for 2 ticks, works a little, then puts <b>TimeCnt</b> back to 0. If SysTick rings between the test and the “= 0”, that tick disappears. <b>real</b> counts all the ticks, <b>seen</b> counts what main noticed.',
+    ask: ['Run to cycle 2000. Why does “seen” fall behind “real”?', 'It is a data race. main read TimeCnt = 2, SysTick made it 3, and main wrote 0 over it. Remedy: read, test and reset inside a critical section, with a copy (snapshot).'],
+    tries: [['Protect it with a critical section', `    if (TimeCnt >= 2) {
+      code(50);                 // some work, and a tick arrives here
+      seen += 2;
+      TimeCnt = 0;              // the extra tick is erased
+    }`, `    uint32_t snapshot;
+    __disable_irq();            // PRIMASK = 1
+    snapshot = TimeCnt;
+    if (snapshot >= 2) TimeCnt = 0;
+    __enable_irq();             // PRIMASK = 0
+    if (snapshot >= 2) {
+      seen += snapshot;
+      code(50);
+    }`, 'Nothing is lost any more. If SysTick rings during the protection, its pending bit waits, and the handler starts at __enable_irq().']],
+    code: `volatile uint32_t TimeCnt = 0, real = 0, seen = 0;
+
+void main(void) {
+  SysTick_Config(70);           // t = 0
+  while (1) {
+    if (TimeCnt >= 2) {
+      code(50);                 // some work, and a tick arrives here
+      seen += 2;
+      TimeCnt = 0;              // the extra tick is erased
+    }
+  }
+}
+void SysTick_Handler(void) {
+  TimeCnt++;
+  real++;
+}` },
+  {
+    id: 'pendsv', g: 'Who goes first? (chronogrammes)', t: 'PendSV: later, when it is calm', s: 'Ch. 5, SVC and PendSV', watch: ['SCB', 'NVIC', 'CPU'], lanes: [15, 22, 14],
+    d: 'SysTick must stay short. It does the urgent part and asks for <b>PendSV</b>, which has the lowest priority. PendSV does the long work only when no other interrupt needs the processor. This is how an OS changes task.',
+    ask: ['EXTI0 arrives at 140, during PendSV. What happens?', 'It interrupts PendSV, because PendSV has the weakest priority (15). When EXTI0 is done, PendSV finishes its remaining cycles.'],
+    tries: [['Do the long work in SysTick', '  SCB->ICSR = 1u << 28;         // ask for PendSV: bit 28', '  code(40);                     // the long work, here', 'EXTI0 must now wait until the long handler is finished.']],
+    ev: [[140, 'PA0', 'pulse'], [225, 'PA0', 'pulse']], code: `void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2);
+  EXTI->RTSR = 1u << 0;
+  EXTI->IMR  = 1u << 0;
+  HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
+  HAL_NVIC_SetPriority(SysTick_IRQn, 1, 0);
+  HAL_NVIC_SetPriority(EXTI0_IRQn, 2, 0);
+  HAL_NVIC_SetPriority(PendSV_IRQn, 15, 0);   // the weakest
+  HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+  SysTick_Config(100);          // t = 0
+  while (1) { }
+}
+void SysTick_Handler(void) {
+  code(5);                      // the urgent part
+  SCB->ICSR = 1u << 28;         // ask for PendSV: bit 28
+}
+void PendSV_Handler(void) {
+  code(40);                     // the long work
+}
+void EXTI0_IRQHandler(void) {
+  EXTI->PR = 1u << 0;
+  code(9);
+}` },
+  {
+    id: 'rx', g: 'Communicate', t: 'UART: one interrupt per character', s: 'Ch. 5, UART', watch: ['USART1', 'NVIC'], lanes: [53], comps: [['term', 'USART1', 'Terminal'], ['led', 'PA5', 'LED']], vars: true,
+    d: 'The terminal sends “ON” and a line end. Each character puts <b>RXNE</b> at 1, and the handler reads <b>DR</b>, which clears it. Then type your own words in the terminal: ON or OFF.',
+    ask: ['Nobody writes “RXNE = 0” in this code. How does it go back to 0?', 'Reading DR clears RXNE by itself. That is why the exam question “is the pending bit cleared in the handler?” has the answer yes, at the line that reads DR.'],
+    tries: [['Do not read DR', '  char c = USART1->DR;          // reading DR clears RXNE', "  char c = 'x';", 'RXNE stays at 1: the handler restarts forever, and the next character is lost (ORE, overrun).']],
+    ev: [[60, 'RX1', 'O'], [180, 'RX1', 'N'], [300, 'RX1', '\n']], code: `char msg[8];
+volatile uint8_t n = 0, ready = 0;
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 2) | (1u << 14);  // clocks: GPIOA, USART1
+  GPIOA->CRL = 0x44244444;                 // PA5: output
+  USART1->BRR = 12;                        // 12 cycles per bit
+  USART1->CR1 = (1u << 13) | (1u << 2);    // UE on, RE receive
+  USART1->CR1 |= 1u << 5;                  // RXNEIE: call me
+  NVIC->ISER[1] = 1u << 5;                 // USART1 = IRQ 37, t = 0
+  while (1) {
+    if (ready) {
+      ready = 0;
+      if (msg[1] == 'N') GPIOA->BSRR = 1u << 5;   // ON
+      else               GPIOA->BRR  = 1u << 5;   // OFF
+    }
+  }
+}
+void USART1_IRQHandler(void) {
+  char c = USART1->DR;          // reading DR clears RXNE
+  if (c == '\\n') { msg[n] = 0; n = 0; ready = 1; }
+  else if (n < 7) msg[n++] = c;
+}` },
+  {
+    id: 'tx', g: 'Communicate', t: 'UART: send without waiting', s: 'Ch. 5, UART_Transmit_IT', watch: ['USART1', 'NVIC'], comps: [['term', 'USART1', 'Terminal']], vars: true,
+    d: 'main says “send this” and goes back to work at once. Each time DR is empty, <b>TXE</b> = 1 calls the handler, which gives one more character. This is exactly what HAL_UART_Transmit_IT does.',
+    ask: ['Why does the handler switch TXEIE off after the last character?', 'DR stays empty, so TXE stays at 1. With TXEIE on, the handler would be called forever.'],
+    tries: [['Never switch TXEIE off', '  if (--left == 0) USART1->CR1 &= ~(1u << 7);', '  if (left) left--;', 'The handler keeps being called, and sends whatever comes next in memory, without end.']],
+    code: `const char text[] = "Hello";
+const char *p;
+volatile uint32_t left, work = 0;
+
+void Send_IT(const char *data, uint32_t n) {
+  p = data;  left = n;
+  USART1->CR1 |= 1u << 7;       // TXEIE: call me when DR is empty
+}
+void main(void) {
+  RCC->APB2ENR |= 1u << 14;     // clock of USART1
+  USART1->BRR = 12;             // 12 cycles per bit
+  USART1->CR1 = (1u << 13) | (1u << 3);   // UE on, TE send
+  NVIC->ISER[1] = 1u << 5;      // IRQ 37, t = 0
+  Send_IT(text, 5);
+  while (1) {
+    work++;                     // main is free
+  }
+}
+void USART1_IRQHandler(void) {
+  USART1->DR = *p++;            // writing DR clears TXE
+  if (--left == 0) USART1->CR1 &= ~(1u << 7);
+}` },
+  {
+    id: 'dma1', g: 'DMA', t: 'DMA: copy an array without the processor', s: 'Ch. 6', watch: ['DMA1', 'SRAM'], lanes: [27], vars: true,
+    d: 'You give four answers: from where (<b>CPAR</b>), to where (<b>CMAR</b>), how many (<b>CNDTR</b>), how (<b>CCR</b>). Then EN = 1. Watch the SRAM: the bytes move while main keeps counting.',
+    ask: ['How many times does the processor work for these 8 bytes?', 'Once, at the end, for the TC handler. The copy itself costs it nothing.'],
+    tries: [['Forget MINC', '(1u << 14) | (1u << 7) | (1u << 6)', '(1u << 14) | (1u << 6)', 'The destination address does not move: all the letters land in the same box.'], ['Change the direction', '(1u << 1);   // TCIE', '(1u << 1) | (1u << 4);   // TCIE, DIR', 'DIR = 1: it copies dst into src. The zeros win.']],
+    code: `uint8_t src[8] = "ABCDEFGH";
+uint8_t dst[8];
+volatile uint32_t work = 0, done = 0;
+
+void main(void) {
+  RCC->AHBENR |= 1u << 0;                  // clock of DMA1
+  DMA1_Channel1->CPAR  = (uint32_t) src;   // from
+  DMA1_Channel1->CMAR  = (uint32_t) dst;   // to
+  DMA1_Channel1->CNDTR = 8;                // how many
+  DMA1_Channel1->CCR = (1u << 14) | (1u << 7) | (1u << 6)   // MEM2MEM, MINC, PINC
+                     | (1u << 1);   // TCIE
+  NVIC->ISER[0] = 1u << 11;                // channel 1 = IRQ 11
+  DMA1_Channel1->CCR |= 1;                 // EN: go! t = 0
+  while (1) {
+    work++;
+  }
+}
+void DMA1_Channel1_IRQHandler(void) {
+  DMA1->IFCR = 1u << 1;                    // clear TC of channel 1
+  done = 1;
+}` },
+  {
+    id: 'dma24', g: 'DMA', t: 'Exam 2024: read 32 bits, write 16', s: 'Examen janvier 2024, ex. 1', watch: ['DMA1', 'SRAM'], vars: true,
+    d: 'CCR = <b>0x46C0</b>. It reads 4 letters and writes only 2, so it jumps over 2 letters each time. Click on the bits of CCR to see what each one means, then press “Next event” for each transfer.',
+    ask: ['What does msg2 contain at the end, and where do the two addresses stop?', 'A B E F I J M N, then the old values. 4 transfers: the source moved by 4 × 4 = 16 bytes, the destination by 4 × 2 = 8 bytes.'],
+    tries: [['Case 2: CCR = 0x46D0', 'DMA1_Channel5->CCR   = 0x46C0;', 'DMA1_Channel5->CCR   = 0x46D0;', 'DIR = 1: msg2 is copied into msg1. This simulator follows the ST manual: a 16-bit value written in 32 bits is completed with zeros. In the exam paper, the letters between stay untouched.'], ['Read and write 8 bits', 'DMA1_Channel5->CCR   = 0x46C0;\n', 'DMA1_Channel5->CCR   = 0x40C0;\n', 'PSIZE = MSIZE = 00: a simple copy, but only 4 bytes, because CNDTR counts data and not bytes.']],
+    code: `uint8_t  msg1[16] = "ABCDEFGHIJKLMNOP";
+uint16_t msg2[8] = {0x1011, 255, 0x1213, 256, 0x1415, 1024, 0x1617, 0x1819};
+
+void main(void) {
+  RCC->AHBENR |= 1u << 0;                  // clock of DMA1
+  DMA1_Channel5->CPAR  = (uint32_t) msg1;
+  DMA1_Channel5->CMAR  = (uint32_t) msg2;
+  DMA1_Channel5->CNDTR = 4;
+  DMA1_Channel5->CCR   = 0x46C0;
+  DMA1_Channel5->CCR  |= 1;                // t = 0
+  while (1) { }
+}` },
+  {
+    id: 'ex08', g: 'DMA', t: 'Exam 2019: buttons and DMA together', s: 'TD Ex. 08, examen 2019', watch: ['DMA2', 'NVIC'], lanes: [23, 22, 72],
+    d: 'The DMA is ready but stopped: EN = 0. The last line of EXTI1 starts it. Each transfer takes 6 cycles, there are 10, and both HT and TC call the same handler.',
+    ask: ['At which cycles do HT and TC arrive?', 'EXTI1 ends at 30. HT: 30 + 5 × 6 = 60. TC: 30 + 10 × 6 = 90. At 90, the DMA handler has started but not finished, and its last line clears both flags: it runs once.'],
+    tries: [['Clear the flags first', '  code(11);\n  DMA2->IFCR = (1u << 1) | (1u << 2);      // clears TC and HT', '  DMA2->IFCR = (1u << 1) | (1u << 2);      // clears TC and HT\n  code(11);', 'TC, at 90, now arrives after the clear: the handler runs a second time.']],
+    ev: [[0, 'PA0', 'pulse'], [10, 'PA1', 'pulse'], [20, 'PA0', 'pulse'], [20, 'PA1', 'pulse'], [30, 'PA0', 'pulse'], [70, 'PA0', 'pulse'], [80, 'PA0', 'pulse']], code: `uint32_t First_Buffer[10] = {0x01020304, 0x05060708, 0x090A0B0C, 0x0D0E0F10,
+  0x11121314, 0x15161718, 0x191A1B1C, 0x1D1E1F20, 0x21222324, 0x25262728};
+uint32_t Second_Buffer[10];
+#define REG1 ((volatile uint32_t*) 0x40020408)   // CCR of DMA2 channel 1
+#define REG2 ((volatile uint32_t*) 0x4002040C)   // CNDTR
+#define REG3 ((volatile uint32_t*) 0x40020410)   // CPAR
+#define REG4 ((volatile uint32_t*) 0x40020414)   // CMAR
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2);
+  RCC->AHBENR  |= 1u << 1;
+  EXTI->RTSR = 3;  EXTI->IMR = 3;
+  HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
+  HAL_NVIC_SetPriority(EXTI1_IRQn, 1, 0);          HAL_NVIC_EnableIRQ(EXTI1_IRQn);
+  HAL_NVIC_SetPriority(EXTI0_IRQn, 2, 0);          HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+  HAL_NVIC_SetPriority(DMA2_Channel1_IRQn, 3, 0);  HAL_NVIC_EnableIRQ(DMA2_Channel1_IRQn);
+  *REG3 = (uint32_t) First_Buffer;
+  *REG4 = (uint32_t) Second_Buffer;
+  *REG2 = 0x0A;
+  *REG1 = 0x46C6;                          // ready, but EN = 0, t = 0
+  while (1) { }
+}
+void EXTI1_IRQHandler(void) {
+  code(16);
+  EXTI->PR = 1u << 1;
+  *REG1 |= 0x01;                           // EN: the DMA starts
+}
+void EXTI0_IRQHandler(void) {
+  EXTI->PR = 1u << 0;
+  code(13);
+}
+void DMA2_Channel1_IRQHandler(void) {
+  code(11);
+  DMA2->IFCR = (1u << 1) | (1u << 2);      // clears TC and HT
+}` },
+  {
+    id: 'ex09', g: 'DMA', t: 'Average with a double buffer: HT and TC', s: 'TD Ex. 09', watch: ['DMA1', 'USART1', 'SRAM'], lanes: [31, 25], comps: [['led', 'PA5', 'LED'], ['btn', 'PB3', 'Button PB3'], ['stream', 'USART1', 'Sensor']], vars: true, sp: 3,
+    d: 'A sensor sends bytes without a pause. The DMA puts them in an array of 2 × 10, in a circle. At <b>HT</b>, the first half is ready; at <b>TC</b>, the second. The LED is on when the average is above S. The button PB3 changes S.',
+    ask: ['Why 20 boxes, and not 10?', 'While the processor works on one half, the DMA fills the other. With 10 boxes, new data would land on the data being used.'],
+    tries: [['Only 10 boxes', 'DMA1_Channel5->CNDTR = 20;', 'DMA1_Channel5->CNDTR = 10;', 'HT comes after 5 values: the handler reads 10 boxes while half of them are old.'], ['Forget CIRC', '0x00A6', '0x0086', 'After 20 values the DMA stops. Then RXNE stays at 1, and the next values are lost (ORE).']],
+    stream: { p: 'USART1', every: 70, n: 400, f: i => Math.floor(i / 10) % 4 < 2 ? 50 + (i * 7) % 20 : 120 + (i * 5) % 30 }, code: `#define val1 80
+#define val2 200
+uint8_t Data_received[20];
+volatile uint8_t S = val1;
+volatile uint32_t mean;
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2) | (1u << 3) | (1u << 14);
+  RCC->AHBENR  |= 1u << 0;                 // DMA1
+  GPIOA->CRL = 0x44244444;                 // PA5: output
+  AFIO->EXTICR[0] = 1u << 12;              // line 3: port B
+  EXTI->RTSR = 1u << 3;  EXTI->IMR = 1u << 3;
+  DMA1_Channel5->CPAR  = 0x40013804;       // USART1->DR
+  DMA1_Channel5->CMAR  = (uint32_t) Data_received;
+  DMA1_Channel5->CNDTR = 20;
+  DMA1_Channel5->CCR   = 0x00A6;           // MINC, CIRC, HTIE, TCIE
+  DMA1_Channel5->CCR  |= 1;                // EN last
+  USART1->BRR = 6;
+  USART1->CR3 = 1u << 6;                   // DMAR: RXNE asks the DMA
+  USART1->CR1 = (1u << 13) | (1u << 2);
+  NVIC->ISER[0] = (1u << 15) | (1u << 9);  // channel 5, EXTI3, t = 0
+  while (1) { }
+}
+void traiter(uint8_t *p) {
+  uint32_t sum = 0;
+  for (int i = 0; i < 10; i++) sum += p[i];
+  mean = sum / 10;
+  if (mean > S) GPIOA->BSRR = 1u << 5;
+  else          GPIOA->BRR  = 1u << 5;
+}
+void DMA1_Channel5_IRQHandler(void) {
+  if (DMA1->ISR & (1u << 18)) {            // HT
+    DMA1->IFCR = 1u << 18;
+    traiter(&Data_received[0]);
+  }
+  if (DMA1->ISR & (1u << 17)) {            // TC
+    DMA1->IFCR = 1u << 17;
+    traiter(&Data_received[10]);
+  }
+}
+void EXTI3_IRQHandler(void) {
+  EXTI->PR = 1u << 3;
+  S = (S == val1) ? val2 : val1;
+}` },
+  {
+    id: 'rebond', g: 'Applications without waiting', t: 'Anti-rebond: one press, one action', s: 'Examen janvier 2026, partie 2', watch: ['EXTI', 'SysTick'], lanes: [26, 15], pins: ['PA4', 'PA5'], comps: [['btn', 'PA4', 'Button'], ['led', 'PA5', 'LED']], vars: true,
+    d: 'A real button bounces: one press gives several edges. The handler reacts to the first one, then stops listening to line 4. SysTick counts 5 ticks of silence and listens again.',
+    ask: ['The press gives 4 edges. What would happen without the protection?', '“presses” would count several actions for one press. Here it counts 1. Note that PR still goes to 1 during the silence, so it must be cleared before listening again.'],
+    tries: [['Do not clear PR before listening again', '    EXTI->PR = 1u << 4;         // forget the bounces\n', '', 'PR kept the memory of a bounce: the handler starts again as soon as IMR = 1, and counts a second press.'], ['No protection at all', '  EXTI->IMR &= ~(1u << 4);      // stop listening\n', '', 'Every bounce that finds its flag at 0 counts as a press.']],
+    ev: [[60, 'PA4', 1], [110, 'PA4', 0], [150, 'PA4', 1], [200, 'PA4', 0], [240, 'PA4', 1], [300, 'PA4', 0], [330, 'PA4', 1], [900, 'PA4', 0], [1300, 'PA4', 1], [1340, 'PA4', 0], [1380, 'PA4', 1], [1900, 'PA4', 0]], code: `volatile uint32_t silence = 0, presses = 0;
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2);
+  GPIOA->CRL = 0x44244444;      // PA5: output, PA4: input
+  EXTI->RTSR = 1u << 4;
+  EXTI->IMR  = 1u << 4;
+  NVIC->ISER[0] = 1u << 10;     // EXTI4 = IRQ 10
+  SysTick_Config(100);          // one tick = 100 cycles, t = 0
+  while (1) { }
+}
+void EXTI4_IRQHandler(void) {
+  presses++;                    // the action
+  GPIOA->ODR ^= 1u << 5;
+  EXTI->IMR &= ~(1u << 4);      // stop listening
+  EXTI->PR = 1u << 4;
+  silence = 5;
+}
+void SysTick_Handler(void) {
+  if (silence != 0 && --silence == 0) {
+    EXTI->PR = 1u << 4;         // forget the bounces
+    EXTI->IMR |= 1u << 4;       // listen again
+  }
+}` },
+  {
+    id: 'soft', g: 'Applications without waiting', t: 'SoftwareSerial: a UART made of code', s: 'Examen 2022 ex. 3, TD Ex. 10', watch: ['EXTI', 'SysTick', 'GPIOC'], lanes: [56, 15], pins: ['PC13'], vars: true, sp: 2,
+    d: 'A character arrives on a simple pin, bit by bit: start at 1, 8 data bits (low bit first), parity, stop at 1. EXTI sees the start. Then SysTick reads the pin in the middle of each bit. One tick = 60 cycles, one bit = 4 ticks.',
+    ask: ['Why does it wait 1.5 bits before the first reading?', 'The start edge is at the beginning of the start bit. One bit later begins bit 0, and half a bit later we are in its middle, where the value is stable.'],
+    tries: [['Wait only 1 bit at the start', 'wait = T + T / 2;', 'wait = T;', 'It reads on the edges, between two bits. It may still work here, but the smallest delay breaks it.'], ['Do not stop EXTI during the character', '  EXTI->IMR &= ~(1u << 13);     // the data also has edges\n', '', 'Each rising edge in the data restarts everything: the character is wrong.']],
+    serial: { pin: 'PC13', t: 120, bit: 240, bytes: [0x41, 0x35] }, code: `#define T 4                     // one bit = 4 ticks
+volatile uint32_t ticks, wait;
+volatile uint8_t car, parity, nbBits, nbCar;
+char Recu[4];
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 4);   // AFIO, GPIOC
+  AFIO->EXTICR[3] = 2u << 4;    // line 13: port C
+  EXTI->RTSR = 1u << 13;
+  EXTI->IMR  = 1u << 13;
+  NVIC->ISER[1] = 1u << 8;      // EXTI15_10 = IRQ 40, t = 0
+  while (1) { }
+}
+void EXTI15_10_IRQHandler(void) {          // the start bit
+  EXTI->IMR &= ~(1u << 13);     // the data also has edges
+  EXTI->PR = 1u << 13;
+  car = 0;  parity = 0;  nbBits = 0;  ticks = 0;
+  wait = T + T / 2;             // the middle of bit 0
+  SysTick_Config(60);
+}
+void SysTick_Handler(void) {
+  if (++ticks < wait) return;   // not yet
+  ticks = 0;  wait = T;
+  uint8_t bit = (GPIOC->IDR >> 13) & 1;
+  if (nbBits < 8) {             // data, low bit first
+    car |= bit << nbBits;
+    parity ^= bit;
+  } else if (nbBits == 8) {     // parity
+    if (bit != parity) car = 'P';
+  } else {                      // stop
+    if (bit != 1) car = 'S';
+    SysTick->CTRL = 0;
+    Recu[nbCar++] = car;
+    EXTI->PR  = 1u << 13;
+    EXTI->IMR |= 1u << 13;
+    return;
+  }
+  nbBits++;
+}` },
+  {
+    id: 'spi', g: 'Applications without waiting', t: 'SPI master made of code', s: 'Examen janvier 2026, partie 1', watch: ['GPIOB', 'SysTick'], lanes: [15], pins: ['PB5', 'PB7', 'PB6'], pl: { PB5: '/SS', PB7: 'SCLK', PB6: 'MOSI' }, vars: true, sp: 2,
+    d: 'One handler, four steps: <b>DEBUT</b>, <b>BAS</b>, <b>HAUT</b>, <b>FIN</b>. Each SysTick asks: is this step finished? If yes, do the small action and go to the next step. Look at the three pins drawing the signals of the exam.',
+    ask: ['On which edge of SCLK does the slave read MOSI?', 'On the rising edge. That is why MOSI changes on the falling edge: it is stable when the slave reads.'],
+    tries: [['Send twice as fast', '#define N 4', '#define N 2', 'The half period is 2 ticks instead of 4. Nothing else changes.']],
+    code: `#define N 4                     // half a period, in ticks
+#define Len 2
+uint8_t data_To_Send[Len] = {0xA5, 0x0F};
+enum { DEBUT, BAS, HAUT, FIN };
+volatile uint8_t  etape, occupe = 0;
+volatile uint32_t ticks, iByte;
+volatile int8_t   iBit;
+
+void poser_bit(void) {
+  if ((data_To_Send[iByte] >> iBit) & 1) GPIOB->BSRR = 1u << 6;
+  else                                   GPIOB->BRR  = 1u << 6;
+}
+void SPI_Send(void) {
+  iByte = 0;  iBit = 7;  ticks = 0;  etape = DEBUT;
+  GPIOB->BRR = (1u << 7) | (1u << 5);      // SCLK = 0, /SS = 0
+  occupe = 1;
+  SysTick_Config(80);           // one tick = 80 cycles
+}
+void main(void) {
+  RCC->APB2ENR |= 1u << 3;      // GPIOB
+  GPIOB->BSRR = 1u << 5;        // /SS = 1 at rest
+  GPIOB->CRL = 0x22244444;      // PB5, PB6, PB7: outputs, t = 0
+  SPI_Send();
+  while (1) { }
+}
+void SysTick_Handler(void) {
+  if (!occupe) return;
+  uint32_t duree = (etape == DEBUT || etape == FIN) ? 2 * N : N;
+  if (++ticks < duree) return;  // the step is not finished
+  ticks = 0;
+  switch (etape) {
+    case DEBUT: poser_bit();  etape = BAS;  break;
+    case BAS:   GPIOB->BSRR = 1u << 7;  etape = HAUT;  break;
+    case HAUT:  GPIOB->BRR = 1u << 7;
+                if (--iBit < 0) { iBit = 7;  iByte++; }
+                if (iByte < Len) { poser_bit();  etape = BAS; }
+                else etape = FIN;
+                break;
+    case FIN:   GPIOB->BSRR = 1u << 5;  occupe = 0;
+  }
+}` },
+  {
+    id: 'pm25', g: 'Applications without waiting', t: 'The PM25 sensor: count and measure', s: 'Examen janvier 2024, ex. 3', watch: ['EXTI', 'USART2', 'SysTick'], lanes: [56, 54, 15], pins: ['PC13', 'PA12'], pl: { PC13: 'out1', PA12: 'out2' }, comps: [['term', 'USART2', 'Terminal']], vars: true, sp: 3,
+    d: 'Send “G” to start and “S” to stop. Between the two, count the rising edges of out1 (PC13), and the time out2 (PA12) stays at 0. Three handlers, no waiting loop.',
+    ask: ['Why is PA12 read in SysTick, and not with its own interrupt?', 'Its level at “G” and at “S” is unknown. Reading it at each tick handles both cases without any extra code.'],
+    tries: [['Count both edges of out1', 'EXTI->RTSR = 1u << 13;', 'EXTI->RTSR = 1u << 13;  EXTI->FTSR = 1u << 13;', 'nbFronts becomes twice as large.']],
+    gen: 'pm25', code: `volatile uint8_t  mesure = 0;
+volatile uint32_t nbFronts, tTot, tLow;
+volatile float    taux;
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2) | (1u << 4);
+  RCC->APB1ENR |= 1u << 17;                // USART2
+  AFIO->EXTICR[3] = 2u << 4;               // line 13: port C
+  EXTI->RTSR = 1u << 13;
+  EXTI->IMR  = 1u << 13;
+  USART2->CR1 = (1u << 13) | (1u << 5) | (1u << 2);
+  NVIC->ISER[1] = (1u << 8) | (1u << 6);   // EXTI15_10, USART2
+  SysTick_Config(72);                      // 1 µs at 72 MHz, t = 0
+  while (1) { }
+}
+void USART2_IRQHandler(void) {
+  uint8_t c = USART2->DR;
+  if (c == 'G') { nbFronts = 0;  tTot = 0;  tLow = 0;  mesure = 1; }
+  if (c == 'S' && mesure) {
+    mesure = 0;
+    float facteur = (nbFronts % 2 == 0) ? nbFronts / 2.0f : nbFronts / 3.0f;
+    taux = tLow * 100.0f / tTot * facteur;
+  }
+}
+void EXTI15_10_IRQHandler(void) {
+  EXTI->PR = 1u << 13;
+  if (mesure) nbFronts++;
+}
+void SysTick_Handler(void) {
+  if (!mesure) return;
+  tTot++;
+  if ((GPIOA->IDR & (1u << 12)) == 0) tLow++;
+}` },
+  {
+    id: 'feu', g: 'Applications without waiting', t: 'Traffic light: a state machine', s: 'Conception d’applications', watch: ['GPIOA', 'GPIOB', 'SysTick'], lanes: [15, 39], comps: [['feu', '', '']], vars: true, sp: 3,
+    d: 'Four states in a table: <b>GoW, SlowW, GoS, SlowS</b>. SysTick counts the time, EXTI reads the two car sensors (PC8 West, PC9 South), and main decides. Click the sensors to add and remove cars.',
+    ask: ['There is a car on South only, and the light is GoW. What is the next state?', 'Input = PC9 PC8 = 10. FSM[GoW].next[2] = SlowW, then GoS. The engine never changes: only the table says where to go.'],
+    tries: [['Green lasts 2 times longer', '{ 1, 4, 6,', '{ 1, 4, 12,', 'Only the table changed.']],
+    ev: [[3000, 'PC9', 1], [9000, 'PC9', 0], [9500, 'PC8', 1]], code: `#define GoW 0
+#define SlowW 1
+#define GoS 2
+#define SlowS 3
+typedef struct {
+  uint8_t West, South;          // red 4, yellow 2, green 1
+  uint8_t wait;                 // in units of 5 ticks
+  uint8_t next[4];              // index = PC9 PC8
+} Etat;
+const Etat FSM[4] = {
+  { 1, 4, 6, { GoW, GoW,   SlowW, SlowW } },
+  { 2, 4, 1, { GoS, GoS,   GoS,   GoS   } },
+  { 4, 1, 6, { GoS, SlowS, GoS,   SlowS } },
+  { 4, 2, 1, { GoW, GoW,   GoW,   GoW   } } };
+volatile uint32_t TimeCnt = 0, InputVal = 0;
+uint8_t s = GoW;
+
+void SetLights(void) {          // West: PB7-PB5, South: PA5-PA3
+  GPIOB->ODR = (GPIOB->ODR & ~(7u << 5)) | (FSM[s].West  << 5);
+  GPIOA->ODR = (GPIOA->ODR & ~(7u << 3)) | (FSM[s].South << 3);
+}
+void main(void) {
+  RCC->APB2ENR |= 0x1D;         // AFIO, ports A, B, C
+  GPIOB->CRL = 0x22244444;
+  GPIOA->CRL = 0x44222444;
+  AFIO->EXTICR[2] = 0x22;       // lines 8 and 9: port C
+  EXTI->RTSR = 3u << 8;  EXTI->FTSR = 3u << 8;
+  EXTI->IMR = 3u << 8;
+  NVIC->ISER[0] = 1u << 23;     // EXTI9_5
+  SetLights();
+  SysTick_Config(200);          // t = 0
+  while (1) {
+    uint32_t snapshot;
+    __disable_irq();
+    snapshot = TimeCnt;
+    if (snapshot >= FSM[s].wait * 5) TimeCnt = 0;
+    __enable_irq();
+    if (snapshot >= FSM[s].wait * 5) {
+      s = FSM[s].next[InputVal];
+      SetLights();
+    }
+    __WFI();                    // sleep until the next interrupt
+  }
+}
+void SysTick_Handler(void) { TimeCnt++; }
+void EXTI9_5_IRQHandler(void) {
+  EXTI->PR = 3u << 8;
+  InputVal = (GPIOC->IDR >> 8) & 3;
+}` },
+  {
+    id: 'libre', g: 'Your own code', t: 'Free bench', s: 'Write what you want', watch: ['GPIOA', 'EXTI', 'NVIC'], pins: ['PA0', 'PA5'], comps: [['btn', 'PA0', 'Button'], ['btn', 'PB3', 'Button 2'], ['led', 'PA5', 'LED'], ['led', 'PB5', 'LED 2'], ['term', 'USART1', 'Terminal']], vars: true,
+    d: 'Write your handlers and run them. Any pin that is an input can be clicked on the chip. <b>code(n)</b> burns n cycles, a comment “// 7 cycles” gives the duration of a line, and “// t = 0” says where the clock starts.',
+    ask: ['An idea: a button that bounces changes the speed of a blinking LED. One SysTick, two counters.', 'PA0 on EXTI0 cuts itself and sets silence = 5. SysTick decrements silence, and also counts the half period of the LED. It is the structure of page 18 in your document.'], tries: [],
+    code: `volatile uint32_t n = 0;
+
+void main(void) {
+  RCC->APB2ENR |= (1u << 0) | (1u << 2) | (1u << 3);   // AFIO, A, B
+  GPIOA->CRL = 0x44244444;      // PA5: output
+  GPIOB->CRL = 0x44244444;      // PB5: output
+  EXTI->RTSR |= 1u << 0;        // PA0, rising edge
+  EXTI->IMR  |= 1u << 0;
+  NVIC->ISER[0] = 1u << 6;
+  SysTick_Config(200);          // t = 0
+  while (1) { }
+}
+void EXTI0_IRQHandler(void) {
+  EXTI->PR = 1u << 0;
+  GPIOB->ODR ^= 1u << 5;
+}
+void SysTick_Handler(void) {
+  if (++n == 4) { n = 0;  GPIOA->ODR ^= 1u << 5; }
+}` },
+];
+/* évènements fabriqués */
+function scenEvents(s) {
+  const ev = (s.ev || []).map(e => [...e]);
+  if (s.stream) for (let i = 0; i < s.stream.n; i++)ev.push([70 + i * s.stream.every, 'RX' + s.stream.p[5], s.stream.f(i)]);
+  if (s.serial) { let t = s.serial.t; for (const b of s.serial.bytes) { const bits = [1, ...Array.from({ length: 8 }, (_, i) => b >> i & 1)]; bits.push(bits.slice(1).reduce((a, x) => a ^ x, 0), 1); for (const x of bits) { ev.push([t, s.serial.pin, x]); t += s.serial.bit } ev.push([t, s.serial.pin, 0]); t += s.serial.bit * 2 } }
+  if (s.gen === 'pm25') { ev.push([500, 'RX2', 'G'], [20500, 'RX2', 'S']); for (let i = 0; i < 10; i++)ev.push([300 + i * 2400, 'PC13', 1], [1300 + i * 2400, 'PC13', 0]); for (let i = 0; i < 5; i++)ev.push([200 + i * 5000, 'PA12', 1], [3200 + i * 5000, 'PA12', 0]) }
+  return ev.sort((a, b) => a[0] - b[0]);
+}
+if (typeof module !== 'undefined') module.exports = { SCEN, scenEvents };
+
+</script>
+<script>
+{
+  const $ = i => document.getElementById(i), { PER, EXC, IRQ, hex } = MCU, esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let S, code, m, evs, playing = false, tab = 'reg', sel = { p: 'EXTI', q: 'PR', i: -1, b: 0 }, steps = [], snap = {}, vsnap = {}, tried = -1, err = null, zoom = 5, waits = {}, hot = [[], []];
+  const COL = { 15: '#7a4fd0', 14: '#8a6d3b', 22: '#d8432a', 23: '#0a8f83', 24: '#1f74d1', 25: '#b0389a', 26: '#c27a00', 53: '#0f8a3c', 54: '#0f8a3c', 27: '#c27a00', 31: '#c27a00', 72: '#c27a00', 39: '#0a8f83', 56: '#1f74d1', 11: '#8a6d3b' }, col = n => COL[n] || '#5b6472';
+  const nm = DOC.nm, uses = p => S.watch.includes(p) || new RegExp('\\b' + p + '\\b').test(code), US = () => uses('USART2') && !uses('USART1') ? 'USART2' : 'USART1', DM = () => uses('DMA2') ? 'DMA2' : 'DMA1';
+
+  /* ── la puce ── */
+  const BX = { CPU: [172, 46, 180, 138, 'CPU'], NVIC: [374, 46, 176, 138, 'NVIC'], SysTick: [568, 46, 104, 78, 'SysTick'], SCB: [568, 132, 104, 52, 'SCB'], AFIO: [162, 226, 92, 72, 'AFIO'], EXTI: [278, 226, 152, 72, 'EXTI'], USART: [452, 226, 118, 72, 'USART1'], RCC: [594, 226, 86, 72, 'RCC'], SRAM: [170, 314, 260, 76, 'SRAM'], DMA: [452, 314, 228, 76, 'DMA1'] };
+  const WI = { 'GPIOA-AFIO': 'M150 262H162', 'GPIOB-AFIO': 'M690 306H208V298', 'GPIOC-AFIO': 'M200 402V396H160V280H162', 'AFIO-EXTI': 'M254 262H278', 'EXTI-NVIC': 'M400 226V184', 'NVIC-CPU': 'M374 114H352', 'SysTick-NVIC': 'M568 84H550', 'USART-NVIC': 'M510 226V184', 'DMA-NVIC': 'M582 314V204H536V184', 'USART-DMA': 'M490 298V314', 'DMA-SRAM': 'M452 352H430' };
+  function drawChip() {
+    const pin = (P, n) => { const a = P + n; if (P === 'C') { const x = 186 + n * 30.5; return `<g class="pn" data-pin="${a}" tabindex="0" role="button"><rect class="pad" x="${x - 9}" y="444" width="18" height="22" rx="2"/><rect class="lv" x="${x - 7}" y="427" width="14" height="10" rx="2"/><text x="${x}" y="421" text-anchor="middle">${n}</text></g>` } const y = 46 + n * 23.4, L = P === 'A'; return `<g class="pn" data-pin="${a}" tabindex="0" role="button"><rect class="pad" x="${L ? 44 : 772}" y="${y - 7}" width="26" height="15" rx="2"/><rect class="lv" x="${L ? 78 : 748}" y="${y - 6}" width="14" height="13" rx="2"/><text x="${L ? 98 : 742}" y="${y + 6}" text-anchor="${L ? 'start' : 'end'}">P${a}</text></g>` };
+    const all = P => Array.from({ length: 16 }, (_, n) => pin(P, n)).join('');
+    $('chip').innerHTML = `<rect class="die" x="70" y="8" width="702" height="436" rx="12"/><rect class="core" x="162" y="16" width="518" height="176" rx="8"/><text x="174" y="36" class="dim">Cortex-M3 core</text>
+      <g class="b" data-b="BUS"><rect class="bx" x="162" y="200" width="518" height="14" rx="3"/></g>
+      ${Object.entries(WI).map(([k, d]) => `<path class="wi" data-w="${k}" d="${d}"/>`).join('')}
+      <g class="b" data-b="GPIOA" tabindex="0" role="button" aria-label="GPIOA"><rect class="bx" x="74" y="14" width="78" height="20" rx="4"/><text x="113" y="30" text-anchor="middle" class="ti">GPIOA</text></g><g class="b" data-b="GPIOB" tabindex="0" role="button" aria-label="GPIOB"><rect class="bx" x="690" y="14" width="78" height="20" rx="4"/><text x="729" y="30" text-anchor="middle" class="ti">GPIOB</text></g><g class="b" data-b="GPIOC" tabindex="0" role="button" aria-label="GPIOC"><rect class="bx" x="92" y="414" width="78" height="22" rx="4"/><text x="131" y="431" text-anchor="middle" class="ti">GPIOC</text></g>
+      ${Object.entries(BX).map(([k, [x, y, w, h, t]]) => `<g class="b" data-b="${k}" tabindex="0" role="button" aria-label="${t}"><rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="ti" x="${x + 9}" y="${y + 18}">${t}</text><g data-in="${k}"></g></g>`).join('')}
+      ${all('A')}${all('B')}${all('C')}${Object.entries(WI).map(([k, d]) => `<path class="wg" data-g="${k}" d="${d}"/>`).join('')}`;
+  }
+  const T = (x, y, s, c = '', e = '') => `<text x="${x}" y="${y}" class="${c}" ${e}>${esc(s)}</text>`, R = (x, y, w, h, f, e = '') => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" fill="${f}" rx="2" ${e}/>`;
+  const gen = k => k.replace(/^(USART|DMA)\d.*/, '$1');
+  const real = k => k === 'USART' ? US() : k === 'DMA' ? DM() : k;
+  const on = p => { const c = PER[p]?.ck; return !c || m.r.RCC[c[0]] >>> c[1] & 1 };
+  const busyIrqs = () => { const o = []; for (let n = 2; n < 76; n++)if (m.act[n] || m.pend[n] || (n > 15 && EXC[n] && m.enabled(n)) || (n === 15 && m.r.SysTick.CTRL & 2) || (n === 14 && /PendSV/.test(code))) o.push(n); return o.sort((a, b) => m.better(a, b)) };
+  const val = v => { const t = v.t; if (t.k === 'a') { if (t.of.k === 's' || t.of.k === 'a') return '…'; const z = m.prog.size(t.of), L = Array.from({ length: Math.min(t.n, 20) }, (_, i) => m.prog.load(v.ad + i * z, t.of)); return z === 1 && !S.stream && L.every(c => c === 0 || c === 10 || c > 31 && c < 127) ? L.map(c => c > 31 ? String.fromCharCode(c) : '·').join('') : L.join(' ') } if (t.k === 's') return '…'; const x = m.prog.load(v.ad, t); return t.k === 'p' ? hex(x) : t.k === 'f' ? +x.toFixed(2) : x };
+  function paintChip() {
+    const IN = {}, r = m.r, c = m.cur, run = m.ph === 'run';
+    const big = run ? (c.wfi ? 'asleep' : c.exc ? EXC[c.exc] : 'main') : m.ph, tot = { PUSH: 12, TC: 6, POP: 12 }[m.ph];
+    IN.CPU = T(182, 96, big, '', `style="font-size:${big.length > 9 ? 20 : 28}px;font-weight:700;fill:${run && c.exc ? '#fff' : run ? '#cfd6e0' : 'var(--gold)'}"`) + (run ? T(182, 118, c.wfi ? '__WFI' : c.idle ? 'nothing to do' : 'line ' + c.ln, 'dim') : R(182, 106, 158, 8, '#434c59') + R(182, 106, 158 * (tot - (m.end - m.t)) / tot, 8, 'var(--gold)') + T(182, 130, `${tot - (m.end - m.t)} of ${tot} cycles`, 'dim'));
+    const st = m.frames.slice(0, run ? -1 : undefined); IN.CPU += T(182, 150, st.length ? 'On the stack:' : 'Stack empty', 'dim') + (st.length ? T(182, 172, st.slice(-2).map(f => nm(f.exc)).join(', '), '', 'style="font-weight:600"') : '') + (m.primask ? R(262, 52, 82, 20, '#c9341a') + T(268, 67, 'PRIMASK 1', '', 'style="font-weight:700"') : '');
+    const L = busyIrqs(); IN.NVIC = L.slice(0, 5).map((n, i) => { const y = 86 + i * 22, a = m.act[n], p = m.pend[n], pr = m.prio(n), top = run && c.exc === n; return `<circle cx="390" cy="${y - 5}" r="6" fill="${a ? col(n) : 'none'}" stroke="${a || p ? '#fff' : '#7a8494'}" stroke-width="2"/>` + T(403, y, EXC[n].replace('_Channel', ' ch. '), '', 'style="font-weight:600"') + T(542, y, top ? 'runs' : a ? 'paused' : p ? 'waiting' : `${pr.pre} / ${pr.sub}`, '', `text-anchor="end" style="fill:${top ? '#fff' : p || a ? 'var(--gold)' : '#a6afbd'};font-weight:${p || top ? 700 : 500}"`) }).join('') || T(384, 92, 'nothing allowed yet', 'dim');
+    const sv = m.peek('SysTick', 'VAL'), so = r.SysTick.CTRL & 1; IN.SysTick = so ? R(578, 76, 84, 10, '#434c59') + R(578, 76, 84 * sv / (r.SysTick.LOAD || 1), 10, '#b79bff') + T(578, 110, sv, 'mo') : T(578, 92, 'stopped', 'dim');
+    const g = (r.SCB.AIRCR >> 8) & 7; IN.SCB = T(578, 174, `group ${g < 3 ? 4 : 7 - g}`, 'dim');
+    const im = r.EXTI.IMR, ls = []; for (let n = 0; n < 16; n++)if (im >>> n & 1) ls.push(`${n}: P${'ABCDEFG'[r.AFIO.EXTICR[n >> 2] >>> (4 * (n % 4)) & 15]}${n}`); IN.AFIO = ls.length ? ls.slice(0, 2).map((s, i) => T(171, 266 + i * 20, s, 'mo')).join('') : T(171, 268, 'port A', 'dim');
+    IN.EXTI = T(333, 244, 'PR', 'dim') + Array.from({ length: 16 }, (_, n) => R(286 + n * 8.6, 254, 7, 16, r.EXTI.PR >>> n & 1 ? 'var(--led)' : '#434c59', im >>> n & 1 ? 'stroke="#fff" stroke-width="1.5"' : '')).join('') + T(286, 289, r.EXTI.PR ? 'flag: ' + Array.from({ length: 16 }, (_, n) => n).filter(n => r.EXTI.PR >>> n & 1).join(', ') : 'line 0 to 15', 'dim');
+    const u = r[US()]; IN.USART = u.CR1 & 0x2000 ? T(461, 268, `RXNE ${u.SR >> 5 & 1}  TXE ${u.SR >> 7 & 1}`, '', `style="font-weight:600;fill:${u.SR & 32 ? 'var(--gold)' : '#e9edf3'}"`) + T(461, 289, `DR ${!S.stream && u.DR > 32 && u.DR < 127 ? '“' + String.fromCharCode(u.DR) + '”' : u.DR}`, 'mo') : T(461, 272, 'off', 'dim');
+    const rc = ['APB2ENR', 'APB1ENR', 'AHBENR'].flatMap(q => DOC.reg('RCC', q)[2].filter(f => r.RCC[q] >>> f[0] & 1 && !/SRAM|FLITF/.test(f[2])).map(f => f[2].replace('GPIO', 'port '))); IN.RCC = rc.length ? rc.slice(0, 2).map((s, i) => T(603, 264 + i * 19, s, 'dim')).join('') + (rc.length > 2 ? T(672, 283, '+' + (rc.length - 2), 'dim', 'text-anchor="end"') : '') : T(603, 268, 'all off', 'dim');
+    const dk = Object.keys(m.dma).filter(k => k.startsWith(DM()) && m.dma[k].tot).pop(), d = dk && m.dma[dk]; IN.DMA = d ? T(672, 332, 'channel ' + dk.slice(-1), 'dim', 'text-anchor="end"') + R(462, 342, 208, 12, '#434c59') + R(462, 342, 208 * (d.tot - d.left) / d.tot, 12, 'var(--gold)') + T(462, 378, `CNDTR ${d.left}   ${d.tot - d.left} of ${d.tot} done`, 'mo') : T(462, 360, 'no channel started', 'dim');
+    const vs = m.prog.syms.filter(v => v.t.k !== 's' && !(v.t.k === 'a' && v.t.of.k === 's')).slice(0, 6), two = vs.length > 3 && vs.every(v => v.t.k !== 'a'); IN.SRAM = vs.slice(0, two ? 6 : 3).map((v, i) => T(two ? 180 + (i % 2) * 122 : 236, (two ? 352 : 334) + (two ? Math.floor(i / 2) * 17 : i * 22), (v.n + ' ' + val(v)).slice(0, two ? 14 : 24), 'mo')).join('') || T(180, 362, 'no variable', 'dim');
+    for (const k in IN) document.querySelector(`[data-in="${k}"]`).innerHTML = IN[k];
+    for (const e of document.querySelectorAll('#chip .b')) { const k = e.dataset.b, R0 = real(k); e.classList.toggle('hot', hot[0].includes(k)); e.classList.toggle('sel', gen(sel.p) === k); e.classList.toggle('off', k !== 'BUS' && !on(R0)); if (k === 'USART' || k === 'DMA') e.querySelector('.ti').textContent = R0 }
+    for (const e of document.querySelectorAll('.wi')) e.classList.toggle('hot', hot[1].includes(e.dataset.w));
+    for (const e of document.querySelectorAll('.pn')) { const P = e.dataset.pin[0], n = +e.dataset.pin.slice(1), v = m.lev[P] >>> n & 1, o = m.mode(P, n) & 3; e.classList.toggle('hi', !!v); e.classList.toggle('out', !!o); e.setAttribute('aria-label', `P${P}${n}, ${o ? 'output' : 'input'}, level ${v}`) }
+  }
+  function show() { const c = document.querySelector('.cs'), k = hot[0][hot[0].length - 1], e = k && document.querySelector(`#chip [data-b="${k}"]`); if (!e || c.scrollWidth <= c.clientWidth) return; const a = e.getBoundingClientRect(), b = c.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) c.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: calm ? 'auto' : 'smooth' }) }
+  const wire = w => w.replace(/(USART|DMA)\d/g, '$1');
+  function pulse(ws) { if (calm || !document.body.animate) return; ws.forEach((w, i) => { const e = document.querySelector(`[data-g="${w}"]`); if (!e) return; const L = e.getTotalLength(); e.style.strokeDasharray = `14 ${L + 20}`; e.animate([{ opacity: 1, strokeDashoffset: 14 }, { opacity: 1, strokeDashoffset: -L }], { duration: 420, delay: i * 360 }) }) }
+
+  /* ── composants ── */
+  function drawComps() {
+    const L = S.comps || []; $('comps').innerHTML = L.map(([k, p, t]) => k === 'btn' ? `<div class="co"><button class="push" data-btn="${p}" aria-pressed="false">${t}</button><span data-bl="${p}"></span></div>` : k === 'led' ? `<div class="co"><span class="led" data-led="${p}"></span>${t} on ${p}</div>` : k === 'term' ? `<div class="co term"><span>${t}, ${p}</span><form data-term="${p}"><input id="tx-${p}" aria-label="Text to send" placeholder="Type, then send" maxlength="30" autocomplete="off"><button class="push">Send</button></form><output class="m" data-out="${p}"></output></div>` : k === 'stream' ? `<div class="co">${t}: last value <span class="m" data-dr="${p}"></span></div>` : k === 'feu' ? ['West', 'South'].map((w, i) => `<div class="co">${w} ${['', 'y', 'g'].map((c, j) => `<span class="led ${c}" data-led="${i ? 'PA' + (5 - j) : 'PB' + (7 - j)}"></span>`).join('')}<button class="push" data-btn="PC${8 + i}">Cars</button><span data-bl="PC${8 + i}"></span></div>`).join('') : '').join('');
+  }
+  const lvl = p => m.lev[p[1]] >>> +p.slice(2) & 1;
+  function paintComps() {
+    for (const e of document.querySelectorAll('[data-btn]')) { const v = lvl(e.dataset.btn); e.classList.toggle('on', !!v); e.setAttribute('aria-pressed', !!v) } for (const e of document.querySelectorAll('[data-bl]')) e.textContent = `${e.dataset.bl} = ${lvl(e.dataset.bl)}`;
+    for (const e of document.querySelectorAll('[data-led]')) e.classList.toggle('on', !!lvl(e.dataset.led)); for (const e of document.querySelectorAll('[data-out]')) { const o = m.us[e.dataset.out].out; e.textContent = o ? 'received: ' + o.slice(-40).replace(/[^\n -~]/g, '·') : 'nothing received'; } for (const e of document.querySelectorAll('[data-dr]')) e.textContent = m.r[e.dataset.dr].DR;
+  }
+
+  /* ── registres ── */
+  const PL = () => ['CPU', 'NVIC', 'SCB', 'SysTick', 'EXTI', 'AFIO', 'RCC', 'GPIOA', 'GPIOB', 'GPIOC', 'USART1', 'USART2', 'DMA1', 'DMA2'];
+  const regsOf = p => { const o = [], ps = /^DMA\d$/.test(p) ? [p, ...Object.keys(PER).filter(k => k.startsWith(p + '_') && (m.dma[k].tot || m.r[k].CPAR || m.r[k].CCR || code.includes(k) || k.startsWith(sel.p) && sel.p !== p))] : [p]; if (ps.length === 1 && ps[0] !== p) ps.push(p); if (/^DMA\d$/.test(p) && ps.length === 1) ps.push(p + '_Channel1'); for (const k of ps) for (const q in PER[k].reg) { const n = PER[k].reg[q].n; if (!n) { if (!/LCKR|EVCR|MAPR|RSTR|CALIB|CPUID|SCR|STIR|EMR|^CFGR/.test(q) && !(k === 'SCB' && q === 'CCR') && !(k === 'RCC' && q === 'CR') && q !== 'CR2') o.push([k, q, -1]) } else for (let i = 0; i < n; i++) { if (q === 'IP' && !EXC[i + 16]) continue; if (q === 'IP' && !m.enabled(i + 16) && !m.r.NVIC.IP[i] && !(sel.q === 'IP' && sel.i === i)) continue; if (q === 'SHP' && ![7, 10, 11].includes(i)) continue; if (p === 'NVIC' && q !== 'IP' && i > 1) continue; o.push([k, q, i]) } } return o };
+  const key = (p, q, i) => p + q + i, pk = (p, q, i) => m.peek(p, q, i), lab = (p, q, i) => q + (i >= 0 ? `[${i}]` : ''), cname = (p, q, i) => `${p}->${lab(p, q, i)}`;
+  const takeSnap = () => { snap = {}; for (const p in PER) for (const q in PER[p].reg) { const n = PER[p].reg[q].n || 0; if (n) for (let i = 0; i < n; i++)snap[key(p, q, i)] = pk(p, q, i); else snap[key(p, q, -1)] = pk(p, q, -1) } snap.cpu = m.primask + '/' + m.basepri; vsnap = {}; for (const v of m.prog.syms) for (let a = 0; a < m.prog.size(v.t); a++)vsnap[v.ad + a] = m.ram[v.ad + a - 0x20000000] };
+  const dirty = (p, q, i) => !(p === 'SysTick' && q === 'VAL') && !(p === 'SCB' && q === 'ICSR') && snap[key(p, q, i)] !== undefined && snap[key(p, q, i)] !== pk(p, q, i);
+  const base = p => DOC.own(p);
+  function keepFocus(f) { const a = document.activeElement, k = a && a.dataset && a.dataset.k; f(); if (k) document.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }) }
+  const rows = (d, v) => d[2].filter((f, _, A) => !(A.length > 12 && A.every(x => x[0] === x[1])) || v >>> f[0] & 1 || sel.b >= f[1] && sel.b <= f[0]);
+  const fv = (f, v) => f[0] - f[1] === 31 ? v : (v >>> f[1]) & (2 ** (f[0] - f[1] + 1) - 1);
+  function paintRegs() {
+    const P = base(sel.p); const ch = p => p === 'CPU' ? snap.cpu !== m.primask + '/' + m.basepri : regsOf(p).some(x => dirty(...x));
+    keepFocus(() => { $('per').innerHTML = PL().filter(p => !/USART2|DMA2/.test(p) || uses(p) || P === p).map(p => `<button data-k="p${p}" data-per="${p}" aria-pressed="${p === P}" class="${ch(p) ? 'chg' : ''}">${p}</button>`).join('') });
+    const pb = $('per').querySelector('[aria-pressed=true]'), pc = $('per'); if (pb && (pb.offsetLeft - pc.offsetLeft < pc.scrollLeft || pb.offsetLeft - pc.offsetLeft + pb.offsetWidth > pc.scrollLeft + pc.clientWidth)) pc.scrollLeft = pb.offsetLeft - pc.offsetLeft - pc.clientWidth / 2;
+    const b = DOC.blk(P); $('bd').innerHTML = `<b>${b[1]}.</b> ${b[2]}${!on(P) ? ` <b style="color:var(--hot)">Its clock is off.</b>` : ''}`;
+    if (P === 'CPU') { $('rl').innerHTML = ''; $('rd').innerHTML = cpuPane(); return }
+    keepFocus(() => { $('rl').innerHTML = regsOf(P).map(([p, q, i]) => `<button data-k="r${key(p, q, i)}" data-reg="${p},${q},${i}" aria-pressed="${sel.p === p && sel.q === q && sel.i === i}" class="${dirty(p, q, i) ? 'chg' : ''}">${p !== P ? 'Ch. ' + p.slice(-1) + ' ' : ''}${lab(p, q, i)}${q === 'IP' ? ' ' + EXC[i + 16].replace('_Channel', ' ch. ') : ''}<span class="m">${hex(pk(p, q, i), /^(IP|SHP)$/.test(q) ? 2 : 8)}</span></button>`).join('') });
+    const { p, q, i } = sel, d = DOC.reg(p, q, Math.max(0, i)), v = pk(p, q, i), W = /^(IP|SHP)$/.test(q) ? 8 : 32, o = snap[key(p, q, i)] ?? v, R0 = PER[p].reg[q], ad = PER[p].base + R0.o + Math.max(0, i) * R0.s;
+    const fof = n => d[2].findIndex(f => n <= f[0] && n >= f[1]); let H = ''; for (let n = W - 1; n >= 0; n--) { const f = fof(n), s = v >>> n & 1, F = d[2][f], F2 = d[2][fof(sel.b)], is = sel.b === n || F && F === F2; H += `<button data-k="b${n}" data-bit="${n}" aria-label="Bit ${n}${F ? ', ' + F[2] : ''}, value ${s}" class="${f < 0 ? 'rs' : f % 2 ? 'f1' : ''} ${s ? 'on' : ''} ${(v ^ o) >>> n & 1 && dirty(p, q, i) ? 'chg' : ''} ${is ? 'sel' : ''}"><small>${n}</small>${s}</button>` }
+    const fs = rows(d, v), F = d[2][fof(sel.b)];
+    const html = `<h3 class="m">${cname(p, q, i)} = ${hex(v, W / 4)}</h3><p><b>${d[0]}.</b> ${d[1]}</p><p class="ad">Address ${hex(PER[p].base)} + 0x${(ad - PER[p].base).toString(16).toUpperCase().padStart(2, '0')} = <span class="m">${hex(ad)}</span></p>
+     <div class="bits" style="${W === 8 ? 'grid-template-columns:repeat(8,minmax(0,1fr));max-width:420px' : ''}">${H}</div>${F ? editor(p, q, i, d, F, v) : sel.b != null && fof(sel.b) < 0 && d[2].length ? `<p class="ed">Bit ${sel.b} is reserved: nothing behind it. Leave it alone.</p>` : ''}
+     <table class="fl">${fs.map(f => `<tr data-bit="${f[1]}" class="${f === F ? 'sel' : ''}"><td>${f[0] === f[1] ? 'bit ' + f[0] : `bits ${f[0]}–${f[1]}`}</td><td>${f[2]}</td><td class="m">${f[0] - f[1] > 7 ? '' : fv(f, v).toString(2).padStart(f[0] - f[1] + 1, '0')}</td><td>${f[3](fv(f, v), m)}</td></tr>`).join('')}</table>${d[2].length && !fs.length ? '<p>All its bits are at 0. Click one to know its role.</p>' : ''}`;
+    if (document.activeElement?.closest?.('.ed') && document.activeElement.matches('select,input') && $('rd').dataset.at === key(p, q, i) + sel.b && playing) return; keepFocus(() => { $('rd').innerHTML = html }); $('rd').dataset.at = key(p, q, i) + sel.b;
+  }
+  const strip = h => { const d = new DOMParser().parseFromString(h, 'text/html'); return d.body.textContent };
+  function editor(p, q, i, d, F, v) {
+    const w = F[0] - F[1] + 1, n = F[1], N = cname(p, q, i), cur = fv(F, v), k = d[3], mask = '0x' + (2 ** w - 1).toString(16).toUpperCase(); let c, btn;
+    if (k === 'ro') return `<div class="ed"><div>Read only: the hardware writes it. Your code tests it:<code>if (${N} & (1u << ${n})) { … }</code></div></div>`;
+    if (k === 'w1' || k === 'w1s') { c = `${N} = 1u << ${n};`; btn = `<button data-k="w" data-w="1">Write 1 in ${F[2]}</button>` }
+    else if (w === 1) { c = cur ? `${N} &= ~(1u << ${n});` : `${N} |= 1u << ${n};`; btn = `<button data-k="w" data-w="${1 - cur}">Put ${F[2]} at ${1 - cur}</button>` }
+    else if (w <= 4 && q !== 'IP' && q !== 'SHP') { c = `${N} = (${N} & ~(${mask}u << ${n})) | (0x${cur.toString(16).toUpperCase()}u << ${n});`; btn = `<select data-k="w" data-ws aria-label="Value of ${F[2]}">${Array.from({ length: 2 ** w }, (_, x) => `<option value="${x}" ${x === cur ? 'selected' : ''}>${x.toString(2).padStart(w, '0')}: ${p.startsWith('GPIO') ? DOC.MODES[x] : esc(strip(F[3](x, m)).slice(0, 60))}</option>`).join('')}</select>` }
+    else { c = F[1] ? `${N} = 0x${cur.toString(16).toUpperCase()} << ${n};` : `${N} = ${cur > 9 && w > 24 ? hex(cur) : cur};`; btn = `<input data-k="w" data-wn inputmode="numeric" size="11" value="${cur > 65535 ? hex(cur) : cur}" aria-label="Value of ${F[2]}"><button data-wg>Write</button>` }
+    return `<div class="ed"><div>${w === 1 ? 'Bit ' + n : `Bits ${F[0]} to ${n}`}, <b>${F[2]}</b>. In C:<code>${esc(c)}</code></div>${btn}</div>`;
+  }
+  function writeField(x) { const { p, q, i } = sel, d = DOC.reg(p, q, Math.max(0, i)), F = d[2].find(f => sel.b <= f[0] && sel.b >= f[1]), k = d[3], w = F[0] - F[1] + 1; if (!(x >= 0)) return; let v; if (k === 'w1' || k === 'w1s') v = 2 ** F[1]; else if (w === 32) v = x; else v = ((pk(p, q, i) & ~((2 ** w - 1) * 2 ** F[1])) | (x % 2 ** w) * 2 ** F[1]) >>> 0; if (q === 'AIRCR' && F[1] !== 16) v = (v & 0xFFFF) | 0x05FA0000; act(() => m.w(p, q, v >>> 0, i, 'you')) }
+  function cpuPane() { const ipsr = m.ph === 'run' ? m.cur.exc : m.tgt || m.cur.exc; return `<h3>The registers without an address</h3><p>They are inside the core. The C code reaches them with special functions.</p><table class="fl"><tr><td>Mode</td><td>${m.cur.exc ? 'Handler' : 'Thread'}</td><td></td><td>${m.cur.exc ? 'An exception is being served.' : 'main is running.'}</td></tr><tr><td>IPSR</td><td>${ipsr}</td><td></td><td>Interrupt Program Status Register: number of the exception. ${ipsr ? `${ipsr} = ${EXC[ipsr]}${ipsr > 15 ? `, IRQ ${ipsr - 16} + 16` : ''}.` : '0 = main.'}</td></tr><tr><td>PRIMASK</td><td>${m.primask}</td><td></td><td>Priority Mask. ${m.primask ? '<b>No handler can start.</b>' : 'Handlers may start.'}<br><code>__disable_irq();</code> puts it at 1, <code>__enable_irq();</code> at 0.</td></tr><tr><td>BASEPRI</td><td>${hex(m.basepri, 2)}</td><td></td><td>Base Priority. ${m.basepri ? `Priorities of value ${hex(m.basepri, 2)} or more are blocked.` : '0: blocks nothing.'}</td></tr><tr><td>Stack</td><td>${8 * (m.frames.length - 1 + (m.ph === 'run' ? 0 : 1))} words</td><td></td><td>${m.frames.map(f => esc(f.name)).join(' → ')}. Each interruption saves 8 registers: R0 to R3, R12, LR, PC, xPSR. This is the 12 cycles of PUSH.</td></tr></table><div class="ed" style="margin-top:10px"><div>Try it: silence everyone, then press a button.</div><button data-k="pm" data-pm>PRIMASK = ${1 - m.primask}</button><select data-k="bp" data-bp aria-label="BASEPRI">${Array.from({ length: 16 }, (_, x) => `<option value="${x * 16}" ${m.basepri === x * 16 ? 'selected' : ''}>BASEPRI = ${hex(x * 16, 2)}</option>`).join('')}</select></div>` }
+
+  /* ── variables ── */
+  const tn = t => t.k === 'a' ? `${tn(t.of)} [${t.n}]` : t.k === 'p' ? tn(t.to || t.of || { k: 'v' }) + ' *' : t.k === 's' ? 'struct' : t.k === 'f' ? 'float' : t.k === 'v' ? 'void' : `${t.u ? 'u' : ''}int${8 * t.s}_t`;
+  function paintVars() {
+    const cv = (ad, z) => { for (let i = 0; i < z; i++)if (vsnap[ad + i] !== undefined && vsnap[ad + i] !== m.ram[ad + i - 0x20000000]) return 'chg'; return '' };
+    $('va').innerHTML = m.prog.syms.map(v => { const t = v.t; let c; if (t.k === 'a' && t.of.k !== 's' && t.of.k !== 'a') { const z = m.prog.size(t.of); c = `<div class="by">${Array.from({ length: Math.min(64, t.n) }, (_, i) => { const a = v.ad + i * z, x = m.prog.load(a, t.of); return `<span class="${cv(a, z)}" title="${hex(a)}">${z === 1 && x > 32 && x < 127 && /char|msg|text|src|dst|Recu/.test(v.n) ? esc(String.fromCharCode(x)) : z === 4 && x > 65535 ? hex(x) : x}</span>` }).join('')}</div>` } else if (t.k === 's' || t.k === 'a') c = 'table of constants'; else { const x = val(v); c = `<b class="m ${cv(v.ad, m.prog.size(t))}">${x}</b>${t.k === 'i' && t.s === 1 && x > 32 && x < 127 ? ` “${esc(String.fromCharCode(x))}”` : ''}` } return `<tr><td><b class="m">${esc(v.n)}</b><br><span class="m">${hex(v.ad)}</span><br>${tn(t)}</td><td>${c}</td></tr>` }).join('') || '<tr><td>This program has no global variable.</td></tr>';
+  }
+
+  /* ── chronogramme ── */
+  function lanes() { const o = new Set(S.lanes || []); for (const k of m.marks) o.add(k.n); for (const k in waits) o.add(+k); for (const s of m.segs) if (s.n) o.add(s.n); return [...o].filter(n => EXC[n]).sort((a, b) => m.better(a, b)) }
+  function paintTime(follow) {
+    const box = $('tl'), W = box.clientWidth; if (!W) return; const L = lanes(), pins = S.pins || [], LW = 92, RH = 34, yc = 16 + L.length * RH, yp = yc + 66, Ht = yp + pins.length * 36 + 26, t = m.live ? m.t : 0;
+    const full = Math.max(W, LW + t * zoom + 60); $('tsp').style.width = full + 'px'; if (follow && $('foc').checked) box.scrollLeft = full - W; const t0 = box.scrollLeft / zoom, t1 = t0 + (W - LW) / zoom, X = x => LW + (x - t0) * zoom; let h = '';
+    const clip = (a, b) => [Math.max(a, t0), Math.min(b, t1)];
+    const sp = [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(s => s * zoom > 46) || 1e4; for (let x = Math.ceil(t0 / sp) * sp; x <= t1; x += sp) h += `<path d="M${X(x)} 8V${Ht - 20}" stroke="var(--line)"/><text class="n" x="${X(x)}" y="${Ht - 5}" text-anchor="middle">${x}</text>`;
+    L.forEach((n, i) => { const y = 16 + i * RH + 24; h += `<path d="M${LW} ${y}H${W}" stroke="var(--line)"/>`; for (const [a, b] of waits[n] || []) { const [p, q] = clip(a, b ?? t); if (q > p) h += `<rect x="${X(p)}" y="${y - 9}" width="${(q - p) * zoom}" height="9" fill="${col(n)}" opacity=".32"/>` } for (const k of m.marks) if (k.n === n && k.t >= t0 && k.t <= t1) { const x = X(k.t); h += `<path d="M${x} ${y}v-17m-5 6l5-7l5 7" fill="none" stroke="${k.lost ? 'var(--soft)' : col(n)}" stroke-width="2.5"/>` + (k.lost ? `<path d="M${x - 6} ${y - 14}l12 10m0-10l-12 10" stroke="var(--hot)" stroke-width="2.5"/>` : '') + (k.txt ? `<text x="${x + 7}" y="${y - 7}">${k.txt}</text>` : '') } });
+    const sg = [...m.segs]; if (m.live && m.t > m.seg0 && (m.ph !== 'run' || m.cur.exc)) sg.push({ k: m.ph === 'run' ? 'ISR' : m.ph, a: m.seg0, b: m.t, n: m.cur.exc, cur: 1 });
+    h += `<rect x="${LW}" y="${yc}" width="${Math.max(0, X(Math.min(t, t1)) - LW)}" height="36" fill="var(--fill)"/>`; let last = -99; const num = x => { if (x < t0 || x > t1) return; const q = X(x); if (q - last < 9 * String(x).length + 2) return; last = q; h += `<text class="n" x="${q}" y="${yc + 52}" text-anchor="middle" style="fill:var(--ink)">${x}</text>` }; const mid = []; let prev = 0;
+    for (const s of sg) { const [a, b] = clip(s.a, s.b); if (b > a) { const w = (b - a) * zoom, isr = s.k === 'ISR', lb = isr ? EXC[s.n].replace('_Channel', ' ').replace('EXTI', w < 44 ? '' : 'EXTI') : s.k; h += `<rect x="${X(a)}" y="${yc}" width="${Math.max(1, w - 1)}" height="36" fill="${isr ? col(s.n) : 'var(--soft)'}" ${isr ? '' : 'opacity=".55"'}/>` + (lb.length * 7.6 + 4 < w ? `<text x="${X(a) + w / 2}" y="${yc + 23}" text-anchor="middle" style="fill:${isr ? '#fff' : 'var(--ink)'}">${lb}</text>` : ''); num(s.a); num(s.b) } if (s.a - prev > 0) mid.push([prev, s.a]); prev = s.b } if (t > prev) mid.push([prev, t]);
+    for (const [a, b] of mid) { const [p, q] = clip(a, b); if ((q - p) * zoom > 40) h += `<text x="${(X(p) + X(q)) / 2}" y="${yc + 23}" text-anchor="middle" style="fill:var(--soft)">main</text>` }
+    pins.forEach((P, i) => { const k = P.slice(1), y = yp + i * 36 + 26; let v = m.pin0 ? m.pin0[P[1]] >>> +P.slice(2) & 1 : 0, d = '', a = 0; for (const [x, n, u] of [...(m.pinT || []).filter(e => e[1] === k), [t, k, null]]) { if (x >= t0) { const q = Math.min(x, t1); if (!d) d = `M${X(Math.max(a, t0))} ${y - v * 20}`; d += `H${X(q)}`; if (x > t1) break; if (u != null) d += `V${y - u * 20}` } a = x; if (u != null) v = u } h += `<path d="${d}" fill="none" stroke="var(--link)" stroke-width="2.5"/>` });
+    if (t >= t0 && t <= t1) h += `<path d="M${X(t)} 6V${Ht - 20}" stroke="var(--led)" stroke-width="2"/>`;
+    h += `<rect width="${LW - 2}" height="${Ht}" fill="var(--bg)"/>` + L.map((n, i) => `<text x="4" y="${16 + i * RH + 22}" style="fill:light-dark(${col(n)},color-mix(in srgb,${col(n)} 55%,#fff))">${EXC[n].replace('_Channel', ' ch. ')}</text>`).join('') + `<text x="4" y="${yc + 23}">Processor</text>` + pins.map((P, i) => `<text x="4" y="${yp + i * 36 + 22}">${S.pl?.[P] ? S.pl[P] : P}</text>`).join('');
+    const sv = $('tsvg'); sv.setAttribute('width', W); sv.setAttribute('height', Ht); sv.setAttribute('viewBox', `0 0 ${W} ${Ht}`); sv.innerHTML = h;
+    if (t > 0) { const o = { ...m.tot }; if (m.t > m.seg0 && (m.ph !== 'run' || m.cur.exc)) o[m.ph === 'run' ? 'ISR' : m.ph] += m.t - m.seg0; const H = o.ISR, O = o.PUSH + o.TC + o.POP, pc = x => Math.round(100 * x / t); $('share').innerHTML = `<p style="margin-top:10px"><b>Who used the ${t} cycles?</b> main ${pc(t - H - O)} %, handlers ${pc(H)} %, PUSH, TC and POP ${pc(O)} %.</p><div class="sh"><i style="width:${100 * (t - H - O) / t}%;background:var(--line)"></i><i style="width:${100 * H / t}%;background:var(--led)"></i><i style="width:${100 * O / t}%;background:var(--soft)"></i></div><p class="ad" style="margin-top:6px">Arrow: a request arrives. Crossed arrow: lost, the flag was already at 1. Pale bar: the request waits.</p>` } else $('share').innerHTML = '<p class="ad" style="margin-top:8px">Press “Next event”: the chronogram is drawn as the time passes.</p>';
+  }
+
+  /* ── code ── */
+  const KW = /^(void|volatile|const|static|uint8_t|uint16_t|uint32_t|int8_t|int32_t|int|char|float|if|else|while|for|do|switch|case|break|return|typedef|struct|enum|default|continue)$/;
+  function drawCode() {
+    $('code').innerHTML = code.split('\n').map((l, i) => { const c = l.indexOf('//'), a = c < 0 ? l : l.slice(0, c); let o = '', k = 0; const rx = /([A-Z][A-Za-z0-9_]*)->([A-Z]+[A-Z0-9]*)(?:\[(\d)\])?|[A-Za-z_]\w*/g; let x; while (x = rx.exec(a)) { o += esc(a.slice(k, x.index)); k = x.index + x[0].length; o += x[2] && PER[x[1]]?.reg[x[2]] ? `<a role="button" tabindex="0" data-go="${x[1]},${x[2]},${x[3] ?? (PER[x[1]].reg[x[2]].n ? 0 : -1)}">${esc(x[0])}</a>` : KW.test(x[0]) ? `<u>${x[0]}</u>` : esc(x[0]) } return `<div data-l="${i + 1}"><i>${i + 1}</i><span>${o + esc(a.slice(k))}${c < 0 ? '' : `<s>${esc(l.slice(c))}</s>`}</span></div>` }).join('');
+  }
+  function paintCode(scroll) {
+    const C = $('code'); for (const e of C.querySelectorAll('.at,.wait,.bad')) { e.className = ''; e.querySelector('.wt')?.remove() } if (err) { const e = C.querySelector(`[data-l="${err.line}"]`); if (e) e.className = 'bad'; return } const run = m.ph === 'run';
+    m.frames.forEach((f, i) => { const e = C.querySelector(`[data-l="${f.ln}"]`); if (!e) return; const top = i === m.frames.length - 1 && run; e.className = top ? 'at' : 'wait'; if (!top && !e.querySelector('.wt')) e.insertAdjacentHTML('beforeend', `<span class="wt">← ${nm(f.exc)} stopped here</span>`); if (scroll && i === m.frames.length - 1) { const y = e.offsetTop - C.offsetTop, h = C.clientHeight; if (y < C.scrollTop + 20 || y > C.scrollTop + h - 60) C.scrollTop = y - h / 2 } });
+  }
+
+  /* ── explications ── */
+  function add(ev) {
+    const has = ev.some(e => e.k === 'edge' || e.k === 'lost'), out = [], f = [[], []], W = []; let tgt = null;
+    for (const e of ev) { if (e.k === 'leave' || (m.live && !e.pre && DOC.minor(e, m) && e.who !== 'you')) continue; if (e.k === 'pin' && has && !(m.mode(e.P, e.n) & 3)) continue; const s = DOC.say(e, m); if (!s) continue; out.push([s[0], s[1]]); f[0].push(...(s[2] || []).map(gen)); W.push(...(s[3] || []).map(wire)); const g = regOf(e); if (g) tgt = g }
+    if (!out.length) return false; f[1] = W; hot = f; steps.unshift({ t: m.t, set: !m.live, L: out }); if (steps.length > 40) steps.pop(); if (tgt && $('fol').checked) sel = tgt; return W;
+  }
+  function regOf(e) { const B = v => { for (let i = 0; i < 32; i++)if (v >>> i & 1) return i; return 0 }; switch (e.k) { case 'edge': case 'lost': return e.l != null ? { p: 'EXTI', q: 'PR', i: -1, b: e.l } : null; case 'pend': case 'again': return e.n > 15 ? { p: 'NVIC', q: 'ISPR', i: (e.n - 16) >> 5, b: (e.n - 16) & 31 } : { p: 'SCB', q: 'ICSR', i: -1, b: e.n === 15 ? 26 : 28 }; case 'enter': return e.n > 15 ? { p: 'NVIC', q: 'IABR', i: (e.n - 16) >> 5, b: (e.n - 16) & 31 } : null; case 'tick': return { p: 'SysTick', q: 'CTRL', i: -1, b: 16 }; case 'rx': return { p: e.p, q: 'SR', i: -1, b: 5 }; case 'sent': case 'txd': return { p: e.p, q: 'SR', i: -1, b: 7 }; case 'flagclr': return e.bit === 'PR' ? { p: 'EXTI', q: 'PR', i: -1, b: B(e.v) } : e.bit === 'RXNE' ? { p: e.p, q: 'SR', i: -1, b: 5 } : e.bit === 'DMA' ? { p: e.p, q: 'ISR', i: -1, b: B(e.v) } : null; case 'dma': return { p: e.p, q: 'CNDTR', i: -1, b: 0 }; case 'dmaon': return { p: e.p, q: 'CCR', i: -1, b: 0 }; case 'htdma': case 'tcdma': return { p: e.p.slice(0, 4), q: 'ISR', i: -1, b: 4 * (e.p.slice(-1) - 1) + (e.k === 'htdma' ? 2 : 1) }; case 'primask': case 'basepri': return { p: 'CPU', q: '', i: -1, b: 0 }; case 'wr': if (e.who === 'dma') return null; return { p: e.p, q: e.q, i: e.i, b: B(e.v ^ e.old) }; case 'noclk': return { p: 'RCC', q: PER[e.p].ck[0], i: -1, b: PER[e.p].ck[1] } } }
+  function paintEx() { $('ex').innerHTML = steps.slice(0, 14).map((s, i) => `<li class="tm ${i ? '' : 'now'}">${s.set ? 'setup' : s.t == null ? '' : 'cycle ' + s.t}</li>` + s.L.map(l => `<li class="${i ? 'old' : ''}"><h3>${l[0]}</h3><p>${l[1]}</p></li>`).join('')).join(''); document.querySelector('.ex').scrollTop = 0 }
+
+  /* ── marche ── */
+  const track = () => { for (let n = 2; n < 76; n++)if (EXC[n]) { const w = waits[n], l = w && w[w.length - 1]; if (m.pend[n] && (!l || l[1] != null)) (waits[n] ||= []).push([m.t, null]); else if (!m.pend[n] && l && l[1] == null) l[1] = m.t } };
+  const step = max => { const was = m.live, f = m.step(max); if (!was && m.live) waits = {}; if (m.live) track(); return f };
+  function paint(follow = true) { if (!m) return; $('cy').textContent = m.live ? 't = ' + m.t.toLocaleString('en').replace(/,/g, ' ') : 'setup'; paintChip(); show(); paintComps(); paintCode(follow); paintEx(); if (tab === 'reg') paintRegs(); if (tab === 'tim') paintTime(follow); if (tab === 'mem') paintVars(); for (const b of ['next', 'line', 'one', 'play']) $(b).disabled = !!err; $('play').textContent = playing ? 'Pause' : 'Play' }
+  const fail = e => { playing = false; if (!(e instanceof CC.Err)) console.error(e); err = { line: e.line, m: e instanceof CC.Err ? e.message : 'The simulator cannot run this code.' }; $('err').hidden = false; $('err').textContent = (e.line ? `Line ${e.line}: ` : '') + err.m; steps.unshift({ t: m?.t, L: [['The program is stopped', 'The code has an error: see the red line in the code. Correct it with “Edit”, or take the original code back.']] }) };
+  function act(f) { if (err || !m) return; try { if (!playing) takeSnap(); m.fresh = []; f(); m.levels(); m.dmaReq(); m.decide(); track(); const w = add(m.fresh); m.fresh = []; if (w) pulse(w) } catch (e) { fail(e) } paint() }
+  const stopPlay = () => { playing = false };
+  function nextEvent() { stopPlay(); takeSnap(); const lim = m.live ? m.t + 5000 : Infinity; hot = [[], []]; let w = false; try { for (let k = 0; k < 200000 && m.t < lim; k++) { if (m.next() === Infinity) { steps.unshift({ t: m.t, L: [['Nothing else is planned', 'main waits, and nobody calls. Press a button on the board, send a character, or write in a register.']] }); break } w = add(step()); if (w) break } if (w) pulse(w); else if (m.next() !== Infinity) steps.unshift({ t: m.t, L: [['Still the same thing', 'The program runs, but nothing new happened.']] }) } catch (e) { fail(e) } paint() }
+  function nextLine() { stopPlay(); takeSnap(); hot = [[], []]; let w = false; const c = m.cur, l = c.ln, ph = m.ph; try { for (let k = 0; k < 400; k++) { if (m.next() === Infinity) break; const q = add(step()); if (q) { w = q; } if (m.cur !== c || m.cur.ln !== l || m.ph !== ph || q) break } if (w) pulse(w) } catch (e) { fail(e) } paint() }
+  function one() { stopPlay(); takeSnap(); hot = [[], []]; try { const w = add(m.live ? step(m.t + 1) : step()); if (w) pulse(w) } catch (e) { fail(e) } paint() }
+  let lastT = 0, acc = 0, lp = 0; function frame(ts) {
+    if (!playing) return; const sp = +$('spd').value, dt = Math.min(100, ts - lastT); lastT = ts; acc += dt * sp / 1000; if (acc >= 1) {
+      const n = Math.floor(acc); acc -= n; if (ts - lp > 90 || sp < 25) { takeSnap() } const goal = m.t + n; let any = false; if (sp < 100) { if (n) hot = hot; }
+      try { let k = 0; if (!m.live) { any = add(step()) } else while (m.t < goal && k++ < 20000) { const w = add(step(goal)); if (w) { any = w; if (sp < 100) pulse(w) } } } catch (e) { fail(e) }
+      if (sp < 25 || ts - lp > 90 || !playing) { lp = ts; paint() }
+    } requestAnimationFrame(frame)
+  }
+  function play() { if (playing) { playing = false; paint(); return } playing = true; lastT = performance.now(); acc = 0; requestAnimationFrame(frame); paint() }
+  function boot(setup) {
+    playing = false; err = null; $('err').hidden = true; steps = []; waits = {}; hot = [[], []]; acc = 0;
+    let ev0 = []; try { evs = tried >= 0 && S.tries[tried][4] ? S.tries[tried][4] : scenEvents(S); m = new MCU.Machine(code, { ev: evs, ext: S.ext }); if (!setup) { let k = 0; while (!m.live && k++ < 2e5) ev0 = step(); if (!m.live) throw new CC.Err('The setup never reaches “t = 0”. Is there a loop before it?', m.cur.ln); track() } takeSnap(); steps = [{ t: m.live ? 0 : null, set: !m.live, L: [m.live ? ['Setup done', 'The registers are configured and the clock is at 0. Press <b>Next event</b>. To see the setup too, press “From line 1”.'] : ['Before the first line', 'Everything is off, as after a reset. Press <b>Next event</b> to see each register being written.']] }]; if (m.live) { const i = ev0.findIndex(e => e.k === 'zero'), w = add(ev0.slice(i + 1).filter(e => !e.pre)); if (w) pulse(w) } } catch (e) { if (!m) m = new MCU.Machine('void main(void){ while(1){} }'); fail(e) }
+    drawCode(); paint(); $('code').scrollTop = 0; paintCode(true); save();
+  }
+  function setTab(t) { tab = t; for (const k of ['reg', 'tim', 'mem']) { $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t } if (m) paint() }
+  function drawTries() { $('try').innerHTML = S.tries.length ? `<h3>Change it and look</h3>${S.tries.map((t, i) => `<button data-try="${i}" aria-pressed="${tried === i}">${esc(t[0])}</button>`).join('')}${tried >= 0 || code !== S.code ? `<button data-try="-1">Original code</button>` : ''}${tried >= 0 ? `<p>${esc(S.tries[tried][3])}</p>` : ''}` : code !== S.code ? '<button data-try="-1">Original code</button>' : ''; $('try').hidden = !$('try').innerHTML }
+  const closeEd = () => { $('ta').hidden = true; $('code').hidden = false; $('edit').textContent = 'Edit' };
+  function load(id, c, t) {
+    S = SCEN.find(s => s.id === id) || SCEN[1]; DOC.opt.num = !!S.stream; code = c || S.code; tried = t ?? -1; $('scen').value = S.id; $('src').textContent = S.s; $('story').innerHTML = S.d; $('q').textContent = S.ask[0]; $('a').innerHTML = S.ask[1]; $('ask').open = false;
+    $('spd').selectedIndex = S.sp || 1; zoom = S.sp === 3 ? .35 : S.sp === 2 ? .8 : /^Who|^DMA/.test(S.g) ? 5 : 3; const w = S.watch[0]; sel = w === 'CPU' || w === 'SRAM' ? { p: 'NVIC', q: 'ISPR', i: 0, b: 6 } : { p: w, q: { EXTI: 'PR', NVIC: 'ISER', GPIOA: 'IDR', GPIOB: 'ODR', SysTick: 'CTRL', DMA1: 'ISR', DMA2: 'ISR', USART1: 'SR', USART2: 'SR', SCB: 'ICSR' }[w], i: w === 'NVIC' ? 0 : -1, b: 0 }; if (S.id === 'dma24') sel = { p: 'DMA1_Channel5', q: 'CCR', i: -1, b: 10 }; $('fol').checked = true; $('foc').checked = true;
+    drawComps(); drawTries(); closeEd(); setTab(/^Who/.test(S.g) ? 'tim' : S.id === 'dma1' ? 'mem' : 'reg'); boot(); try { history.replaceState(null, '', '#' + S.id) } catch { }
+  }
+  const save = () => { try { localStorage.setItem('stm32sim', JSON.stringify({ id: S.id, code: code === S.code ? null : code, tried })) } catch { } };
+
+  /* ── commandes ── */
+  const G = {}; for (const s of SCEN) (G[s.g] ||= []).push(s); $('scen').innerHTML = Object.entries(G).map(([g, L]) => `<optgroup label="${g}">${L.map(s => `<option value="${s.id}">${s.t}</option>`).join('')}</optgroup>`).join('');
+  $('scen').onchange = e => load(e.target.value); $('next').onclick = nextEvent; $('play').onclick = play; $('line').onclick = nextLine; $('one').onclick = one; $('rst').onclick = () => boot(); $('setup').onclick = () => boot(true);
+  $('edit').onclick = () => { if ($('ta').hidden) { playing = false; paint(); $('ta').value = code; $('ta').hidden = false; $('code').hidden = true; $('edit').textContent = 'Run this code'; $('ta').focus() } else { code = $('ta').value; tried = -1; closeEd(); drawTries(); boot() } };
+  $('ta').onkeydown = e => { if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const t = e.target, a = t.selectionStart; t.setRangeText('  ', a, t.selectionEnd, 'end') } };
+  $('try').onclick = e => { const b = e.target.closest('[data-try]'); if (!b) return; const i = +b.dataset.try; tried = i; if (i < 0) code = S.code; else { let c = S.code; if (S.id === 'ex2024' && i === 1) c = c.replace(S.tries[0][1], S.tries[0][2]); code = S.tries[i][1] == null ? c : c.replace(S.tries[i][1], () => S.tries[i][2]) } closeEd(); drawTries(); boot() };
+  for (const t of ['reg', 'tim', 'mem']) $('t-' + t).onclick = () => setTab(t);
+  document.querySelector('.tabs').onkeydown = e => { const L = ['reg', 'tim', 'mem'], d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0; if (d) { const t = L[(L.indexOf(tab) + d) % 3]; setTab(t); $('t-' + t).focus() } };
+  const pick = (p, q, i, b) => { if (p === 'SRAM') { setTab('mem'); return } if (p === 'BUS') return; sel = { p, q: q ?? Object.keys(PER[p]?.reg || { x: 1 })[0], i: i ?? (PER[p]?.reg[Object.keys(PER[p].reg)[0]].n ? 0 : -1), b: b ?? 0 }; $('fol').checked = false; if (tab !== 'reg') setTab('reg'); else paint(false) };
+  const DEF = { EXTI: 'PR', USART1: 'SR', USART2: 'SR', RCC: 'APB2ENR', SCB: 'AIRCR' };
+  const chipGo = e => { const pn = e.target.closest('.pn'); if (pn) { const P = pn.dataset.pin[0], n = +pn.dataset.pin.slice(1); if (m.mode(P, n) & 3) pick('GPIO' + P, 'ODR', -1, n); else act(() => m.setPin(P, n, m.lev[P] >>> n & 1 ? 0 : 1)); return } const b = e.target.closest('.b'); if (b) { const p = real(b.dataset.b); pick(p, DEF[p]); if (innerWidth <= 1000 && p !== 'BUS') document.querySelector('.dock').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) } };
+  $('chip').onclick = chipGo; $('chip').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); chipGo(e) } };
+  $('per').onclick = e => { const b = e.target.closest('[data-per]'); if (b) pick(b.dataset.per, DEF[b.dataset.per]) };
+  $('rl').onclick = e => { const b = e.target.closest('[data-reg]'); if (b) { const [p, q, i] = b.dataset.reg.split(','); pick(p, q, +i) } };
+  $('rd').onclick = e => { const t = e.target; if (t.closest('[data-pm]')) return act(() => { m.primask ^= 1; m.emit('primask', { v: m.primask }) }); const w = t.closest('button[data-w]'); if (w) return writeField(+w.dataset.w); if (t.closest('[data-wg]')) return writeField(Number($('rd').querySelector('[data-wn]').value)); const b = t.closest('[data-bit]'); if (b) { sel.b = +b.dataset.bit; $('fol').checked = false; paint(false) } };
+  $('rd').onchange = e => { if (e.target.matches('[data-ws]')) writeField(+e.target.value); if (e.target.matches('[data-bp]')) { const v = +e.target.value; act(() => { m.basepri = v; m.emit('basepri', { v }) }) } };
+  $('rd').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('[data-wn]')) writeField(Number(e.target.value)) };
+  const codeGo = e => { const a = e.target.closest('[data-go]'); if (a) { const [p, q, i] = a.dataset.go.split(','); pick(p, q, +i) } }; $('code').onclick = codeGo; $('code').onkeydown = e => { if (e.key === 'Enter') codeGo(e) };
+  $('comps').onclick = e => { const b = e.target.closest('[data-btn]'); if (b) { const p = b.dataset.btn; act(() => m.setPin(p[1], +p.slice(2), lvl(p) ? 0 : 1)) } };
+  $('comps').onsubmit = e => { e.preventDefault(); const f = e.target, i = f.querySelector('input'); if (!i.value || err) return; m.type(f.dataset.term, i.value + (code.includes("'\\n'") ? '\n' : '')); i.value = ''; steps.unshift({ t: m.t, L: [['Your text is on its way', 'The characters arrive one by one. Press Next event or Play.']] }); paint() };
+  $('tl').onscroll = () => { if (!playing) paintTime(false) }; $('zi').onclick = () => { zoom = Math.min(16, zoom * 1.6); paintTime(true) }; $('zo').onclick = () => { zoom = Math.max(.02, zoom / 1.6); paintTime(true) };
+  $('foc').onchange = () => paintTime(true); $('fol').onchange = () => paint(false);
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return; const k = e.key.toLowerCase(); if (k === ' ' && !e.target.closest('button,summary,a')) { e.preventDefault(); play() } else if ({ n: 1, l: 1, c: 1, r: 1 }[k] && !err) ({ n: nextEvent, l: nextLine, c: one, r: () => boot() })[k]() });
+  const ro = new ResizeObserver(() => { if (tab === 'tim' && m) paintTime(false) }); ro.observe($('tl'));
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SCEN.some(s => s.id === h) && h !== S.id) load(h) });
+  const start = d => { drawChip(); let o = d && d.id ? d : null; const h = location.hash.slice(1); if (!o && SCEN.some(s => s.id === h)) o = { id: h }; if (!o) try { o = JSON.parse(localStorage.getItem('stm32sim')) } catch { } o ||= {}; const s = SCEN.find(x => x.id === o.id); load(s ? s.id : 'exti', s && typeof o.code === 'string' ? o.code : null, s && o.tried < s.tries.length ? o.tried : -1); if (o.tab && ['reg', 'tim', 'mem'].includes(o.tab)) setTab(o.tab) };
+  window.claude?.hot?.snapshot?.(() => ({ id: S.id, code: code === S.code ? null : code, tried, tab }));
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+
+</script>
+
+</body></html>
