@@ -18,6 +18,7 @@ page('ccr','C','DMA : les 4 registres et CCR bit par bit',p('<b>Direct Memory Ac
 h('Quel canal ? (DMA1)')+tb([['Canal','Demandes'],['1','ADC1, TIM2_CH3, TIM4_CH1'],['2','SPI1_RX, USART3_TX, TIM1_CH1'],['3','SPI1_TX, USART3_RX, TIM1_CH2'],['4','<b>USART1_TX</b>, SPI2_RX, I2C2_TX'],['5','<b>USART1_RX</b>, SPI2_TX, I2C2_RX'],['6','<b>USART2_RX</b>, I2C1_TX'],['7','<b>USART2_TX</b>, I2C1_RX']],[16,84],'s n'))
 +h('Valeurs de CCR toutes faites (8 bits, priorité faible)')
 +tb([['Situation','Bits à 1','CCR'],['Réception → tableau, une fois, TC','MINC, TCIE, EN','0x0083'],['Réception → tableau, circulaire, HT et TC','MINC, CIRC, HTIE, TCIE, EN','<b>0x00A7</b>'],['Tableau → émission, une fois, TC','MINC, DIR, TCIE, EN','0x0093'],['Mémoire → mémoire, 8 bits, TC','MEM2MEM, MINC, PINC, TCIE, EN','0x40C3'],['Mémoire → mémoire, 32 bits, TC','+ MSIZE 10, PSIZE 10','0x4AC3'],['ADC1 (16 bits) → tableau, circulaire, HT et TC','MSIZE 01, PSIZE 01, MINC, CIRC, HTIE, TCIE, EN','0x05A7']],[42,42,16],'s n')
++note('att','Sans son horloge, le DMA ignore tout : '+c('RCC->AHBENR |= 1u << 0;')+' pour DMA1, '+c('1u << 1')+' pour DMA2. Toutes les adresses et les flags : {{adma}}.')
 +note('piege','CNDTR compte des <b>données</b>, pas des octets. Et à niveau PL égal, le canal de plus petit numéro passe d’abord.'),
 si='le sujet montre des adresses 0x4002…, ou demande CPAR, CMAR, CNDTR, CCR.',idx=['CCR','CPAR','CMAR','CNDTR','MEM2MEM','MINC, PINC','MSIZE, PSIZE','DIR','CIRC','canaux DMA','DMA, adresses'])
 

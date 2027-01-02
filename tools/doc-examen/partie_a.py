@@ -1,51 +1,62 @@
 from core import *
-page('cover','0','Couverture','''<h1>Bas niveau : le document d’examen</h1><p class="sub">Ch. 1 à 6 et conception d’applications. À imprimer et à poser sur la table.</p>'''
-+h('Comment t’en servir')
-+ol('<b>Lis tout le sujet</b> (5 min). À côté de chaque question, écris la lettre de la partie : A, B, C… Le tableau {{choisir}} te la donne.',
-'<b>Ouvre la page.</b> La lettre est sur le bord de chaque feuille. Chaque page commence par « Tu es ici si » : vérifie que c’est bien ton cas.',
-'<b>Recopie le modèle, puis adapte.</b> Dans le code, ce qui est <mark>surligné</mark> change d’un sujet à l’autre : pins, durées, noms, seuils.',
-'<b>Relis avec la liste {{fin}}</b> avant de rendre.')
-+two(h('Ce qui est tombé')+tb([['Sujet GL3','Exercices','Résolu'],['Janvier 2026','Feuille réponses 4,5 · chronogramme 4 · SPI et anti-rebond 11,5','{{rebond,spi,spi3}}'],['Janvier 2024','DMA 5 · chronogramme 7,5 · capteur 7,5','{{dma24,ch24,pm}}'],['Janvier 2022','Questions 6 · chronogramme 7 · réception série 7','{{qc1,ch22,rx}}'],['Février 2021','Chronogramme 8 · firmware LCD 12','{{lcd,qc1}}'],['2019','DMA et chronogramme','{{dma19,ch19}}']],[24,52,24],'s'),
-h('À apporter')+ul('Ce document, relié ou agrafé, recto verso.','5 post-it sur les pages que tu ouvres le plus : {{regles,recette,briques,ccr,nvicreg}}.','Papier quadrillé : 1 carreau = 2 cycles.','Une règle et 3 couleurs pour les chronogrammes.','Les diapos du cours, pour une question inattendue.')
-+h('Le temps, sur 1 h 30')+tb([['5','lire et étiqueter'],['25','chronogramme'],['40','application en C'],['15','DMA ou questions'],['5','relire']],[14,86],'s',False))
+def algo():
+    R=RED;G='#3B6B45';o=''
+    def st(x,y,w,n,t,s,col=INK,f='#fff'):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="62" rx="4" fill="{f}" stroke="{col}" stroke-width="1.6"/>'+f'<circle cx="{x+15}" cy="{y+16}" r="10" fill="{col}"/>'+T(x+15,y+20,n,11.5,c='#fff',w=700)+T(x+30,y+20,t,12,'start',w=700)+''.join(T(x+9,y+37+k*14,l,10,'start') for k,l in enumerate(s))
+    o+=st(4,8,170,1,'Lis tout le sujet',['5 min, sans rien écrire','que des lettres A à H'])+arrow(176,39,204,39)
+    o+=st(206,8,160,2,'Page 2 : la lettre',['le mot du sujet donne','la lettre et le chemin'])+arrow(368,39,396,39)
+    o+=st(398,8,148,3,'Suis le chemin',['ouvre les pages','dans l’ordre écrit'])+arrow(548,39,576,39)
+    o+=st(578,8,138,4,'Recopie, adapte',['change seulement','ce qui est surligné'])
+    o+=arrow(647,72,647,100)
+    o+=f'<path d="M647 102L716 136L647 170L578 136Z" fill="#F4E2B8" stroke="{INK}" stroke-width="1.6"/>'+T(647,133,'Bloqué depuis',10.5,w=600)+T(647,147,'3 minutes ?',10.5,w=600)
+    o+=arrow(576,136,548,136,R)+T(562,128,'oui',10.5,c=R,w=700)
+    o+=st(398,105,148,'H','Cherche 1 minute',['un mot : p. 51, 52','un registre : p. 40 à 50'],R,'#FBEDEA')+arrow(396,136,368,136,R)
+    o+=st(206,105,160,'↷','Toujours bloqué ?',['laisse 10 lignes vides,','passe à la question suivante'],R,'#FBEDEA')
+    o+=f'<path d="M286 105V74" fill="none" stroke="{R}" stroke-width="1.6"/>'+arrow(286,90,286,72,R)
+    o+=arrow(647,172,647,202,G)+T(660,191,'non',10.5,'start',c=G,w=700)
+    o+=st(578,204,138,5,'Vérifie',['les cases de la p. 38','pour cette question'],G,'#F3F8F0')+arrow(576,235,548,235,G)
+    o+=f'<path d="M472 202L546 235L472 268L398 235Z" fill="#F4E2B8" stroke="{INK}" stroke-width="1.6"/>'+T(472,232,'Encore une',10.5,w=600)+T(472,246,'question ?',10.5,w=600)
+    o+=f'<path d="M396 235H190V60" fill="none" stroke="{INK}" stroke-width="1.6"/>'+arrow(190,62,190,46)+T(300,228,'oui : retour à la page 2',10.5,w=600)
+    o+=arrow(472,270,472,288,G)+T(482,283,'non',10.5,'start',c=G,w=700)
+    o+=f'<rect x="206" y="290" width="510" height="26" rx="4" fill="{G}"/>'+T(461,307,'5 dernières minutes : reviens aux lignes vides, puis relis tout avec la page 38',11,c='#fff',w=600)
+    return svg(720,320,o)
+page('cover','0','Couverture','''<h1>Bas niveau : le document d’examen</h1><p class="sub">Ch. 1 à 6, conception d’applications et toute l’annexe des registres. Le sujet ne donne rien : tout est ici.</p>'''
++h('L’algorithme')+algo()
++two(h('Le temps, sur 1 h 30')+tb([['0 à 5','lire, mettre les lettres'],['5 à 30','le chronogramme : points sûrs, commence par lui'],['30 à 70','l’application en C : tableau des handlers d’abord, code ensuite'],['70 à 85','DMA ou questions de cours'],['85 à 90','relire, page 38']],[18,82],'s',False),
+h('La veille')+ul('Agrafé, recto verso.','Post-it : {{choisir,regles,recette,briques,ccr,nvicreg,carte}}.','Papier quadrillé : 1 carreau = 2 cycles. Règle, 3 couleurs.','Les diapos du cours, au cas où.'))
+
 +h('Toutes les pages')+'@@TOC@@')
 
-page('choisir','0','Quelle page ouvrir ?',tb([['Le sujet dit…','Ouvre','Et fais'],
-['« Tracer le chronogramme », « instants de début et de fin », des flèches sur un axe en cycles','A · {{regles}}, puis {{methode}}','Le tableau des sources, puis le dessin phase par phase'],
-['Une source SysTick dans un chronogramme','A · {{regles}} et {{ch24}}','Calcule sa période, puis place ses flèches : T, 2T, 3T…'],
-['« Classer les sources par priorité », PriorityGrouping','A · {{prio}}','Préemption, sous-priorité, numéro d’IRQ'],
-['« Le pending bit est-il remis à 0 ? »','A · {{prio}}','Cherche la ligne qui efface : dans quel cycle ?'],
-['« Sans code bloquant », « uniquement des interruptions »','B · {{recette}}','Événements, tick, variables, handlers'],
-['Un signal à lire bit par bit sur un pin','B · {{rx}}','Front de départ, puis lecture à chaque période'],
-['Un signal à produire : SPI, série, impulsions','B · {{spi}} ou {{tx}}','Une étape par morceau du dessin'],
-['Un bouton qui rebondit','B · {{rebond}}','Couper, compter, réécouter'],
-['Compter des fronts, mesurer une durée, un pourcentage de temps','B · {{pm}} et {{briques}}','Un compteur dans SysTick'],
-['« Quels handlers ? » pour des pins PA6, PC13…','B · {{handlers}}','Le tableau pin → handler'],
-['Des adresses 0x4002…, CCR, CMAR, CNDTR','C · {{ccr}}','Retrouve le registre, puis décode bit par bit'],
-['Un tableau avant et après un transfert','C · {{dma24}}','Retrouve tailles, sens, nombre'],
-['« Taille optimale du tableau », données en continu','C · {{htc}}','2 × N, circulaire, HT et TC'],
-['ISER, ICER, IP, AIRCR, numéro d’IRQ','D · {{nvicreg}}','Registre = n / 32, bit = n % 32'],
-['PRIMASK, mode Handler, SVC, PendSV','D · {{cortex}}','Les tableaux'],
-['HAL_…_IT, Callback, __weak','D · {{hal}}','Le chemin handler → HAL → callback'],
-['Un dessin avec des états et des flèches, un feu, un ascenseur','E · {{fsm}}','Dessin → tableau → struct'],
-['volatile, section critique, superloop, RTOS','E · {{race}}','Les 5 problèmes et leurs remèdes'],
-['CRL, CRH, BSRR, masque','F · {{gpio,masques}}','4 bits par pin'],
-['Relier une mémoire, /CE, décodeur','F · {{mem}}','Découper l’adresse en 3'],
-['Une trame I2C ou UART à lire, un capteur signé','F · {{serie}}','Octet par octet'],
-['« Écrire le fichier .h / la fonction Init »','F · {{lcd}}','Struct + masque construit dans une boucle'],
-['« Expliquer », « justifier », vrai ou faux','G · {{qc1,qc2}}','Une phrase prête']],[46,24,30],'n'),idx=['choisir la page'])
+def L_(k,t):return f'<span style="display:inline-block;min-width:6mm;text-align:center;background:{PARTS[k][1]};color:#fff;font-weight:700;font-size:12pt;padding:.3mm 1mm;margin-right:1.5mm">{k}</span>{t}'
+def ch(*a):return '<br>'.join(f'<b>{i}.</b> {{{{{k}}}}} : {t}' for i,(k,t) in enumerate(a,1))
+def cas(*a):return '<br>'.join(f'{t} → {{{{{k}}}}}' for t,k in a)
+page('choisir','0','Quelle lettre, quel chemin ?',p('Lis les lignes de haut en bas et <b>arrête-toi à la première qui va</b>. Une question peut avoir deux lettres : par exemple un code avec un DMA = B, puis C.')
++tb([['Dans la question, tu vois…','Le chemin : ces pages, dans cet ordre','Cas précis : va directement'],
+[L_('A','<b>des flèches sur un axe en cycles</b>, « tracer le chronogramme », « début et fin de chaque handler »'),ch(('prio','classe les sources'),('methode','remplis le tableau et la grille'),('regles','à chaque flèche, pose les questions'),('ch22','compare avec un sujet résolu'),('fin','coche')),cas(('pending bit remis à 0 ?','prio'),('SysTick dans l’axe','ch24'),('un DMA dans l’axe','ch19'),('même priorité','ch24'))],
+[L_('B','<b>« sans code bloquant »</b>, « donner le code des handlers », un signal, un bouton, un capteur'),ch(('recette','les 7 étapes, les 2 tableaux'),('handlers','pin → nom du handler'),('briques','prends les morceaux utiles'),('ainit','si on veut l’initialisation'),('fin','coche')),cas(('bouton qui rebondit','rebond'),('lire un signal bit par bit','rx'),('produire une trame','tx'),('SPI','spi,spi3'),('compter, mesurer','pm'),('sous quel tick ?','nombres'))],
+[L_('C','<b>0x4002…, CCR, CNDTR</b>, deux tableaux avant et après, « DMA »'),ch(('ccr','retrouve le registre, puis les bits'),('dma24','ou {{dma19}} : suis le sujet résolu'),('adma','adresse, flag, canal'),('fin','coche')),cas(('trouver Conf et Size','dma24'),('expliquer un code','dma19'),('données sans arrêt, taille','htc'))],
+[L_('D','<b>ISER, IP, AIRCR, PRIMASK</b>, SVC, PendSV, un numéro d’IRQ, HAL_…_IT'),ch(('nvicreg','registre n / 32, bit n % 32'),('acoeur','l’adresse exacte'),('cortex','modes, silence, SVC')),cas(('callback, HAL','hal'),('numéro ou vecteur','avect'))],
+[L_('E','<b>des états, des transitions</b>, un feu, un ascenseur, un portail'),ch(('fsm','dessin → tableau → struct'),('feu','suis l’exemple'),('feu2','le code complet')),cas(('volatile, data race, RTOS','race'),('dormir, WFI','feu2'))],
+[L_('F','<b>un pin, un masque</b>, une mémoire, une trame, « écrire le .h »'),ch(('gpio','les 4 étapes'),('masques','le bon masque'),('agpio','l’adresse')),cas(('relier une mémoire','mem'),('trame I2C, UART, nombre signé','serie'),('firmware, Init','lcd'),('écrire les définitions','ah'))],
+[L_('G','<b>« expliquer », « justifier »</b>, vrai ou faux'),ch(('qc1','la réponse prête'),('qc2','vrai ou faux')),cas(('le mot est inconnu','glos1,glos2'),('pas trouvé','index'))],
+[L_('H','<b>il te manque</b> une adresse, un bit, un nom, une fonction'),ch(('carte','bases et horloges'),('glos1','le sens d’un sigle')),cas(('USART, BRR','ausart'),('SPI, I2C, ADC, timer','aper'),('fonctions HAL','ahal'),('STM32F4','af4'))]],[31,38,31],'n s alg')
++two(h('Ce qui est tombé')+tb([['Sujet GL3','Exercices','Résolu'],['2026','chronogramme 4 · SPI, anti-rebond 11,5','{{rebond,spi,spi3}}'],['2024','DMA 5 · chronogramme 7,5 · capteur 7,5','{{dma24,ch24,pm}}'],['2022','questions 6 · chronogramme 7 · série 7','{{qc1,ch22,rx}}'],['2021','chronogramme 8 · firmware 12','{{lcd,qc1}}'],['2019','DMA et chronogramme','{{dma19,ch19}}']],[15,57,28],'s'),
+h('Si rien ne va')+p('Découpe la question : <b>qu’est-ce qui arrive</b> (front, octet, temps, bloc de données) ? Un front = EXTI, un octet = USART, du temps = SysTick, un bloc = DMA. Puis {{recette}}. Une réponse en français avec le tableau des handlers rapporte déjà des points.')),idx=['choisir la page','algorithme','bloqué, que faire'])
 
 page('nombres','0','Les nombres à avoir sous les yeux',two(
 h('Temps')+tb([['PUSH / TC / POP','12 / 6 / 12 cycles'],['SysTick','période en cycles = valeur donnée à SysTick_Config'],['SysTick, en secondes','valeur / HCLK'],['1 µs','SysTick_Config(HCLK / 1 000 000)'],['1 ms','SysTick_Config(HCLK / 1 000)'],['Valeur max','2²⁴ − 1 = 16 777 215'],['Un bit à D bit/s','1 / D s · à N kbit/s : 1000 / N µs']],[40,60],'s',False)
-+h('NVIC')+tb([['IRQ n','registre n / 32, bit n % 32'],['Vecteur','VTOR + 4 × (n + 16)'],['IP[n]','priorité sur les bits 7 à 4'],['Plus petit nombre','plus prioritaire']],[36,64],'s',False)
++h('NVIC')+tb([['IRQ n','registre n / 32, bit n % 32'],['Vecteur','VTOR + 4 × (n + 16)'],['ISER · ICER','0xE000 E100 · + 0x80'],['ISPR · ICPR','+ 0x100 · + 0x180'],['IP[n]','0xE000 E400 + n, bits 7 à 4'],['Plus petit nombre','plus prioritaire']],[36,64],'s',False)
++h('SysTick (0xE000 E010)')+tb([['CTRL','+ 0x00','marche 0, interruption 1, HCLK 2'],['LOAD · VAL','+ 0x04 · 0x08','période − 1 · valeur actuelle']],[24,26,50],'s',False)
 +h('DMA (STM32F1)')+tb([['DMA1 / DMA2','0x4002 0000 / 0x4002 0400'],['Canal x','+ 0x08 + (x − 1) × 0x14'],['CCR, CNDTR, CPAR, CMAR','+ 0x00, 0x04, 0x08, 0x0C'],['ISR / IFCR','0x00 / 0x04'],['Flags du canal x','TC : bit 4(x−1)+1 · HT : +2 · TE : +3']],[44,56],'s',False)
 +h('EXTI (STM32F1 : 0x4001 0400)')+tb([['IMR','0x00','1 = ligne autorisée'],['EMR','0x04','évènement seul'],['RTSR','0x08','front montant'],['FTSR','0x0C','front descendant'],['SWIER','0x10','déclencher par logiciel'],['PR','0x14','en attente ; <b>écrire 1 efface</b>']],[22,20,58],'s',False),
-h('Bases des périphériques F1')+tb([['GPIOA / B / C / D','0x4001 0800 / 0C00 / 1000 / 1400'],['RCC · APB2ENR','0x4002 1000 · + 0x18'],['AFIO','0x4001 0000 · EXTICR1 à 4 : + 0x08 à 0x14'],['USART1 / USART2','0x4001 3800 / 0x4000 4400'],['NVIC · SCB','0xE000 E100 · 0xE000 ED00']],[36,64],'s',False)
-+h('GPIO')+tb([['CRL CRH IDR ODR BSRR BRR','00 04 08 0C 10 14'],['Horloge APB2ENR','AFIO bit 0, A 2, B 3, C 4, D 5, USART1 bit 14']],[50,50],'s',False)
+h('Bases des périphériques F1')+tb([['GPIOA / B / C / D','0x4001 0800 / 0C00 / 1000 / 1400'],['RCC','0x4002 1000'],['AFIO','0x4001 0000 · EXTICR1 à 4 : + 0x08 à 0x14'],['USART1 / USART2','0x4001 3800 / 0x4000 4400'],['NVIC · SCB','0xE000 E100 · 0xE000 ED00']],[36,64],'s',False)
++h('Horloges : bit à mettre à 1')+tb([['APB2ENR','+ 0x18','AFIO 0, A 2, B 3, C 4, D 5, USART1 14'],['APB1ENR','+ 0x1C','TIM2 0, USART2 17, USART3 18, I2C1 21'],['AHBENR','+ 0x14','<b>DMA1 0, DMA2 1</b>']],[22,16,62],'s',False)
++h('GPIO')+tb([['CRL CRH IDR ODR BSRR BRR','00 04 08 0C 10 14']],[50,50],'s',False)
 +h('USART (F1)')+tb([['SR','0x00','TXE 7, TC 6, RXNE 5, ORE 3, FE 1, PE 0'],['DR','0x04','la donnée'],['BRR','0x08','vitesse'],['CR1','0x0C','UE 13, PCE 10, TXEIE 7, TCIE 6, RXNEIE 5, TE 3, RE 2'],['CR3','0x14','DMAT 7, DMAR 6']],[14,16,70],'s',False)
 +h('Puissances de 2')+tb([['2⁴','16','2¹²','4 096 (4 Ko)'],['2⁵','32','2¹⁶','65 536 (64 Ko)'],['2⁸','256','2²⁰','1 048 576 (1 Mo)'],['2¹⁰','1 024 (1 Ko)','2²⁴','16 777 216']],[12,34,14,40],'s',False)
 +h('Hexa ↔ binaire')+tb([['0 0000','4 0100','8 1000','C 1100'],['1 0001','5 0101','9 1001','D 1101'],['2 0010','6 0110','A 1010','E 1110'],['3 0011','7 0111','B 1011','F 1111']],None,'s k m',False))
-+note('piege','Si l’annexe du sujet donne d’autres offsets, <b>suis l’annexe</b>. L’exercice 09 en donne deux versions : DR à 0x04 dans l’une, à 0x00 dans l’autre.')
++note('astuce','Il te manque quelque chose ici ? La partie H a <b>tout</b> : adresses {{carte}}, GPIO et EXTI {{agpio}}, NVIC et SysTick {{acoeur}}, vecteurs {{avect}}, USART {{ausart}}, DMA {{adma}}.')
++note('piege','Si le sujet donne quand même une annexe avec d’autres offsets, <b>suis celle du sujet</b>.')
 +h('ASCII utile')+p(c("'0'")+' = 0x30 · '+c("'A'")+' = 0x41 · '+c("'a'")+' = 0x61 · '+c("'P'")+' = 0x50 · '+c("'S'")+' = 0x53 · '+c("'G'")+' = 0x47 · fin de chaîne = 0 · '+c("'\\n'")+' = 0x0A'),idx=['adresses','offsets','SysTick_Config','ASCII','hexadécimal'])
 
 # ───────── A

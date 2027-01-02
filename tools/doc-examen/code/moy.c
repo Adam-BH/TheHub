@@ -1,7 +1,7 @@
 uint8_t Data_received[20];                 // 2 x 10 : une moitié se remplit, l'autre se traite
 volatile uint8_t S;                        // seuil, S = val1 dans main
 
-void config_DMA(void) {                    // horloge DMA1 supposée active
+void config_DMA(void) {                    // avant : RCC->AHBENR |= 1 (horloge DMA1)
   DMA1_Channel5->CPAR  = (uint32_t) &USART1->DR;      // 0x40013804
   DMA1_Channel5->CMAR  = (uint32_t) Data_received;
   DMA1_Channel5->CNDTR = 20;

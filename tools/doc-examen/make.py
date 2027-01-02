@@ -3,8 +3,9 @@ npm install, puis python3 make.py. Les numéros de page, le sommaire et l'index 
 Une page = page(clé, partie, titre, contenu, « Tu es ici si », mots de l'index) ; {{clé}} = renvoi vers la page.
 Chaque page doit tenir sur une A4 : le script affiche la place restante en mm et signale ce qui dépasse.
 Le reel 34 cite des numéros de page : s'ils changent, il faut le refaire.
+Partie H : verif_h.py compare adresses, bits et IRQ avec les fichiers de ST.
 Tests du code : code/t*.c (gcc), code/run_spi.sh pour le SPI. Chronogrammes : sim.js."""
-import partie_a,partie_b,partie_c,partie_d,partie_e,partie_f
+import partie_a,partie_b,partie_c,partie_d,partie_e,partie_f,partie_h
 from core import *
 from playwright.sync_api import sync_playwright
 O=os.path.normpath(ICI+'/../../pages/gl3/sem1/bas-niveau/examen/document-examen.html')

@@ -5,7 +5,7 @@ def path():
     return svg(720,102,o)
 page('nvicreg','D','NVIC : registres, numéros, priorités',path()
 +two(h('Registre et bit')+p('<span class="big">reg = n / 32 &nbsp; bit = n % 32</span>')+p('USART1 : n = 37 → ISER[1], bit 5. EXTI15_10 : n = 40 → ISER[1], bit 8. EXTI4 : n = 10 → ISER[0], bit 10.')
-+tb([['Registre','Écrire 1 au bit n'],['ISER / ICER','autoriser / interdire'],['ISPR / ICPR','mettre en attente / annuler'],['IABR','lecture : handler en cours ?'],['STIR = n','déclencher par logiciel'],['IP[n]','8 bits par IRQ, seuls 7 à 4 servent']],[32,68],'s'),
++tb([['Registre','Offset','Écrire 1 au bit n'],['ISER / ICER','00 / 80','autoriser / interdire'],['ISPR / ICPR','100 / 180','mettre en attente / annuler'],['IABR','200','lecture : handler en cours ?'],['IP[n]','300 + n','8 bits par IRQ, seuls 7 à 4 servent'],['STIR = n','E00','déclencher par logiciel']],[29,22,49],'s')+p('Base 0xE000 E100. Toutes les adresses : {{acoeur}}.'),
 h('Code')+code('''uint8_t n = 37;
 NVIC->ISER[n >> 5] = 1u << (n & 0x1F);
 NVIC->ICER[n >> 5] = 1u << (n & 0x1F);
@@ -16,13 +16,13 @@ SCB->AIRCR = (SCB->AIRCR & 0x0000F8FF)
            | (0x05FAu << 16) | (5u << 8);
 
 // préemption 1, sous-priorité 2
-NVIC->IP[n] = ((1 << 2) | 2) << 4;   // 0x60''',['37','5','1','2'],cls='s')+p('En HAL : '+c('HAL_NVIC_SetPriority(USART1_IRQn, 1, 2)')+' puis '+c('HAL_NVIC_EnableIRQ(USART1_IRQn)')+'.'))
+NVIC->IP[n] = ((1 << 2) | 2) << 4;   // 0x60''',['37'],cls='s')+p('En HAL : '+c('HAL_NVIC_SetPriority(USART1_IRQn, 1, 2)')+' puis '+c('HAL_NVIC_EnableIRQ(USART1_IRQn)')+'.'))
 +h('Couper les 4 bits de priorité')
 +tb([['Groupe','Code AIRCR','Préemption','Sous-priorité','Valeur dans IP[n]'],['0 (reset)','111','0 bit','4 bits : 0 à 15','sub &lt;&lt; 4'],['1','110','1 bit : 0, 1','3 bits : 0 à 7','(pre &lt;&lt; 3 | sub) &lt;&lt; 4'],['2','101','2 bits : 0 à 3','2 bits : 0 à 3','(pre &lt;&lt; 2 | sub) &lt;&lt; 4'],['3','100','3 bits : 0 à 7','1 bit : 0, 1','(pre &lt;&lt; 1 | sub) &lt;&lt; 4'],['4 (conseillé)','011','4 bits : 0 à 15','0 bit','pre &lt;&lt; 4']],[17,15,20,20,28],'s n')
 +h('Table des vecteurs')+p('<span class="big">adresse du vecteur = VTOR + 4 × (n + 16)</span>')
 +p('Les 16 premières cases appartiennent au cœur. USART1 : 4 × 53 = 212 = <b>0xD4</b>. Case 0 : sommet de pile (MSP). Case 1 (0x04) : Reset_Handler.')
 +tb([['Exception','1 Reset','2 NMI','3 HardFault','11 SVCall','14 PendSV','15 SysTick','16 + n'],['Priorité','−3','−2','−1','réglable','réglable','réglable','réglable']],[15,11,10,14,13,13,13,11],'s k')
-+h('IRQ du STM32F103')
++h('IRQ du STM32F103 (liste complète {{avect}})')
 +tb([['6 à 10','11 à 17','18','23','28 à 30','31, 32','33, 34','35, 36','37 à 39','40','56 à 59'],['EXTI0 à 4','DMA1 c1 à c7','ADC1_2','EXTI9_5','TIM2 à 4','I2C1 ev, er','I2C2 ev, er','SPI1, 2','USART1 à 3','EXTI15_10','DMA2']],None,'s k m')
 +note('piege','ISER, ICER, ISPR, ICPR : <b>écrire 0 ne fait rien</b>. Pour désactiver, écris 1 dans ICER. Et ISER prend le numéro d’<b>IRQ</b>, pas le numéro d’exception. SysTick (−1) n’est pas dans ISER.'),
 si='le sujet parle de ISER, IP, AIRCR, d’un numéro d’IRQ ou d’une adresse de vecteur.',idx=['ISER','ICER','ISPR','ICPR','IABR','IP[n]','AIRCR','groupe de priorité','table des vecteurs','VTOR','numéros d’IRQ','NVIC'])
